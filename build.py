@@ -1,0 +1,166 @@
+"""관심 종목 공개 웹의 자료 만들기: watchlist.json -> data.json.
+
+Runs on GitHub Actions on a schedule (.github/workflows/pages.yml) and on the PC (scripts/watch_web.py), with only
+the standard library and weinstein.py next to it. Prices: Naver (fchart daily bars, and the real-time quote for
+today in the session) for Korea, Yahoo's chart for the US. No key, no account.
+
+    python build.py [watchlist.json] [data.json]
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import weinstein  # noqa: E402
+
+KST = ZoneInfo("Asia/Seoul")
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+SPARK_DAYS = 130  # about half a year of sessions
+MA_DAYS = 150     # about the 30-week average, on daily bars
+
+
+def get(url, params=None, tries=3):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                return r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(1.5 * (i + 1))
+
+
+def kr_days(code):
+    raw = get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=code, timeframe="day", count=300, requestType=0))
+    out = []
+    for node in ET.fromstring(raw.decode("euc-kr", "replace")).iter("item"):
+        parts = node.attrib.get("data", "").split("|")
+        if len(parts) != 6 or "null" in parts:
+            continue
+        try:
+            close, volume = float(parts[4]), float(parts[5])
+        except ValueError:
+            continue
+        if close > 0:
+            out.append(dict(time=f"{parts[0][:4]}-{parts[0][4:6]}-{parts[0][6:8]}", close=close, volume=volume))
+    return out
+
+
+def kr_live(codes):
+    """{code: (price, prev, change %)} from Naver's real-time list, for today's bar while the market is open."""
+    out = {}
+    for i in range(0, len(codes), 20):
+        j = json.loads(get("https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(codes[i:i + 20])))
+        for d in j.get("datas") or []:
+            try:
+                price = float(str(d["closePriceRaw"]).replace(",", ""))
+                diff = float(str(d.get("compareToPreviousClosePriceRaw") or 0).replace(",", ""))
+                out[d["itemCode"]] = (price, price - diff, float(d.get("fluctuationsRatioRaw") or 0), str(d.get("localTradedAt") or "")[:10])
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
+
+
+def us_days(code):
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}", dict(range="2y", interval="1d")))
+    res = j["chart"]["result"][0]
+    tz = ZoneInfo(res["meta"].get("exchangeTimezoneName") or "America/New_York")
+    q = res["indicators"]["quote"][0]
+    out = []
+    for t, c, v in zip(res.get("timestamp") or [], q.get("close") or [], q.get("volume") or []):
+        if c:
+            out.append(dict(time=datetime.fromtimestamp(t, tz).date().isoformat(), close=float(c), volume=float(v or 0)))
+    meta = res["meta"]
+    if out and meta.get("regularMarketPrice"):  # the last bar at the latest price
+        out[-1]["close"] = float(meta["regularMarketPrice"])
+    return out
+
+
+def _pct(a, b):
+    return round((a / b - 1) * 100, 2) if a and b else None
+
+
+def figures(item, days, now=None):
+    """One stock's figures from its daily bars ({time, close, volume}, oldest first)."""
+    days = [d for d in days or [] if d.get("close")]
+    out = dict(item, ok=bool(days))
+    if not days:
+        return out
+    closes = [float(d["close"]) for d in days]
+    last, year = closes[-1], closes[-250:]
+    st = weinstein.of_days(days, "US" if item["market"] == "US" else "KR", now or time.time())
+    ma = [round(sum(closes[i - MA_DAYS + 1:i + 1]) / MA_DAYS, 4) if i + 1 >= MA_DAYS else None for i in range(len(closes))]
+    out.update(
+        price=last, date=days[-1]["time"][:10],
+        day=item.get("day_change", _pct(last, closes[-2]) if len(closes) > 1 else None),
+        m1=_pct(last, closes[-22]) if len(closes) > 22 else None,
+        m3=_pct(last, closes[-64]) if len(closes) > 64 else None,
+        from_hi=_pct(last, max(year)), from_lo=_pct(last, min(year)),
+        spark=closes[-SPARK_DAYS:], ma=ma[-SPARK_DAYS:],
+        stage=st and dict(stage=st["stage"], name=st["name"], weeks=st["weeks"], slope=st["slope"], live=st["live"]),
+    )
+    out.pop("day_change", None)
+    return out
+
+
+def link(item):
+    if item["market"] == "US":
+        return f"https://finance.yahoo.com/quote/{item['code']}"
+    return f"https://m.stock.naver.com/domestic/stock/{item['code']}/total"
+
+
+def one(item, live):
+    try:
+        if item["market"] == "US":
+            days = us_days(item["code"])
+        else:
+            days = kr_days(item["code"])
+            q = live.get(item["code"])
+            if q and days and q[3] == days[-1]["time"]:  # today's bar at the real-time price
+                days[-1]["close"] = q[0]
+                item = dict(item, day_change=q[2])
+        row = figures(item, days)
+    except Exception as exc:  # one stock that cannot be read does not stop the page
+        row = dict(item, ok=False, error=type(exc).__name__)
+    row.pop("day_change", None)
+    row["link"] = link(row)
+    return row
+
+
+def build(items, now=None):
+    now = now or datetime.now(KST)
+    try:
+        live = kr_live([i["code"] for i in items if i["market"] == "KR"])
+    except Exception:
+        live = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows = list(pool.map(lambda it: one(it, live), items))
+    return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
+
+
+def main(argv=None):
+    argv = argv if argv is not None else sys.argv[1:]
+    src = Path(argv[0]) if argv else HERE / "watchlist.json"
+    dst = Path(argv[1]) if len(argv) > 1 else HERE / "data.json"
+    body = json.loads(src.read_text(encoding="utf-8"))
+    data = build(body.get("items") or [])
+    data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
+    dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
+    print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))
+
+
+if __name__ == "__main__":
+    main()

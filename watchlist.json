@@ -1,0 +1,293 @@
+{
+ "at": "2026-12-07T10:05:37+09:00",
+ "items": [
+  {
+   "market": "KR",
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "298040",
+   "name": "효성중공업",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "010120",
+   "name": "LS ELECTRIC",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "006260",
+   "name": "LS",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "001440",
+   "name": "대한전선",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "103590",
+   "name": "일진전기",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "000500",
+   "name": "가온전선",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "229640",
+   "name": "LS에코에너지",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "033100",
+   "name": "제룡전기",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "062040",
+   "name": "산일전기",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "007610",
+   "name": "선도전기",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "006340",
+   "name": "대원전선",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "017510",
+   "name": "세명전기",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "060370",
+   "name": "LS마린솔루션",
+   "group": "전력기기"
+  },
+  {
+   "market": "KR",
+   "code": "090430",
+   "name": "아모레퍼시픽",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "051900",
+   "name": "LG생활건강",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "192820",
+   "name": "코스맥스",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "257720",
+   "name": "실리콘투",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "018290",
+   "name": "브이티",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "483650",
+   "name": "달바글로벌",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "237880",
+   "name": "클리오",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "114840",
+   "name": "아이패밀리에스씨",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "241710",
+   "name": "코스메카코리아",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "352480",
+   "name": "씨앤씨인터내셔널",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "214450",
+   "name": "파마리서치",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "214150",
+   "name": "클래시스",
+   "group": "K-뷰티"
+  },
+  {
+   "market": "KR",
+   "code": "005930",
+   "name": "삼성전자",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "000660",
+   "name": "SK하이닉스",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "042700",
+   "name": "한미반도체",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "058470",
+   "name": "리노공업",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "403870",
+   "name": "HPSP",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "039030",
+   "name": "이오테크닉스",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "240810",
+   "name": "원익IPS",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "095340",
+   "name": "ISC",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "357780",
+   "name": "솔브레인",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "005290",
+   "name": "동진쎄미켐",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "064760",
+   "name": "티씨케이",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "000990",
+   "name": "DB하이텍",
+   "group": "반도체"
+  },
+  {
+   "market": "KR",
+   "code": "029460",
+   "name": "케이씨",
+   "group": "반도체"
+  },
+  {
+   "market": "US",
+   "code": "FTNT",
+   "name": "포티넷",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "CRWD",
+   "name": "크라우드스트라이크",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "PANW",
+   "name": "팔로알토 네트웍스",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "NET",
+   "name": "클라우드플레어",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "OKTA",
+   "name": "옥타",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "RBRK",
+   "name": "루브릭",
+   "group": "AI 보안"
+  },
+  {
+   "market": "US",
+   "code": "QLYS",
+   "name": "퀄리스",
+   "group": "AI 보안"
+  }
+ ]
+}
