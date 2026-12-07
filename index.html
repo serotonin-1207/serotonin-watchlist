@@ -231,7 +231,7 @@ function krTick() {
 }
 // 미국: Yahoo 실시간 스트림 (웹소켓, 체결될 때마다 옴). 내용은 protobuf: 1 종목, 2 가격, 3 시각(ms, zigzag),
 // 7 거래 시간대(0 프리, 1 정규, 2 애프터, 그 밖 장외), 8 등락률(%)
-const US_SESSION = { 0: "프리마켓", 1: "정규장", 2: "애프터" };
+const US_SESSION = { 0: "프리마켓", 1: "정규장", 2: "애프터", 4: "야간거래" };
 let usWs = null, usRetry = 2000, usLastPaint = {};
 function pbDecode(bytes) {
   const o = {}, dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
