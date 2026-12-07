@@ -61,7 +61,7 @@
   </div>
 </header>
 <main id="list"></main>
-<footer>국내 가격은 네이버 실시간 시세를 5초마다(브라우저가 직접), 미국 가격은 1분마다, 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
+<footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
@@ -170,7 +170,7 @@ async function pollLive() {
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
     D.rows.forEach((row) => {
       const q = L.q[`${row.market}:${row.code}`];
-      if (!q || !row.ok || (row.market === "KR" && D.krText)) return;  // Korea: the 5-second prices below win
+      if (!q || !row.ok || (row.market === "KR" && D.krText) || (row.market === "US" && D.usText)) return;  // the live streams win
       row.price = q[0]; row.day = q[2];
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
@@ -181,7 +181,7 @@ async function pollLive() {
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
 }
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
-const KR_EVERY = 5000, KR_IDLE = 60000;
+const KR_EVERY = 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
   const el = document.getElementById(`c-${row.market}-${row.code}`);
@@ -201,6 +201,7 @@ function krTick() {
   if (document.hidden) { krTimer = setTimeout(krTick, KR_EVERY); return; }
   const cb = "__nv" + (++krSeq), tag = document.createElement("script");
   let open = false;
+  const sent = Date.now();
   window[cb] = (j) => {
     try {
       const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
@@ -215,17 +216,67 @@ function krTick() {
         patch(row);
       });
       const hms = at.toTimeString().slice(0, 8);
-      D.krText = open ? `실시간 ${hms} (5초마다)` : `장 마감 · ${hms}`;
+      D.krText = open ? `실시간 ${hms} (1초마다)` : `장 마감 · ${hms}`;
       $("sum").innerHTML = sumHtml();
       whenText();
     } finally { delete window[cb]; }
   };
   tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + kr.map((r) => r.code).join(",") + "&_callback=" + cb;
   tag.charset = "euc-kr";
-  tag.onload = tag.onerror = () => { tag.remove(); krTimer = setTimeout(krTick, open ? KR_EVERY : KR_IDLE); };
+  tag.onload = tag.onerror = () => {
+    tag.remove();
+    krTimer = setTimeout(krTick, open ? Math.max(0, KR_EVERY - (Date.now() - sent)) : KR_IDLE);
+  };
   document.head.appendChild(tag);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) krTick(); });
-boot().then(krTick);
+// 미국: Yahoo 실시간 스트림 (웹소켓, 체결될 때마다 옴). 내용은 protobuf: 1 종목, 2 가격, 3 시각(ms, zigzag),
+// 7 거래 시간대(0 프리, 1 정규, 2 애프터, 그 밖 장외), 8 등락률(%)
+const US_SESSION = { 0: "프리마켓", 1: "정규장", 2: "애프터" };
+let usWs = null, usRetry = 2000, usLastPaint = {};
+function pbDecode(bytes) {
+  const o = {}, dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let i = 0;
+  const vint = () => { let r = 0, s = 0, c; do { c = bytes[i++]; r += (c & 0x7f) * 2 ** s; s += 7; } while (c >= 0x80 && i < bytes.length); return r; };
+  while (i < bytes.length) {
+    const k = vint(), f = Math.floor(k / 8), w = k & 7;
+    if (w === 0) o[f] = vint();
+    else if (w === 5) { o[f] = dv.getFloat32(i, true); i += 4; }
+    else if (w === 1) { o[f] = dv.getFloat64(i, true); i += 8; }
+    else if (w === 2) { const n = vint(); o[f] = new TextDecoder().decode(bytes.subarray(i, i + n)); i += n; }
+    else break;
+  }
+  return o;
+}
+function usStream() {
+  const us = D && D.rows.filter((r) => r.market === "US" && r.ok);
+  if (!us || !us.length || (usWs && usWs.readyState <= 1)) return;
+  usWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
+  usWs.onopen = () => { usRetry = 2000; usWs.send(JSON.stringify({ subscribe: us.map((r) => r.code) })); };
+  usWs.onmessage = (ev) => {
+    try {
+      const m = JSON.parse(ev.data);
+      const raw = atob(m.message || "");
+      const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
+      const row = us.find((r) => r.code === d[1]);
+      if (!row || !d[2]) return;
+      row._prev = row.price;
+      row.price = Math.round(d[2] * 100) / 100;
+      if (d[8] != null) row.day = Math.round(d[8] * 100) / 100;
+      if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = row.price;
+      const now = Date.now();
+      if (now - (usLastPaint[row.code] || 0) < 250) return;  // at most four repaints a second per stock
+      usLastPaint[row.code] = now;
+      patch(row);
+      const t = new Date(d[3] ? d[3] / 2 : now);  // zigzag: the time is twice the milliseconds
+      D.usText = `실시간 ${t.toTimeString().slice(0, 8)} (${US_SESSION[d[7]] || "장외"})`;
+      $("sum").innerHTML = sumHtml();
+      whenText();
+    } catch (e) { /* one bad message is skipped */ }
+  };
+  usWs.onclose = () => { usWs = null; if (!document.hidden) setTimeout(usStream, usRetry); usRetry = Math.min(usRetry * 2, 60000); };
+  usWs.onerror = () => { try { usWs.close(); } catch (e) {} };
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); } });
+boot().then(() => { krTick(); usStream(); });
 </script>
 </body></html>
