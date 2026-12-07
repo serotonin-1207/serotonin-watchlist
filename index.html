@@ -31,6 +31,9 @@
   .px { text-align:right; white-space:nowrap; }
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
+  .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
+  @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
+  @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
   .st { display:inline-block; border-radius:6px; padding:2px 7px; font-size:12px; font-weight:700; color:#fff; }
   .st1 { background:var(--s1); } .st2 { background:var(--s2); } .st3 { background:var(--s3); } .st4 { background:var(--s4); } .st0 { background:var(--sub); }
   .row2 { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px; color:var(--sub); gap:6px; }
@@ -58,7 +61,7 @@
   </div>
 </header>
 <main id="list"></main>
-<footer>장중 가격은 1분마다, 단계·차트는 30분마다 새로 계산합니다(GitHub Actions) · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
+<footer>국내 가격은 네이버 실시간 시세를 5초마다(브라우저가 직접), 미국 가격은 1분마다, 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
@@ -69,6 +72,7 @@ const pct = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%")
 const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
 const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: 2 })
                                         : Math.round(r.price).toLocaleString() + "원";
+function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span>`; }
 function spark(r) {
   const s = r.spark || [], m = r.ma || [];
   if (s.length < 2) return "";
@@ -88,9 +92,9 @@ function card(r) {
   const st = r.stage;
   const badge = st ? `<span class="st st${st.stage}">${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">단계 없음</span>`;
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
-  return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener">
+  return `<a class="card" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
-      <div class="px"><b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span></div></div>
+      <div class="px">${pxHtml(r)}</div></div>
     ${spark(r)}
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
@@ -116,13 +120,23 @@ function chips(el, items, get, set) {
   el.innerHTML = items.map(([v, label, n]) => `<button class="chip ${get() === v ? "on" : ""}" data-v="${esc(v)}">${esc(label)}<b>${n}</b></button>`).join("");
   el.querySelectorAll("button").forEach((b) => b.onclick = () => { set(b.dataset.v); init(); });
 }
-function init() {
+function whenText() {
+  const parts = [];
+  if (D.krText) parts.push(`국내 ${D.krText}`);
+  if (D.liveText) parts.push(`미국 ${D.liveText}`);
+  $("when").textContent = parts.concat([`단계·차트 ${D.built}`, `${D.rows.length}종목`]).join(" · ");
+}
+function sumHtml() {
   const rows = D.rows;
-  $("when").textContent = (D.liveText ? `가격 ${D.liveText} · ` : "") + `단계·차트 ${D.built} · ${rows.length}종목`;
   const by = (s) => rows.filter((r) => r.stage && r.stage.stage === s).length;
   const ups = rows.filter((r) => (r.day ?? 0) > 0).length, downs = rows.filter((r) => (r.day ?? 0) < 0).length;
-  $("sum").innerHTML = `<div><b class="up">${ups}</b>오늘 오름</div><div><b class="down">${downs}</b>오늘 내림</div>` +
+  return `<div><b class="up">${ups}</b>오늘 오름</div><div><b class="down">${downs}</b>오늘 내림</div>` +
     [[1, "바닥 다지기"], [2, "상승"], [3, "꼭지"], [4, "하락"]].map(([s, n]) => `<div><b style="color:var(--s${s})">${by(s)}</b>${s}단계 ${n}</div>`).join("");
+}
+function init() {
+  const rows = D.rows;
+  whenText();
+  $("sum").innerHTML = sumHtml();
   const kr = rows.filter((r) => r.market === "KR").length;
   chips($("mk"), [["all", "전체", rows.length], ["KR", "국내", kr], ["US", "미국", rows.length - kr]], () => mk, (v) => (mk = v));
   const gs = [...new Set(rows.map((r) => r.group || "묶음 없음"))];
@@ -156,14 +170,62 @@ async function pollLive() {
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
     D.rows.forEach((row) => {
       const q = L.q[`${row.market}:${row.code}`];
-      if (!q || !row.ok) return;
+      if (!q || !row.ok || (row.market === "KR" && D.krText)) return;  // Korea: the 5-second prices below win
       row.price = q[0]; row.day = q[2];
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
-    D.liveText = (fresh ? "실시간 " : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
-    init();
+    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
+    D.rows.forEach(patch);
+    $("sum").innerHTML = sumHtml();
+    whenText();
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
 }
-boot();
+// 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
+const KR_EVERY = 5000, KR_IDLE = 60000;
+let krSeq = 0, krTimer = null;
+function patch(row) {
+  const el = document.getElementById(`c-${row.market}-${row.code}`);
+  if (!el) return;
+  const px = el.querySelector(".px");
+  const html = pxHtml(row);
+  if (px.innerHTML === html) return;
+  const up = row._prev != null && row.price > row._prev, down = row._prev != null && row.price < row._prev;
+  px.innerHTML = html;
+  px.classList.remove("tick-up", "tick-down");
+  if (up || down) { void px.offsetWidth; px.classList.add(up ? "tick-up" : "tick-down"); }
+}
+function krTick() {
+  clearTimeout(krTimer);
+  const kr = D && D.rows.filter((r) => r.market === "KR" && r.ok);
+  if (!kr || !kr.length) return;
+  if (document.hidden) { krTimer = setTimeout(krTick, KR_EVERY); return; }
+  const cb = "__nv" + (++krSeq), tag = document.createElement("script");
+  let open = false;
+  window[cb] = (j) => {
+    try {
+      const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
+      const at = new Date((j.result && j.result.time) || Date.now());
+      datas.forEach((d) => {
+        const row = kr.find((r) => r.code === d.cd);
+        if (!row || !d.nv || !d.sv) return;
+        if (d.ms === "OPEN") open = true;
+        row._prev = row.price;
+        row.price = d.nv; row.day = Math.round((d.nv / d.sv - 1) * 10000) / 100;
+        if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = d.nv;
+        patch(row);
+      });
+      const hms = at.toTimeString().slice(0, 8);
+      D.krText = open ? `실시간 ${hms} (5초마다)` : `장 마감 · ${hms}`;
+      $("sum").innerHTML = sumHtml();
+      whenText();
+    } finally { delete window[cb]; }
+  };
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + kr.map((r) => r.code).join(",") + "&_callback=" + cb;
+  tag.charset = "euc-kr";
+  tag.onload = tag.onerror = () => { tag.remove(); krTimer = setTimeout(krTick, open ? KR_EVERY : KR_IDLE); };
+  document.head.appendChild(tag);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) krTick(); });
+boot().then(krTick);
 </script>
 </body></html>
