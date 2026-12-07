@@ -157,6 +157,7 @@ def main(argv=None):
     body = json.loads(src.read_text(encoding="utf-8"))
     data = build(body.get("items") or [])
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
+    data["title"] = str(body.get("title") or "")
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>관심 종목</title>
+<title>감시 종목</title>
 <meta name="theme-color" content="#8a5a14">
 <style>
   :root { --bg:#f3ede2; --card:#fdf9f1; --text:#2b2620; --sub:#8a8276; --line:#e4dccd; --up:#d64545; --down:#3a6fd8; --accent:#8a5a14;
@@ -45,7 +45,7 @@
 </style></head>
 <body>
 <header>
-  <h1>관심 종목</h1>
+  <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="sum" id="sum"></div>
   <div class="bar" id="mk"></div>
@@ -106,7 +106,7 @@ function draw() {
   const sort = $("sort").value;
   const key = { day: (r) => -(r.day ?? -1e9), m1: (r) => -(r.m1 ?? -1e9), hi: (r) => -(r.from_hi ?? -1e9),
                 stage: (r) => (r.stage ? STAGE_ORDER[r.stage.stage] : 9) * 1000 - (r.stage ? r.stage.live : 0) }[sort];
-  if (!D.rows.length) { $("list").innerHTML = `<div class="empty">관심 목록이 비어 있습니다. 앱 직접계좌 탭에서 종목을 넣으면 여기에 나옵니다.</div>`; return; }
+  if (!D.rows.length) { $("list").innerHTML = `<div class="empty">목록이 비어 있습니다.</div>`; return; }
   if (sort === "group") {
     const groups = {};
     rows.forEach((r) => (groups[r.group || "묶음 없음"] ||= []).push(r));
@@ -121,6 +121,7 @@ function chips(el, items, get, set) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => { set(b.dataset.v); init(); });
 }
 function whenText() {
+  if (D.title) { $("title").textContent = D.title; document.title = D.title; }
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.liveText) parts.push(`미국 ${D.liveText}`);

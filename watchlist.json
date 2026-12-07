@@ -1,293 +1,942 @@
 {
- "at": "2026-12-07T10:05:37+09:00",
+ "at": "2026-12-07T19:01:29+09:00",
+ "title": "감시 종목",
  "items": [
   {
    "market": "KR",
-   "code": "267260",
-   "name": "HD현대일렉트릭",
-   "group": "전력기기"
+   "code": "180640",
+   "name": "한진칼",
+   "group": "주도주 눌림"
   },
   {
    "market": "KR",
-   "code": "298040",
-   "name": "효성중공업",
-   "group": "전력기기"
+   "code": "077500",
+   "name": "유니퀘스트",
+   "group": "주도주 눌림"
   },
   {
-   "market": "KR",
-   "code": "010120",
-   "name": "LS ELECTRIC",
-   "group": "전력기기"
+   "market": "US",
+   "code": "DOCU",
+   "name": "DocuSign",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "006260",
-   "name": "LS",
-   "group": "전력기기"
+   "market": "US",
+   "code": "BHC",
+   "name": "Bausch Health Companies",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "001440",
-   "name": "대한전선",
-   "group": "전력기기"
+   "market": "US",
+   "code": "CLMB",
+   "name": "Climb Global Solutions",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "103590",
-   "name": "일진전기",
-   "group": "전력기기"
+   "market": "US",
+   "code": "ZIM",
+   "name": "ZIM Integrated Shipping Services",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "000500",
-   "name": "가온전선",
-   "group": "전력기기"
+   "market": "US",
+   "code": "VRDN",
+   "name": "Viridian Therapeutics",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "229640",
-   "name": "LS에코에너지",
-   "group": "전력기기"
+   "market": "US",
+   "code": "PK",
+   "name": "Park Hotels & Resorts",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "033100",
-   "name": "제룡전기",
-   "group": "전력기기"
+   "market": "US",
+   "code": "RPD",
+   "name": "Rapid7",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "062040",
-   "name": "산일전기",
-   "group": "전력기기"
+   "market": "US",
+   "code": "MAS",
+   "name": "Masco",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "007610",
-   "name": "선도전기",
-   "group": "전력기기"
+   "market": "US",
+   "code": "EXPD",
+   "name": "Expeditors International of Washington",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "006340",
-   "name": "대원전선",
-   "group": "전력기기"
+   "market": "US",
+   "code": "SIBN",
+   "name": "SI-BONE",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "017510",
-   "name": "세명전기",
-   "group": "전력기기"
+   "market": "US",
+   "code": "FTV",
+   "name": "Fortive",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "034020",
-   "name": "두산에너빌리티",
-   "group": "전력기기"
+   "market": "US",
+   "code": "NDSN",
+   "name": "Nordson",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "060370",
-   "name": "LS마린솔루션",
-   "group": "전력기기"
+   "market": "US",
+   "code": "CHYM",
+   "name": "Chime Financial",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "090430",
-   "name": "아모레퍼시픽",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "INTA",
+   "name": "Intapp",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "051900",
-   "name": "LG생활건강",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "KIDS",
+   "name": "OrthoPediatrics",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "192820",
-   "name": "코스맥스",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "LIVN",
+   "name": "LivaNova",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "257720",
-   "name": "실리콘투",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "PEB",
+   "name": "Pebblebrook Hotel Trust",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "018290",
-   "name": "브이티",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "ICLR",
+   "name": "ICON",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "483650",
-   "name": "달바글로벌",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "MLAB",
+   "name": "Mesa Laboratories",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "237880",
-   "name": "클리오",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "VSTS",
+   "name": "Vestis",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "114840",
-   "name": "아이패밀리에스씨",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "TTC",
+   "name": "Toro",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "241710",
-   "name": "코스메카코리아",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "HNI",
+   "name": "HNI",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "352480",
-   "name": "씨앤씨인터내셔널",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "KD",
+   "name": "Kyndryl",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "214450",
-   "name": "파마리서치",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "MAR",
+   "name": "Marriott International",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "214150",
-   "name": "클래시스",
-   "group": "K-뷰티"
+   "market": "US",
+   "code": "MANH",
+   "name": "Manhattan Associates",
+   "group": "하락장 축소"
   },
   {
-   "market": "KR",
-   "code": "005930",
-   "name": "삼성전자",
-   "group": "반도체"
+   "market": "US",
+   "code": "PANL",
+   "name": "Pangaea Logistics Solutions",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "000660",
-   "name": "SK하이닉스",
-   "group": "반도체"
+   "market": "US",
+   "code": "HMC",
+   "name": "Honda Motor",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "042700",
-   "name": "한미반도체",
-   "group": "반도체"
+   "market": "US",
+   "code": "RVTY",
+   "name": "Revvity",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "058470",
-   "name": "리노공업",
-   "group": "반도체"
+   "market": "US",
+   "code": "CP",
+   "name": "Canadian Pacific Kansas City",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "403870",
-   "name": "HPSP",
-   "group": "반도체"
+   "market": "US",
+   "code": "CPAY",
+   "name": "Corpay",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "039030",
-   "name": "이오테크닉스",
-   "group": "반도체"
+   "market": "US",
+   "code": "TBBB",
+   "name": "BBB Foods",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "240810",
-   "name": "원익IPS",
-   "group": "반도체"
+   "market": "US",
+   "code": "AII",
+   "name": "American Integrity Insurance Group",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "036930",
-   "name": "주성엔지니어링",
-   "group": "반도체"
+   "market": "US",
+   "code": "RCL",
+   "name": "Royal Caribbean Cruises",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "095340",
-   "name": "ISC",
-   "group": "반도체"
+   "market": "US",
+   "code": "BEKE",
+   "name": "KE",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "357780",
-   "name": "솔브레인",
-   "group": "반도체"
+   "market": "US",
+   "code": "ZYME",
+   "name": "Zymeworks",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "005290",
-   "name": "동진쎄미켐",
-   "group": "반도체"
+   "market": "US",
+   "code": "AGYS",
+   "name": "Agilysys",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "064760",
-   "name": "티씨케이",
-   "group": "반도체"
+   "market": "US",
+   "code": "GPN",
+   "name": "Global Payments",
+   "group": "VCP"
   },
   {
-   "market": "KR",
-   "code": "000990",
-   "name": "DB하이텍",
-   "group": "반도체"
+   "market": "US",
+   "code": "EPC",
+   "name": "Edgewell Personal Care",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "ACCO",
+   "name": "Acco Brands",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "PVLA",
+   "name": "Palvella Therapeutics",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "RSKD",
+   "name": "Riskified",
+   "group": "VCP"
   },
   {
    "market": "KR",
    "code": "029460",
    "name": "케이씨",
-   "group": "반도체"
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "036710",
+   "name": "심텍홀딩스",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "281820",
+   "name": "케이씨텍",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "053610",
+   "name": "프로텍",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "024850",
+   "name": "HLB이노베이션",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "356860",
+   "name": "티엘비",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "170920",
+   "name": "엘티씨",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "232680",
+   "name": "라온로보틱스",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "232140",
+   "name": "와이씨",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "452430",
+   "name": "사피엔반도체",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "059120",
+   "name": "아진엑스텍",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "323350",
+   "name": "다원넥스뷰",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "082270",
+   "name": "젬백스",
+   "group": "강세주 · 반도체와반도체장비"
+  },
+  {
+   "market": "KR",
+   "code": "263860",
+   "name": "지니언스",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "136540",
+   "name": "윈스테크넷",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "042510",
+   "name": "라온시큐어",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "150900",
+   "name": "파수AI",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "356680",
+   "name": "엑스게이트",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "053800",
+   "name": "안랩",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "192250",
+   "name": "케이사인",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "411080",
+   "name": "샌즈랩",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "158430",
+   "name": "아톤",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "301300",
+   "name": "바이브컴퍼니",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "047560",
+   "name": "이스트소프트",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "446840",
+   "name": "지슨",
+   "group": "강세주 · 소프트웨어"
+  },
+  {
+   "market": "KR",
+   "code": "053300",
+   "name": "한국정보인증",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "067920",
+   "name": "이글루",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "443670",
+   "name": "에스피소프트",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "041460",
+   "name": "한국전자인증",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "010280",
+   "name": "아이티센엔텍",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "232830",
+   "name": "아이티센피엔에스",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "356890",
+   "name": "싸이버원",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "115500",
+   "name": "케이씨에스",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "052400",
+   "name": "코나아이",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "307950",
+   "name": "현대오토에버",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "488280",
+   "name": "에스투더블유",
+   "group": "강세주 · IT서비스"
+  },
+  {
+   "market": "KR",
+   "code": "170790",
+   "name": "파이오링크",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "456010",
+   "name": "아이씨티케이",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "073490",
+   "name": "LIG아큐버",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "056360",
+   "name": "코위버",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "115440",
+   "name": "우리넷",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "317120",
+   "name": "라닉스",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "218410",
+   "name": "RFHIC",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "010170",
+   "name": "대한광통신",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "189300",
+   "name": "인텔리안테크",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "140430",
+   "name": "카티스",
+   "group": "강세주 · 통신장비"
+  },
+  {
+   "market": "KR",
+   "code": "129920",
+   "name": "대성하이텍",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "277810",
+   "name": "레인보우로보틱스",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "381620",
+   "name": "제닉스로보틱스",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "389500",
+   "name": "에스비비테크",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "466100",
+   "name": "클로봇",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "317830",
+   "name": "에스피시스템스",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "090710",
+   "name": "휴림로봇",
+   "group": "강세주 · 기계"
+  },
+  {
+   "market": "KR",
+   "code": "160190",
+   "name": "하이젠알앤엠",
+   "group": "강세주 · 기계"
   },
   {
    "market": "US",
-   "code": "FTNT",
-   "name": "포티넷",
-   "group": "AI 보안"
+   "code": "XERS",
+   "name": "Xeris Biopharma",
+   "group": "강세주 · Biotechnology"
   },
   {
    "market": "US",
-   "code": "CRWD",
-   "name": "크라우드스트라이크",
-   "group": "AI 보안"
+   "code": "SMMT",
+   "name": "Summit Therapeutics",
+   "group": "강세주 · Biotechnology"
   },
   {
    "market": "US",
-   "code": "PANW",
-   "name": "팔로알토 네트웍스",
-   "group": "AI 보안"
+   "code": "ETON",
+   "name": "Eton Pharmaceuticals",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "PRAX",
+   "name": "Praxis Precision Medicines",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "IRWD",
+   "name": "Ironwood Pharmaceuticals",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "COGT",
+   "name": "Cogent Biosciences",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "STOK",
+   "name": "Stoke Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "ANRO",
+   "name": "Alto Neuroscience",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "CBIO",
+   "name": "Crescent Biopharma",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "INSM",
+   "name": "Insmed",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "TNGX",
+   "name": "Tango Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "VKTX",
+   "name": "Viking Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "ERAS",
+   "name": "Erasca",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "KRSA",
+   "name": "Korsana Biosciences",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "SLGL",
+   "name": "Sol-Gel Technologies",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "SLS",
+   "name": "SELLAS Life Sciences Group",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "JBIO",
+   "name": "Jade Biosciences",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "CLYM",
+   "name": "Climb Bio",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "HROW",
+   "name": "Harrow",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "MLTX",
+   "name": "MoonLake Immunotherapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "LQDA",
+   "name": "Liquidia",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "GLSI",
+   "name": "Greenwich LifeSciences",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "NAMS",
+   "name": "NewAmsterdam Pharma",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "PEPG",
+   "name": "PepGen",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "SPRY",
+   "name": "ARS Pharmaceuticals",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "DRUG",
+   "name": "Bright Minds Biosciences",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "OLMA",
+   "name": "Olema Oncology",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "GOVX",
+   "name": "GeoVax Labs",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "S",
+   "name": "SentinelOne",
+   "group": "강세주 · Computer Software"
   },
   {
    "market": "US",
    "code": "NET",
-   "name": "클라우드플레어",
-   "group": "AI 보안"
+   "name": "Cloudflare",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "NTSK",
+   "name": "Netskope",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "FROG",
+   "name": "JFrog",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "SAIL",
+   "name": "SailPoint",
+   "group": "강세주 · Computer Software"
   },
   {
    "market": "US",
    "code": "OKTA",
-   "name": "옥타",
-   "group": "AI 보안"
+   "name": "Okta",
+   "group": "강세주 · Computer Software"
   },
   {
    "market": "US",
-   "code": "RBRK",
-   "name": "루브릭",
-   "group": "AI 보안"
+   "code": "PXLW",
+   "name": "Pixelworks",
+   "group": "강세주 · Computer Software"
   },
   {
    "market": "US",
-   "code": "QLYS",
-   "name": "퀄리스",
-   "group": "AI 보안"
+   "code": "ARQQ",
+   "name": "Arqit Quantum",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "QXL",
+   "name": "Quantum X Labs",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "AUID",
+   "name": "authID",
+   "group": "강세주 · Computer Software"
+  },
+  {
+   "market": "US",
+   "code": "REPL",
+   "name": "Replimune Group",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "ARGX",
+   "name": "argenx SE",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "FENC",
+   "name": "Fennec Pharmaceuticals",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "KYMR",
+   "name": "Kymera Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "ALEC",
+   "name": "Alector",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "IMVT",
+   "name": "Immunovant",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "OCGN",
+   "name": "Ocugen",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "LXEO",
+   "name": "Lexeo Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "VIVS",
+   "name": "VivoSim Labs",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "IRLA",
+   "name": "IRulya Therapeutics",
+   "group": "강세주 · Biotechnology"
+  },
+  {
+   "market": "US",
+   "code": "TLS",
+   "name": "Telos",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "IBEX",
+   "name": "IBEX",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "ZS",
+   "name": "Zscaler",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "BNAI",
+   "name": "Brand Engagement Network",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "KDK",
+   "name": "Kodiak AI",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "SVRE",
+   "name": "SaverOne 2014",
+   "group": "강세주 · EDP Services"
+  },
+  {
+   "market": "US",
+   "code": "LB",
+   "name": "LandBridge",
+   "group": "강세주 · Oil & Gas Production"
+  },
+  {
+   "market": "US",
+   "code": "PNRG",
+   "name": "PrimeEnergy Resources",
+   "group": "강세주 · Oil & Gas Production"
+  },
+  {
+   "market": "US",
+   "code": "BORR",
+   "name": "Borr Drilling",
+   "group": "강세주 · Oil & Gas Production"
+  },
+  {
+   "market": "US",
+   "code": "CKX",
+   "name": "CKX Lands",
+   "group": "강세주 · Oil & Gas Production"
+  },
+  {
+   "market": "US",
+   "code": "NUAI",
+   "name": "New Era Energy & Digital",
+   "group": "강세주 · Oil & Gas Production"
   }
  ]
 }
