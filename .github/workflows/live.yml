@@ -1,0 +1,31 @@
+name: live
+
+# 장중 1분마다 관심 종목 가격을 live 브랜치의 live.json 으로 (live.py). 한 번 돌면 최대 5시간 40분,
+# 장이 아직 열려 있으면 다음 실행을 스스로 이어 붙인다. 아래 예약은 시작이 빠졌을 때를 위한 예비다.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 23 * * 0-4"    # 08:00~08:59 한국시간 (장 시작 전)
+    - cron: "*/15 0-6 * * 1-5"   # 09:00~15:59 한국시간
+    - cron: "*/15 14-20 * * 1-5" # 미국 정규장
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python live.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

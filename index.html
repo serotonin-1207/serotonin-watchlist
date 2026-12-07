@@ -58,7 +58,7 @@
   </div>
 </header>
 <main id="list"></main>
-<footer>장중 약 15분마다 새로 계산합니다(GitHub Actions) · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
+<footer>장중 가격은 1분마다, 단계·차트는 30분마다 새로 계산합니다(GitHub Actions) · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
@@ -118,7 +118,7 @@ function chips(el, items, get, set) {
 }
 function init() {
   const rows = D.rows;
-  $("when").textContent = `${D.built} 기준 · ${rows.length}종목` + (D.listed ? ` · 목록 ${D.listed}` : "");
+  $("when").textContent = (D.liveText ? `가격 ${D.liveText} · ` : "") + `단계·차트 ${D.built} · ${rows.length}종목`;
   const by = (s) => rows.filter((r) => r.stage && r.stage.stage === s).length;
   const ups = rows.filter((r) => (r.day ?? 0) > 0).length, downs = rows.filter((r) => (r.day ?? 0) < 0).length;
   $("sum").innerHTML = `<div><b class="up">${ups}</b>오늘 오름</div><div><b class="down">${downs}</b>오늘 내림</div>` +
@@ -136,6 +136,33 @@ async function boot() {
     catch (e) { $("list").innerHTML = `<div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>`; return; }
   }
   init();
+  pollLive();
+  setInterval(pollLive, LIVE_EVERY);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
+}
+// 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
+const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
+const LIVE_EVERY = 70 * 1000;
+let liveAt = "", liveBusy = false, liveLast = 0;
+async function pollLive() {
+  if (liveBusy || document.hidden || Date.now() - liveLast < 30000) return;
+  liveBusy = true; liveLast = Date.now();
+  try {
+    const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    if (!r.ok) return;
+    const L = await r.json();
+    if (!L || !L.q || L.at === liveAt) return;
+    liveAt = L.at;
+    const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
+    D.rows.forEach((row) => {
+      const q = L.q[`${row.market}:${row.code}`];
+      if (!q || !row.ok) return;
+      row.price = q[0]; row.day = q[2];
+      if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
+    });
+    D.liveText = (fresh ? "실시간 " : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
+    init();
+  } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
 }
 boot();
 </script>
