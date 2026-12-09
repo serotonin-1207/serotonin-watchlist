@@ -98,6 +98,15 @@
   .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--sub); margin-top:2px; }
   .minie { height:64px; margin-top:6px; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:12px; }
   .chlink { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent); }
+  /* 보는 법: 와인스타인 4단계 그림과 테두리 설명 */
+  .guide { margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; max-width:760px; }
+  .guide summary { cursor:pointer; font-weight:700; font-size:15px; }
+  .guide svg.cycle { height:auto; margin-top:8px; max-width:560px; }
+  .guide h4 { margin:14px 0 6px; font-size:14px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-top:8px; }
+  .steps div { border-radius:10px; border:1px solid var(--line); padding:8px 10px; font-size:12px; line-height:1.55; }
+  .steps b.st { margin-bottom:4px; }
+  .steps strong { display:block; font-size:13px; margin-top:3px; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
 </style></head>
 <body>
@@ -105,6 +114,25 @@
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="tabs" id="mk"></div>
+  <details class="guide" id="guide" open>
+    <summary>ℹ️ 보는 법 · 주가의 4단계 (누르면 접힘)</summary>
+    <h4>주가의 4단계 (와인스타인)</h4>
+    <svg class="cycle" viewBox="0 0 400 168" role="img" aria-label="주가는 1단계 바닥, 2단계 상승, 3단계 천장, 4단계 하락 순서로 돕니다">
+      <g opacity=".16"><rect x="0" y="0" width="99" height="168" rx="6" style="fill:var(--s1)"/><rect x="101" y="0" width="99" height="168" rx="6" style="fill:var(--s2)"/><rect x="201" y="0" width="99" height="168" rx="6" style="fill:var(--s3)"/><rect x="301" y="0" width="99" height="168" rx="6" style="fill:var(--s4)"/></g>
+      <g font-size="15" font-weight="700" text-anchor="middle"><text x="50" y="20" style="fill:var(--s1)">1 바닥</text><text x="150" y="20" style="fill:var(--s2)">2 상승</text><text x="250" y="20" style="fill:var(--s3)">3 천장</text><text x="350" y="20" style="fill:var(--s4)">4 하락</text></g>
+      <path d="M4,118 C30,117 60,119 100,113 S165,92 200,66 S245,48 270,48 S305,54 330,70 S375,108 396,124" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--sub)"/>
+      <polyline points="4,118 15,108 26,126 38,110 50,124 62,109 74,122 86,108 100,110 112,86 122,96 138,70 148,80 164,52 174,62 190,40 200,46 212,34 224,52 236,36 250,54 262,38 276,56 288,40 300,58 312,82 322,72 338,102 348,92 366,122 376,112 396,138" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--text)"/>
+      <circle cx="104" cy="104" r="6" style="fill:var(--s2)"/>
+      <g font-size="13" font-weight="700" text-anchor="middle"><text x="50" y="158" style="fill:var(--s1)">기다림</text><text x="150" y="158" style="fill:var(--s2)">사는 구간</text><text x="250" y="158" style="fill:var(--s3)">조심</text><text x="350" y="158" style="fill:var(--s4)">안 삼</text></g>
+    </svg>
+    <div class="sub">굵은 선 = 주가 · 점선 = 30주(약 7개월) 평균선 · ● = 바닥을 뚫고 올라오는 자리</div>
+    <div class="steps">
+      <div><b class="st st1">1단계 바닥</b><strong>다 내리고 옆으로 기는 중</strong>평균선이 평평합니다. 언제 오를지 몰라 지켜봅니다.</div>
+      <div><b class="st st2">2단계 상승</b><strong>평균선 위에서 오르는 중</strong>평균선도 위를 향합니다. 매수는 이 구간에서만 봅니다.</div>
+      <div><b class="st st3">3단계 천장</b><strong>많이 오른 뒤 힘이 빠짐</strong>평균선이 다시 평평해집니다. 가진 종목은 이탈을 조심합니다.</div>
+      <div><b class="st st4">4단계 하락</b><strong>평균선 아래로 내려가는 중</strong>평균선도 아래를 향합니다. 싸 보여도 사지 않습니다.</div>
+    </div>
+  </details>
   <div class="tfs" id="gtfs" style="max-width:420px"></div>
   <div class="sub" id="tfnote"></div>
   <section class="focus" id="focus"></section>
@@ -134,6 +162,10 @@
 <footer>카드를 누르면 틱·1분·일·주 차트가 열립니다. 국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
+// 보는 법은 접어 두면 다음에도 접힌 채로.
+const guideBox = document.getElementById("guide");
+guideBox.open = localStorage.getItem("guide") !== "closed";
+guideBox.ontoggle = () => localStorage.setItem("guide", guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
 const FOCUS_TAG = { entry: "눌림 매수 대상", dip: "주도 업종 눌림", near: "고점 근처" };
