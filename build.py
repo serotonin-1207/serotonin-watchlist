@@ -124,9 +124,13 @@ def link(item):
 MIN_SESSIONS = 3  # one-minute bars kept per stock: this many sessions (the semi page's 1분 chart, minutes.json)
 
 
-def us_minutes(code, sessions=MIN_SESSIONS):
-    """[[epoch s, open, high, low, close, volume]...] of the last sessions (Yahoo, regular hours, 7 days at most)."""
-    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}", dict(range="5d", interval="1m")))
+US_MIN_SESSIONS = 2  # with pre- and after-market bars a US session is ~960 bars, so fewer sessions than Korea's 3
+
+
+def us_minutes(code, sessions=US_MIN_SESSIONS):
+    """[[epoch s, open, high, low, close, volume]...] of the last sessions, pre-market and after-market included
+    (Yahoo, 04:00-20:00 New York; the overnight session is not in Yahoo's chart; 7 days at most)."""
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}", dict(range="5d", interval="1m", includePrePost="true")))
     res = j["chart"]["result"][0]
     off = res["meta"].get("gmtoffset") or 0
     q = res["indicators"]["quote"][0]
@@ -134,7 +138,7 @@ def us_minutes(code, sessions=MIN_SESSIONS):
     for i, t in enumerate(res.get("timestamp") or []):
         o, h, l, c, v = (q[k][i] for k in ("open", "high", "low", "close", "volume"))
         if None not in (o, h, l, c):
-            bars.append([t, round(o, 4), round(h, 4), round(l, 4), round(c, 4), int(v or 0), (t + off) // 86400])
+            bars.append([t, round(o, 3), round(h, 3), round(l, 3), round(c, 3), int(v or 0), (t + off) // 86400])
     days = sorted({b[6] for b in bars})[-sessions:]
     return [b[:6] for b in bars if b[6] in days]
 

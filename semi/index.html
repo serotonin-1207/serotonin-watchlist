@@ -405,7 +405,7 @@ let CH = null, CHP = null, MIN = null, MINH = null, MINHP = null, minTimer = nul
 let gtf = sessionStorage.getItem("gtf") || "day";  // 맨 위 버튼: 모든 카드와 차트 창이 같은 보기로 바뀐다
 const TF_NOTE = {
   tick: "틱: 카드마다 이 화면이 받은 체결을 이어 그립니다. 화면을 연 뒤부터 쌓입니다 (국내 1초 · 미국 체결마다).",
-  min: "1분봉: 최근 3거래일을 쌓아 두었고 장중에는 이어서 그려집니다. 좌우로 밀면 지난 시간이 보입니다. 한국시간.",
+  min: "1분봉: 미국은 프리·애프터마켓 포함 최근 2거래일, 국내는 3거래일을 쌓았습니다. 주황 점선은 어제 종가. 좌우로 밀면 지난 시간이 보입니다. 한국시간.",
   day: "일: 최근 약 6개월 종가와 약 30주(150일) 평균(점선).",
   week: "주: 일봉을 주 단위로 묶은 종가, 최근 약 2년.",
 };
@@ -477,10 +477,12 @@ function minuteBars(row) {
   });
   return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, v]) => [t, ...v]);  // [t, o, h, l, c, v]
 }
-const dayOf = (t) => kst(t * 1000).mo + "-" + kst(t * 1000).d;
+const etFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });
+const dayOf = (t, mk) => (mk === "US" ? etFmt.format(t * 1000) : kst(t * 1000).mo + "-" + kst(t * 1000).d);  // 미국은 뉴욕 날짜로 거래일을 나눈다
 function candleSvg(vis, W, H, opt) {
   const volH = opt.vol ? Math.round(H * 0.2) : 0, PH = H - volH - (opt.vol ? 6 : 0);
-  const lo = Math.min(...vis.map((b) => b[3])), hi = Math.max(...vis.map((b) => b[2]));
+  let lo = Math.min(...vis.map((b) => b[3])), hi = Math.max(...vis.map((b) => b[2]));
+  if (opt.base) { lo = Math.min(lo, opt.base); hi = Math.max(hi, opt.base); }
   const vmax = Math.max(...vis.map((b) => b[5] || 0), 1), n = vis.length, step = W / n, bw = Math.max(1, step * 0.66);
   const y = (c) => PH - 4 - ((c - lo) / ((hi - lo) || 1)) * (PH - 8);
   let g = "";
@@ -490,15 +492,16 @@ function candleSvg(vis, W, H, opt) {
     g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(b[2]).toFixed(1)}" y2="${y(b[3]).toFixed(1)}" stroke="${col}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
     g += `<rect x="${(x - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, bot - top).toFixed(1)}" fill="${col}"/>`;
     if (opt.vol && b[5]) g += `<rect x="${(x - bw / 2).toFixed(1)}" y="${(H - (b[5] / vmax) * volH).toFixed(1)}" width="${bw.toFixed(1)}" height="${((b[5] / vmax) * volH).toFixed(1)}" fill="${col}" opacity=".45"/>`;
-    if (opt.days && i && dayOf(b[0]) !== dayOf(vis[i - 1][0]))
+    if (opt.days && i && dayOf(b[0], opt.mk) !== dayOf(vis[i - 1][0], opt.mk))
       g += `<line x1="${(i * step).toFixed(1)}" x2="${(i * step).toFixed(1)}" y1="0" y2="${H}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" opacity=".6" vector-effect="non-scaling-stroke"/>`;
   });
+  if (opt.base) g += `<line x1="0" x2="${W}" y1="${y(opt.base).toFixed(1)}" y2="${y(opt.base).toFixed(1)}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`;
   return { svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`, lo, hi, step };
 }
 // 맨 위 버튼으로 고른 보기 기준의 오름·내림 (오늘 오름·내림 바로 아래 상자)
 const TF_BASIS = {
   tick: "마지막 체결 가격이 직전 체결보다 오름·내림",
-  min: "방금 1분(진행 중)의 종가가 직전 1분 종가보다 오름·내림",
+  min: "분 단위 최신 가격이 어제 정규장 종가보다 오름·내림 (미국은 프리·애프터·야간 포함)",
   day: "오늘 종가(현재가)가 어제 종가보다 오름·내림",
   week: "이번 주 현재가가 지난주 마지막 종가보다 오름·내림",
 };
@@ -509,13 +512,16 @@ function tfChange(r) {
     const a = TICKS[keyOf(r)] || [];
     return a.length >= 2 ? (a[a.length - 1][1] / a[a.length - 2][1] - 1) * 100 : null;
   }
-  if (gtf === "min") {
-    const b = minuteBars(r);
-    // 연속한 두 분일 때만: 장이 닫힌 사이의 가격 차이는 "1분 변화"가 아니다
-    return b.length >= 2 && b[b.length - 1][0] - b[b.length - 2][0] <= 120 ? (b[b.length - 1][4] / b[b.length - 2][4] - 1) * 100 : null;
+  if (gtf === "min") {  // 어제 정규장 종가(= 미장 종료 시점) 대비, 그 뒤 애프터·프리·야간 가격까지 이어서
+    const b = minuteBars(r), base = prevClose(r), px = b.length ? b[b.length - 1][4] : r.price;
+    return base && px ? (px / base - 1) * 100 : null;
   }
   const p = seriesFor(r, "week").pts || [];
   return p.length >= 2 ? (p[p.length - 1][1] / p[p.length - 2][1] - 1) * 100 : null;
+}
+function lastMinuteMove(r) {  // 방금 1분: 연속한 두 분일 때만 (장이 닫힌 사이의 가격 차이는 1분 변화가 아님)
+  const b = minuteBars(r);
+  return b.length >= 2 && b[b.length - 1][0] - b[b.length - 2][0] <= 120 ? (b[b.length - 1][4] / b[b.length - 2][4] - 1) * 100 : null;
 }
 function tfSumHtml() {
   const rows = mine().map((r) => [r, tfChange(r)]).filter((x) => x[1] != null);
@@ -525,8 +531,12 @@ function tfSumHtml() {
   const sorted = rows.slice().sort((a, b) => b[1] - a[1]);
   const label = TFS.find((t) => t[0] === gtf)[1];
   let body = `<div class="t">${label} 기준 · ${TF_BASIS[gtf]}</div>`;
-  if (!rows.length) return body + `<div class="who">${gtf === "tick" ? "체결이 두 번 이상 들어오면 계산됩니다 (장이 닫혀 있으면 비어 있음)." : gtf === "min" ? "최근 1~2분 안에 거래가 없습니다 (장이 닫혀 있거나 자료를 받는 중)." : "자료를 불러오는 중…"}</div>`;
+  if (!rows.length) return body + `<div class="who">${gtf === "tick" ? "체결이 두 번 이상 들어오면 계산됩니다 (장이 닫혀 있으면 비어 있음)." : gtf === "min" ? "분 자료를 불러오는 중…" : "자료를 불러오는 중…"}</div>`;
   body += `<div class="n"><span><b class="up">${ups.length}</b>오름</span><span><b class="down">${downs.length}</b>내림</span><span><b>${flats}</b>보합</span>${rows.length < total ? `<span style="color:var(--sub)">${total - rows.length}종목 자료 없음</span>` : ""}</div>`;
+  if (gtf === "min") {
+    const mv = mine().map(lastMinuteMove).filter((v) => v != null);
+    body += `<div class="who">방금 1분 ${mv.length ? `<b class="up">${mv.filter((v) => v > 0).length}</b> 오름 · <b class="down">${mv.filter((v) => v < 0).length}</b> 내림 · ${mv.filter((v) => v === 0).length} 보합` : "거래 없음 (장이 닫혀 있음)"}</div>`;
+  }
   const top = sorted.filter((x) => x[1] > 0).slice(0, 3), low = sorted.filter((x) => x[1] < 0).slice(-3).reverse();
   if (top.length || low.length) body += `<div class="who">${top.length ? "강한 순 " + who(top) : ""}${top.length && low.length ? "<br>" : ""}${low.length ? "약한 순 " + who(low) : ""}</div>`;
   return body;
@@ -570,7 +580,7 @@ function refreshMinis() {
 function renderCandles(row) {
   const bars = minuteBars(row);
   $("chnote").textContent = row.market === "US"
-    ? "미국 1분봉은 시가·고가·저가·종가·거래량이 모두 실제 값입니다. 최근 3거래일을 쌓았고 장중에는 이어서 그려집니다."
+    ? "미국 1분봉은 시가·고가·저가·종가·거래량이 실제 값이고, 프리마켓·애프터마켓을 포함한 최근 2거래일(뉴욕 날짜 기준)을 쌓았습니다. 야간거래(나이트)는 Yahoo 분봉에 없어서 이 화면을 연 뒤의 체결만 이어 붙입니다. 주황 점선은 어제 정규장 종가입니다."
     : "국내 1분봉은 네이버가 분 종가와 거래량만 줘서, 시가는 직전 분 종가, 고가·저가는 시가와 종가 중 큰·작은 값으로 맞춘 근사입니다(심지가 짧음). 최근 3거래일을 쌓았고 장중에는 이어서 그려집니다.";
   if (bars.length < 2) {
     $("chbody").innerHTML = `<div class="empty">${MINH ? "1분봉 자료가 없습니다." : "1분봉을 불러오는 중…"}</div>`;
@@ -580,13 +590,13 @@ function renderCandles(row) {
   if (cur.end != null && cur.end >= bars.length) cur.end = null;
   const end = cur.end == null ? bars.length : Math.max(n, cur.end);
   const vis = bars.slice(end - n, end), W = 360, H = 260;
-  const c = candleSvg(vis, W, H, { vol: true, days: true });
+  const base = prevClose(row), c = candleSvg(vis, W, H, { vol: true, days: true, base, mk: row.market });
   cur.cs = { vis, n, end, step: c.step };
   const lastC = vis[vis.length - 1][4];
   $("chbody").innerHTML = c.svg + `<span class="yl" style="top:2px">${esc(num(row, c.hi))}</span><span class="yl" style="top:${Math.round(H * 0.8) - 18}px">${esc(num(row, c.lo))}</span>
     <div class="axis"><span>${esc(fmtHM(vis[0][0] * 1000))}</span><span>${esc(fmtHM(vis[Math.floor(vis.length / 2)][0] * 1000))}</span><span>${esc(fmtHM(vis[vis.length - 1][0] * 1000))}</span></div>`;
   $("zinfo").textContent = `${n}개 보임 · 전체 ${bars.length}개${cur.end == null ? " · 최신" : ""}`;
-  if (cur.hover == null) $("chtip").innerHTML = `마지막 ${esc(num(row, lastC))} · 점선은 날짜 경계 · 좌우로 밀어 지난 시간 보기`;
+  if (cur.hover == null) $("chtip").innerHTML = `마지막 ${esc(num(row, lastC))}${base ? " · 어제 종가 대비 " + pct((lastC / base - 1) * 100) : ""} · 좌우로 밀어 지난 시간 보기`;
   else candleHover(cur.hover);
 }
 function candleHover(i) {
