@@ -1,0 +1,28 @@
+name: search
+
+# 🔍 종목 판단 페이지의 전 종목 자료를 하루 두 번 만들어 search 브랜치에 (search.py, 커밋 하나로 덮어씀).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 7 * * 1-5"    # 16:50 한국시간: 국내 마감 뒤
+    - cron: "40 21 * * 1-5"   # 06:40 한국시간: 미국 마감 뒤
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python search.py --push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

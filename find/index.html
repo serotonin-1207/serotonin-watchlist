@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔍 종목 판단</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0;
+          --good:#2f8f57; --wait:#c99700; --warn:#d2691e; --bad:#c9362c; --idle:#8b857a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --up:#ff6b5e; --down:#6ea8ff;
+          --good:#4cc27f; --wait:#e6bb33; --warn:#f08a45; --bad:#ff6b5e; --idle:#a49d90; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",-apple-system,sans-serif; font-size:14px; line-height:1.55; }
+  header, main { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { padding-top:18px; }
+  main { padding-bottom:60px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  h2 { font-size:16px; margin:22px 0 4px; }
+  .sub { color:var(--sub); font-size:12px; }
+  .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+  .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
+  .pages b { background:var(--accent); color:#fff; }
+  @media (max-width:430px) { .pages { gap:5px; } .pages a, .pages b { padding:6px 8px; font-size:12px; white-space:nowrap; } }
+  .search { position:relative; margin-top:12px; }
+  .search input { width:100%; font:inherit; font-size:17px; padding:13px 16px; border:2px solid var(--accent); border-radius:14px; background:var(--card); color:var(--text); }
+  .list { position:absolute; left:0; right:0; top:100%; z-index:10; background:var(--card); border:1px solid var(--line); border-radius:12px; margin-top:4px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  .list:empty { display:none; }
+  .list button { display:flex; justify-content:space-between; gap:10px; width:100%; border:0; border-top:1px solid var(--line); background:none; color:inherit; font:inherit; padding:11px 14px; text-align:left; cursor:pointer; }
+  .list button:first-child { border-top:0; }
+  .list button.on, .list button:hover { background:var(--line); }
+  .list span { color:var(--sub); font-size:12px; white-space:nowrap; }
+  .list .no { padding:11px 14px; color:var(--sub); }
+  .recent { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .recent button { border:1px solid var(--line); background:var(--card); color:inherit; border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; }
+  .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .name { font-size:19px; font-weight:800; }
+  .px { text-align:right; white-space:nowrap; }
+  .px b { font-size:19px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .verdict { border-width:2px; }
+  .verdict h3 { margin:0 0 6px; font-size:19px; line-height:1.4; }
+  .verdict ul { margin:0; padding-left:18px; }
+  .good { border-color:var(--good); } .good h3 { color:var(--good); }
+  .wait { border-color:var(--wait); } .wait h3 { color:var(--wait); }
+  .warn { border-color:var(--warn); } .warn h3 { color:var(--warn); }
+  .bad { border-color:var(--bad); } .bad h3 { color:var(--bad); }
+  .idle { border-color:var(--idle); } .idle h3 { color:var(--idle); }
+  .stages { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; text-align:center; font-size:12px; }
+  .stages div { border:1px solid var(--line); border-radius:8px; padding:6px 2px; color:var(--sub); }
+  .stages div.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800; }
+  .row { display:flex; gap:10px; padding:7px 0; border-top:1px solid var(--line); align-items:baseline; }
+  .row:first-of-type { border-top:0; }
+  .row .m { flex:0 0 18px; font-weight:800; text-align:center; }
+  .row .t { flex:1; }
+  .row .v { color:var(--sub); font-size:12px; text-align:right; }
+  .mO { color:var(--good); } .mX { color:var(--bad); } .mN { color:var(--sub); }
+  .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:800; }
+  .head > span { font-size:13px; color:var(--sub); white-space:nowrap; }
+  .who { display:inline-block; border-radius:5px; padding:0 5px; font-size:10px; font-weight:700; color:#fff; white-space:nowrap; vertical-align:1px; }
+  .w깡토 { background:#2f8f57; } .w미너비니 { background:#2f6fd0; } .w와인스타인 { background:#7c4ddb; } .w클로드 { background:#d2691e; }
+  .price-line { padding:6px 0; border-top:1px solid var(--line); }
+  .price-line:first-of-type { border-top:0; }
+  .nums { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .nums span { display:block; color:var(--sub); font-size:12px; }
+  svg { display:block; width:100%; height:110px; }
+  a.out { display:inline-block; margin-top:14px; color:inherit; }
+</style></head>
+<body>
+<header>
+  <nav class="pages"><a href="../">📈 감시 종목</a><b>🔍 종목 판단</b><a href="../rules/">📋 매매 기준</a><a href="../cycle/">⏳ 상승 주기</a><a href="../semi/">반도체</a></nav>
+  <h1>🔍 종목 판단</h1>
+  <div class="sub" id="stamp">종목을 검색하면 지금 어떤 상태인지 알려 줍니다.</div>
+  <div class="search">
+    <input id="q" type="search" placeholder="이름이나 코드 (삼성전자, 엔비디아, NET)" autocomplete="off" enterkeyhint="search">
+    <div class="list" id="list"></div>
+  </div>
+  <div class="recent" id="recent"></div>
+</header>
+<main id="result"></main>
+<script>
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const BASE = local ? "data/" : "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/";
+const CHASE = 1.15, VOLUME_X = 1.3;
+const FLOOR = { KR: [1000, 1e9], US: [5, 5e6] };
+const STAGE_NAMES = ["바닥", "상승", "천장", "하락"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v, n = 1) => (v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(n) + "%");
+const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+const money = (m, v) => v == null ? "–" : m === "US" ? "$" + v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString() + "원";
+const won = (v) => v >= 1e12 ? (v / 1e12).toFixed(v >= 1e13 ? 0 : 1) + "조" : Math.round(v / 1e8).toLocaleString() + "억";
+const who = (name) => `<span class="who w${name}">${name}</span>`;
+const fileKey = (m, code) => m + "_" + code.replace(/[^A-Za-z0-9-]/g, "_");
+
+let INDEX = null, D = null, NOW = null, hits = [], pick = 0, krTimer = null, ws = null, seq = 0;
+
+async function loadIndex() {
+  try {
+    const r = await fetch(BASE + "index.json?t=" + Math.floor(Date.now() / 600000));
+    if (!r.ok) throw new Error(r.status);
+    INDEX = await r.json();
+    const at = INDEX.at.slice(5, 16).replace("T", " ");
+    $("stamp").textContent = `${INDEX.items.length.toLocaleString()}종목 · ${at}에 계산 (장 마감 뒤 하루 두 번) · 가격은 실시간`;
+    if (location.hash.length > 1) fromHash(); else search();
+  } catch (e) {
+    $("stamp").textContent = "검색 자료를 읽지 못했습니다. 잠시 뒤 새로고침해 주세요.";
+  }
+}
+
+const flat = (s) => String(s || "").toLowerCase().replace(/[\s.\-&,']/g, "");
+function find(q) {
+  const k = flat(q);
+  if (!k || !INDEX) return [];
+  const ranked = [];
+  for (const it of INDEX.items) {  // already ordered by market value
+    const [, code, name, en] = it, c = flat(code), n = flat(name), e = flat(en);
+    const s = c === k || n === k ? 0 : n.startsWith(k) ? 1 : c.startsWith(k) || e.startsWith(k) ? 2 : n.includes(k) ? 3 : e.includes(k) ? 4 : null;
+    if (s != null) ranked.push([s, ranked.length, it]);
+  }
+  return ranked.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map((x) => x[2]);
+}
+function search() {
+  const q = $("q").value.trim();
+  hits = find(q);
+  pick = 0;
+  $("list").innerHTML = !q || !INDEX ? "" : hits.length ? hits.map(([m, code, name], i) =>
+    `<button type="button" data-i="${i}" class="${i ? "" : "on"}"><b>${esc(name)}</b><span>${esc(code)} · ${m === "KR" ? "국내" : "미국"}</span></button>`).join("")
+    : `<div class="no">'${esc(q)}' 종목을 찾지 못했습니다</div>`;
+}
+function choose(i) {
+  const it = hits[i];
+  if (!it) return;
+  $("q").value = "";
+  $("list").innerHTML = "";
+  $("q").blur();
+  open_(it[0], it[1]);
+}
+$("q").addEventListener("input", search);
+$("q").addEventListener("keydown", (e) => {
+  if (e.isComposing) return;
+  if (e.key === "Enter") { e.preventDefault(); choose(pick); }
+  else if (e.key === "Escape") { $("q").value = ""; search(); }
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) {
+    e.preventDefault();
+    pick = (pick + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+    [...$("list").children].forEach((b, i) => b.classList.toggle("on", i === pick));
+  }
+});
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(+b.dataset.i); });
+
+function recent() { try { return JSON.parse(localStorage.getItem("find-recent") || "[]"); } catch (e) { return []; } }
+function showRecent() {
+  $("recent").innerHTML = recent().map(([m, code, name]) => `<button type="button" data-m="${esc(m)}" data-c="${esc(code)}">${esc(name)}</button>`).join("");
+}
+$("recent").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) open_(b.dataset.m, b.dataset.c); });
+
+function fromHash() {
+  const [m, code] = decodeURIComponent(location.hash.slice(1)).split(":");
+  if (code && (!D || D.m !== m || D.code !== code)) open_(m, code);
+}
+window.addEventListener("hashchange", fromHash);
+
+async function open_(m, code) {
+  stopLive();
+  const mine = ++seq;
+  $("result").innerHTML = `<div class="card">불러오는 중…</div>`;
+  try {
+    const r = await fetch(BASE + "s/" + fileKey(m, code) + ".json?t=" + Math.floor(Date.now() / 600000));
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (mine !== seq) return;
+    D = d; NOW = null;
+    history.replaceState(null, "", "#" + m + ":" + code);
+    localStorage.setItem("find-recent", JSON.stringify([[m, code, d.name], ...recent().filter((x) => x[0] !== m || x[1] !== code)].slice(0, 6)));
+    showRecent();
+    render();
+    m === "KR" ? krTick() : usStream();
+  } catch (e) {
+    if (mine === seq) $("result").innerHTML = `<div class="card">이 종목의 자료를 읽지 못했습니다.</div>`;
+  }
+}
+
+// ── 판정 ─────────────────────────────────────────────
+// 마지막 종가로 계산해 둔 숫자(D)에 지금 가격을 대어 본다. 문장은 전부 여기서 만든다.
+function facts(d, price) {
+  const p = d.pull || {}, st = d.stage, k = d.kk, mk = ((INDEX || {}).market || {})[d.m] || {};
+  const hi = p.hi60 ? Math.max(p.hi60, price) : null;
+  const drop = hi ? (price / hi - 1) * 100 : null;
+  const vs30 = st && st.ma ? (price / st.ma - 1) * 100 : null;
+  const liquid = d.value >= FLOOR[d.m][1] && price >= FLOOR[d.m][0];
+  const ready = !!(k && k.trend && k.strong && k.pause && k.pivot && st && st.stage === 2);  // 깡토 돌파를 기다릴 모양
+  const closeBreak = ready && d.price > k.pivot && d.price <= k.pivot * CHASE && k.ratio >= VOLUME_X && liquid;
+  const inBand = drop != null && drop <= -15 && drop > -25;
+  return { p, st, k, mk, hi, drop, vs30, liquid, ready, closeBreak, inBand };
+}
+
+function verdict(d, price) {
+  const f = facts(d, price), { p, st, k, mk, drop, vs30 } = f, at = (v) => money(d.m, v);
+  const why = [];
+  let cls, title;
+  if (!st) {
+    cls = "idle"; title = "⚪ 자료가 짧아 아직 판단할 수 없습니다";
+    why.push("단계를 보려면 8개월 이상의 주가가 필요합니다.");
+  } else if (f.closeBreak && f.mk.ok && price > k.pivot && price <= k.pivot * CHASE) {
+    cls = "good"; title = "✅ 돌파 매수 조건에 걸렸습니다";
+    why.push(`쉬던 구간의 고점 ${at(k.pivot)}을 거래량 ${k.ratio.toFixed(1)}배로 넘었습니다.`);
+  } else if (p.buy && f.inBand) {
+    cls = "good"; title = "✅ 눌림 매수 조건에 걸렸습니다";
+    why.push(`크게 오른 주도주가 고점보다 ${(-drop).toFixed(1)}% 눌린 구간에 처음 들어왔습니다 (${p.buy.slice(5)} 종가).`);
+    if (st.stage !== 2) why.push(`다만 30주선으로 보면 ${st.stage}단계(${st.name})라 서로 어긋납니다. 더 조심할 자리입니다.`);
+  } else if (st.stage === 4) {
+    cls = "bad"; title = "🔴 하락 단계 — 지금은 사지 않는 구간";
+    why.push(`30주선이 내려가는 중입니다 (${st.weeks}주째 4단계).`);
+    if (vs30 > 0) why.push(`가격은 30주선 위로 ${vs30.toFixed(0)}% 올라왔지만, 선이 아직 방향을 못 바꿨습니다.`);
+    else why.push("싸 보여도 사지 않는 자리입니다. 바닥(1단계)을 지나 상승(2단계)으로 바뀌는지 기다립니다.");
+  } else if (st.stage === 3) {
+    cls = "warn"; title = "🟠 천장권 — 새로 사기엔 조심";
+    why.push(`오르던 30주선이 평평해졌습니다 (${st.weeks}주째 3단계).`);
+    why.push("가지고 있다면 30주선 아래로 내려가는지 봅니다.");
+  } else if (st.stage === 1) {
+    cls = "idle"; title = "⚪ 바닥 다지는 중 — 아직 기다릴 때";
+    why.push(`하락이 멈추고 옆으로 가는 중입니다 (${st.weeks}주째 1단계).`);
+    why.push("30주선이 올라가기 시작하고 가격이 그 위에 서면 2단계가 됩니다.");
+  } else if (vs30 < 0) {
+    cls = "warn"; title = "🟠 상승 단계지만 30주선 아래로 밀렸습니다";
+    why.push(`지금 가격이 30주선보다 ${(-vs30).toFixed(1)}% 아래입니다. 이대로 마감이 이어지면 상승이 끝난 것으로 바뀝니다.`);
+  } else if (f.ready && price > k.pivot * CHASE) {
+    cls = "warn"; title = "🟠 너무 올랐습니다 — 따라 사기 부담";
+    why.push(`저항선 ${at(k.pivot)}보다 ${((price / k.pivot - 1) * 100).toFixed(0)}% 위입니다.`);
+  } else if (f.ready && price > k.pivot) {
+    cls = "wait"; title = "👀 저항선을 넘었습니다 — 확인이 더 필요";
+    why.push(`저항선 ${at(k.pivot)}을 넘었습니다.`);
+    if (mk.ok === false) why.push(`그런데 ${mk.name}가 60일선 아래라 깡토 기준으로는 보류입니다.`);
+    else why.push(`거래량이 평소의 ${VOLUME_X}배 이상 실리는지 종가로 확인합니다.`);
+  } else if (f.ready) {
+    cls = "wait"; title = "👀 상승 중 쉬는 구간 — 돌파를 기다릴 때";
+    why.push(`크게 오른 뒤 건전하게 쉬는 중입니다. ${at(k.pivot)}을 거래가 늘며 넘는지 봅니다 (지금보다 ${((k.pivot / price - 1) * 100).toFixed(1)}% 위).`);
+  } else if (p.leader && f.inBand) {
+    cls = "wait"; title = "🟡 상승 중 눌림 구간";
+    why.push(`주도주가 고점보다 ${(-drop).toFixed(1)}% 내려온 자리입니다.`);
+    why.push("다만 오늘 처음 들어온 것은 아니라서 프로그램의 새 매수 신호는 아닙니다.");
+  } else if (drop != null && drop <= -25) {
+    cls = "warn"; title = "🟠 상승 단계지만 고점에서 깊게 밀렸습니다";
+    why.push(`최근 고점보다 ${(-drop).toFixed(1)}% 아래입니다. 눌림으로 보기엔 너무 깊습니다.`);
+  } else {
+    cls = "good"; title = "🟢 상승 중 — 살 자리는 아직";
+    why.push(`30주선이 올라가고 가격이 그 위에 있습니다 (${st.weeks}주째 2단계).`);
+    why.push(p.leader ? "많이 오른 주도주라, 눌리거나 쉬었다가 다시 넘는 때를 기다립니다." : "아직 프로그램의 주도주 조건에는 못 미칩니다.");
+  }
+  if (st && st.stage === 2 && mk.ok === false && cls !== "bad") why.push(`시장: ${mk.name}가 60일선 아래입니다.`);
+  if (!f.liquid) why.push("⚠️ 거래가 너무 적거나 가격이 너무 낮아 프로그램은 사지 않는 종목입니다.");
+  if (d.etf) why.push("ETF라서 주도주·돌파 기준은 참고만 하세요.");
+  return { cls, title, why };
+}
+
+function watchPrices(d, price) {
+  const f = facts(d, price), { p, st, k } = f, at = (v) => money(d.m, v), out = [];
+  if (!st) return out;
+  if (f.ready && price <= k.pivot) out.push(`▲ <b>${at(k.pivot)}</b> 위로 거래가 늘며 넘으면 돌파 ${who("깡토")}`);
+  if (p.leader && st.stage === 2 && f.hi) {
+    const top = f.hi * 0.85, low = f.hi * 0.75;
+    if (price > top) out.push(`▼ <b>${at(top)}</b> 아래로 내려오면 눌림 구간 ${who("클로드")}`);
+    else if (price >= low) out.push(`▼ 지금 눌림 구간 <b>${at(low)} ~ ${at(top)}</b> ${who("클로드")}`);
+  }
+  if (st.ma) {
+    if (st.stage === 2 || st.stage === 3) out.push(price >= st.ma
+      ? `⚠️ <b>${at(st.ma)}</b>(30주선) 아래로 내려가면 추세가 흔들림 ${who("와인스타인")}`
+      : `⚠️ <b>${at(st.ma)}</b>(30주선) 위로 다시 올라와야 함 ${who("와인스타인")}`);
+    else out.push(price < st.ma
+      ? `▲ <b>${at(st.ma)}</b>(30주선) 위로 올라서고 선이 올라가야 2단계 ${who("와인스타인")}`
+      : `▲ <b>${at(st.ma)}</b>(30주선)을 지키며 선이 올라가야 2단계 ${who("와인스타인")}`);
+  }
+  return out;
+}
+
+const row = (ok, text, value = "") => `<div class="row"><span class="m ${ok == null ? "mN" : ok ? "mO" : "mX"}">${ok == null ? "–" : ok ? "O" : "X"}</span><span class="t">${text}</span><span class="v">${value}</span></div>`;
+const box = (title, rows, note = "") => {
+  const known = rows.filter((r) => r[0] != null);
+  return `<div class="card"><div class="head"><div>${title}</div><span>${known.filter((r) => r[0]).length} / ${rows.length}</span></div>${rows.map((r) => row(...r)).join("")}${note ? `<div class="sub">${note}</div>` : ""}</div>`;
+};
+
+function checks(d, price) {
+  const f = facts(d, price), { p, k, mk, drop } = f, t = d.template;
+  const short = `<div class="card sub">상장한 지 얼마 안 돼 일부 조건은 아직 계산할 수 없습니다.</div>`;
+  let html = "";
+  html += box(`눌림 매수 ${who("클로드")}`, [
+    [p.leader ?? null, "크게 오른 주도주", p.times ? `1년 저점의 ${p.times}배` : ""],
+    [drop == null ? null : f.inBand, "최근 60일 고점에서 15~25% 아래", drop == null ? "" : drop > -0.05 ? "고점" : pct(drop)],
+    [p.vol == null ? null : p.vol <= 0.8, "쉬는 동안 거래가 줄었음", p.vol == null ? "" : `평소의 ${p.vol.toFixed(1)}배`],
+    [f.liquid, "거래가 충분함", d.m === "KR" ? `하루 ${won(d.value)}원` : `하루 $${Math.round(d.value / 1e6).toLocaleString()}M`],
+  ], "주도주 = 1년 저점의 1.3배 이상(미너비니) · 최근 60일 안에 1년 신고가 · 50일선이 200일선 위");
+  if (k) html += box(`돌파 매수 ${who("깡토")}`, [
+    [mk.ok ?? null, `시장: ${esc(mk.name || "지수")}가 60일선 위`],
+    [k.trend, "주봉·일봉 모두 우상향"],
+    [k.strong, "지수보다 강함"],
+    [k.pause, "크게 오른 뒤 절반 이하만 반납하며 쉬는 중", k.length ? `${k.length}일째` : ""],
+    [k.pivot ? price > k.pivot : null, "쉬던 구간의 고점을 넘음", k.pivot ? money(d.m, k.pivot) : ""],
+    [k.ratio == null ? null : k.ratio >= VOLUME_X, `거래량이 평소의 ${VOLUME_X}배 이상 (마지막 종가)`, k.ratio == null ? "" : `${k.ratio.toFixed(1)}배`],
+  ]); else html += short;
+  if (t) html += box(`추세 조건 ${who("미너비니")}`, [
+    [price > t.ma150 && price > t.ma200, "가격이 150일·200일선 위"],
+    [t.ma150 > t.ma200, "150일선이 200일선 위"],
+    [t.ma200 > t.ma200_before, "200일선이 오르는 중"],
+    [t.ma50 > t.ma150 && t.ma50 > t.ma200, "50일선이 150·200일선 위"],
+    [price > t.ma50, "가격이 50일선 위"],
+    [price >= t.low * 1.3, "52주 저점보다 30% 이상 위", pct((price / t.low - 1) * 100, 0)],
+    [price >= t.high * 0.75, "52주 고점에서 25% 안", pct((price / Math.max(t.high, price) - 1) * 100, 0)],
+    [d.rs == null ? null : d.rs >= 70, "시장에서 상위 30% 안의 힘", d.rs == null ? "" : `${d.rs}점`],
+  ], "8개가 모두 O여야 미너비니의 매수 후보");
+  return html;
+}
+
+function chart(d, price) {
+  const s = (d.spark || []).slice(), m = d.ma || [];
+  if (s.length < 2) return "";
+  s[s.length - 1] = price;
+  const all = s.concat(m.filter((v) => v != null));
+  const lo = Math.min(...all), hi = Math.max(...all), W = 300, H = 110, pad = 4;
+  const x = (i) => (i / (s.length - 1)) * W, y = (v) => H - pad - ((v - lo) / ((hi - lo) || 1)) * (H - pad * 2);
+  const line = s.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  let ma = "";
+  m.forEach((v, i) => { if (v != null) ma += `${ma ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; });
+  return `<div class="card"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${ma}" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    <path d="${line}" fill="none" stroke="${price >= s[0] ? "var(--up)" : "var(--down)"}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="sub">최근 반년 · 점선은 150일선(약 30주선)</div></div>`;
+}
+
+function render() {
+  const d = D, price = NOW ? NOW.price : d.price, day = NOW && NOW.day != null ? NOW.day : d.day;
+  const v = verdict(d, price), prices = watchPrices(d, price), st = d.stage;
+  const when = NOW ? NOW.label : `${d.date.slice(5)} 종가`;
+  const link = d.m === "US" ? `https://finance.yahoo.com/quote/${encodeURIComponent(d.code)}` : `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(d.code)}/total`;
+  $("result").innerHTML = `
+    <div class="card"><div class="top">
+      <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : "코스닥") : "미국"}${d.cap ? ` · 시총 ${won(d.cap)}원` : ""}</div></div>
+      <div class="px"><b>${money(d.m, price)}</b><br><span class="${tone(day)}">${pct(day, 2)}</span></div></div>
+      <div class="sub">${esc(when)}${NOW && NOW.extra ? ` · ${esc(NOW.extra)}` : ""}${NOW ? ` · ${d.date.slice(5)} 종가 ${money(d.m, d.price)}` : ""}</div></div>
+    <div class="card verdict ${v.cls}"><h3>${v.title}</h3><ul>${v.why.map((w) => `<li>${w}</li>`).join("")}</ul></div>
+    ${st ? `<div class="card"><div class="stages">${STAGE_NAMES.map((n, i) => `<div class="${st.stage === i + 1 ? "on" : ""}">${i + 1}단계<br>${n}</div>`).join("")}</div>
+      <div class="sub" style="margin-top:6px">${st.weeks}주째 ${st.stage}단계 · 지난 금요일 종가까지로 판정 ${who("와인스타인")}</div></div>` : ""}
+    ${prices.length ? `<div class="card"><div class="head"><div>지켜볼 가격</div></div>${prices.map((x) => `<div class="price-line">${x}</div>`).join("")}</div>` : ""}
+    ${chart(d, price)}
+    <div class="card"><div class="nums">
+      <div><span>1개월</span><b class="${tone(d.m1)}">${pct(d.m1)}</b></div><div><span>3개월</span><b class="${tone(d.m3)}">${pct(d.m3)}</b></div>
+      <div><span>52주 고점에서</span><b>${pct(d.from_hi)}</b></div><div><span>52주 저점에서</span><b>${pct(d.from_lo)}</b></div></div>
+      <div class="sub">${d.date.slice(5)} 종가 기준</div></div>
+    <h2>조건 하나씩</h2>
+    ${checks(d, price)}
+    <a class="out" href="${esc(link)}" target="_blank" rel="noopener">${d.m === "US" ? "Yahoo" : "네이버"}에서 자세히 보기 ↗</a>`;
+}
+
+// ── 실시간 가격 ──────────────────────────────────────
+function stopLive() {
+  clearTimeout(krTimer);
+  if (ws) { const w = ws; ws = null; w.onclose = null; try { w.close(); } catch (e) {} }
+}
+const clock = () => new Date().toTimeString().slice(0, 5);
+// 국내: 네이버 실시간 시세 (JSONP). 장이 열려 있으면 3초마다.
+function krTick() {
+  const d = D, mine = seq;
+  if (!d || d.m !== "KR") return;
+  const cb = "__nv" + mine + "_" + Date.now(), tag = document.createElement("script");
+  let open = false;
+  window[cb] = (j) => {
+    const q = ((((j || {}).result || {}).areas || [{}])[0].datas || [])[0];
+    if (mine !== seq || !q || !q.nv || !q.sv) return;
+    open = q.ms === "OPEN";
+    const nx = q.nxtOverMarketPriceInfo, over = nx && Number(String(nx.overPrice || "").replace(/,/g, ""));
+    const price = q.nv, extra = !open && over && over !== price ? `장외(NXT) ${money("KR", over)}` : "";
+    const day = Math.round((q.nv / q.sv - 1) * 10000) / 100;
+    if (!NOW || NOW.price !== price || NOW.extra !== extra || NOW.open !== open) {
+      // 장이 닫혀 있고 가격이 계산 때의 종가와 같으면 그대로 둔다
+      if (open || price !== d.price || extra) {
+        NOW = { price, day, extra, open, label: open ? `실시간 ${clock()}` : "장 마감 가격" };
+        render();
+      }
+    }
+  };
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + encodeURIComponent(d.code) + "&_callback=" + cb;
+  tag.charset = "euc-kr";
+  tag.onload = tag.onerror = () => {
+    tag.remove();
+    delete window[cb];
+    if (mine === seq) krTimer = setTimeout(krTick, open ? 3000 : 60000);
+  };
+  document.head.appendChild(tag);
+}
+// 미국: Yahoo 실시간 스트림 (protobuf: 1 종목, 2 가격, 7 거래 시간대, 8 등락률)
+const US_SESSION = { 0: "프리마켓", 1: "정규장", 2: "애프터마켓", 4: "야간거래" };
+function pbDecode(bytes) {
+  const o = {}, dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let i = 0;
+  const vint = () => { let r = 0, s = 0, c; do { c = bytes[i++]; r += (c & 0x7f) * 2 ** s; s += 7; } while (c >= 0x80 && i < bytes.length); return r; };
+  while (i < bytes.length) {
+    const k = vint(), f = Math.floor(k / 8), w = k & 7;
+    if (w === 0) o[f] = vint();
+    else if (w === 5) { o[f] = dv.getFloat32(i, true); i += 4; }
+    else if (w === 1) { o[f] = dv.getFloat64(i, true); i += 8; }
+    else if (w === 2) { const n = vint(); o[f] = new TextDecoder().decode(bytes.subarray(i, i + n)); i += n; }
+    else break;
+  }
+  return o;
+}
+function usStream() {
+  const d = D, mine = seq;
+  if (!d || d.m !== "US") return;
+  const sock = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
+  ws = sock;
+  let painted = 0;
+  sock.onopen = () => sock.send(JSON.stringify({ subscribe: [d.code] }));
+  sock.onmessage = (ev) => {
+    try {
+      const raw = atob(JSON.parse(ev.data).message || "");
+      const m = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
+      if (mine !== seq || m[1] !== d.code || !m[2] || Date.now() - painted < 1000) return;
+      painted = Date.now();
+      NOW = { price: Math.round(m[2] * 100) / 100, day: m[8] != null ? Math.round(m[8] * 100) / 100 : null, extra: "",
+              label: `실시간 ${clock()} (${US_SESSION[m[7]] || "장외"})` };
+      render();
+    } catch (e) { /* one bad message is skipped */ }
+  };
+  sock.onclose = () => { if (mine === seq) setTimeout(() => { if (mine === seq && !document.hidden) usStream(); }, 5000); };
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !D) return;
+  if (D.m === "KR") { clearTimeout(krTimer); krTick(); }
+  else if (!ws || ws.readyState > 1) usStream();
+});
+
+showRecent();
+loadIndex();
+</script>
+</body></html>
