@@ -6,1045 +6,1393 @@
    "market": "KR",
    "code": "356680",
    "name": "엑스게이트",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "456010",
    "name": "아이씨티케이",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "340450",
    "name": "지씨지놈",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "생명과학 도구"
   },
   {
    "market": "KR",
    "code": "281820",
    "name": "케이씨텍",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "181710",
    "name": "NHN",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "077500",
    "name": "유니퀘스트",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "092870",
    "name": "엑시콘",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "012030",
    "name": "DB",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "028050",
    "name": "삼성E&A",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "산업재·기계",
+   "industry": "건설"
   },
   {
    "market": "KR",
    "code": "192820",
    "name": "코스맥스",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소비재·식품",
+   "industry": "화장품"
   },
   {
    "market": "KR",
    "code": "089860",
    "name": "롯데렌탈",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "운송",
+   "industry": "육상 운송"
   },
   {
    "market": "US",
    "code": "CAKE",
    "name": "The Cheesecake Factory",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "여행·외식·레저",
+   "industry": "외식"
   },
   {
    "market": "US",
    "code": "ABSI",
    "name": "Absci",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "Biotechnology"
   },
   {
    "market": "US",
    "code": "KRSA",
    "name": "Korsana Biosciences",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "SGMT",
    "name": "Sagimet Biosciences",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "OPRT",
    "name": "Oportun Financial",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "금융·결제",
+   "industry": "소비자 금융"
   },
   {
    "market": "US",
    "code": "SNOW",
    "name": "Snowflake",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "SLGL",
    "name": "Sol-Gel Technologies",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "NAT",
    "name": "Nordic American Tankers",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "운송",
+   "industry": "해운"
   },
   {
    "market": "US",
    "code": "ABCL",
    "name": "AbCellera Biologics",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "DRTS",
    "name": "Alpha Tau Medical",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기"
   },
   {
    "market": "US",
    "code": "SLS",
    "name": "SELLAS Life Sciences Group",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "SMMT",
    "name": "Summit Therapeutics",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "FRO",
    "name": "Frontline",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "운송",
+   "industry": "해운"
   },
   {
    "market": "US",
    "code": "NET",
    "name": "Cloudflare",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "U",
    "name": "Unity Software",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "ROIV",
    "name": "Roivant Sciences",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "DOCU",
    "name": "DocuSign",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "FROG",
    "name": "JFrog",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "GKOS",
    "name": "Glaukos",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기"
   },
   {
    "market": "US",
    "code": "GTLB",
    "name": "GitLab",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "QLYS",
    "name": "Qualys",
-   "group": "★ 다음 장에 볼 주도주"
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "R",
    "name": "Ryder System",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Rental/Leasing Companies"
   },
   {
    "market": "US",
    "code": "AMGN",
    "name": "Amgen",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "MAR",
    "name": "Marriott International",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔"
   },
   {
    "market": "US",
    "code": "MSGK",
    "name": "MSG Knickerbockers",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "레저"
   },
   {
    "market": "US",
    "code": "ELF",
    "name": "e.l.f. Beauty",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "화장품"
   },
   {
    "market": "US",
    "code": "HST",
    "name": "Host Hotels & Resorts",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠"
   },
   {
    "market": "US",
    "code": "PEB",
    "name": "Pebblebrook Hotel Trust",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠"
   },
   {
    "market": "US",
    "code": "COR",
    "name": "Cencora",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Other Pharmaceuticals"
   },
   {
    "market": "US",
    "code": "INTA",
    "name": "Intapp",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "CRCT",
    "name": "Cricut",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계"
   },
   {
    "market": "US",
    "code": "MANH",
    "name": "Manhattan Associates",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "EXPD",
    "name": "Expeditors International of Washington",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics"
   },
   {
    "market": "US",
    "code": "MA",
    "name": "Mastercard",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스"
   },
   {
    "market": "US",
    "code": "V",
    "name": "Visa",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스"
   },
   {
    "market": "US",
    "code": "ABM",
    "name": "ABM Industries",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "상업 서비스"
   },
   {
    "market": "US",
    "code": "MLAB",
    "name": "Mesa Laboratories",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계"
   },
   {
    "market": "US",
    "code": "LIVN",
    "name": "LivaNova",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기"
   },
   {
    "market": "US",
    "code": "PCOR",
    "name": "Procore Technologies",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "CCK",
    "name": "Crown",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "에너지·소재",
+   "industry": "Containers/Packaging"
   },
   {
    "market": "US",
    "code": "CON",
    "name": "Concentra Group Holdings Parent",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스"
   },
   {
    "market": "US",
    "code": "DHR",
    "name": "Danaher",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계"
   },
   {
    "market": "US",
    "code": "FOX",
    "name": "Fox",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting"
   },
   {
    "market": "US",
    "code": "PK",
    "name": "Park Hotels & Resorts",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔"
   },
   {
    "market": "US",
    "code": "LLYVK",
    "name": "Liberty Live",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "레저"
   },
   {
    "market": "US",
    "code": "FOXA",
    "name": "Fox",
-   "group": "하락장 축소"
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting"
   },
   {
    "market": "US",
    "code": "PANL",
    "name": "Pangaea Logistics Solutions",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "해운"
   },
   {
    "market": "US",
    "code": "BEKE",
    "name": "KE",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "리츠·부동산",
+   "industry": "Real Estate"
   },
   {
    "market": "US",
    "code": "KO",
    "name": "Coca-Cola",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "Beverages (Production/Distribution)"
   },
   {
    "market": "US",
    "code": "MTCH",
    "name": "Match Group",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "소프트웨어·IT",
+   "industry": "데이터 처리"
   },
   {
    "market": "US",
    "code": "EXEL",
    "name": "Exelixis",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "CL",
    "name": "Colgate-Palmolive",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "화장품"
   },
   {
    "market": "US",
    "code": "RSKD",
    "name": "Riskified",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스"
   },
   {
    "market": "US",
    "code": "CPAY",
    "name": "Corpay",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스"
   },
   {
    "market": "US",
    "code": "JNJ",
    "name": "Johnson & Johnson",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "ACCO",
    "name": "Acco Brands",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "미디어·콘텐츠",
+   "industry": "Publishing"
   },
   {
    "market": "US",
    "code": "TREX",
    "name": "Trex",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "에너지·소재",
+   "industry": "Forest Products"
   },
   {
    "market": "US",
    "code": "GPN",
    "name": "Global Payments",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스"
   },
   {
    "market": "US",
    "code": "CP",
    "name": "Canadian Pacific Kansas City",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "Railroads"
   },
   {
    "market": "US",
    "code": "HURN",
    "name": "Huron Consulting Group",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "Professional Services"
   },
   {
    "market": "US",
    "code": "CNI",
    "name": "Canadian National Railway",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "Railroads"
   },
   {
    "market": "US",
    "code": "KDP",
    "name": "Keurig Dr Pepper",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "Beverages (Production/Distribution)"
   },
   {
    "market": "US",
    "code": "HUM",
    "name": "Humana",
-   "group": "VCP"
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스"
   },
   {
    "market": "KR",
    "code": "263860",
    "name": "지니언스",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "053800",
    "name": "안랩",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "042510",
    "name": "라온시큐어",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "150900",
    "name": "파수AI",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "136540",
    "name": "윈스테크넷",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "192250",
    "name": "케이사인",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "411080",
    "name": "샌즈랩",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "158430",
    "name": "아톤",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "030520",
    "name": "한컴",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "430690",
    "name": "한싹",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "290270",
    "name": "휴네시온",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "402030",
    "name": "코난테크놀로지",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "301300",
    "name": "바이브컴퍼니",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "096250",
    "name": "와이즈넛",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "047560",
    "name": "이스트소프트",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "446840",
    "name": "지슨",
-   "group": "강세주 · 소프트웨어"
+   "group": "강세주 · 소프트웨어",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "KR",
    "code": "010280",
    "name": "아이티센엔텍",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "443670",
    "name": "에스피소프트",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "041460",
    "name": "한국전자인증",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "067920",
    "name": "이글루",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "052460",
    "name": "아이크래프트",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "465480",
    "name": "인스피언",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "053300",
    "name": "한국정보인증",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "356890",
    "name": "싸이버원",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "052400",
    "name": "코나아이",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "232830",
    "name": "아이티센피엔에스",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "042000",
    "name": "카페24",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "304100",
    "name": "솔트룩스",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "115500",
    "name": "케이씨에스",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "488280",
    "name": "에스투더블유",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "307950",
    "name": "현대오토에버",
-   "group": "강세주 · IT서비스"
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
    "code": "129920",
    "name": "대성하이텍",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "277810",
    "name": "레인보우로보틱스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "475400",
    "name": "씨메스로보틱스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "381620",
    "name": "제닉스로보틱스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "101170",
    "name": "우림피티에스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "048770",
    "name": "TPC로보틱스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "389500",
    "name": "에스비비테크",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "466100",
    "name": "클로봇",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "090710",
    "name": "휴림로봇",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "317830",
    "name": "에스피시스템스",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "160190",
    "name": "하이젠알앤엠",
-   "group": "강세주 · 기계"
+   "group": "강세주 · 기계",
+   "sector": "로봇",
+   "industry": "기계"
   },
   {
    "market": "KR",
    "code": "029460",
    "name": "케이씨",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "036710",
    "name": "심텍홀딩스",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "024850",
    "name": "HLB이노베이션",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "232680",
    "name": "라온로보틱스",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "로봇",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "059120",
    "name": "아진엑스텍",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "로봇",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "452430",
    "name": "사피엔반도체",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "082270",
    "name": "젬백스",
-   "group": "강세주 · 반도체와반도체장비"
+   "group": "강세주 · 반도체와반도체장비",
+   "sector": "반도체",
+   "industry": "반도체·장비"
   },
   {
    "market": "KR",
    "code": "170790",
    "name": "파이오링크",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "사이버 보안",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "073490",
    "name": "LIG아큐버",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "056360",
    "name": "코위버",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "115440",
    "name": "우리넷",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "317120",
    "name": "라닉스",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비"
   },
   {
    "market": "KR",
    "code": "140430",
    "name": "카티스",
-   "group": "강세주 · 통신장비"
+   "group": "강세주 · 통신장비",
+   "sector": "사이버 보안",
+   "industry": "통신장비"
   },
   {
    "market": "US",
    "code": "DBX",
    "name": "Dropbox",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "NTSK",
    "name": "Netskope",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "S",
    "name": "SentinelOne",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "TENB",
    "name": "Tenable",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "BOX",
    "name": "Box",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "RPD",
    "name": "Rapid7",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "SAIL",
    "name": "SailPoint",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "PXLW",
    "name": "Pixelworks",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "OKTA",
    "name": "Okta",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "CHKP",
    "name": "Check Point Software Technologies",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "BB",
    "name": "BlackBerry",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "NABL",
    "name": "N-able",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "RBLX",
    "name": "Roblox",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "FSLY",
    "name": "Fastly",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "AUID",
    "name": "authID",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "XLAB",
    "name": "Exascale Labs",
-   "group": "강세주 · Computer Software"
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어"
   },
   {
    "market": "US",
    "code": "VRDN",
    "name": "Viridian Therapeutics",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "IRWD",
    "name": "Ironwood Pharmaceuticals",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "STOK",
    "name": "Stoke Therapeutics",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "INSM",
    "name": "Insmed",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "CBIO",
    "name": "Crescent Biopharma",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "LQDA",
    "name": "Liquidia",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "HROW",
    "name": "Harrow",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "NAMS",
    "name": "NewAmsterdam Pharma",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "PEPG",
    "name": "PepGen",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "NUVB",
    "name": "Nuvation Bio",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "DRUG",
    "name": "Bright Minds Biosciences",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "OLMA",
    "name": "Olema Oncology",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약"
   },
   {
    "market": "US",
    "code": "IBEX",
    "name": "IBEX",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "TLS",
    "name": "Telos",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "사이버 보안",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "ZS",
    "name": "Zscaler",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "사이버 보안",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "OOMA",
    "name": "Ooma",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "BNAI",
    "name": "Brand Engagement Network",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "SVRE",
    "name": "SaverOne 2014",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "CHGA",
    "name": "Change Agents",
-   "group": "강세주 · EDP Services"
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스"
   },
   {
    "market": "US",
    "code": "OTLY",
    "name": "Oatly Group AB",
-   "group": "강세주 · Packaged Foods"
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods"
   },
   {
    "market": "US",
    "code": "BGS",
    "name": "B&G Foods",
-   "group": "강세주 · Packaged Foods"
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods"
   },
   {
    "market": "US",
    "code": "BRBR",
    "name": "BellRing Brands",
-   "group": "강세주 · Packaged Foods"
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods"
   },
   {
    "market": "US",
    "code": "FAMI",
    "name": "Farmmi",
-   "group": "강세주 · Packaged Foods"
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods"
   },
   {
    "market": "US",
    "code": "CHSN",
    "name": "Chanson International",
-   "group": "강세주 · Packaged Foods"
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods"
   },
   {
    "market": "US",
    "code": "ARGX",
    "name": "argenx SE",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "FENC",
    "name": "Fennec Pharmaceuticals",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "ALEC",
    "name": "Alector",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "IRLA",
    "name": "IRulya Therapeutics",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   },
   {
    "market": "US",
    "code": "VIVS",
    "name": "VivoSim Labs",
-   "group": "강세주 · Biotechnology"
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약"
   }
  ],
  "focus": {

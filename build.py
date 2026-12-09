@@ -121,6 +121,54 @@ def link(item):
     return f"https://m.stock.naver.com/domestic/stock/{item['code']}/total"
 
 
+MIN_SESSIONS = 3  # one-minute bars kept per stock: this many sessions (the semi page's 1분 chart, minutes.json)
+
+
+US_MIN_SESSIONS = 2  # with pre- and after-market bars a US session is ~960 bars, so fewer sessions than Korea's 3
+
+
+def us_minutes(code, sessions=US_MIN_SESSIONS):
+    """[[epoch s, open, high, low, close, volume]...] of the last sessions, pre-market and after-market included
+    (Yahoo, 04:00-20:00 New York; the overnight session is not in Yahoo's chart; 7 days at most)."""
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}", dict(range="5d", interval="1m", includePrePost="true")))
+    res = j["chart"]["result"][0]
+    off = res["meta"].get("gmtoffset") or 0
+    q = res["indicators"]["quote"][0]
+    bars = []
+    for i, t in enumerate(res.get("timestamp") or []):
+        o, h, l, c, v = (q[k][i] for k in ("open", "high", "low", "close", "volume"))
+        if None not in (o, h, l, c):
+            bars.append([t, round(o, 3), round(h, 3), round(l, 3), round(c, 3), int(v or 0), (t + off) // 86400])
+    days = sorted({b[6] for b in bars})[-sessions:]
+    return [b[:6] for b in bars if b[6] in days]
+
+
+def kr_minutes(code, sessions=MIN_SESSIONS):
+    """The same for Korea. Naver gives a minute's close and the day's running volume only, so the open is the
+    previous minute's close and the high/low are the larger/smaller of open and close (bodies without wicks)."""
+    raw = get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=code, timeframe="minute", count=1500, requestType=0)).decode("euc-kr", "replace")
+    rows = []
+    for node in ET.fromstring(raw).iter("item"):
+        parts = node.attrib.get("data", "").split("|")
+        if len(parts) == 6 and parts[4] != "null" and "0900" <= parts[0][8:12] <= "1530":
+            rows.append((parts[0], float(parts[4]), float(parts[5] or 0)))
+    days = sorted({r[0][:8] for r in rows})[-sessions:]
+    out, prev, cum, day = [], None, 0.0, ""
+    for stamp, close, vol in rows:
+        if stamp[:8] not in days:
+            continue
+        if stamp[:8] != day:
+            day, prev, cum = stamp[:8], None, 0.0
+        o = prev if prev is not None else close
+        t = int(datetime.strptime(stamp[:12], "%Y%m%d%H%M").replace(tzinfo=KST).timestamp())
+        out.append([t, o, max(o, close), min(o, close), close, int(max(0.0, vol - cum))])
+        prev, cum = close, vol
+    return out
+
+
+BARS = False  # --bars: keep each stock's daily closes for chart.json (the semi page's 일·주 charts)
+
+
 def one(item, live):
     try:
         if item["market"] == "US":
@@ -132,6 +180,12 @@ def one(item, live):
                 days[-1]["close"] = q[0]
                 item = dict(item, day_change=q[2])
         row = figures(item, days)
+        if BARS and days:
+            row["_days"] = [[d["time"][:10], d["close"]] for d in days[-600:]]
+            try:
+                row["_mins"] = (us_minutes if item["market"] == "US" else kr_minutes)(item["code"])
+            except Exception:
+                row["_mins"] = []
     except Exception as exc:  # one stock that cannot be read does not stop the page
         row = dict(item, ok=False, error=type(exc).__name__)
     row.pop("day_change", None)
@@ -151,7 +205,10 @@ def build(items, now=None):
 
 
 def main(argv=None):
+    global BARS
     argv = argv if argv is not None else sys.argv[1:]
+    BARS = "--bars" in argv
+    argv = [a for a in argv if a != "--bars"]
     src = Path(argv[0]) if argv else HERE / "watchlist.json"
     dst = Path(argv[1]) if len(argv) > 1 else HERE / "data.json"
     body = json.loads(src.read_text(encoding="utf-8"))
@@ -159,6 +216,11 @@ def main(argv=None):
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
+    if BARS:
+        chart = {f"{r['market']}:{r['code']}": r.pop("_days") for r in data["rows"] if r.get("_days")}
+        dst.with_name("chart.json").write_text(json.dumps(chart, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        mins = {f"{r['market']}:{r['code']}": r.pop("_mins") for r in data["rows"] if r.get("_mins")}
+        dst.with_name("minutes.json").write_text(json.dumps(dict(at=data["built_at"], m=mins), separators=(",", ":")), encoding="utf-8")
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))

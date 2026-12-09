@@ -45,6 +45,8 @@
   .tabs button { flex:1; border:0; background:var(--card); color:var(--text); padding:10px 8px; font-size:15px; font-weight:700; cursor:pointer; }
   .tabs button.on { background:var(--accent); color:#fff; }
   .tabs button span { font-weight:400; font-size:12px; margin-left:4px; opacity:.85; }
+  h2 small { font-weight:400; font-size:12px; color:var(--sub); margin-left:6px; white-space:nowrap; }
+  h2 small b { font-weight:700; }
   .focus { margin-top:12px; }
   .fbox { background:linear-gradient(135deg, rgba(201,138,22,.16), rgba(214,69,69,.08)); border:2px solid var(--s3); border-radius:16px; padding:14px 16px; }
   .fbox h2 { margin:0 0 2px; font-size:18px; color:var(--text); }
@@ -85,6 +87,7 @@
   <div class="bar" id="grp"></div>
   <div class="bar">
     <select id="sort">
+      <option value="sector">섹터별 (강한 섹터부터)</option>
       <option value="group">묶음별</option>
       <option value="day">오늘 등락 순</option>
       <option value="m1">1개월 수익률 순</option>
@@ -146,13 +149,28 @@ function card(r) {
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
   </a>`;
 }
+// 섹터별이 기본. "묶음별"을 고르면 위쪽 단추도 어느 목록에서 왔는지(묶음)로 바뀐다.
+const byGroup = () => $("sort").value === "group";
+const bucket = (r) => byGroup() ? (r.group || "묶음 없음") : (r.sector || "기타");
+const median = (a) => { const v = a.filter((x) => x != null).sort((p, q) => p - q), n = v.length; return n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null; };
+function sectorList(rows) {
+  const by = {};
+  rows.forEach((r) => (by[r.sector || "기타"] ||= []).push(r));
+  return Object.entries(by).map(([name, rs]) => ({ name, rows: rs, m1: median(rs.map((r) => r.ok ? r.m1 : null)), day: median(rs.map((r) => r.ok ? r.day : null)) }))
+    // 1개월 수익률(가운데 값)이 높은 섹터부터. 한두 종목뿐인 섹터와 기타는 뒤로: 한 종목의 급등이 섹터의 힘은 아니다.
+    .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.rows.length < 3) - (b.rows.length < 3) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
+}
 function draw() {
-  let rows = mine().filter((r) => grp === "all" || (r.group || "묶음 없음") === grp);
+  let rows = mine().filter((r) => grp === "all" || bucket(r) === grp);
   const sort = $("sort").value;
   const key = { day: (r) => -(r.day ?? -1e9), m1: (r) => -(r.m1 ?? -1e9), hi: (r) => -(r.from_hi ?? -1e9),
                 stage: (r) => (r.stage ? STAGE_ORDER[r.stage.stage] : 9) * 1000 - (r.stage ? r.stage.live : 0) }[sort];
   if (!rows.length) { $("list").innerHTML = `<div class="empty">목록이 비어 있습니다.</div>`; return; }
-  if (sort === "group") {
+  if (sort === "sector") {
+    const star = (r) => (r.group === FOCUS_GROUP ? 1 : 0);
+    $("list").innerHTML = sectorList(rows).map((s) => `<h2>${esc(s.name)} · ${s.rows.length}<small>1개월 <b class="${tone(s.m1)}">${pct(s.m1)}</b> · 오늘 <b class="${tone(s.day)}">${pct(s.day)}</b></small></h2>
+      <div class="grid">${s.rows.slice().sort((a, b) => star(b) - star(a) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9)).map(card).join("")}</div>`).join("");
+  } else if (sort === "group") {
     const groups = {};
     rows.forEach((r) => (groups[r.group || "묶음 없음"] ||= []).push(r));
     $("list").innerHTML = Object.entries(groups).map(([g, rs]) => `<h2>${esc(g)} · ${rs.length}</h2><div class="grid">${rs.map(card).join("")}</div>`).join("");
@@ -219,13 +237,13 @@ function init() {
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   });
-  const gs = [...new Set(rows.map((r) => r.group || "묶음 없음"))];
+  const gs = byGroup() ? [...new Set(rows.map(bucket))] : sectorList(rows).map((s) => s.name);
   if (grp !== "all" && !gs.includes(grp)) grp = "all";
-  if (gs.length > 1) chips($("grp"), [["all", "모든 묶음", rows.length], ...gs.map((g) => [g, g, rows.filter((r) => (r.group || "묶음 없음") === g).length])], () => grp, (v) => (grp = v));
+  if (gs.length > 1) chips($("grp"), [["all", byGroup() ? "모든 묶음" : "모든 섹터", rows.length], ...gs.map((g) => [g, g, rows.filter((r) => bucket(r) === g).length])], () => grp, (v) => (grp = v));
   else $("grp").innerHTML = "";
   draw();
 }
-$("sort").onchange = draw;
+$("sort").onchange = () => { grp = "all"; init(); };
 async function boot() {
   if (!D) {
     try { D = await fetch("data.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); }

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -78,14 +79,54 @@ def quotes(items, now):
     return out
 
 
-def push_live(body, repo, token):
-    """live.json as the only commit of the `live` branch (force-pushed, so the branch never grows)."""
+def semi_items():
+    """The stocks of semi/ (the semiconductor page): they also get one-minute bars (minute.json)."""
+    try:
+        return json.loads((HERE / "semi" / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+    except OSError:
+        return []
+
+
+def minute_backfill(items):
+    """{"US:NVDA": [[epoch s, open, high, low, close, volume]...]}: the latest session's one-minute bars."""
+    out = {}
+    for i in items:
+        key = f"{i['market']}:{i['code']}"
+        try:
+            bars = (build.us_minutes if i["market"] == "US" else build.kr_minutes)(i["code"], 1)
+            out[key] = bars
+        except Exception as exc:
+            print("minute backfill failed:", key, type(exc).__name__)
+    return out
+
+
+def minute_add(mins, q, items):
+    """This minute's price of every quoted stock of the page into its last bar (a new bar opens at the last close)."""
+    now_min = int(time.time() // 60 * 60)
+    for i in items:
+        key = f"{i['market']}:{i['code']}"
+        if key not in q:
+            continue
+        p = q[key][0]
+        s = mins.setdefault(key, [])
+        if s and s[-1][0] == now_min:
+            b = s[-1]
+            b[2], b[3], b[4] = max(b[2], p), min(b[3], p), p
+        elif not s or s[-1][0] < now_min:
+            o = s[-1][4] if s else p
+            s.append([now_min, o, max(o, p), min(o, p), p, 0])
+
+
+def push_live(body, repo, token, minute=None):
+    """live.json (and minute.json) as the only commit of the `live` branch (force-pushed, so the branch never grows)."""
     tmp = Path(tempfile.mkdtemp(prefix="live_"))
     try:
         (tmp / "live.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if minute:
+            (tmp / "minute.json").write_text(json.dumps(minute, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         run = lambda *a: subprocess.run(["git", *a], cwd=tmp, check=True, capture_output=True)  # noqa: E731
         run("init", "-q")
-        run("add", "live.json")
+        run("add", "live.json", *(["minute.json"] if minute else []))
         run("-c", "user.name=live", "-c", "user.email=live@users.noreply.github.com", "commit", "-q", "-m", "live")
         run("push", "-q", "-f", f"https://x-access-token:{token}@github.com/{repo}.git", "HEAD:live")
     finally:
@@ -99,21 +140,38 @@ def dispatch(repo, token, workflow):
     urllib.request.urlopen(req, timeout=20).read()
 
 
+def listed():
+    """Every page's stocks (the main list and semi/), once each: live.json serves them all."""
+    out, seen = [], set()
+    for name in ("watchlist.json", "semi/watchlist.json"):
+        try:
+            rows = json.loads((HERE / name).read_text(encoding="utf-8")).get("items") or []
+        except OSError:
+            continue
+        for i in rows:
+            if (i["market"], i["code"]) not in seen:
+                seen.add((i["market"], i["code"]))
+                out.append(i)
+    return out
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
-    items = json.loads((HERE / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+    items = listed()
     if "--once" in argv:
         print(json.dumps(quotes(items, datetime.now(KST)), ensure_ascii=False))
         return 0
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     started = time.time()
     last_rebuild = last_list = time.time()
+    semi = semi_items()
+    mins, last_fill = minute_backfill(semi), time.time()
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
             try:
                 subprocess.run(["git", "pull", "-q", "--ff-only"], cwd=HERE, check=True, capture_output=True)
-                items = json.loads((HERE / "watchlist.json").read_text(encoding="utf-8")).get("items") or items
+                items = listed() or items
             except Exception as exc:
                 print("list refresh failed:", type(exc).__name__)
             last_list = time.time()
@@ -123,8 +181,12 @@ def main(argv=None):
         if any(is_open(m, now) for m in SESSIONS):
             q = quotes(items, now)
             if q:
+                if time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
+                    mins, last_fill = minute_backfill(semi) or mins, time.time()
+                minute_add(mins, q, semi)
                 try:
-                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token)
+                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token,
+                              dict(at=now.isoformat(timespec="seconds"), m=mins))
                 except subprocess.CalledProcessError as exc:
                     print("push failed:", exc.returncode)
             if time.time() - last_rebuild >= REBUILD_EVERY:
