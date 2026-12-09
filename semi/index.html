@@ -107,10 +107,14 @@
   .steps div { border-radius:10px; border:1px solid var(--line); padding:8px 10px; font-size:12px; line-height:1.55; }
   .steps b.st { margin-bottom:4px; }
   .steps strong { display:block; font-size:13px; margin-top:3px; }
+  .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+  .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
+  .pages b { background:var(--accent); color:#fff; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
 </style></head>
 <body>
 <header>
+  <nav class="pages"><a href="../">📈 감시 종목</a><a href="../rules/">📋 매매 기준</a><b>반도체</b></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="tabs" id="mk"></div>

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T23:46:59+09:00",
+ "at": "2026-12-10T05:59:41+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -363,112 +363,6 @@
   },
   {
    "market": "US",
-   "code": "R",
-   "name": "Ryder System",
-   "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Rental/Leasing Companies",
-   "shares": 38218715
-  },
-  {
-   "market": "US",
-   "code": "AMGN",
-   "name": "Amgen",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 540911490,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 483.99,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "MAR",
-   "name": "Marriott International",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "호텔",
-   "shares": 257504397,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 433.3,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "MSGK",
-   "name": "MSG Knickerbockers",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 24119018
-  },
-  {
-   "market": "US",
-   "code": "ELF",
-   "name": "e.l.f. Beauty",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 59147637
-  },
-  {
-   "market": "US",
-   "code": "HST",
-   "name": "Host Hotels & Resorts",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 685156063,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 26.19,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "PEB",
-   "name": "Pebblebrook Hotel Trust",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 111694079,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 22.4,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "COR",
-   "name": "Cencora",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Other Pharmaceuticals",
-   "shares": 190379777,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 363.95,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "INTA",
-   "name": "Intapp",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 76651377
-  },
-  {
-   "market": "US",
    "code": "CRCT",
    "name": "Cricut",
    "group": "하락장 축소",
@@ -483,87 +377,21 @@
   },
   {
    "market": "US",
-   "code": "MANH",
-   "name": "Manhattan Associates",
+   "code": "LLYVK",
+   "name": "Liberty Live",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 58061893,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 263.47,
-    "state": "wait"
-   }
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 92005490
   },
   {
    "market": "US",
-   "code": "EXPD",
-   "name": "Expeditors International of Washington",
+   "code": "MSGK",
+   "name": "MSG Knickerbockers",
    "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Integrated Freight & Logistics",
-   "shares": 129110669,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 207.93,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "MA",
-   "name": "Mastercard",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 871176114,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 681.99,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "V",
-   "name": "Visa",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 1803033123,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 442.23,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "ABM",
-   "name": "ABM Industries",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 58614592,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 55.7,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "MLAB",
-   "name": "Mesa Laboratories",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 5620520,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 144.35,
-    "state": "wait"
-   }
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 24119018
   },
   {
    "market": "US",
@@ -576,6 +404,38 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 99.38,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "FOXA",
+   "name": "Fox",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414
+  },
+  {
+   "market": "US",
+   "code": "ELF",
+   "name": "e.l.f. Beauty",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "화장품",
+   "shares": 59147637
+  },
+  {
+   "market": "US",
+   "code": "CON",
+   "name": "Concentra Group Holdings Parent",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 125717736,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 44.22,
     "state": "wait"
    }
   },
@@ -595,6 +455,127 @@
   },
   {
    "market": "US",
+   "code": "PK",
+   "name": "Park Hotels & Resorts",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔",
+   "shares": 202082128
+  },
+  {
+   "market": "US",
+   "code": "AMGN",
+   "name": "Amgen",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 540911490,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 483.99,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "V",
+   "name": "Visa",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 1803033123,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 442.23,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "MA",
+   "name": "Mastercard",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 871176114,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 681.99,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "ABM",
+   "name": "ABM Industries",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 58614592,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 55.7,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "COR",
+   "name": "Cencora",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Other Pharmaceuticals",
+   "shares": 190379777,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 363.95,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "MAR",
+   "name": "Marriott International",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔",
+   "shares": 257504397,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 433.3,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "PEB",
+   "name": "Pebblebrook Hotel Trust",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 111694079,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 22.4,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "EXPD",
+   "name": "Expeditors International of Washington",
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 129110669,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 207.93,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
    "code": "CCK",
    "name": "Crown",
    "group": "하락장 축소",
@@ -609,15 +590,43 @@
   },
   {
    "market": "US",
-   "code": "CON",
-   "name": "Concentra Group Holdings Parent",
+   "code": "MLAB",
+   "name": "Mesa Laboratories",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 125717736,
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 5620520,
    "kk": {
     "date": "2026-12-08",
-    "pivot": 44.22,
+    "pivot": 144.35,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "HST",
+   "name": "Host Hotels & Resorts",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 685156063,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 26.19,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
+   "code": "MANH",
+   "name": "Manhattan Associates",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 58061893,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 263.47,
     "state": "wait"
    }
   },
@@ -637,6 +646,15 @@
   },
   {
    "market": "US",
+   "code": "INTA",
+   "name": "Intapp",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 76651377
+  },
+  {
+   "market": "US",
    "code": "FOX",
    "name": "Fox",
    "group": "하락장 축소",
@@ -646,30 +664,12 @@
   },
   {
    "market": "US",
-   "code": "PK",
-   "name": "Park Hotels & Resorts",
+   "code": "R",
+   "name": "Ryder System",
    "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "호텔",
-   "shares": 202082128
-  },
-  {
-   "market": "US",
-   "code": "LLYVK",
-   "name": "Liberty Live",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 92005490
-  },
-  {
-   "market": "US",
-   "code": "FOXA",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414
+   "sector": "운송",
+   "industry": "Rental/Leasing Companies",
+   "shares": 38218715
   },
   {
    "market": "US",
@@ -691,6 +691,15 @@
   },
   {
    "market": "US",
+   "code": "CL",
+   "name": "Colgate-Palmolive",
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "화장품",
+   "shares": 794920513
+  },
+  {
+   "market": "US",
    "code": "KO",
    "name": "Coca-Cola",
    "group": "VCP",
@@ -700,12 +709,35 @@
   },
   {
    "market": "US",
+   "code": "HURN",
+   "name": "Huron Consulting Group",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "Professional Services",
+   "shares": 15780750,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 203.37,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
    "code": "MTCH",
    "name": "Match Group",
    "group": "VCP",
    "sector": "소프트웨어·IT",
    "industry": "데이터 처리",
    "shares": 227529464
+  },
+  {
+   "market": "US",
+   "code": "JNJ",
+   "name": "Johnson & Johnson",
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 2407310266
   },
   {
    "market": "US",
@@ -723,24 +755,6 @@
   },
   {
    "market": "US",
-   "code": "CL",
-   "name": "Colgate-Palmolive",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 794920513
-  },
-  {
-   "market": "US",
-   "code": "RSKD",
-   "name": "Riskified",
-   "group": "VCP",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 135966208
-  },
-  {
-   "market": "US",
    "code": "CPAY",
    "name": "Corpay",
    "group": "VCP",
@@ -750,29 +764,6 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 479.53,
-    "state": "wait"
-   }
-  },
-  {
-   "market": "US",
-   "code": "JNJ",
-   "name": "Johnson & Johnson",
-   "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 2407310266
-  },
-  {
-   "market": "US",
-   "code": "ACCO",
-   "name": "Acco Brands",
-   "group": "VCP",
-   "sector": "미디어·콘텐츠",
-   "industry": "Publishing",
-   "shares": 92341513,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 5.85,
     "state": "wait"
    }
   },
@@ -792,35 +783,12 @@
   },
   {
    "market": "US",
-   "code": "GPN",
-   "name": "Global Payments",
+   "code": "HUM",
+   "name": "Humana",
    "group": "VCP",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 264635810
-  },
-  {
-   "market": "US",
-   "code": "CP",
-   "name": "Canadian Pacific Kansas City",
-   "group": "VCP",
-   "sector": "운송",
-   "industry": "Railroads",
-   "shares": 869554740
-  },
-  {
-   "market": "US",
-   "code": "HURN",
-   "name": "Huron Consulting Group",
-   "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "Professional Services",
-   "shares": 15780750,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 203.37,
-    "state": "wait"
-   }
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 120103250
   },
   {
    "market": "US",
@@ -833,6 +801,29 @@
   },
   {
    "market": "US",
+   "code": "CP",
+   "name": "Canadian Pacific Kansas City",
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "Railroads",
+   "shares": 869554740
+  },
+  {
+   "market": "US",
+   "code": "ACCO",
+   "name": "Acco Brands",
+   "group": "VCP",
+   "sector": "미디어·콘텐츠",
+   "industry": "Publishing",
+   "shares": 92341513,
+   "kk": {
+    "date": "2026-12-08",
+    "pivot": 5.85,
+    "state": "wait"
+   }
+  },
+  {
+   "market": "US",
    "code": "KDP",
    "name": "Keurig Dr Pepper",
    "group": "VCP",
@@ -842,12 +833,21 @@
   },
   {
    "market": "US",
-   "code": "HUM",
-   "name": "Humana",
+   "code": "GPN",
+   "name": "Global Payments",
    "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 120103250
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 264635810
+  },
+  {
+   "market": "US",
+   "code": "RSKD",
+   "name": "Riskified",
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 135966208
   },
   {
    "market": "US",
@@ -1773,7 +1773,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-10 06:38",
+   "at": "2026-12-10 06:55",
    "date": "2026-12-09",
    "leaders": 72,
    "uptrend": true,
@@ -2152,7 +2152,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-10 06:38",
+   "at": "2026-12-10 06:56",
    "date": "2026-12-08",
    "leaders": 572,
    "uptrend": false,
@@ -2164,8 +2164,8 @@
     },
     {
      "index": "S&P 500",
-     "label": "반등 시도 9일째",
-     "text": "반등 시도 9일째: FTD가 나오면 아래 대장주가 먼저 후보"
+     "label": "반등 시도 10일째",
+     "text": "반등 시도 10일째: FTD가 나오면 아래 대장주가 먼저 후보"
     }
    ],
    "note": "지수가 아직 상승 확인 전이라 참고만",

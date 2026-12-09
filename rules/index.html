@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매매 기준 비교</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --accent:#8a5a14; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",-apple-system,sans-serif; font-size:14px; line-height:1.55; }
+  header, main { max-width:1280px; margin:0 auto; padding:0 18px; }
+  header { padding-top:18px; }
+  h1 { margin:0 0 8px; font-size:22px; }
+  h2 { font-size:17px; margin:26px 0 8px; }
+  .sub { color:var(--sub); font-size:12px; }
+  .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+  .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
+  .pages b { background:var(--accent); color:#fff; }
+  .tabs { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:6px; margin:12px 0 4px; max-width:760px; }
+  .tabs button { border:1px solid var(--accent); background:var(--card); color:var(--text); border-radius:10px; padding:10px 6px; font-size:14px; font-weight:700; cursor:pointer; }
+  .tabs button.on { background:var(--accent); color:#fff; }
+  .legend { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; align-items:center; font-size:12px; color:var(--sub); }
+  .who { display:inline-block; border-radius:5px; padding:0 6px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
+  .w깡토 { background:#2f8f57; } .w미너비니 { background:#2f6fd0; } .w와인스타인 { background:#7c4ddb; } .w오닐 { background:#8d6e53; } .w클로드 { background:#d2691e; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .card h3 { margin:2px 0 4px; font-size:15px; }
+  .rule { border-top:1px solid var(--line); padding:7px 0; }
+  .rule:first-of-type { border-top:0; }
+  .no { color:var(--sub); font-size:11px; margin-right:6px; }
+  .said { margin-top:3px; font-size:12px; color:var(--sub); border-left:3px solid var(--line); padding-left:8px; }
+  .none { color:var(--sub); font-size:13px; padding:6px 0; }
+  footer { max-width:1280px; margin:0 auto; padding:24px 18px; color:var(--sub); font-size:12px; }
+</style></head>
+<body>
+<header>
+  <nav class="pages"><a href="../">📈 감시 종목</a><b>📋 매매 기준</b><a href="../semi/">반도체</a></nav>
+  <h1>매매 기준 비교</h1>
+  <div class="sub">프로그램이 쓰는 기준 전부 · 2026-12-10 현재. 바꾸고 싶은 기준은 <b>번호</b>(예: 깡6)로 말씀하시면 됩니다.</div>
+  <div class="legend">출처: <span class="who w깡토">깡토</span><span class="who w미너비니">미너비니</span><span class="who w와인스타인">와인스타인</span><span class="who w오닐">오닐</span><span class="who w클로드">클로드</span> = 책에 없어 클로드(프로그램)가 정함</div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="body"></main>
+<footer>원문 내용은 요약해 옮긴 것입니다. 백테스트 결과는 앞으로의 수익을 뜻하지 않으며, 이 화면은 투자 권유가 아닌 기록용입니다.</footer>
+<script>
+// 기준 하나: [단계, 프로그램이 하는 것, 출처, 원문·책이 한 말(숫자가 거기 없을 때), 그 말을 한 사람]
+const STEPS = ["시장", "종목 고르기", "사는 때", "사는 양", "손절", "이익·매도"];
+const [MK, PICK, BUY, SIZE, STOP, SELL] = STEPS;
+const PLANS = [
+  { id: "깡", name: "깡토 원문", sub: "돌파 매수 · 모의 계좌", rules: [
+    [MK, "코스피(미국은 S&P 500)가 60일선 위일 때만 삼", "깡토"],
+    [PICK, "지수보다 강한 종목", "깡토"],
+    [PICK, "'강하다'는 3·6·9·12개월 수익률을 지수와 견주어 계산", "클로드", "상대강도(RS)가 강한 종목을 고르라고 함. 계산식은 없음", "깡토"],
+    [PICK, "주봉 종가 > 10주 > 30주선, 일봉 20 > 60 > 120일선", "클로드", "주봉을 먼저 보고 일봉까지 모두 우상향인 종목. 어느 평균선인지는 없음", "깡토"],
+    [PICK, "크게 오른 뒤 쉬는 중이고, 오른 폭의 절반 이하만 반납", "깡토"],
+    [PICK, "쉬는 기간 20~180거래일", "클로드", "짧아도 몇 달, 길면 몇 년. 길수록 좋다고 함. 20일(약 한 달)은 원문보다 짧음", "깡토"],
+    [PICK, "하루 거래대금 5억 원·$5M 이상", "클로드"],
+    [BUY, "쉬던 구간의 고점(저항선)을 넘을 때", "깡토"],
+    [BUY, "거래량이 평소의 1.5배 이상", "클로드", "거래량이 많이 실린 강한 돌파여야 한다고 함. 몇 배인지는 없음", "깡토"],
+    [BUY, "저항선보다 15% 위까지는 따라 삼", "클로드", "갭 상승으로 뛰어넘은 것도 사라고 함. 어디까지라는 숫자는 없음", "깡토"],
+    [BUY, "장 시작 15분 뒤부터 마감 15분 전까지, 한 번에 전부", "클로드", "보통 돌파 때 절반, 종가 무렵에 나머지 절반을 삼", "깡토"],
+    [SIZE, "손절해도 계좌의 1%만 잃는 크기", "깡토", "1~2%를 권함. 그중 1%를 씀", "깡토"],
+    [SIZE, "크기를 3칸으로 나눠 성공하면 늘리고 실패하면 줄임 · 한 종목 최대 25%", "깡토"],
+    [STOP, "산 값에서 −8%", "깡토"],
+    [SELL, "+18.5% 오르면 손절선을 산 값으로 올림", "깡토"],
+    [SELL, "+24%(손절 폭의 3배)에서 절반 팔지 물어봄", "깡토"],
+    [SELL, "나머지는 20일선 아래로 마감하면 팜", "클로드", "급등주는 5일선, 추세를 탄 종목은 20일선, 천천히 오르는 종목은 50일선을 보라고 함. 그중 20일선 하나로 고정", "깡토"],
+  ] },
+  { id: "미", name: "미너비니 VCP", sub: "돌파 매수 · 모의 계좌", rules: [
+    [MK, "지수 조건 없음", "클로드"],
+    [PICK, "주가가 50·150·200일선 위, 50 > 150 > 200일선, 200일선 상승", "미너비니"],
+    [PICK, "52주 저점보다 30% 이상 위, 52주 고점에서 25% 안", "미너비니"],
+    [PICK, "상대강도 점수 70 이상 (같은 시장에서 상위 30%)", "미너비니"],
+    [PICK, "흔들림이 점점 줄어드는 모양: 15일 이상, 깊이 6~35%, 마지막 폭 10% 이하, 거래량 감소", "클로드", "변동성이 줄어드는 패턴(VCP)을 눈으로 보고 판단. 계산용 숫자는 아님", "미너비니"],
+    [BUY, "마지막 좁은 구간의 고점을 거래량 1.4배로 넘을 때, 5% 위까지", "클로드", "거래량이 실린 돌파를 사되 너무 쫓아가지 말 것", "미너비니"],
+    [SIZE, "깡토 원문과 같음 (사고파는 법만 비교하려고)", "클로드"],
+    [STOP, "산 값에서 −8%", "클로드", "손실은 작게 끊을 것", "미너비니"],
+    [SELL, "+16%에 손절선을 본전으로, +20%에서 절반, 나머지는 50일선 아래 마감 때", "클로드", "오르는 힘이 좋을 때 일부를 팔아 둘 것", "미너비니"],
+  ] },
+  { id: "눌", name: "주도주 눌림", sub: "눌림 매수 · 모의 계좌", rules: [
+    [MK, "지수 조건 없음", "클로드"],
+    [PICK, "1년 최저 종가의 2배 이상 (화면·알림은 1.3배)", "클로드"],
+    [PICK, "50일선 > 200일선, 200일선 상승", "미너비니"],
+    [PICK, "최근 60거래일 안에 1년 신고가", "클로드"],
+    [PICK, "지수보다 강함 · 거래대금 10억 원·$5M 이상 · 주가 1,000원·$5 이상", "클로드"],
+    [BUY, "60일 최고 종가에서 15~25% 구간에 처음 들어온 다음 날 시가", "클로드"],
+    [SIZE, "10종목까지, 한 종목에 1/10", "클로드"],
+    [STOP, "산 값에서 −10%", "클로드"],
+    [SELL, "산 뒤 최고 종가에서 −20%, 또는 120거래일이 지나면", "클로드"],
+  ] },
+  { id: "돌", name: "주도주 돌파", sub: "돌파 매수 · 모의 계좌", rules: [
+    [MK, "지수가 반등을 확인한 날(FTD)이 있어야 함", "오닐"],
+    [MK, "그날부터 20거래일 안에만 삼", "클로드", "반등 확인일 뒤에 사라고 함. 며칠까지인지는 없음", "오닐"],
+    [PICK, "강한 업종 상위 8곳에서 업종마다 대장주 3개", "클로드"],
+    [BUY, "장중에 20일 최고가를 넘는 순간", "클로드"],
+    [SIZE, "10종목까지, 한 종목에 1/10", "클로드"],
+    [STOP, "산 값에서 −8%", "오닐"],
+    [SELL, "+24%에서 절반 팔지 물어봄", "깡토"],
+    [SELL, "나머지는 20일선 아래로 마감하면", "클로드"],
+  ] },
+  { id: "바", name: "하락장 바닥 줍기", sub: "급락 매수 · 국내 모의 계좌", rules: [
+    [MK, "코스피가 1년 고점보다 12% 넘게 빠졌을 때만", "깡토"],
+    [PICK, "시가총액 1조 원 이상, 20일선보다 22% 넘게 아래, 거래대금 10억 원 이상", "깡토"],
+    [BUY, "다음 날 시가", "깡토"],
+    [SIZE, "2종목까지, 절반씩", "깡토"],
+    [STOP, "손절 없음, 물타기 없음", "깡토"],
+    [SELL, "5일선 위로 마감한 다음 날, 또는 20거래일이 지나면", "깡토"],
+  ] },
+  { id: "지", name: "지수이지", sub: "ETF 하루 매매 · 국내 모의 계좌", rules: [
+    [MK, "코스피가 상승 추세(20 > 60 > 120일선)면 쉼", "클로드"],
+    [PICK, "코스피·코스닥 레버리지/인버스 ETF 4개", "깡토"],
+    [BUY, "마감 직전, 하루 범위의 아래 10% 안이고", "클로드", "하루 중 바닥에서 끝나는 날을 사라고 함. 숫자는 공개하지 않음", "깡토"],
+    [BUY, "흔들림 크기가 지난 1년 중 상위 20%일 때", "클로드", "변동이 큰 날을 고르라고 함. 숫자는 공개하지 않음", "깡토"],
+    [SIZE, "신호 난 ETF끼리 똑같이 나눔", "클로드"],
+    [STOP, "산 값에서 −3%", "클로드"],
+    [SELL, "다음 날 같은 시간에 신호가 없으면", "깡토"],
+  ] },
+];
+const VARIANTS = [
+  ["깡토 하락장 축소", "시장이 나빠도 쉬지 않고 1/3 크기로 삼", "깡토"],
+  ["깡토 + 추세 템플릿", "미너비니 8가지 추세 조건과 상대강도 70 이상을 더함", "미너비니"],
+  ["깡토 + 와인스타인", "30주선 2단계(상승)인 종목만 삼", "와인스타인"],
+  ["깡토 + 심리", "주도주 원칙 메모의 '급등하면 일부 팔기, 한 번 이탈하면 다시 사지 않기'를 숫자로: 산 지 5일 안에 +15%거나 20일선보다 25% 위면 1/3 팔기. 150일선 아래로 마감하면 팔고, 새 고점 전에는 다시 안 삼 (숫자는 클로드)", "클로드"],
+];
+const MISSING = [
+  "고점에서 거래가 폭발하며 크게 내린 날(클라이맥스)이나 긴 음봉 3개가 이어지면 비중 줄이기",
+  "몇 주가 지나도 안 오르면 파는 기간 손절",
+  "오를 때 더 사기(불타기)",
+  "같은 업종과 업종 ETF가 함께 오르는지 확인",
+  "회사의 성장성·실적·수급 확인 (사람이 해야 해서 자동 계산 안 함)",
+];
+const SCREEN = [
+  { id: "화", name: "4단계 표시", rules: [
+    ["", "30주 평균선으로 1~4단계를 나눔", "와인스타인"],
+    ["", "선이 4주 동안 1% 안으로 움직이면 '평평', 2주 이어져야 단계를 바꿈", "클로드"],
+  ] },
+  { id: "주", name: "화면·텔레그램의 주도주", rules: [
+    ["", "1년 최저 종가보다 30% 이상 위 (1.3배)", "미너비니"],
+    ["", "50일선 > 200일선, 200일선 상승", "미너비니"],
+    ["", "최근 60거래일 안에 1년 신고가", "클로드"],
+    ["", "거래대금 10억 원·$5M 이상", "클로드"],
+    ["", "저점의 5배를 넘으면 ⚠️ 표시", "클로드"],
+  ] },
+  { id: "표", name: "카드 색", rules: [
+    ["", "▼ 눌림 구간: 60일 고점에서 15~25% 아래", "클로드"],
+    ["", "▼ 눌림 가는 중: 8~15% 아래", "클로드"],
+    ["", "★ 지켜볼 주도주: 새 눌림 / 주도 업종 눌림(12~25%) / 고점 3% 안이고 20일 상승 30% 미만", "클로드"],
+    ["", "✅ 눌림 매수 조건: 15~25% 구간에 처음 들어온 종가", "클로드"],
+    ["", "✅ 돌파 매수 조건: 깡토 원문 + 30주선 2단계", "깡토"],
+    ["", "거래량 O: 최근 3일이 20일 평균의 0.8배 이하, △: 1.2배 이하", "클로드"],
+  ] },
+  { id: "알", name: "눌림 텔레그램 알림", rules: [
+    ["", "60일 고점에서 −15%, −20%, −25%에 한 번씩 알림", "클로드"],
+  ] },
+];
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const chip = (w) => `<span class="who w${w}">${w}</span>`;
+// 번호는 계좌 안에서 위에서부터 (깡1, 깡2 …). 어느 탭에서 봐도 같다.
+[...PLANS, ...SCREEN].forEach((p) => p.rules = p.rules.map((r, i) => ({ no: p.id + (i + 1), step: r[0], text: r[1], who: r[2], said: r[3], by: r[4] })));
+const line = (r) => `<div class="rule"><span class="no">${r.no}</span>${esc(r.text)} ${chip(r.who)}${r.said ? `<div class="said">${chip(r.by)} ${esc(r.said)}</div>` : ""}</div>`;
+const planCard = (p, rules) => `<div class="card"><h3>${esc(p.name)}</h3>${p.sub ? `<div class="sub">${esc(p.sub)}</div>` : ""}${rules.length ? rules.map(line).join("") : `<div class="none">정한 것 없음</div>`}</div>`;
+
+const VIEWS = {
+  compare: ["전략 비교", () => STEPS.map((s) => `<h2>${s}</h2><div class="grid">${PLANS.map((p) => planCard(p, p.rules.filter((r) => r.step === s))).join("")}</div>`).join("")
+    + `<h2>깡토 변형 계좌 (깡토 원문에서 이것만 다름)</h2><div class="grid">${VARIANTS.map(([n, t, w]) => `<div class="card"><h3>${esc(n)}</h3><div class="rule">${esc(t)} ${chip(w)}</div></div>`).join("")}</div>`],
+  plan: ["전략별 보기", () => `<div class="grid" style="margin-top:14px">${PLANS.map((p) => planCard(p, p.rules)).join("")}</div>`],
+  said: ["원문엔 말만, 숫자는 클로드", () => `<h2>책·원문에 말은 있는데 숫자가 없어 클로드가 정한 것</h2><div class="sub">회색 줄이 원문의 요지, 위가 프로그램이 쓰는 숫자입니다.</div>
+    <div class="grid" style="margin-top:8px">${PLANS.map((p) => [p, p.rules.filter((r) => r.said && r.who === "클로드")]).filter(([, a]) => a.length).map(([p, a]) => planCard(p, a)).join("")}</div>
+    <h2>깡토 원문에 있는데 모의 계좌에 아직 없는 것</h2><div class="card">${MISSING.map((t, i) => `<div class="rule"><span class="no">없${i + 1}</span>${esc(t)}</div>`).join("")}</div>`],
+  claude: ["클로드가 정한 것 전부", () => `<h2>클로드가 정한 기준</h2><div class="sub">바꿔 볼 수 있는 후보입니다.</div>
+    <div class="grid" style="margin-top:8px">${[...PLANS, ...SCREEN].map((p) => [p, p.rules.filter((r) => r.who === "클로드")]).filter(([, a]) => a.length).map(([p, a]) => planCard(p, a)).join("")}</div>`],
+  screen: ["화면·알림 기준", () => `<h2>감시 종목 화면과 텔레그램이 쓰는 기준</h2><div class="grid">${SCREEN.map((p) => planCard(p, p.rules)).join("")}</div>`],
+};
+let view = "compare";
+function show() {
+  document.getElementById("tabs").innerHTML = Object.entries(VIEWS).map(([k, [n]]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => { view = b.dataset.v; history.replaceState(null, "", "#" + view); show(); });
+  document.getElementById("body").innerHTML = VIEWS[view][1]();
+}
+if (VIEWS[location.hash.slice(1)]) view = location.hash.slice(1);
+show();
+</script>
+</body></html>
