@@ -88,6 +88,9 @@
   .chart .yl { position:absolute; left:4px; font-size:11px; color:var(--sub); background:var(--card); padding:0 3px; border-radius:4px; }
   .chtip { min-height:20px; font-size:13px; color:var(--sub); margin:4px 0; }
   .chnote { font-size:12px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .zoom { display:none; gap:6px; margin:2px 0 6px; align-items:center; font-size:12px; color:var(--sub); }
+  .zoom button { border:1px solid var(--line); background:var(--bg); color:inherit; border-radius:8px; padding:5px 11px; font-size:14px; cursor:pointer; }
+  .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--sub); margin-top:2px; }
   .minie { height:64px; margin-top:6px; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:12px; }
   .chlink { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent); }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
@@ -116,6 +119,7 @@
 <div class="mask" id="mask"><div class="sheet" id="sheet">
   <div class="hd"><div><div class="nm" id="chnm"></div><div class="px" id="chpx" style="text-align:left;margin-top:2px"></div></div><button class="x" id="chx" aria-label="닫기">✕</button></div>
   <div class="tfs" id="tfs"></div>
+  <div class="zoom" id="zoom"><button id="zout">−</button><button id="zin">＋</button><button id="zlast">최신</button><span id="zinfo"></span></div>
   <div class="chart" id="chbody"></div>
   <div class="chtip" id="chtip"></div>
   <div class="chnote" id="chnote"></div>
@@ -280,7 +284,7 @@ async function pollLive() {
     D.rows.forEach((row) => {
       const q = L.q[`${row.market}:${row.code}`];
       if (!q || !row.ok || (row.market === "KR" && D.krText) || (row.market === "US" && D.usText)) return;  // the live streams win
-      row.price = q[0]; row.day = q[2];
+      row.price = q[0]; row.day = q[2]; row._skipTick = !fresh;  // 오래된 가격은 틱으로 쌓지 않는다
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
     D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
@@ -320,7 +324,7 @@ function krTick() {
         const row = kr.find((r) => r.code === d.cd);
         if (!row || !d.nv || !d.sv) return;
         if (d.ms === "OPEN") open = true;
-        row._prev = row.price;
+        row._prev = row.price; row._skipTick = false;
         row.price = d.nv; row.day = Math.round((d.nv / d.sv - 1) * 10000) / 100;
         if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = d.nv;
         patch(row);
@@ -369,7 +373,7 @@ function usStream() {
       const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
       const row = us.find((r) => r.code === d[1]);
       if (!row || !d[2]) return;
-      row._prev = row.price;
+      row._prev = row.price; row._skipTick = false;
       row.price = Math.round(d[2] * 100) / 100;
       if (d[8] != null) row.day = Math.round(d[8] * 100) / 100;
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = row.price;
@@ -391,11 +395,11 @@ function usStream() {
 // 1분: 서버(live.py)가 1분마다 올리는 분봉(minute.json) 위에 이 화면이 받은 가격을 겹친다.
 // 일·주: build.py 가 만든 chart.json 의 종가(주봉은 일봉을 주 단위로 묶음), 마지막 점은 지금 가격.
 const TICKS = {}, TICK_MAX = 4000, MIN_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/minute.json";
-let CH = null, CHP = null, MIN = null, minTimer = null, cur = null, renderAt = 0, renderT = null;
+let CH = null, CHP = null, MIN = null, MINH = null, MINHP = null, minTimer = null, cur = null, renderAt = 0, renderT = null;
 let gtf = sessionStorage.getItem("gtf") || "day";  // 맨 위 버튼: 모든 카드와 차트 창이 같은 보기로 바뀐다
 const TF_NOTE = {
   tick: "틱: 카드마다 이 화면이 받은 체결을 이어 그립니다. 화면을 연 뒤부터 쌓입니다 (국내 1초 · 미국 체결마다).",
-  min: "1분: 장중 서버 분봉에 이 화면이 받은 가격을 겹칩니다. 장 마감 뒤에는 마지막 장의 분봉입니다. 한국시간.",
+  min: "1분봉: 최근 3거래일을 쌓아 두었고 장중에는 이어서 그려집니다. 좌우로 밀면 지난 시간이 보입니다. 한국시간.",
   day: "일: 최근 약 6개월 종가와 약 30주(150일) 평균(점선).",
   week: "주: 일봉을 주 단위로 묶은 종가, 최근 약 2년.",
 };
@@ -406,7 +410,7 @@ function kst(ms) { const d = new Date(ms + 9 * 3600e3); return { y: d.getUTCFull
 const fmtHMS = (ms) => { const k = kst(ms); return `${k.h}:${k.mi}:${k.s}`; };
 const fmtHM = (ms) => { const k = kst(ms); return `${k.mo}-${k.d} ${k.h}:${k.mi}`; };
 function recordTick(row) {
-  if (!row.ok || row.price == null) return;
+  if (!row.ok || row.price == null || row._skipTick) return;
   const a = (TICKS[keyOf(row)] ||= []), last = a[a.length - 1];
   if (last && last[1] === row.price) return;
   a.push([Date.now(), row.price]);
@@ -448,7 +452,49 @@ function seriesFor(row, tf) {
   return { pts: pts.slice(-250), label: (t) => new Date(t).toISOString().slice(0, 10), note: "일 종가 최근 약 1년이고, 마지막 점은 지금 가격입니다. 이평선·거래량은 그리지 않습니다." };
 }
 const num = (row, v) => row.market === "US" ? "$" + v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString() + "원";
+const bar5 = (b) => (b.length === 2 ? [b[1], b[1], b[1], b[1], 0] : b.slice(1));  // [open, high, low, close, volume]
+function minuteBars(row) {
+  const key = keyOf(row), m = new Map();
+  ((MINH && MINH.m && MINH.m[key]) || []).forEach((b) => m.set(b[0], bar5(b)));
+  let lastSrv = 0;
+  ((MIN && MIN.m && MIN.m[key]) || []).forEach((b) => { m.set(b[0], bar5(b)); lastSrv = Math.max(lastSrv, b[0]); });
+  if (!lastSrv) m.forEach((_, t) => { lastSrv = Math.max(lastSrv, t); });
+  const bk = new Map();
+  (TICKS[key] || []).forEach(([t, p]) => {
+    const b = Math.floor(t / 60000) * 60, x = bk.get(b);
+    if (!x) bk.set(b, [p, p, p, p]); else { x[1] = Math.max(x[1], p); x[2] = Math.min(x[2], p); x[3] = p; }
+  });
+  bk.forEach((x, b) => {
+    if (b < lastSrv - 60) return;
+    const o = m.get(b);
+    m.set(b, o ? [o[0], Math.max(o[1], x[1]), Math.min(o[2], x[2]), x[3], o[4]] : [x[0], x[1], x[2], x[3], 0]);
+  });
+  return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, v]) => [t, ...v]);  // [t, o, h, l, c, v]
+}
+const dayOf = (t) => kst(t * 1000).mo + "-" + kst(t * 1000).d;
+function candleSvg(vis, W, H, opt) {
+  const volH = opt.vol ? Math.round(H * 0.2) : 0, PH = H - volH - (opt.vol ? 6 : 0);
+  const lo = Math.min(...vis.map((b) => b[3])), hi = Math.max(...vis.map((b) => b[2]));
+  const vmax = Math.max(...vis.map((b) => b[5] || 0), 1), n = vis.length, step = W / n, bw = Math.max(1, step * 0.66);
+  const y = (c) => PH - 4 - ((c - lo) / ((hi - lo) || 1)) * (PH - 8);
+  let g = "";
+  vis.forEach((b, i) => {
+    const x = i * step + step / 2, up = b[4] >= b[1], col = up ? "var(--up)" : "var(--down)";
+    const top = y(Math.max(b[1], b[4])), bot = y(Math.min(b[1], b[4]));
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(b[2]).toFixed(1)}" y2="${y(b[3]).toFixed(1)}" stroke="${col}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+    g += `<rect x="${(x - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, bot - top).toFixed(1)}" fill="${col}"/>`;
+    if (opt.vol && b[5]) g += `<rect x="${(x - bw / 2).toFixed(1)}" y="${(H - (b[5] / vmax) * volH).toFixed(1)}" width="${bw.toFixed(1)}" height="${((b[5] / vmax) * volH).toFixed(1)}" fill="${col}" opacity=".45"/>`;
+    if (opt.days && i && dayOf(b[0]) !== dayOf(vis[i - 1][0]))
+      g += `<line x1="${(i * step).toFixed(1)}" x2="${(i * step).toFixed(1)}" y1="0" y2="${H}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" opacity=".6" vector-effect="non-scaling-stroke"/>`;
+  });
+  return { svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`, lo, hi, step };
+}
 function mini(r) {
+  if (gtf === "min") {
+    const bars = minuteBars(r);
+    if (bars.length < 2) return `<div class="minie">${esc(MINH ? "1분봉 자료가 없습니다." : "1분봉을 불러오는 중…")}</div>`;
+    return candleSvg(bars.slice(-60), 300, 64, {}).svg;
+  }
   if (gtf === "day") return spark(r);
   const s = seriesFor(r, gtf), pts = s.pts || [];
   if (pts.length < 2) return `<div class="minie">${esc(gtf === "tick" ? "체결 대기 중…" : s.empty || "자료 없음")}</div>`;
@@ -472,11 +518,43 @@ function miniUpdate(row) {
 function refreshMinis() {
   mine().forEach((r) => { const el = document.querySelector(`#c-${r.market}-${r.code} .mini`); if (el && r.ok) el.innerHTML = mini(r); });
 }
+function renderCandles(row) {
+  const bars = minuteBars(row);
+  $("chnote").textContent = row.market === "US"
+    ? "미국 1분봉은 시가·고가·저가·종가·거래량이 모두 실제 값입니다. 최근 3거래일을 쌓았고 장중에는 이어서 그려집니다."
+    : "국내 1분봉은 네이버가 분 종가와 거래량만 줘서, 시가는 직전 분 종가, 고가·저가는 시가와 종가 중 큰·작은 값으로 맞춘 근사입니다(심지가 짧음). 최근 3거래일을 쌓았고 장중에는 이어서 그려집니다.";
+  if (bars.length < 2) {
+    $("chbody").innerHTML = `<div class="empty">${MINH ? "1분봉 자료가 없습니다." : "1분봉을 불러오는 중…"}</div>`;
+    cur.cs = null; $("chtip").textContent = ""; return;
+  }
+  const n = Math.min(cur.n || 80, bars.length);
+  if (cur.end != null && cur.end >= bars.length) cur.end = null;
+  const end = cur.end == null ? bars.length : Math.max(n, cur.end);
+  const vis = bars.slice(end - n, end), W = 360, H = 260;
+  const c = candleSvg(vis, W, H, { vol: true, days: true });
+  cur.cs = { vis, n, end, step: c.step };
+  const lastC = vis[vis.length - 1][4];
+  $("chbody").innerHTML = c.svg + `<span class="yl" style="top:2px">${esc(num(row, c.hi))}</span><span class="yl" style="top:${Math.round(H * 0.8) - 18}px">${esc(num(row, c.lo))}</span>
+    <div class="axis"><span>${esc(fmtHM(vis[0][0] * 1000))}</span><span>${esc(fmtHM(vis[Math.floor(vis.length / 2)][0] * 1000))}</span><span>${esc(fmtHM(vis[vis.length - 1][0] * 1000))}</span></div>`;
+  $("zinfo").textContent = `${n}개 보임 · 전체 ${bars.length}개${cur.end == null ? " · 최신" : ""}`;
+  if (cur.hover == null) $("chtip").innerHTML = `마지막 ${esc(num(row, lastC))} · 점선은 날짜 경계 · 좌우로 밀어 지난 시간 보기`;
+  else candleHover(cur.hover);
+}
+function candleHover(i) {
+  const cs = cur && cur.cs;
+  if (!cs) return;
+  i = Math.max(0, Math.min(cs.vis.length - 1, i)); cur.hover = i;
+  const [t, o, h, l, c, v] = cs.vis[i], f = (x) => num(cur.row, x);
+  $("chtip").innerHTML = `${esc(fmtHM(t * 1000))} · 시 ${esc(f(o))} 고 ${esc(f(h))} 저 ${esc(f(l))} 종 <b class="${c >= o ? "up" : "down"}">${esc(f(c))}</b>${v ? " · 거래량 " + v.toLocaleString() : ""}`;
+}
 function renderChart() {
   renderAt = Date.now();
   if (!cur) return;
-  const row = cur.row, s = seriesFor(row, cur.tf);
+  const row = cur.row;
   $("chpx").innerHTML = pxHtml(row);
+  $("zoom").style.display = cur.tf === "min" ? "flex" : "none";
+  if (cur.tf === "min") return renderCandles(row);
+  const s = seriesFor(row, cur.tf);
   $("chnote").textContent = s.note || "";
   if (!s.pts || s.pts.length < 2) {
     $("chbody").innerHTML = `<div class="empty">${esc(s.pts && s.pts.length === 1 ? "체결이 들어오면 그려집니다." : s.empty || "자료 없음")}</div>`;
@@ -513,9 +591,38 @@ function chartEvent(e) {
   if (!cur || !cur.s) return;
   hoverAt(Math.round(((e.clientX - b.left) / b.width) * (cur.s.pts.length - 1)));
 }
-$("chbody").addEventListener("pointermove", chartEvent);
-$("chbody").addEventListener("pointerdown", chartEvent);
-$("chbody").addEventListener("pointerleave", () => { if (cur) { cur.hover = null; renderChart(); } });
+let drag = null;
+$("chbody").addEventListener("pointerdown", (e) => {
+  if (!cur) return;
+  drag = { x: e.clientX, end: cur.cs ? cur.cs.end : null, moved: false };
+  try { $("chbody").setPointerCapture(e.pointerId); } catch (err) {}
+});
+$("chbody").addEventListener("pointermove", (e) => {
+  if (!cur) return;
+  if (cur.tf === "min" && cur.cs) {
+    if (drag && (drag.moved || Math.abs(e.clientX - drag.x) > 5)) {
+      drag.moved = true;
+      const per = $("chbody").getBoundingClientRect().width / cur.cs.n;
+      cur.end = Math.round(drag.end - (e.clientX - drag.x) / per); cur.hover = null;
+      cur.end = Math.max(cur.cs.n, cur.end);
+      renderChart(); return;
+    }
+    if (!drag) candleHover(Math.floor(((e.clientX - $("chbody").getBoundingClientRect().left) / $("chbody").getBoundingClientRect().width) * cur.cs.n));
+  } else chartEvent(e);
+});
+$("chbody").addEventListener("pointerup", (e) => {
+  const d = drag; drag = null;
+  if (!cur || !d || d.moved) return;
+  if (cur.tf === "min" && cur.cs) candleHover(Math.floor(((e.clientX - $("chbody").getBoundingClientRect().left) / $("chbody").getBoundingClientRect().width) * cur.cs.n));
+  else chartEvent(e);
+});
+$("chbody").addEventListener("pointerleave", () => { if (cur && !drag) { cur.hover = null; renderChart(); } });
+$("chbody").addEventListener("wheel", (e) => { if (cur && cur.tf === "min") { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.25 : 0.8); } }, { passive: false });
+function zoomBy(f) { if (!cur) return; cur.n = Math.max(20, Math.min(600, Math.round((cur.n || 80) * f))); candleN = cur.n; cur.hover = null; renderChart(); }
+$("zout").onclick = () => zoomBy(1.4);
+$("zin").onclick = () => zoomBy(1 / 1.4);
+$("zlast").onclick = () => { if (cur) { cur.end = null; cur.hover = null; renderChart(); } };
+let candleN = 80;
 function scheduleRender(row) {
   if (!cur || cur.row !== row) return;
   const wait = 500 - (Date.now() - renderAt);
@@ -527,6 +634,12 @@ async function loadChart() {
   CHP = fetch("chart.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { CH = j; }).catch(() => { CH = {}; });
   await CHP; renderChart();
   if (gtf === "week") refreshMinis();
+}
+async function loadMinuteHist() {
+  if (MINH || MINHP) return;
+  MINHP = fetch("minutes.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { MINH = j; }).catch(() => { MINH = { m: {} }; });
+  await MINHP;
+  if (gtf === "min") { refreshMinis(); if (cur) renderChart(); }
 }
 async function loadMinute() {
   try {
@@ -546,7 +659,7 @@ function setTf(tf) {
   tfButtons($("gtfs"), tf); tfButtons($("tfs"), tf);
   $("tfnote").textContent = TF_NOTE[tf];
   clearInterval(minTimer);
-  if (tf === "min") { loadMinute(); minTimer = setInterval(loadMinute, 60000); }
+  if (tf === "min") { loadMinuteHist(); loadMinute(); minTimer = setInterval(loadMinute, 60000); }
   if (tf === "week" || (cur && tf === "day")) loadChart();
   if (D && D.rows) draw();
   if (cur) renderChart();
@@ -554,7 +667,7 @@ function setTf(tf) {
 function openChart(m, code) {
   const row = D.rows.find((r) => r.market === m && r.code === code);
   if (!row || !row.ok) return;
-  cur = { row, tf: gtf, hover: null, s: null };
+  cur = { row, tf: gtf, hover: null, s: null, n: candleN, end: null };
   $("chnm").innerHTML = `${esc(row.name)}<span class="cd">${esc(row.code)}${m === "US" ? " · 미국" : ""}</span>`;
   $("chlink").href = row.link;
   $("mask").classList.add("on"); document.body.style.overflow = "hidden";

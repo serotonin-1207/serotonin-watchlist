@@ -88,40 +88,33 @@ def semi_items():
 
 
 def minute_backfill(items):
-    """{"US:NVDA": [[epoch s, close]...]}: the latest session's one-minute closes (Yahoo for the US, Naver for Korea)."""
+    """{"US:NVDA": [[epoch s, open, high, low, close, volume]...]}: the latest session's one-minute bars."""
     out = {}
     for i in items:
         key = f"{i['market']}:{i['code']}"
         try:
-            if i["market"] == "US":
-                j = json.loads(build.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{i['code']}", dict(range="1d", interval="1m")))
-                res = j["chart"]["result"][0]
-                out[key] = [[t, round(float(c), 4)] for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]) if c]
-            else:
-                raw = build.get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=i["code"], timeframe="minute", count=400, requestType=0))
-                rows = []
-                for m in re.finditer(r'data="(\d{12})\|[^|]*\|[^|]*\|[^|]*\|([\d.]+)\|', raw.decode("euc-kr", "replace")):
-                    rows.append((m.group(1), float(m.group(2))))
-                day = max((r[0][:8] for r in rows), default="")
-                out[key] = [[int(datetime.strptime(t, "%Y%m%d%H%M").replace(tzinfo=KST).timestamp()), c]
-                            for t, c in rows if t[:8] == day and "0900" <= t[8:] <= "1530"]
+            bars = (build.us_minutes if i["market"] == "US" else build.kr_minutes)(i["code"], 1)
+            out[key] = bars
         except Exception as exc:
             print("minute backfill failed:", key, type(exc).__name__)
     return out
 
 
 def minute_add(mins, q, items):
-    """This minute's price of every quoted stock of the page into its series (the same minute is overwritten)."""
+    """This minute's price of every quoted stock of the page into its last bar (a new bar opens at the last close)."""
     now_min = int(time.time() // 60 * 60)
     for i in items:
         key = f"{i['market']}:{i['code']}"
         if key not in q:
             continue
+        p = q[key][0]
         s = mins.setdefault(key, [])
         if s and s[-1][0] == now_min:
-            s[-1][1] = q[key][0]
+            b = s[-1]
+            b[2], b[3], b[4] = max(b[2], p), min(b[3], p), p
         elif not s or s[-1][0] < now_min:
-            s.append([now_min, q[key][0]])
+            o = s[-1][4] if s else p
+            s.append([now_min, o, max(o, p), min(o, p), p, 0])
 
 
 def push_live(body, repo, token, minute=None):
@@ -172,7 +165,7 @@ def main(argv=None):
     started = time.time()
     last_rebuild = last_list = time.time()
     semi = semi_items()
-    mins = minute_backfill(semi)
+    mins, last_fill = minute_backfill(semi), time.time()
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -188,6 +181,8 @@ def main(argv=None):
         if any(is_open(m, now) for m in SESSIONS):
             q = quotes(items, now)
             if q:
+                if time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
+                    mins, last_fill = minute_backfill(semi) or mins, time.time()
                 minute_add(mins, q, semi)
                 try:
                     push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token,
