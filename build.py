@@ -121,29 +121,46 @@ def _pct(a, b):
     return round((a / b - 1) * 100, 2) if a and b else None
 
 
+LEADER_MULT = 1.3  # 주도주: at least this many times the one-year low (Minervini)
+BAND = (15.0, 25.0)  # the 눌림 구간 under the 60-day high close
+FLOOR = dict(KR=(1000, 1e9), US=(5, 5e6))  # lowest price and 20-day average traded value of a buy
+
+
 def pullback(days, region, now=None):
     """What the page's 눌림 marks are made from; the page sets them against the latest price.
 
     hi60    the highest close of the last 60 sessions
     ma50 / ma150
     vol     the average volume of the last 3 finished sessions / of the last 20 (a session still trading is left out)
-    leader  주도주 as trading/leader_pullback.py has it (one-year low x2, a one-year closing high within 60 sessions,
+    leader  주도주 on the finished closes (one-year low x LEADER_MULT, a one-year closing high within 60 sessions,
             50-day over 200-day, 200-day rising); None when the history is too short to tell
+    times   the last close over the one-year low
+    buy     the date, when the last finished close is the first one inside BAND for a 주도주 with FLOOR met
     """
     c = [float(d["close"]) for d in days]
     n = len(c)
     avg = lambda a: sum(a) / len(a)
     when = datetime.fromtimestamp(now or time.time(), ZoneInfo(weinstein.ZONES[region]))
     trading = days[-1]["time"][:10] == when.date().isoformat() and (when.hour, when.minute) < weinstein.CLOSE[region]
-    vols = [float(d.get("volume") or 0) for d in (days[:-1] if trading else days)]
+    done = days[:-1] if trading else days
+    vols = [float(d.get("volume") or 0) for d in done]
     vol = round(avg(vols[-3:]) / avg(vols[-20:]), 2) if len(vols) >= 20 and avg(vols[-20:]) else None
-    leader = None
-    if n >= 310:
-        ma50, ma200, then = avg(c[-50:]), avg(c[-200:]), avg(c[-220:-20])
-        new_high = any(c[i] >= max(c[i - 250:i]) for i in range(n - 60, n))
-        leader = bool(c[-1] >= 2 * min(c[-250:]) and new_high and ma50 > ma200 > then)
+    d = [float(x["close"]) for x in done]
+    m = len(d)
+    leader = buy = None
+    if m >= 310:
+        ma50, ma200, then = avg(d[-50:]), avg(d[-200:]), avg(d[-220:-20])
+        new_high = any(d[i] >= max(d[i - 250:i]) for i in range(m - 60, m))
+        leader = bool(d[-1] >= LEADER_MULT * min(d[-250:]) and new_high and ma50 > ma200 > then)
+        drop = (d[-1] / max(d[-60:]) - 1) * 100
+        before = (d[-2] / max(d[-61:-1]) - 1) * 100
+        price, value = FLOOR[region]
+        if (leader and -BAND[1] < drop <= -BAND[0] < before and d[-1] >= price
+                and avg([a * b for a, b in zip(d[-20:], vols[-20:])]) >= value):
+            buy = done[-1]["time"][:10]
     return dict(hi60=max(c[-60:]), ma50=round(avg(c[-50:]), 4) if n >= 50 else None,
-                ma150=round(avg(c[-150:]), 4) if n >= 150 else None, vol=vol, leader=leader)
+                ma150=round(avg(c[-150:]), 4) if n >= 150 else None, vol=vol, leader=leader,
+                times=round(c[-1] / min(c[-250:]), 1), buy=buy)
 
 
 def figures(item, days, now=None):

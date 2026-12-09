@@ -52,7 +52,9 @@
   .card.star { background:linear-gradient(180deg, rgba(201,138,22,.16), rgba(201,138,22,.04) 55%), var(--card); }
   .card.pin, .card.star.pin { border:3px solid #9b6dff; box-shadow:0 0 0 3px rgba(155,109,255,.30); background:linear-gradient(180deg, rgba(155,109,255,.30), rgba(155,109,255,.08) 60%), var(--card); }
   .card.pnear, .card.star.pnear { border:3px dashed #3fb6f0; box-shadow:0 0 0 3px rgba(63,182,240,.22); background:linear-gradient(180deg, rgba(63,182,240,.24), rgba(63,182,240,.06) 60%), var(--card); }
-  .boxes { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px; max-width:560px; }
+  .grid .card.buy { border:3px solid var(--s2); box-shadow:0 0 0 4px rgba(47,158,91,.35); background:linear-gradient(180deg, rgba(47,158,91,.32), rgba(47,158,91,.07) 60%), var(--card); }
+  .boxes .bbuy { border-color:var(--s2); background:rgba(47,158,91,.16); } .boxes .bbuy.on { background:var(--s2); }
+  .boxes { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-top:12px; max-width:560px; }
   .boxes button { cursor:pointer; border-radius:12px; padding:8px 4px; font-size:12px; font-weight:700; color:var(--text); border:3px solid; background:var(--card); }
   .boxes button b { display:block; font-size:22px; line-height:1.2; }
   .boxes .bpin { border-color:#9b6dff; background:rgba(155,109,255,.16); }
@@ -79,6 +81,11 @@
   .guide em { font-style:normal; display:inline-block; border-radius:5px; padding:0 6px; color:#fff; font-weight:700; }
   .steps .kpin { border:3px solid #9b6dff; } .steps .knear { border:3px dashed #3fb6f0; } .steps .kstar { border:2px solid var(--s3); }
   .rule { font-size:12px; line-height:1.75; margin-top:6px; }
+  .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
+  .steps .kbuy { border:3px solid var(--s2); }
+  .btag { display:inline-block; background:var(--s2); color:#fff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; margin:0 4px 6px 0; }
+  .watch { margin-top:8px; padding:6px 8px; border-radius:8px; background:rgba(127,127,127,.12); font-size:12px; line-height:1.75; }
+  .watch:empty { display:none; }
   .guide .more2 { margin-top:10px; } .guide .more2 summary { font-size:13px; }
   h2 small b { font-weight:700; }
   .focus { margin-top:12px; }
@@ -136,22 +143,32 @@
     </div>
     <h4>카드 테두리</h4>
     <div class="steps">
-      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>보라색 굵은 테두리</strong>주도주가 최근 60일 고점에서 <b>15~25%</b> 내려온 상태 (지금 가격 기준)</div>
-      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 가는 중</em><strong>하늘색 점선 테두리</strong>주도주가 고점에서 <b>8~15%</b> 내려온 상태. 아직 눌림 구간 전</div>
-      <div class="kstar"><em style="background:var(--s3)">★ 다음 장 주도주</em><strong>금색 테두리</strong>장 마감 뒤 프로그램이 뽑은 종목 (어제 종가 기준). 뽑는 법은 아래</div>
-      <div><em style="background:var(--sub)">표시 없음</em><strong>얇은 테두리</strong>위 세 가지에 해당하지 않는 감시 종목</div>
+      <div class="kbuy"><em style="background:var(--s2)">✅ 매수 조건</em><strong>초록 굵은 테두리</strong>마지막 종가에 아래 매수 조건이 <b>실제로 걸린</b> 종목</div>
+      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>보라색 굵은 테두리</strong>주도주가 60일 고점에서 <b>15~25%</b> 내려온 상태 <i class="src">클로드</i></div>
+      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 가는 중</em><strong>하늘색 점선 테두리</strong>주도주가 고점에서 <b>8~15%</b> 내려온 상태 <i class="src">클로드</i></div>
+      <div class="kstar"><em style="background:var(--s3)">★ 지켜볼 주도주</em><strong>금색 테두리</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>지켜볼 가격</b>에 오는지 봅니다</div>
     </div>
+    <details class="more2"><summary>✅ 매수 조건은 무엇인가요? (누르면 펼침)</summary>
+    <div class="rule"><b>눌림 매수</b>: 주도주가 60일 <i class="src">클로드</i> 고점에서 15~25% <i class="src">클로드</i> 구간에 <b>처음 들어온 날</b><br>
+      <b>돌파 매수</b>: 아래가 모두 맞을 때<br>
+      · 오른 폭의 절반 이하만 되돌리며 쉬었고 <i class="src">깡토</i>, 20일 이상 쉼 <i class="src">클로드</i><br>
+      · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.5배 이상 <i class="src">클로드</i><br>
+      · 30주선 2단계 <i class="src">와인스타인</i> · 지수보다 강함 <i class="src">깡토</i> · 지수가 60일선 위 <i class="src">깡토</i></div></details>
     <details class="more2"><summary>★ 금색 종목은 어떻게 뽑나요? (누르면 펼침)</summary>
-    <div class="rule"><b>① 먼저 주도주만</b> · 1년 저점에서 2배 이상 올랐고, 최근 60일 안에 1년 신고가를 냈고, 상승 추세(50일선이 200일선 위, 200일선 상승)이며, 하루 거래대금이 10억원·$5M 이상<br>
-      <b>② 그중 셋 중 하나</b> (카드의 작은 글씨)<br>
-      · <b>눌림 매수 대상</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
+    <div class="rule"><b>① 먼저 주도주만</b><br>
+      · 1년 저점보다 30% 이상(1.3배) 위 <i class="src">미너비니</i><br>
+      · 50일선이 200일선 위, 200일선 상승 <i class="src">미너비니</i><br>
+      · 최근 60일 안에 1년 신고가 <i class="src">클로드</i><br>
+      · 하루 거래대금 10억원·$5M 이상 <i class="src">클로드</i><br>
+      <b>② 그중 셋 중 하나</b> (카드의 작은 글씨) <i class="src">클로드</i><br>
+      · <b>눌림 새로 진입</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
       · <b>주도 업종 눌림</b>: 주도주가 많은 업종이고 고점에서 12~25% 내려옴<br>
       · <b>고점 근처</b>: 고점에서 3% 안인데 20일 동안 30% 미만 올라 덜 달아오름</div></details>
     <details class="more2"><summary>카드 아래 O △ X 는 무슨 뜻? (누르면 펼침)</summary>
-    <div class="rule"><b>눌림 폭</b> O 15~25% · △ 8~15%, 25~30%<br>
-      <b>거래량</b> (최근 3일 ÷ 20일 평균) O 0.8배 이하 · △ 1.2배 이하. 눌릴 때는 거래가 줄수록 좋게 봅니다<br>
-      <b>추세선</b> O 50일선 위 · △ 150일선 위<br>
-      <b>주도주</b> O 1년 저점의 2배 이상 오르고 상승 추세 · 미국 시총은 원화로 환산</div></details>
+    <div class="rule"><b>눌림 폭</b> O 15~25% · △ 8~15%, 25~30% <i class="src">클로드</i><br>
+      <b>거래량</b> (최근 3일 ÷ 20일 평균) O 0.8배 이하 · △ 1.2배 이하. 눌릴 때는 거래가 줄수록 좋게 봅니다 <i class="src">클로드</i><br>
+      <b>추세선</b> O 50일선 위 · △ 150일선 위 <i class="src">클로드</i><br>
+      <b>주도주</b> O 위 ①의 가격 조건. 아래 숫자는 1년 저점의 몇 배인지 (5배 넘으면 ⚠️ <i class="src">클로드</i>) · 미국 시총은 원화로 환산</div></details>
   </details>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
@@ -169,7 +186,7 @@
   </div>
 </header>
 <main id="list"></main>
-<footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
+<footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
 // 보는 법은 접어 두면 다음에도 접힌 채로.
@@ -178,7 +195,7 @@ guideBox.open = localStorage.getItem("guide") !== "closed";
 guideBox.ontoggle = () => localStorage.setItem("guide", guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
-const FOCUS_TAG = { entry: "눌림 매수 대상", dip: "주도 업종 눌림", near: "고점 근처" };
+const FOCUS_TAG = { entry: "눌림 새로 진입", dip: "주도 업종 눌림", near: "고점 근처" };
 // 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
 const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
 let mk = sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
@@ -224,7 +241,7 @@ function pull(r) {
     ["눌림 폭", depth, drop > -0.05 ? "고점" : drop.toFixed(1) + "%"],
     ["거래량", vol, p.vol == null ? "–" : p.vol.toFixed(1) + "배"],
     ["추세선", trend, p.ma150 == null ? "자료 짧음" : trend === "O" ? "50일선 위" : trend === "△" ? "50일선 아래" : "150일선 아래"],
-    ["주도주", lead, lead === "–" ? "자료 짧음" : p.leader ? "맞음" : "아님"],
+    ["주도주", lead, lead === "–" ? "자료 짧음" : p.times ? `${p.times >= 5 ? "⚠️" : ""}저점의 ${p.times}배` : p.leader ? "맞음" : "아님"],
   ] };
 }
 const MARK_CLASS = { O: "mO", "△": "mT" };
@@ -232,6 +249,29 @@ const condInner = (v) => v.marks.map(([name, m, note]) => `<div>${name}<b class=
 // 시총(원): 1조 아래는 억, 10조 아래는 소수 한 자리 조.
 const capText = (v) => v >= 1e13 ? Math.round(v / 1e12).toLocaleString() + "조" : v >= 1e12 ? (v / 1e12).toFixed(1) + "조" : Math.round(v / 1e8).toLocaleString() + "억";
 const pullTag = (v) => (v && v.state === "in" ? "▼ 눌림 구간" : v && v.state === "near" ? "▼ 눌림 가는 중" : "");
+// 마지막 종가에 걸린 매수 조건. 눌림은 build.py 가, 돌파(깡토+와인스타인)는 목록을 올리는 PC 가 계산한다.
+function buys(r) {
+  const out = [];
+  if (r.pull && r.pull.buy) out.push(`눌림 (${r.pull.buy.slice(5)} 종가)`);
+  if (r.kk && r.kk.state === "buy") out.push(`돌파 (${r.kk.date.slice(5)} 종가)`);
+  return out;
+}
+// 지켜볼 가격: 어디까지 오면 살 자리가 되는지. 금색 종목과 돌파를 기다리는 종목에만.
+function watchInner(r) {
+  const p = r.pull, k = r.kk;
+  if (!p || !r.price || (r.group !== FOCUS_GROUP && !k)) return "";
+  const at = (v) => money({ market: r.market, price: r.market === "US" ? v : Math.round(v) });
+  const lines = [];
+  if (k && k.state === "wait") lines.push(`▲ <b>${at(k.pivot)}</b> 위로 거래가 늘며 넘으면 돌파 <i class="src">깡토</i>`);
+  if (k && k.state === "market") lines.push(`⏸ <b>${at(k.pivot)}</b> 돌파했지만 지수가 60일선 아래라 보류 <i class="src">깡토</i>`);
+  if (p.leader) {
+    const top = Math.max(p.hi60, r.price), hi = top * 0.85, lo = top * 0.75;
+    if (r.price > hi) lines.push(`▼ <b>${at(hi)}</b> 아래로 내려오면 눌림 구간 <i class="src">클로드</i>`);
+    else if (r.price >= lo) lines.push(`▼ 지금 눌림 구간 <b>${at(lo)}~${at(hi)}</b> <i class="src">클로드</i>`);
+    else lines.push(`✕ <b>${at(lo)}</b> 아래로 깊이 밀림. 눌림으로 보지 않음 <i class="src">클로드</i>`);
+  }
+  return lines.length ? "<b>지켜볼 가격</b><br>" + lines.join("<br>") : "";
+}
 function card(r) {
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
     <div class="row2">시세를 읽지 못했습니다</div></a>`;
@@ -240,8 +280,9 @@ function card(r) {
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
   const star = r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
   const v = pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
-  return `<a class="card${star ? " star" : ""}${pc}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
-    ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
+  const b = buys(r);
+  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+    ${b.length ? `<span class="btag">✅ 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${r.cap ? `<div class="cap">시총 <b>${capText(r.cap)}원</b></div>` : ""}
@@ -250,6 +291,7 @@ function card(r) {
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
+    <div class="watch">${watchInner(r)}</div>
   </a>`;
 }
 // 탭: 섹터별(기본) / 감시 목록별(어느 목록에서 온 종목인지). 위쪽 단추도 고른 탭을 따라간다. 고른 탭은 다음에 열 때도 유지.
@@ -272,10 +314,11 @@ function sectorList(rows) {
     .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.n < 3) - (b.n < 3) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
 }
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
-const BOXES = [["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"], ["star", "bstar", "★ 다음 장 주도주"]];
+const BOXES = [["buy", "bbuy", "✅ 매수 조건"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"], ["star", "bstar", "★ 지켜볼 주도주"]];
 let box = "";
 function inBox(r, k) {
   if (k === "star") return r.group === FOCUS_GROUP;
+  if (k === "buy") return !!r.ok && buys(r).length > 0;
   const v = r.ok && pull(r);
   return !!v && v.state === (k === "pin" ? "in" : "near");
 }
@@ -427,6 +470,7 @@ function patch(row) {
     el.classList.toggle("pin", v.state === "in");
     el.classList.toggle("pnear", v.state === "near");
     el.querySelector(".ptag").textContent = pullTag(v);
+    el.querySelector(".watch").innerHTML = watchInner(row);
   }
   px.classList.remove("tick-up", "tick-down");
   if (up || down) { void px.offsetWidth; px.classList.add(up ? "tick-up" : "tick-down"); }
