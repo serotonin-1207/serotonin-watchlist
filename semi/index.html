@@ -405,7 +405,7 @@ let CH = null, CHP = null, MIN = null, MINH = null, MINHP = null, minTimer = nul
 let gtf = sessionStorage.getItem("gtf") || "day";  // 맨 위 버튼: 모든 카드와 차트 창이 같은 보기로 바뀐다
 const TF_NOTE = {
   tick: "틱: 카드마다 이 화면이 받은 체결을 이어 그립니다. 화면을 연 뒤부터 쌓입니다 (국내 1초 · 미국 체결마다).",
-  min: "1분봉: 미국은 프리·애프터마켓 포함 최근 2거래일, 국내는 3거래일을 쌓았습니다. 주황 점선은 어제 종가. 좌우로 밀면 지난 시간이 보입니다. 한국시간.",
+  min: "1분봉: 미국은 프리·애프터마켓 포함 최근 2거래일, 국내는 3거래일을 쌓았습니다. 주황 점선은 마지막으로 끝난 정규장 종가(어제 종가). 좌우로 밀면 지난 시간이 보입니다. 한국시간.",
   day: "일: 최근 약 6개월 종가와 약 30주(150일) 평균(점선).",
   week: "주: 일봉을 주 단위로 묶은 종가, 최근 약 2년.",
 };
@@ -422,14 +422,28 @@ function recordTick(row) {
   a.push([Date.now(), row.price]);
   if (a.length > TICK_MAX) a.splice(0, a.length - TICK_MAX);
 }
-function prevClose(row) { return row.day != null && row.price ? row.price / (1 + row.day / 100) : null; }
+// 기준 종가 = 가장 최근에 "끝난" 정규장의 종가 (미국은 뉴욕 16:00, 국내는 15:30 이후면 오늘 것, 아니면 어제 것).
+// 이전에는 현재가÷(1+등락률)로 거꾸로 구했는데, 장 마감 뒤 새 체결이 없는 종목은 어제 하루 등락이 그대로 남아 그저께 종가가 기준이 됐다.
+function baseInfo(row) {
+  const days = CH && CH[keyOf(row)];
+  if (!days || !days.length) return null;
+  const tz = row.market === "US" ? "America/New_York" : "Asia/Seoul";
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const today = `${p.year}-${p.month}-${p.day}`, mins = Number(p.hour) * 60 + Number(p.minute);
+  const over = mins >= (row.market === "US" ? 16 * 60 : 15 * 60 + 30) || p.weekday === "Sat" || p.weekday === "Sun";
+  let i = days.length - 1;
+  if (days[i][0] >= today && !over) i--;  // 오늘 일봉이 아직 진행 중이면 어제 것
+  return days[i] ? { close: days[i][1], date: days[i][0] } : null;
+}
+const baseClose = (row) => { const b = baseInfo(row); return b ? b.close : null; };
 function seriesFor(row, tf) {
   const key = keyOf(row), now = Date.now();
   if (tf === "tick") {
     const pts = (TICKS[key] || []).slice();
     if (!pts.length) pts.push([now, row.price]);
     else if (now - pts[pts.length - 1][0] > 1000) pts.push([now, row.price]);
-    return { pts, label: fmtHMS, base: prevClose(row),
+    return { pts, label: fmtHMS, base: baseClose(row),
       note: "체결이 들어올 때마다 이어 그립니다. 이 화면을 연 뒤부터 쌓이며, 닫으면 지워집니다. 국내는 1초마다, 미국은 Yahoo 체결 스트림(장중)으로 받습니다. 시간은 한국시간." };
   }
   if (tf === "min") {
@@ -442,7 +456,7 @@ function seriesFor(row, tf) {
     (TICKS[key] || []).forEach(([t, p]) => { const b = Math.floor(t / 60000) * 60000; if (b >= lastSrv - 60000 || !keep.size) keep.set(b, p); });
     if (row.price && keep.size) { const b = Math.floor(now / 60000) * 60000; if (b >= lastSrv - 60000) keep.set(b, row.price); }
     const pts = [...keep.entries()].sort((a, b) => a[0] - b[0]);
-    return { pts, label: fmtHM, base: prevClose(row), empty: MIN ? "1분 자료가 아직 없습니다." : "1분 자료를 불러오는 중…",
+    return { pts, label: fmtHM, base: baseClose(row), empty: MIN ? "1분 자료가 아직 없습니다." : "1분 자료를 불러오는 중…",
       note: `분 단위 종가를 이어 그립니다. 서버 분봉은 ${MIN && MIN.at ? MIN.at.slice(11, 16) + "까지" : "아직 못 받음"}이고 그 뒤는 이 화면이 받은 가격입니다(장 마감 뒤에는 마지막 장의 분봉). 시간은 한국시간.` };
   }
   const days = CH && CH[key];
@@ -513,7 +527,7 @@ function tfChange(r) {
     return a.length >= 2 ? (a[a.length - 1][1] / a[a.length - 2][1] - 1) * 100 : null;
   }
   if (gtf === "min") {  // 어제 정규장 종가(= 미장 종료 시점) 대비, 그 뒤 애프터·프리·야간 가격까지 이어서
-    const b = minuteBars(r), base = prevClose(r), px = b.length ? b[b.length - 1][4] : r.price;
+    const b = minuteBars(r), base = baseClose(r), px = b.length ? b[b.length - 1][4] : r.price;
     return base && px ? (px / base - 1) * 100 : null;
   }
   const p = seriesFor(r, "week").pts || [];
@@ -530,7 +544,8 @@ function tfSumHtml() {
   const who = (list) => list.map(([r, c]) => `${esc(r.name)} <b class="${tone(c)}">${pct(c)}</b>`).join(" · ");
   const sorted = rows.slice().sort((a, b) => b[1] - a[1]);
   const label = TFS.find((t) => t[0] === gtf)[1];
-  let body = `<div class="t">${label} 기준 · ${TF_BASIS[gtf]}</div>`;
+  const bi = gtf === "min" && mine().length ? baseInfo(mine()[0]) : null;
+  let body = `<div class="t">${label} 기준 · ${TF_BASIS[gtf]}${bi ? ` · 기준 ${bi.date.slice(5)} 종가` : ""}</div>`;
   if (!rows.length) return body + `<div class="who">${gtf === "tick" ? "체결이 두 번 이상 들어오면 계산됩니다 (장이 닫혀 있으면 비어 있음)." : gtf === "min" ? "분 자료를 불러오는 중…" : "자료를 불러오는 중…"}</div>`;
   body += `<div class="n"><span><b class="up">${ups.length}</b>오름</span><span><b class="down">${downs.length}</b>내림</span><span><b>${flats}</b>보합</span>${rows.length < total ? `<span style="color:var(--sub)">${total - rows.length}종목 자료 없음</span>` : ""}</div>`;
   if (gtf === "min") {
@@ -590,13 +605,13 @@ function renderCandles(row) {
   if (cur.end != null && cur.end >= bars.length) cur.end = null;
   const end = cur.end == null ? bars.length : Math.max(n, cur.end);
   const vis = bars.slice(end - n, end), W = 360, H = 260;
-  const base = prevClose(row), c = candleSvg(vis, W, H, { vol: true, days: true, base, mk: row.market });
+  const base = baseClose(row), c = candleSvg(vis, W, H, { vol: true, days: true, base, mk: row.market });
   cur.cs = { vis, n, end, step: c.step };
   const lastC = vis[vis.length - 1][4];
   $("chbody").innerHTML = c.svg + `<span class="yl" style="top:2px">${esc(num(row, c.hi))}</span><span class="yl" style="top:${Math.round(H * 0.8) - 18}px">${esc(num(row, c.lo))}</span>
     <div class="axis"><span>${esc(fmtHM(vis[0][0] * 1000))}</span><span>${esc(fmtHM(vis[Math.floor(vis.length / 2)][0] * 1000))}</span><span>${esc(fmtHM(vis[vis.length - 1][0] * 1000))}</span></div>`;
   $("zinfo").textContent = `${n}개 보임 · 전체 ${bars.length}개${cur.end == null ? " · 최신" : ""}`;
-  if (cur.hover == null) $("chtip").innerHTML = `마지막 ${esc(num(row, lastC))}${base ? " · 어제 종가 대비 " + pct((lastC / base - 1) * 100) : ""} · 좌우로 밀어 지난 시간 보기`;
+  if (cur.hover == null) $("chtip").innerHTML = `마지막 ${esc(num(row, lastC))}${base ? ` · ${baseInfo(row).date.slice(5)} 정규장 종가 대비 ` + pct((lastC / base - 1) * 100) : ""} · 좌우로 밀어 지난 시간 보기`;
   else candleHover(cur.hover);
 }
 function candleHover(i) {
@@ -689,10 +704,10 @@ function scheduleRender(row) {
   else if (!renderT) renderT = setTimeout(() => { renderT = null; renderChart(); }, wait);
 }
 async function loadChart() {
-  if (CH || CHP) return;
+  if (CH || CHP) return;  // once
   CHP = fetch("chart.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { CH = j; }).catch(() => { CH = {}; });
   await CHP; renderChart();
-  if (gtf === "week") { refreshMinis(); updateTfSum(true); }
+  refreshMinis(); updateTfSum(true);
 }
 async function loadMinuteHist() {
   if (MINH || MINHP) return;
@@ -719,7 +734,7 @@ function setTf(tf) {
   $("tfnote").textContent = TF_NOTE[tf];
   clearInterval(minTimer);
   if (tf === "min") { loadMinuteHist(); loadMinute(); minTimer = setInterval(loadMinute, 60000); }
-  if (tf === "week" || (cur && tf === "day")) loadChart();
+  if (tf !== "day" || cur) loadChart();
   if (D && D.rows) { draw(); updateTfSum(true); }
   if (cur) renderChart();
 }
