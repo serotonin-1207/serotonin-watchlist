@@ -96,7 +96,8 @@
    "name": "The Cheesecake Factory",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "여행·외식·레저",
-   "industry": "외식"
+   "industry": "외식",
+   "shares": 49855413
   },
   {
    "market": "US",
@@ -104,7 +105,8 @@
    "name": "Absci",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "Biotechnology"
+   "industry": "Biotechnology",
+   "shares": 172745810
   },
   {
    "market": "US",
@@ -112,7 +114,8 @@
    "name": "Korsana Biosciences",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 45541358
   },
   {
    "market": "US",
@@ -120,7 +123,8 @@
    "name": "Sagimet Biosciences",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 71367877
   },
   {
    "market": "US",
@@ -128,7 +132,8 @@
    "name": "Oportun Financial",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "금융·결제",
-   "industry": "소비자 금융"
+   "industry": "소비자 금융",
+   "shares": 46079819
   },
   {
    "market": "US",
@@ -136,7 +141,8 @@
    "name": "Snowflake",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 356200000
   },
   {
    "market": "US",
@@ -144,7 +150,8 @@
    "name": "Sol-Gel Technologies",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 3529999
   },
   {
    "market": "US",
@@ -152,7 +159,8 @@
    "name": "Nordic American Tankers",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "운송",
-   "industry": "해운"
+   "industry": "해운",
+   "shares": 211750663
   },
   {
    "market": "US",
@@ -160,7 +168,8 @@
    "name": "AbCellera Biologics",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 326617896
   },
   {
    "market": "US",
@@ -168,7 +177,8 @@
    "name": "Alpha Tau Medical",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기"
+   "industry": "의료 기기",
+   "shares": 92478154
   },
   {
    "market": "US",
@@ -176,7 +186,8 @@
    "name": "SELLAS Life Sciences Group",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 203859151
   },
   {
    "market": "US",
@@ -184,7 +195,8 @@
    "name": "Summit Therapeutics",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 799763918
   },
   {
    "market": "US",
@@ -192,7 +204,8 @@
    "name": "Frontline",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "운송",
-   "industry": "해운"
+   "industry": "해운",
+   "shares": 222622889
   },
   {
    "market": "US",
@@ -200,7 +213,8 @@
    "name": "Cloudflare",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 358392255
   },
   {
    "market": "US",
@@ -208,7 +222,8 @@
    "name": "Unity Software",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 443828709
   },
   {
    "market": "US",
@@ -216,7 +231,8 @@
    "name": "Roivant Sciences",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 724561460
   },
   {
    "market": "US",
@@ -224,7 +240,8 @@
    "name": "DocuSign",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 185272124
   },
   {
    "market": "US",
@@ -232,7 +249,8 @@
    "name": "JFrog",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 124622515
   },
   {
    "market": "US",
@@ -240,7 +258,8 @@
    "name": "Glaukos",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기"
+   "industry": "의료 기기",
+   "shares": 59196870
   },
   {
    "market": "US",
@@ -248,7 +267,8 @@
    "name": "GitLab",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 166316732
   },
   {
    "market": "US",
@@ -256,7 +276,8 @@
    "name": "Qualys",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 34909416
   },
   {
    "market": "US",
@@ -264,7 +285,8 @@
    "name": "Ryder System",
    "group": "하락장 축소",
    "sector": "운송",
-   "industry": "Rental/Leasing Companies"
+   "industry": "Rental/Leasing Companies",
+   "shares": 38218715
   },
   {
    "market": "US",
@@ -272,7 +294,8 @@
    "name": "Amgen",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 540911490
   },
   {
    "market": "US",
@@ -280,7 +303,8 @@
    "name": "Marriott International",
    "group": "하락장 축소",
    "sector": "여행·외식·레저",
-   "industry": "호텔"
+   "industry": "호텔",
+   "shares": 257504397
   },
   {
    "market": "US",
@@ -288,7 +312,8 @@
    "name": "MSG Knickerbockers",
    "group": "하락장 축소",
    "sector": "여행·외식·레저",
-   "industry": "레저"
+   "industry": "레저",
+   "shares": 24119018
   },
   {
    "market": "US",
@@ -296,7 +321,8 @@
    "name": "e.l.f. Beauty",
    "group": "하락장 축소",
    "sector": "소비재·식품",
-   "industry": "화장품"
+   "industry": "화장품",
+   "shares": 59147637
   },
   {
    "market": "US",
@@ -304,7 +330,8 @@
    "name": "Host Hotels & Resorts",
    "group": "하락장 축소",
    "sector": "리츠·부동산",
-   "industry": "리츠"
+   "industry": "리츠",
+   "shares": 685156063
   },
   {
    "market": "US",
@@ -312,7 +339,8 @@
    "name": "Pebblebrook Hotel Trust",
    "group": "하락장 축소",
    "sector": "리츠·부동산",
-   "industry": "리츠"
+   "industry": "리츠",
+   "shares": 111694079
   },
   {
    "market": "US",
@@ -320,7 +348,8 @@
    "name": "Cencora",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "Other Pharmaceuticals"
+   "industry": "Other Pharmaceuticals",
+   "shares": 190379777
   },
   {
    "market": "US",
@@ -328,7 +357,8 @@
    "name": "Intapp",
    "group": "하락장 축소",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 76651377
   },
   {
    "market": "US",
@@ -336,7 +366,8 @@
    "name": "Cricut",
    "group": "하락장 축소",
    "sector": "산업재·기계",
-   "industry": "산업 기계"
+   "industry": "산업 기계",
+   "shares": 208296263
   },
   {
    "market": "US",
@@ -344,7 +375,8 @@
    "name": "Manhattan Associates",
    "group": "하락장 축소",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 58061893
   },
   {
    "market": "US",
@@ -352,7 +384,8 @@
    "name": "Expeditors International of Washington",
    "group": "하락장 축소",
    "sector": "운송",
-   "industry": "Integrated Freight & Logistics"
+   "industry": "Integrated Freight & Logistics",
+   "shares": 129110669
   },
   {
    "market": "US",
@@ -360,7 +393,8 @@
    "name": "Mastercard",
    "group": "하락장 축소",
    "sector": "금융·결제",
-   "industry": "비즈니스 서비스"
+   "industry": "비즈니스 서비스",
+   "shares": 871176114
   },
   {
    "market": "US",
@@ -368,7 +402,8 @@
    "name": "Visa",
    "group": "하락장 축소",
    "sector": "금융·결제",
-   "industry": "비즈니스 서비스"
+   "industry": "비즈니스 서비스",
+   "shares": 1803033123
   },
   {
    "market": "US",
@@ -376,7 +411,8 @@
    "name": "ABM Industries",
    "group": "하락장 축소",
    "sector": "산업재·기계",
-   "industry": "상업 서비스"
+   "industry": "상업 서비스",
+   "shares": 58614592
   },
   {
    "market": "US",
@@ -384,7 +420,8 @@
    "name": "Mesa Laboratories",
    "group": "하락장 축소",
    "sector": "산업재·기계",
-   "industry": "산업 기계"
+   "industry": "산업 기계",
+   "shares": 5620520
   },
   {
    "market": "US",
@@ -392,7 +429,8 @@
    "name": "LivaNova",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기"
+   "industry": "의료 기기",
+   "shares": 55086809
   },
   {
    "market": "US",
@@ -400,7 +438,8 @@
    "name": "Procore Technologies",
    "group": "하락장 축소",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 149598774
   },
   {
    "market": "US",
@@ -408,7 +447,8 @@
    "name": "Crown",
    "group": "하락장 축소",
    "sector": "에너지·소재",
-   "industry": "Containers/Packaging"
+   "industry": "Containers/Packaging",
+   "shares": 108051473
   },
   {
    "market": "US",
@@ -416,7 +456,8 @@
    "name": "Concentra Group Holdings Parent",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "의료 서비스"
+   "industry": "의료 서비스",
+   "shares": 125717736
   },
   {
    "market": "US",
@@ -424,7 +465,8 @@
    "name": "Danaher",
    "group": "하락장 축소",
    "sector": "산업재·기계",
-   "industry": "산업 기계"
+   "industry": "산업 기계",
+   "shares": 703530815
   },
   {
    "market": "US",
@@ -432,7 +474,8 @@
    "name": "Fox",
    "group": "하락장 축소",
    "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting"
+   "industry": "Broadcasting",
+   "shares": 566301414
   },
   {
    "market": "US",
@@ -440,7 +483,8 @@
    "name": "Park Hotels & Resorts",
    "group": "하락장 축소",
    "sector": "여행·외식·레저",
-   "industry": "호텔"
+   "industry": "호텔",
+   "shares": 202082128
   },
   {
    "market": "US",
@@ -448,7 +492,8 @@
    "name": "Liberty Live",
    "group": "하락장 축소",
    "sector": "여행·외식·레저",
-   "industry": "레저"
+   "industry": "레저",
+   "shares": 92005490
   },
   {
    "market": "US",
@@ -456,7 +501,8 @@
    "name": "Fox",
    "group": "하락장 축소",
    "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting"
+   "industry": "Broadcasting",
+   "shares": 566301414
   },
   {
    "market": "US",
@@ -464,7 +510,8 @@
    "name": "Pangaea Logistics Solutions",
    "group": "VCP",
    "sector": "운송",
-   "industry": "해운"
+   "industry": "해운",
+   "shares": 65473772
   },
   {
    "market": "US",
@@ -472,7 +519,8 @@
    "name": "KE",
    "group": "VCP",
    "sector": "리츠·부동산",
-   "industry": "Real Estate"
+   "industry": "Real Estate",
+   "shares": 1129839914
   },
   {
    "market": "US",
@@ -480,7 +528,8 @@
    "name": "Coca-Cola",
    "group": "VCP",
    "sector": "소비재·식품",
-   "industry": "Beverages (Production/Distribution)"
+   "industry": "Beverages (Production/Distribution)",
+   "shares": 4301902335
   },
   {
    "market": "US",
@@ -488,7 +537,8 @@
    "name": "Match Group",
    "group": "VCP",
    "sector": "소프트웨어·IT",
-   "industry": "데이터 처리"
+   "industry": "데이터 처리",
+   "shares": 227529464
   },
   {
    "market": "US",
@@ -496,7 +546,8 @@
    "name": "Exelixis",
    "group": "VCP",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 244010895
   },
   {
    "market": "US",
@@ -504,7 +555,8 @@
    "name": "Colgate-Palmolive",
    "group": "VCP",
    "sector": "소비재·식품",
-   "industry": "화장품"
+   "industry": "화장품",
+   "shares": 794920513
   },
   {
    "market": "US",
@@ -512,7 +564,8 @@
    "name": "Riskified",
    "group": "VCP",
    "sector": "금융·결제",
-   "industry": "비즈니스 서비스"
+   "industry": "비즈니스 서비스",
+   "shares": 135966208
   },
   {
    "market": "US",
@@ -520,7 +573,8 @@
    "name": "Corpay",
    "group": "VCP",
    "sector": "금융·결제",
-   "industry": "비즈니스 서비스"
+   "industry": "비즈니스 서비스",
+   "shares": 63971827
   },
   {
    "market": "US",
@@ -528,7 +582,8 @@
    "name": "Johnson & Johnson",
    "group": "VCP",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 2407310266
   },
   {
    "market": "US",
@@ -536,7 +591,8 @@
    "name": "Acco Brands",
    "group": "VCP",
    "sector": "미디어·콘텐츠",
-   "industry": "Publishing"
+   "industry": "Publishing",
+   "shares": 92341513
   },
   {
    "market": "US",
@@ -544,7 +600,8 @@
    "name": "Trex",
    "group": "VCP",
    "sector": "에너지·소재",
-   "industry": "Forest Products"
+   "industry": "Forest Products",
+   "shares": 99936893
   },
   {
    "market": "US",
@@ -552,7 +609,8 @@
    "name": "Global Payments",
    "group": "VCP",
    "sector": "금융·결제",
-   "industry": "비즈니스 서비스"
+   "industry": "비즈니스 서비스",
+   "shares": 264635810
   },
   {
    "market": "US",
@@ -560,7 +618,8 @@
    "name": "Canadian Pacific Kansas City",
    "group": "VCP",
    "sector": "운송",
-   "industry": "Railroads"
+   "industry": "Railroads",
+   "shares": 869554740
   },
   {
    "market": "US",
@@ -568,7 +627,8 @@
    "name": "Huron Consulting Group",
    "group": "VCP",
    "sector": "산업재·기계",
-   "industry": "Professional Services"
+   "industry": "Professional Services",
+   "shares": 15780750
   },
   {
    "market": "US",
@@ -576,7 +636,8 @@
    "name": "Canadian National Railway",
    "group": "VCP",
    "sector": "운송",
-   "industry": "Railroads"
+   "industry": "Railroads",
+   "shares": 599700000
   },
   {
    "market": "US",
@@ -584,7 +645,8 @@
    "name": "Keurig Dr Pepper",
    "group": "VCP",
    "sector": "소비재·식품",
-   "industry": "Beverages (Production/Distribution)"
+   "industry": "Beverages (Production/Distribution)",
+   "shares": 1427615017
   },
   {
    "market": "US",
@@ -592,7 +654,8 @@
    "name": "Humana",
    "group": "VCP",
    "sector": "바이오·헬스케어",
-   "industry": "의료 서비스"
+   "industry": "의료 서비스",
+   "shares": 120103250
   },
   {
    "market": "KR",
@@ -1040,7 +1103,8 @@
    "name": "Dropbox",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 223556983
   },
   {
    "market": "US",
@@ -1048,7 +1112,8 @@
    "name": "Netskope",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 416578684
   },
   {
    "market": "US",
@@ -1056,7 +1121,8 @@
    "name": "SentinelOne",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 346916592
   },
   {
    "market": "US",
@@ -1064,7 +1130,8 @@
    "name": "Tenable",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 104507623
   },
   {
    "market": "US",
@@ -1072,7 +1139,8 @@
    "name": "Box",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 138213497
   },
   {
    "market": "US",
@@ -1080,7 +1148,8 @@
    "name": "Rapid7",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 68535768
   },
   {
    "market": "US",
@@ -1088,7 +1157,8 @@
    "name": "SailPoint",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 570911633
   },
   {
    "market": "US",
@@ -1096,7 +1166,8 @@
    "name": "Pixelworks",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 5972087
   },
   {
    "market": "US",
@@ -1104,7 +1175,8 @@
    "name": "Okta",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 174964734
   },
   {
    "market": "US",
@@ -1112,7 +1184,8 @@
    "name": "Check Point Software Technologies",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 102100634
   },
   {
    "market": "US",
@@ -1120,7 +1193,8 @@
    "name": "BlackBerry",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 587032279
   },
   {
    "market": "US",
@@ -1128,7 +1202,8 @@
    "name": "N-able",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 176719518
   },
   {
    "market": "US",
@@ -1136,7 +1211,8 @@
    "name": "Roblox",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 715713348
   },
   {
    "market": "US",
@@ -1144,7 +1220,8 @@
    "name": "Fastly",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 161200000
   },
   {
    "market": "US",
@@ -1152,7 +1229,8 @@
    "name": "authID",
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 16720338
   },
   {
    "market": "US",
@@ -1160,7 +1238,8 @@
    "name": "Exascale Labs",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어"
+   "industry": "소프트웨어",
+   "shares": 64334789
   },
   {
    "market": "US",
@@ -1168,7 +1247,8 @@
    "name": "Viridian Therapeutics",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 113558449
   },
   {
    "market": "US",
@@ -1176,7 +1256,8 @@
    "name": "Ironwood Pharmaceuticals",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 165550760
   },
   {
    "market": "US",
@@ -1184,7 +1265,8 @@
    "name": "Stoke Therapeutics",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 65406268
   },
   {
    "market": "US",
@@ -1192,7 +1274,8 @@
    "name": "Insmed",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 219380309
   },
   {
    "market": "US",
@@ -1200,7 +1283,8 @@
    "name": "Crescent Biopharma",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 38895442
   },
   {
    "market": "US",
@@ -1208,7 +1292,8 @@
    "name": "Liquidia",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 90106442
   },
   {
    "market": "US",
@@ -1216,7 +1301,8 @@
    "name": "Harrow",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 37533160
   },
   {
    "market": "US",
@@ -1224,7 +1310,8 @@
    "name": "NewAmsterdam Pharma",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 119929998
   },
   {
    "market": "US",
@@ -1232,7 +1319,8 @@
    "name": "PepGen",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 94261055
   },
   {
    "market": "US",
@@ -1240,7 +1328,8 @@
    "name": "Nuvation Bio",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 353017638
   },
   {
    "market": "US",
@@ -1248,7 +1337,8 @@
    "name": "Bright Minds Biosciences",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 9819561
   },
   {
    "market": "US",
@@ -1256,7 +1346,8 @@
    "name": "Olema Oncology",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약"
+   "industry": "바이오·제약",
+   "shares": 87606263
   },
   {
    "market": "US",
@@ -1264,7 +1355,8 @@
    "name": "IBEX",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 13333839
   },
   {
    "market": "US",
@@ -1272,7 +1364,8 @@
    "name": "Telos",
    "group": "강세주 · EDP Services",
    "sector": "사이버 보안",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 73532971
   },
   {
    "market": "US",
@@ -1280,7 +1373,8 @@
    "name": "Zscaler",
    "group": "강세주 · EDP Services",
    "sector": "사이버 보안",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 164128710
   },
   {
    "market": "US",
@@ -1288,7 +1382,8 @@
    "name": "Ooma",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 27800000
   },
   {
    "market": "US",
@@ -1296,7 +1391,8 @@
    "name": "Brand Engagement Network",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 7654882
   },
   {
    "market": "US",
@@ -1304,7 +1400,8 @@
    "name": "SaverOne 2014",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 833278
   },
   {
    "market": "US",
@@ -1312,7 +1409,8 @@
    "name": "Change Agents",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스"
+   "industry": "IT 서비스",
+   "shares": 1801395
   },
   {
    "market": "US",
@@ -1320,7 +1418,8 @@
    "name": "Oatly Group AB",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
-   "industry": "Packaged Foods"
+   "industry": "Packaged Foods",
+   "shares": 31912258
   },
   {
    "market": "US",
@@ -1328,7 +1427,8 @@
    "name": "B&G Foods",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
-   "industry": "Packaged Foods"
+   "industry": "Packaged Foods",
+   "shares": 81140774
   },
   {
    "market": "US",
@@ -1336,7 +1436,8 @@
    "name": "BellRing Brands",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
-   "industry": "Packaged Foods"
+   "industry": "Packaged Foods",
+   "shares": 116387850
   },
   {
    "market": "US",
@@ -1344,7 +1445,8 @@
    "name": "Farmmi",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
-   "industry": "Packaged Foods"
+   "industry": "Packaged Foods",
+   "shares": 32018977
   },
   {
    "market": "US",
@@ -1352,7 +1454,8 @@
    "name": "Chanson International",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
-   "industry": "Packaged Foods"
+   "industry": "Packaged Foods",
+   "shares": 74154
   },
   {
    "market": "US",
@@ -1360,7 +1463,8 @@
    "name": "argenx SE",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 62062888
   },
   {
    "market": "US",
@@ -1368,7 +1472,8 @@
    "name": "Fennec Pharmaceuticals",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 35305117
   },
   {
    "market": "US",
@@ -1376,7 +1481,8 @@
    "name": "Alector",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 148877074
   },
   {
    "market": "US",
@@ -1384,7 +1490,8 @@
    "name": "IRulya Therapeutics",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 10841470
   },
   {
    "market": "US",
@@ -1392,7 +1499,8 @@
    "name": "VivoSim Labs",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약"
+   "industry": "바이오 신약",
+   "shares": 1014074
   }
  ],
  "focus": {

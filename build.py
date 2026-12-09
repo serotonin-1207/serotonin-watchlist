@@ -59,6 +59,33 @@ def kr_days(code):
     return out
 
 
+CAPS = {}  # {code: market value in won}, filled by kr_live from the same answer
+
+
+def usdkrw():
+    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/KRW=X", dict(range="5d", interval="1d")))
+    return float(j["chart"]["result"][0]["meta"]["regularMarketPrice"])
+
+
+def add_caps(rows, fx=None):
+    """row["cap"] in won: Naver's market value for Korea; for the US the price x the share count the list carries x the
+    exchange rate. A stock without either, or a rate that cannot be read, just has no cap."""
+    us = [r for r in rows if r["market"] == "US" and r.get("ok") and r.get("shares")]
+    if us and fx is None:
+        try:
+            fx = usdkrw()
+        except Exception:
+            fx = None
+    for r in rows:
+        if r["market"] == "KR" and CAPS.get(r["code"]):
+            r["cap"] = CAPS[r["code"]]
+    for r in us if fx else []:
+        r["cap"] = round(r["price"] * r["shares"] * fx)
+    for r in rows:
+        r.pop("shares", None)
+    return rows
+
+
 def kr_live(codes):
     """{code: (price, prev, change %)} from Naver's real-time list, for today's bar while the market is open."""
     out = {}
@@ -69,6 +96,7 @@ def kr_live(codes):
                 price = float(str(d["closePriceRaw"]).replace(",", ""))
                 diff = float(str(d.get("compareToPreviousClosePriceRaw") or 0).replace(",", ""))
                 out[d["itemCode"]] = (price, price - diff, float(d.get("fluctuationsRatioRaw") or 0), str(d.get("localTradedAt") or "")[:10])
+                CAPS[d["itemCode"]] = int(float(str(d.get("marketValueFullRaw") or 0)))
             except (KeyError, TypeError, ValueError):
                 continue
     return out
@@ -228,6 +256,7 @@ def build(items, now=None):
         live = {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = list(pool.map(lambda it: one(it, live), items))
+    add_caps(rows)
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 

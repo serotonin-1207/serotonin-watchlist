@@ -31,6 +31,8 @@
   .px { text-align:right; white-space:nowrap; }
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
+  .cap { color:var(--sub); font-size:12px; margin-top:2px; }
+  .cap b { color:var(--text); font-weight:700; }
   .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
   @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
   @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
@@ -118,7 +120,7 @@
     </select>
   </div>
   <div class="legend"><em style="background:#7c4ddb">▼ 눌림 구간</em> 주도주가 60일 고점에서 15~25% 내려옴 · <em style="background:#1d8fc7">▼ 눌림 가는 중</em> 8~15%<br>
-    눌림 폭 O 15~25% △ 8~15%·25~30% · 거래량(최근 3일÷20일 평균) O 0.8배 이하 △ 1.2배 이하 · 추세선 O 50일선 위 △ 150일선 위 · 주도주 O 1년 저점의 2배 이상 오르고 상승 추세</div>
+    눌림 폭 O 15~25% △ 8~15%·25~30% · 거래량(최근 3일÷20일 평균) O 0.8배 이하 △ 1.2배 이하 · 추세선 O 50일선 위 △ 150일선 위 · 주도주 O 1년 저점의 2배 이상 오르고 상승 추세 · 미국 시총은 원화로 환산</div>
 </header>
 <main id="list"></main>
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
@@ -177,6 +179,8 @@ function pull(r) {
 }
 const MARK_CLASS = { O: "mO", "△": "mT" };
 const condInner = (v) => v.marks.map(([name, m, note]) => `<div>${name}<b class="${MARK_CLASS[m] || "mX"}">${m}</b><i>${note}</i></div>`).join("");
+// 시총(원): 1조 아래는 억, 10조 아래는 소수 한 자리 조.
+const capText = (v) => v >= 1e13 ? Math.round(v / 1e12).toLocaleString() + "조" : v >= 1e12 ? (v / 1e12).toFixed(1) + "조" : Math.round(v / 1e8).toLocaleString() + "억";
 const pullTag = (v) => (v && v.state === "in" ? "▼ 눌림 구간" : v && v.state === "near" ? "▼ 눌림 가는 중" : "");
 function card(r) {
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
@@ -190,6 +194,7 @@ function card(r) {
     ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
+    ${r.cap ? `<div class="cap">시총 <b>${capText(r.cap)}원</b></div>` : ""}
     ${spark(r)}
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
