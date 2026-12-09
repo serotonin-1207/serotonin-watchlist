@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>급등 뒤 다시 오르기까지</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0; --bar:#b07a2a; --bar2:#ecdcc0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --up:#ff6b5e; --down:#6ea8ff; --bar:#c08a3a; --bar2:#54442a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",-apple-system,sans-serif; font-size:14px; line-height:1.6; }
+  header, main { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { padding-top:18px; }
+  main { padding-bottom:40px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  h2 { font-size:17px; margin:28px 0 4px; }
+  p { margin:6px 0; }
+  .sub { color:var(--sub); font-size:12px; }
+  .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+  .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
+  .pages b { background:var(--accent); color:#fff; }
+  @media (max-width:430px) { .pages { gap:5px; } .pages a, .pages b { padding:6px 8px; font-size:12px; white-space:nowrap; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; }
+  .answer { border:2px solid var(--accent); font-size:16px; }
+  svg { display:block; width:100%; height:auto; }
+  svg text { fill:var(--text); font-size:12px; }
+  .item { padding:10px 0; border-top:1px solid var(--line); }
+  .item:first-child { border-top:0; padding-top:0; }
+  .item:last-child { padding-bottom:0; }
+  .head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .head strong { font-size:15px; }
+  .head span { font-weight:700; white-space:nowrap; }
+  .bar { position:relative; height:12px; margin:5px 0 3px; border-radius:6px; background:var(--line); overflow:hidden; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:6px; }
+  .bar .slow { background:var(--bar2); }
+  .bar .mid { background:var(--bar); }
+  .axis { display:flex; justify-content:space-between; color:var(--sub); font-size:11px; margin-bottom:6px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
+  th { font-size:12px; color:var(--sub); font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:last-child td { border-bottom:0; }
+  .fake { display:flex; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+  .fake:first-child { border-top:0; }
+  .fake b { font-size:22px; min-width:62px; color:var(--down); }
+  .who { display:inline-block; border-radius:5px; padding:0 6px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
+  .w와인스타인 { background:#7c4ddb; } .w클로드 { background:#d2691e; }
+  ul { margin:4px 0; padding-left:18px; }
+</style></head>
+<body>
+<header>
+  <nav class="pages"><a href="../">📈 감시 종목</a><a href="../rules/">📋 매매 기준</a><b>⏳ 상승 주기</b><a href="../semi/">반도체</a></nav>
+  <h1>급등 뒤 다시 오르기까지</h1>
+  <div class="sub">한번 크게 오른 주도주가 꺾이면 언제 다시 오를까 · 2026-12-10에 계산한 과거 기록</div>
+</header>
+<main>
+  <div class="card answer">급등한 국내 주도주는 고점을 찍은 뒤 제대로 다시 오르기까지 <b>보통 2년 넘게</b>, 느린 쪽은 <b>3~4년</b> 걸렸습니다.</div>
+
+  <div class="card">
+    <svg viewBox="0 0 360 198" role="img" aria-label="급등 뒤 하락하고 가짜 반등을 되풀이한 다음에야 다시 오르는 모양">
+      <path d="M8 160 C34 148 52 70 78 28" fill="none" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 28 L122 132 L140 124 L156 104 L184 148 L202 142 L218 122 L244 158 L268 150 L290 154" fill="none" stroke="var(--down)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M290 154 L350 52" fill="none" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+      <text x="78" y="17" text-anchor="middle">고점</text>
+      <text x="106" y="66">4단계 하락</text>
+      <text x="156" y="94" text-anchor="middle">가짜 반등</text>
+      <text x="222" y="110" text-anchor="middle">또 가짜</text>
+      <text x="350" y="40" text-anchor="end">진짜 상승</text>
+      <path d="M78 168 V176 H290 V168" fill="none" stroke="var(--sub)" stroke-width="1.5"/>
+      <text x="184" y="193" text-anchor="middle" font-weight="700">보통 2년 2개월 (국내)</text>
+    </svg>
+    <div class="sub">흐름을 단순하게 그린 그림입니다.</div>
+  </div>
+
+  <h2>고점에서 다시 오르기까지</h2>
+  <div class="sub">6개월 넘게 버틴 상승만 셌습니다. 진한 막대 = 보통, 연한 막대 = 느린 4분의 1.</div>
+  <div class="card">
+    <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
+    <div class="item">
+      <div class="head"><strong>국내 · 2배 이상 급등</strong><span>2년 2개월</span></div>
+      <div class="bar"><i class="slow" style="width:65%"></i><i class="mid" style="width:43.3%"></i></div>
+      <div class="sub">느린 4분의 1은 3년 3개월 이상 · 고점에서 −68% 하락</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>국내 · 5배 이상 급등</strong><span>2년 6개월</span></div>
+      <div class="bar"><i class="slow" style="width:80%"></i><i class="mid" style="width:50%"></i></div>
+      <div class="sub">느린 4분의 1은 4년 이상 · 고점에서 −78% 하락</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>미국 · 2배 이상 급등</strong><span>1년 6개월</span></div>
+      <div class="bar"><i class="slow" style="width:45%"></i><i class="mid" style="width:30%"></i></div>
+      <div class="sub">느린 4분의 1은 2년 3개월 이상 · 고점에서 −55% 하락</div>
+    </div>
+  </div>
+
+  <h2>옛 고점을 되찾았나</h2>
+  <div class="card">
+    <table>
+      <tr><th></th><th>국내 2배+</th><th>국내 5배+</th><th>미국 2배+</th></tr>
+      <tr><td>5년 안에 회복</td><td>47%</td><td><b>33%</b></td><td>64%</td></tr>
+      <tr><td>3년 안에 회복</td><td>36%</td><td>25%</td><td>53%</td></tr>
+    </table>
+    <p>크게 오른 종목일수록 더 깊게 빠지고 더 오래 걸렸습니다. 국내 5배 급등주는 <b>셋 중 둘이 5년이 지나도 옛 고점을 못 넘었습니다.</b></p>
+  </div>
+
+  <h2>단계 사이에 걸린 기간</h2>
+  <div class="card">
+    <table>
+      <tr><th>구간 (보통 걸린 기간)</th><th>국내</th><th>미국</th></tr>
+      <tr><td>4단계(하락) → 처음 1단계(바닥)</td><td>3개월</td><td>3개월</td></tr>
+      <tr><td>1단계(바닥) → 처음 2단계(상승)</td><td>4개월</td><td>3개월</td></tr>
+    </table>
+    <p>숫자만 보면 금방 같지만, <b>처음 나오는 바닥과 반등은 자주 가짜</b>였습니다.</p>
+  </div>
+  <div class="card">
+    <div class="fake"><b>62%</b><div>첫 바닥에서 상승으로 못 가고 <br>다시 하락</div></div>
+    <div class="fake"><b>46%</b><div>첫 상승이 6개월 안에 <br>다시 하락</div></div>
+    <div class="fake"><b>3번</b><div>진짜 상승 전까지 보통 <br>되풀이한 하락 횟수</div></div>
+    <div class="sub">국내, 2배 이상 급등한 종목 기준</div>
+  </div>
+
+  <h2>아는 종목으로 보면</h2>
+  <div class="sub">고점에서 다시 제대로 오를 때까지</div>
+  <div class="card">
+    <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
+    <div class="item">
+      <div class="head"><strong>셀트리온</strong><span>2년 1개월</span></div>
+      <div class="bar"><i class="mid" style="width:41.7%"></i></div>
+      <div class="sub">고점 2018-03 → 다시 상승 2020-03 · 옛 고점은 2020-12 회복</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>에코프로</strong><span>2년 2개월</span></div>
+      <div class="bar"><i class="mid" style="width:43.3%"></i></div>
+      <div class="sub">고점 2023-08 → 다시 상승 2025-10 · 옛 고점은 아직</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>HMM</strong><span>3년 6개월</span></div>
+      <div class="bar"><i class="mid" style="width:70%"></i></div>
+      <div class="sub">고점 2021-05 → 다시 상승 2024-11 · 옛 고점은 아직</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>카카오</strong><span>3년 8개월</span></div>
+      <div class="bar"><i class="mid" style="width:73.3%"></i></div>
+      <div class="sub">고점 2021-07 → 다시 상승 2025-03 · 옛 고점은 아직</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>씨젠</strong><span>4년</span></div>
+      <div class="bar"><i class="mid" style="width:80%"></i></div>
+      <div class="sub">고점 2020-08 → 다시 상승 2024-08 · 옛 고점은 아직</div>
+    </div>
+  </div>
+
+  <h2>올해 고점을 찍고 4단계인 종목</h2>
+  <div class="sub">2026-12-10 기준. 지금 상태는 <a href="../" style="color:inherit">감시 종목</a>에서 확인하세요.</div>
+  <div class="card">
+    <table>
+      <tr><th>종목</th><th>올해 고점</th><th>4단계 시작</th></tr>
+      <tr><td>SK하이닉스</td><td>6월</td><td>12월</td></tr>
+      <tr><td>삼성SDI</td><td>4월</td><td>11월</td></tr>
+      <tr><td>에코프로</td><td>2월</td><td>7월</td></tr>
+      <tr><td>에코프로비엠</td><td>5월</td><td>7월</td></tr>
+      <tr><td>엘앤에프</td><td>4월</td><td>7월</td></tr>
+    </table>
+    <p>과거대로라면 금방 돌아올 것으로 기대하기는 어렵습니다.</p>
+  </div>
+
+  <h2>어떻게 셌나</h2>
+  <div class="card">
+    <ul>
+      <li>단계는 30주 평균선으로 나눔 <span class="who w와인스타인">와인스타인</span></li>
+      <li>급등 = 고점 앞 2년 저점의 2배(또는 5배) 이상 <span class="who w클로드">클로드</span></li>
+      <li>진짜 상승 = 2단계에 들어선 뒤 6개월 안에 4단계로 안 돌아감 <span class="who w클로드">클로드</span></li>
+      <li>국내 2017~2021년에 꺾인 1,839번, 미국 2002~2021년의 4,246번. 그 뒤 5년을 지켜볼 수 있었던 경우만</li>
+      <li><b>상장폐지된 종목은 자료에 없어서</b> 실제는 이보다 나빴을 가능성이 큽니다</li>
+    </ul>
+  </div>
+</main>
+</body></html>

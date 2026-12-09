@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T06:54:38+09:00",
+ "at": "2026-12-10T07:11:36+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -144,165 +144,117 @@
   },
   {
    "market": "US",
-   "code": "SWKS",
-   "name": "Skyworks Solutions",
+   "code": "FFIV",
+   "name": "F5",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "반도체",
-   "industry": "반도체",
-   "shares": 234854620
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 56936090
   },
   {
    "market": "US",
-   "code": "ETSY",
-   "name": "Etsy",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 86205886
-  },
-  {
-   "market": "US",
-   "code": "CAKE",
-   "name": "The Cheesecake Factory",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "여행·외식·레저",
-   "industry": "외식",
-   "shares": 49855413
-  },
-  {
-   "market": "US",
-   "code": "AVTR",
-   "name": "Avantor",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "연구 장비",
-   "shares": 677615769
-  },
-  {
-   "market": "US",
-   "code": "ABSI",
-   "name": "Absci",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "Biotechnology",
-   "shares": 172745810
-  },
-  {
-   "market": "US",
-   "code": "QTWO",
-   "name": "Q2",
+   "code": "SPT",
+   "name": "Sprout Social",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 61781542
+   "shares": 58839666
   },
   {
    "market": "US",
-   "code": "KRSA",
-   "name": "Korsana Biosciences",
+   "code": "HALO",
+   "name": "Halozyme Therapeutics",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 114010000
+  },
+  {
+   "market": "US",
+   "code": "GLBE",
+   "name": "Global-E Online",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 167568288
+  },
+  {
+   "market": "US",
+   "code": "FRSH",
+   "name": "Freshworks",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 262327908
+  },
+  {
+   "market": "US",
+   "code": "SLGL",
+   "name": "Sol-Gel Technologies",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 45541358
+   "shares": 3529999
   },
   {
    "market": "US",
-   "code": "SGMT",
-   "name": "Sagimet Biosciences",
+   "code": "VIR",
+   "name": "Vir Biotechnology",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 171270773
+  },
+  {
+   "market": "US",
+   "code": "ABCL",
+   "name": "AbCellera Biologics",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 71367877
+   "shares": 326617896
   },
   {
    "market": "US",
-   "code": "SNOW",
-   "name": "Snowflake",
+   "code": "PRGS",
+   "name": "Progress Software",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 356200000
+   "shares": 40874192
   },
   {
    "market": "US",
-   "code": "SHOP",
-   "name": "Shopify Inc. - Class A Subordinate Voting Shares",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 1286522013
-  },
-  {
-   "market": "US",
-   "code": "CNQ",
-   "name": "Canadian Natural Resources",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "에너지·소재",
-   "industry": "석유·가스",
-   "shares": 2045524000
-  },
-  {
-   "market": "US",
-   "code": "DT",
-   "name": "Dynatrace",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 286944133
-  },
-  {
-   "market": "US",
-   "code": "APA",
-   "name": "APA",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "에너지·소재",
-   "industry": "석유·가스",
-   "shares": 335756005
-  },
-  {
-   "market": "US",
-   "code": "ESTC",
-   "name": "Elastic",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 105699302
-  },
-  {
-   "market": "US",
-   "code": "PR",
-   "name": "Permian Resources",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "에너지·소재",
-   "industry": "석유·가스",
-   "shares": 838725798
-  },
-  {
-   "market": "US",
-   "code": "OVV",
-   "name": "Ovintiv Inc. (DE)",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "에너지·소재",
-   "industry": "석유·가스",
-   "shares": 268708063
-  },
-  {
-   "market": "US",
-   "code": "LLY",
-   "name": "Eli Lilly and",
+   "code": "RIGL",
+   "name": "Rigel Pharmaceuticals",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 940745031
+   "shares": 18829972
   },
   {
    "market": "US",
-   "code": "NET",
-   "name": "Cloudflare",
+   "code": "ABBV",
+   "name": "AbbVie",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 358392255
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 1767616306
+  },
+  {
+   "market": "US",
+   "code": "AMGN",
+   "name": "Amgen",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 540911490,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 483.99,
+    "state": "wait",
+    "market": false
+   }
   },
   {
    "market": "US",
@@ -324,36 +276,21 @@
   },
   {
    "market": "US",
-   "code": "MMM",
-   "name": "3M",
+   "code": "ARGX",
+   "name": "argenx SE",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 516729574,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 196.9,
-    "state": "wait",
-    "market": false
-   }
+   "industry": "바이오 신약",
+   "shares": 62062888
   },
   {
    "market": "US",
-   "code": "U",
-   "name": "Unity Software",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 443828709
-  },
-  {
-   "market": "US",
-   "code": "BDX",
-   "name": "Becton, Dickinson and",
+   "code": "BIIB",
+   "name": "Biogen",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 271102845
+   "industry": "바이오 신약",
+   "shares": 147820223
   },
   {
    "market": "US",
@@ -366,6 +303,51 @@
   },
   {
    "market": "US",
+   "code": "ROIV",
+   "name": "Roivant Sciences",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 724561460
+  },
+  {
+   "market": "US",
+   "code": "CAKE",
+   "name": "The Cheesecake Factory",
+   "group": "주도주 눌림",
+   "sector": "여행·외식·레저",
+   "industry": "외식",
+   "shares": 49855413
+  },
+  {
+   "market": "US",
+   "code": "ABSI",
+   "name": "Absci",
+   "group": "주도주 눌림",
+   "sector": "바이오·헬스케어",
+   "industry": "Biotechnology",
+   "shares": 172745810
+  },
+  {
+   "market": "US",
+   "code": "KRSA",
+   "name": "Korsana Biosciences",
+   "group": "주도주 눌림",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 45541358
+  },
+  {
+   "market": "US",
+   "code": "SGMT",
+   "name": "Sagimet Biosciences",
+   "group": "주도주 눌림",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 71367877
+  },
+  {
+   "market": "US",
    "code": "OPRT",
    "name": "Oportun Financial",
    "group": "주도주 눌림",
@@ -373,7 +355,7 @@
    "industry": "소비자 금융",
    "shares": 46079819,
    "kk": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "pivot": 13.335,
     "state": "wait",
     "market": false
@@ -827,171 +809,21 @@
   },
   {
    "market": "US",
-   "code": "DBX",
-   "name": "Dropbox",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 223556983
+   "code": "XERS",
+   "name": "Xeris Biopharma",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 182700038
   },
   {
    "market": "US",
-   "code": "NTSK",
-   "name": "Netskope",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 416578684
-  },
-  {
-   "market": "US",
-   "code": "S",
-   "name": "SentinelOne",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 346916592
-  },
-  {
-   "market": "US",
-   "code": "GTLB",
-   "name": "GitLab",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 166316732
-  },
-  {
-   "market": "US",
-   "code": "TENB",
-   "name": "Tenable",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 104507623
-  },
-  {
-   "market": "US",
-   "code": "QLYS",
-   "name": "Qualys",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 34909416
-  },
-  {
-   "market": "US",
-   "code": "BOX",
-   "name": "Box",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 138213497
-  },
-  {
-   "market": "US",
-   "code": "RPD",
-   "name": "Rapid7",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 68535768,
-   "kk": {
-    "date": "2026-12-08",
-    "pivot": 18.56,
-    "state": "market",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "SAIL",
-   "name": "SailPoint",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 570911633
-  },
-  {
-   "market": "US",
-   "code": "PXLW",
-   "name": "Pixelworks",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 5972087
-  },
-  {
-   "market": "US",
-   "code": "OKTA",
-   "name": "Okta",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 174964734
-  },
-  {
-   "market": "US",
-   "code": "CHKP",
-   "name": "Check Point Software Technologies",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 102100634
-  },
-  {
-   "market": "US",
-   "code": "BB",
-   "name": "BlackBerry",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 587032279
-  },
-  {
-   "market": "US",
-   "code": "NABL",
-   "name": "N-able",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 176719518
-  },
-  {
-   "market": "US",
-   "code": "RBLX",
-   "name": "Roblox",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 715713348
-  },
-  {
-   "market": "US",
-   "code": "FSLY",
-   "name": "Fastly",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 161200000
-  },
-  {
-   "market": "US",
-   "code": "AUID",
-   "name": "authID",
-   "group": "강세주 · Computer Software",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 16720338
-  },
-  {
-   "market": "US",
-   "code": "XLAB",
-   "name": "Exascale Labs",
-   "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 64334789
+   "code": "MBX",
+   "name": "MBX Biosciences",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 49656265
   },
   {
    "market": "US",
@@ -1002,11 +834,20 @@
    "industry": "바이오·제약",
    "shares": 113558449,
    "kk": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "pivot": 40.0,
     "state": "wait",
     "market": false
    }
+  },
+  {
+   "market": "US",
+   "code": "BMRN",
+   "name": "BioMarin Pharmaceutical",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 193694734
   },
   {
    "market": "US",
@@ -1055,21 +896,21 @@
   },
   {
    "market": "US",
-   "code": "SLGL",
-   "name": "Sol-Gel Technologies",
+   "code": "VKTX",
+   "name": "Viking Therapeutics",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 3529999
+   "shares": 127522189
   },
   {
    "market": "US",
-   "code": "LQDA",
-   "name": "Liquidia",
+   "code": "IRD",
+   "name": "Opus Genetics",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 90106442
+   "shares": 96654336
   },
   {
    "market": "US",
@@ -1082,12 +923,30 @@
   },
   {
    "market": "US",
+   "code": "LQDA",
+   "name": "Liquidia",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 90106442
+  },
+  {
+   "market": "US",
    "code": "HROW",
    "name": "Harrow",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 37533160
+  },
+  {
+   "market": "US",
+   "code": "TYRA",
+   "name": "Tyra Biosciences",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 69082747
   },
   {
    "market": "US",
@@ -1100,21 +959,21 @@
   },
   {
    "market": "US",
-   "code": "PEPG",
-   "name": "PepGen",
+   "code": "RARE",
+   "name": "Ultragenyx Pharmaceutical",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 94261055
+   "shares": 101924068
   },
   {
    "market": "US",
-   "code": "NUVB",
-   "name": "Nuvation Bio",
+   "code": "ALNY",
+   "name": "Alnylam Pharmaceuticals",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 353017638
+   "shares": 133937576
   },
   {
    "market": "US",
@@ -1136,12 +995,174 @@
   },
   {
    "market": "US",
-   "code": "IBEX",
-   "name": "IBEX",
-   "group": "강세주 · EDP Services",
+   "code": "GOVX",
+   "name": "GeoVax Labs",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 545483
+  },
+  {
+   "market": "US",
+   "code": "NAVN",
+   "name": "Navan",
+   "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 13333839
+   "industry": "소프트웨어",
+   "shares": 260410493
+  },
+  {
+   "market": "US",
+   "code": "TENB",
+   "name": "Tenable",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 104507623
+  },
+  {
+   "market": "US",
+   "code": "QLYS",
+   "name": "Qualys",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 34909416
+  },
+  {
+   "market": "US",
+   "code": "NTSK",
+   "name": "Netskope",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 416578684
+  },
+  {
+   "market": "US",
+   "code": "CHKP",
+   "name": "Check Point Software Technologies",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 102100634
+  },
+  {
+   "market": "US",
+   "code": "SAIL",
+   "name": "SailPoint",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 570911633
+  },
+  {
+   "market": "US",
+   "code": "FSLY",
+   "name": "Fastly",
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 161200000
+  },
+  {
+   "market": "US",
+   "code": "BLZE",
+   "name": "Backblaze",
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 63200000
+  },
+  {
+   "market": "US",
+   "code": "AUID",
+   "name": "authID",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 16720338
+  },
+  {
+   "market": "US",
+   "code": "XLAB",
+   "name": "Exascale Labs",
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 64334789
+  },
+  {
+   "market": "US",
+   "code": "FENC",
+   "name": "Fennec Pharmaceuticals",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 35305117
+  },
+  {
+   "market": "US",
+   "code": "KRYS",
+   "name": "Krystal Biotech",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 29633472
+  },
+  {
+   "market": "US",
+   "code": "VOR",
+   "name": "Vor Biopharma",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 61434344
+  },
+  {
+   "market": "US",
+   "code": "KYMR",
+   "name": "Kymera Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 98709203
+  },
+  {
+   "market": "US",
+   "code": "ALEC",
+   "name": "Alector",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 148877074
+  },
+  {
+   "market": "US",
+   "code": "OCGN",
+   "name": "Ocugen",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 339306603
+  },
+  {
+   "market": "US",
+   "code": "IRLA",
+   "name": "IRulya Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 10841470
+  },
+  {
+   "market": "US",
+   "code": "VIVS",
+   "name": "VivoSim Labs",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 1014074
   },
   {
    "market": "US",
@@ -1163,12 +1184,12 @@
   },
   {
    "market": "US",
-   "code": "OOMA",
-   "name": "Ooma",
+   "code": "PAYS",
+   "name": "Paysign",
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
    "industry": "IT 서비스",
-   "shares": 27800000
+   "shares": 56854334
   },
   {
    "market": "US",
@@ -1199,6 +1220,24 @@
   },
   {
    "market": "US",
+   "code": "ONFO",
+   "name": "Onfolio",
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 2499249
+  },
+  {
+   "market": "US",
+   "code": "FAMI",
+   "name": "Farmmi",
+   "group": "강세주 · Packaged Foods",
+   "sector": "소비재·식품",
+   "industry": "Packaged Foods",
+   "shares": 32018977
+  },
+  {
+   "market": "US",
    "code": "OTLY",
    "name": "Oatly Group AB",
    "group": "강세주 · Packaged Foods",
@@ -1226,12 +1265,12 @@
   },
   {
    "market": "US",
-   "code": "FAMI",
-   "name": "Farmmi",
+   "code": "BYND",
+   "name": "Beyond Meat",
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
    "industry": "Packaged Foods",
-   "shares": 32018977
+   "shares": 18755734
   },
   {
    "market": "US",
@@ -1241,58 +1280,13 @@
    "sector": "소비재·식품",
    "industry": "Packaged Foods",
    "shares": 74154
-  },
-  {
-   "market": "US",
-   "code": "ARGX",
-   "name": "argenx SE",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 62062888
-  },
-  {
-   "market": "US",
-   "code": "FENC",
-   "name": "Fennec Pharmaceuticals",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 35305117
-  },
-  {
-   "market": "US",
-   "code": "ALEC",
-   "name": "Alector",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 148877074
-  },
-  {
-   "market": "US",
-   "code": "IRLA",
-   "name": "IRulya Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 10841470
-  },
-  {
-   "market": "US",
-   "code": "VIVS",
-   "name": "VivoSim Labs",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 1014074
   }
  ],
  "focus": {
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-10 07:14",
+   "at": "2026-12-10 08:00",
    "date": "2026-12-09",
    "leaders": 72,
    "uptrend": true,
@@ -1671,15 +1665,15 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-10 07:14",
-   "date": "2026-12-08",
-   "leaders": 572,
+   "at": "2026-12-10 08:00",
+   "date": "2026-12-09",
+   "leaders": 327,
    "uptrend": false,
    "timing": [
     {
      "index": "나스닥 종합",
-     "label": "반등 시도 9일째",
-     "text": "반등 시도 9일째: FTD가 나오면 아래 대장주가 먼저 후보"
+     "label": "반등 시도 10일째",
+     "text": "반등 시도 10일째: FTD가 나오면 아래 대장주가 먼저 후보"
     },
     {
      "index": "S&P 500",
@@ -1690,105 +1684,105 @@
    "note": "지수가 아직 상승 확인 전이라 참고만",
    "sectors": [
     {
-     "name": "소프트웨어",
-     "count": 52,
-     "ret20": 7.9,
-     "near": 25,
-     "hot": false,
-     "names": [
-      "SentinelOne",
-      "Gen Digital",
-      "PTC",
-      "DocuSign"
-     ],
-     "range": [
-      -14.9,
-      43.2
-     ]
-    },
-    {
      "name": "바이오·제약",
-     "count": 47,
-     "ret20": 10.0,
-     "near": 19,
+     "count": 41,
+     "ret20": 14.3,
+     "near": 17,
      "hot": false,
      "names": [
-      "Regeneron Pharmaceuticals",
-      "Elanco Animal Health",
       "Rhythm Pharmaceuticals",
-      "Dr. Reddy's Laboratories"
+      "MBX Biosciences",
+      "Kiniksa Pharmaceuticals International",
+      "Silence Therapeutics"
      ],
      "range": [
       -27.0,
-      237.6
+      245.9
+     ]
+    },
+    {
+     "name": "소프트웨어",
+     "count": 35,
+     "ret20": 7.0,
+     "near": 8,
+     "hot": false,
+     "names": [
+      "PTC",
+      "Braze",
+      "Porch Group",
+      "Gen Digital"
+     ],
+     "range": [
+      -13.5,
+      38.3
      ]
     },
     {
      "name": "의료 기기",
-     "count": 26,
-     "ret20": 3.3,
-     "near": 13,
-     "hot": false,
-     "names": [
-      "Axogen",
-      "Senseonics",
-      "LivaNova",
-      "Haemonetics"
-     ],
-     "range": [
-      -20.0,
-      59.9
-     ]
-    },
-    {
-     "name": "해운",
-     "count": 23,
-     "ret20": 10.1,
-     "near": 3,
-     "hot": false,
-     "names": [
-      "ZIM Integrated Shipping Services",
-      "Pangaea Logistics Solutions",
-      "Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares",
-      "CMB.TECH NV"
-     ],
-     "range": [
-      -4.5,
-      21.4
-     ]
-    },
-    {
-     "name": "석유·가스",
      "count": 20,
-     "ret20": 1.0,
-     "near": 2,
+     "ret20": 2.8,
+     "near": 4,
      "hot": false,
      "names": [
-      "Pembina Pipeline",
-      "Greenfire Resources",
-      "TotalEnergies SE",
-      "Shell"
+      "LivaNova",
+      "Avita Medical",
+      "CeriBell",
+      "Sight Sciences"
      ],
      "range": [
-      -12.8,
-      13.9
+      -20.3,
+      65.4
+     ]
+    },
+    {
+     "name": "바이오 신약",
+     "count": 19,
+     "ret20": 4.8,
+     "near": 6,
+     "hot": false,
+     "names": [
+      "Fennec Pharmaceuticals",
+      "argenx SE",
+      "Amgen",
+      "Adaptive Biotechnologies"
+     ],
+     "range": [
+      -17.9,
+      42.2
      ]
     },
     {
      "name": "IT 서비스",
-     "count": 19,
-     "ret20": 9.4,
-     "near": 12,
+     "count": 14,
+     "ret20": 11.3,
+     "near": 7,
      "hot": false,
      "names": [
       "Automatic Data Processing",
+      "DoubleDown Interactive",
       "CACI International",
-      "OneSpan",
-      "IBEX"
+      "Perion Network"
      ],
      "range": [
-      -7.1,
-      44.4
+      -5.8,
+      41.1
+     ]
+    },
+    {
+     "name": "비즈니스 서비스",
+     "count": 10,
+     "ret20": 3.0,
+     "near": 3,
+     "hot": false,
+     "names": [
+      "QuinStreet",
+      "Payoneer Global",
+      "ExlService",
+      "Flywire Corporation - Voting"
+     ],
+     "range": [
+      -13.7,
+      27.3
      ]
     }
    ],
@@ -1799,87 +1793,27 @@
      "hint": "60일 고점 −15~25%에 처음 들어온 주도주",
      "items": [
       {
-       "code": "SWKS",
-       "name": "Skyworks Solutions",
+       "code": "FFIV",
+       "name": "F5",
        "market": "US",
-       "ind": "반도체",
-       "drop": -16.8,
-       "ret20": -8.2,
-       "close": 76.05000305175781,
+       "ind": "통신 장비",
+       "drop": -16.4,
+       "ret20": 26.5,
+       "close": 401.30999755859375,
        "why": ""
       },
       {
-       "code": "ETSY",
-       "name": "Etsy",
-       "market": "US",
-       "ind": "비즈니스 서비스",
-       "drop": -16.3,
-       "ret20": -8.9,
-       "close": 80.58999633789062,
-       "why": ""
-      },
-      {
-       "code": "CAKE",
-       "name": "The Cheesecake Factory",
-       "market": "US",
-       "ind": "외식",
-       "drop": -15.8,
-       "ret20": -8.9,
-       "close": 101.11000061035156,
-       "why": ""
-      },
-      {
-       "code": "AVTR",
-       "name": "Avantor",
-       "market": "US",
-       "ind": "연구 장비",
-       "drop": -17.2,
-       "ret20": -10.0,
-       "close": 14.319999694824219,
-       "why": ""
-      },
-      {
-       "code": "ABSI",
-       "name": "Absci",
-       "market": "US",
-       "ind": "Biotechnology",
-       "drop": -16.0,
-       "ret20": -5.9,
-       "close": 10.15999984741211,
-       "why": ""
-      },
-      {
-       "code": "QTWO",
-       "name": "Q2",
+       "code": "SPT",
+       "name": "Sprout Social",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -16.4,
-       "ret20": -14.9,
-       "close": 63.189998626708984,
-       "why": ""
-      },
-      {
-       "code": "KRSA",
-       "name": "Korsana Biosciences",
-       "market": "US",
-       "ind": "바이오·제약",
-       "drop": -17.5,
-       "ret20": 19.4,
-       "close": 37.220001220703125,
-       "why": ""
-      },
-      {
-       "code": "SGMT",
-       "name": "Sagimet Biosciences",
-       "market": "US",
-       "ind": "바이오·제약",
-       "drop": -15.5,
-       "ret20": -11.0,
-       "close": 9.640000343322754,
+       "drop": -18.3,
+       "ret20": -3.9,
+       "close": 10.710000038146973,
        "why": ""
       }
      ],
-     "more": 1
+     "more": 0
     },
     {
      "key": "dip",
@@ -1887,87 +1821,87 @@
      "hint": "60일 고점 −12~25%",
      "items": [
       {
-       "code": "SNOW",
-       "name": "Snowflake",
+       "code": "HALO",
+       "name": "Halozyme Therapeutics",
+       "market": "US",
+       "ind": "바이오 신약",
+       "drop": -22.3,
+       "ret20": -1.0,
+       "close": 101.97000122070312,
+       "why": ""
+      },
+      {
+       "code": "GLBE",
+       "name": "Global-E Online",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -19.1,
-       "ret20": 2.5,
-       "close": 298.2799987792969,
+       "drop": -17.2,
+       "ret20": -11.4,
+       "close": 37.189998626708984,
        "why": ""
       },
       {
-       "code": "SHOP",
-       "name": "Shopify Inc. - Class A Subordinate Voting Shares",
+       "code": "FRSH",
+       "name": "Freshworks",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -15.8,
-       "ret20": -0.8,
-       "close": 150.85000610351562,
+       "drop": -19.8,
+       "ret20": 4.6,
+       "close": 12.430000305175781,
        "why": ""
       },
       {
-       "code": "CNQ",
-       "name": "Canadian Natural Resources",
+       "code": "SLGL",
+       "name": "Sol-Gel Technologies",
        "market": "US",
-       "ind": "석유·가스",
-       "drop": -15.7,
-       "ret20": -1.5,
-       "close": 47.29999923706055,
+       "ind": "바이오·제약",
+       "drop": -19.7,
+       "ret20": 245.9,
+       "close": 212.74000549316406,
        "why": ""
       },
       {
-       "code": "DT",
-       "name": "Dynatrace",
+       "code": "VIR",
+       "name": "Vir Biotechnology",
+       "market": "US",
+       "ind": "바이오 신약",
+       "drop": -20.9,
+       "ret20": -17.9,
+       "close": 10.789999961853027,
+       "why": ""
+      },
+      {
+       "code": "ABCL",
+       "name": "AbCellera Biologics",
+       "market": "US",
+       "ind": "바이오·제약",
+       "drop": -20.6,
+       "ret20": -5.5,
+       "close": 11.770000457763672,
+       "why": ""
+      },
+      {
+       "code": "PRGS",
+       "name": "Progress Software",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -23.8,
-       "ret20": 13.1,
-       "close": 49.709999084472656,
+       "drop": -18.4,
+       "ret20": -13.5,
+       "close": 37.880001068115234,
        "why": ""
       },
       {
-       "code": "APA",
-       "name": "APA",
+       "code": "RIGL",
+       "name": "Rigel Pharmaceuticals",
        "market": "US",
-       "ind": "석유·가스",
-       "drop": -15.4,
-       "ret20": 0.3,
-       "close": 44.689998626708984,
-       "why": ""
-      },
-      {
-       "code": "ESTC",
-       "name": "Elastic",
-       "market": "US",
-       "ind": "소프트웨어",
-       "drop": -20.4,
-       "ret20": -6.0,
-       "close": 84.83999633789062,
-       "why": ""
-      },
-      {
-       "code": "PR",
-       "name": "Permian Resources",
-       "market": "US",
-       "ind": "석유·가스",
-       "drop": -16.2,
-       "ret20": 1.3,
-       "close": 21.809999465942383,
-       "why": ""
-      },
-      {
-       "code": "OVV",
-       "name": "Ovintiv Inc. (DE)",
-       "market": "US",
-       "ind": "석유·가스",
-       "drop": -15.7,
-       "ret20": 1.2,
-       "close": 61.209999084472656,
+       "ind": "바이오·제약",
+       "drop": -21.3,
+       "ret20": -7.8,
+       "close": 40.47999954223633,
        "why": ""
       }
      ],
-     "more": 37
+     "more": 11
     },
     {
      "key": "near",
@@ -1975,23 +1909,23 @@
      "hint": "60일 고점 −3% 안 · 20일 +30% 미만",
      "items": [
       {
-       "code": "LLY",
-       "name": "Eli Lilly and",
+       "code": "ABBV",
+       "name": "AbbVie",
        "market": "US",
        "ind": "바이오·제약",
-       "drop": -1.3,
-       "ret20": 0.9,
-       "close": 1424.0999755859375,
+       "drop": -2.9,
+       "ret20": -0.8,
+       "close": 291.5400085449219,
        "why": ""
       },
       {
-       "code": "NET",
-       "name": "Cloudflare",
+       "code": "AMGN",
+       "name": "Amgen",
        "market": "US",
-       "ind": "소프트웨어",
-       "drop": -2.1,
-       "ret20": 28.0,
-       "close": 376.0,
+       "ind": "바이오 신약",
+       "drop": -0.7,
+       "ret20": 3.6,
+       "close": 481.9200134277344,
        "why": ""
       },
       {
@@ -1999,9 +1933,9 @@
        "name": "Regeneron Pharmaceuticals",
        "market": "US",
        "ind": "바이오·제약",
-       "drop": 0.0,
-       "ret20": 15.3,
-       "close": 1060.47998046875,
+       "drop": -0.8,
+       "ret20": 14.8,
+       "close": 1052.010009765625,
        "why": ""
       },
       {
@@ -2010,38 +1944,28 @@
        "market": "US",
        "ind": "IT 서비스",
        "drop": 0.0,
-       "ret20": 6.5,
-       "close": 321.7099914550781,
+       "ret20": 5.4,
+       "close": 321.8900146484375,
        "why": ""
       },
       {
-       "code": "MMM",
-       "name": "3M",
+       "code": "ARGX",
+       "name": "argenx SE",
        "market": "US",
-       "ind": "의료 기기",
-       "drop": -1.3,
-       "ret20": 1.5,
-       "close": 191.49000549316406,
+       "ind": "바이오 신약",
+       "drop": -0.3,
+       "ret20": 22.6,
+       "close": 1191.4300537109375,
        "why": ""
       },
       {
-       "code": "U",
-       "name": "Unity Software",
+       "code": "BIIB",
+       "name": "Biogen",
        "market": "US",
-       "ind": "소프트웨어",
-       "drop": -2.4,
-       "ret20": 1.7,
-       "close": 52.310001373291016,
-       "why": ""
-      },
-      {
-       "code": "BDX",
-       "name": "Becton, Dickinson and",
-       "market": "US",
-       "ind": "의료 기기",
-       "drop": -3.0,
-       "ret20": -0.3,
-       "close": 214.55999755859375,
+       "ind": "바이오 신약",
+       "drop": -2.0,
+       "ret20": 19.3,
+       "close": 302.1499938964844,
        "why": ""
       },
       {
@@ -2049,13 +1973,23 @@
        "name": "VeriSign",
        "market": "US",
        "ind": "IT 서비스",
-       "drop": -1.8,
-       "ret20": 8.3,
-       "close": 331.19000244140625,
+       "drop": -3.0,
+       "ret20": 5.2,
+       "close": 327.25,
+       "why": ""
+      },
+      {
+       "code": "ROIV",
+       "name": "Roivant Sciences",
+       "market": "US",
+       "ind": "바이오·제약",
+       "drop": -2.9,
+       "ret20": 11.2,
+       "close": 45.79999923706055,
        "why": ""
       }
      ],
-     "more": 212
+     "more": 106
     },
     {
      "key": "off",
@@ -2063,23 +1997,13 @@
      "hint": "참고",
      "items": [
       {
-       "code": "VLO",
-       "name": "Valero Energy",
+       "code": "NTAP",
+       "name": "NetApp",
        "market": "US",
-       "ind": "정유",
-       "drop": -24.7,
-       "ret20": -3.0,
-       "close": 346.19000244140625,
-       "why": ""
-      },
-      {
-       "code": "PSX",
-       "name": "Phillips 66",
-       "market": "US",
-       "ind": "정유",
-       "drop": -16.9,
-       "ret20": -2.3,
-       "close": 247.11000061035156,
+       "ind": "전자 부품",
+       "drop": -24.4,
+       "ret20": 2.7,
+       "close": 180.82000732421875,
        "why": ""
       },
       {
@@ -2087,33 +2011,43 @@
        "name": "Centene",
        "market": "US",
        "ind": "의료 서비스",
-       "drop": -19.1,
-       "ret20": -10.2,
-       "close": 61.529998779296875,
+       "drop": -15.3,
+       "ret20": -8.3,
+       "close": 64.36000061035156,
        "why": ""
       },
       {
-       "code": "W",
-       "name": "Wayfair",
+       "code": "CNQ",
+       "name": "Canadian Natural Resources",
        "market": "US",
-       "ind": "온라인 유통",
-       "drop": -24.4,
-       "ret20": -20.0,
-       "close": 93.45999908447266,
+       "ind": "석유·가스",
+       "drop": -15.0,
+       "ret20": -1.1,
+       "close": 47.709999084472656,
        "why": ""
       },
       {
-       "code": "HALO",
-       "name": "Halozyme Therapeutics",
+       "code": "APA",
+       "name": "APA",
        "market": "US",
-       "ind": "바이오 신약",
-       "drop": -23.3,
-       "ret20": -2.2,
-       "close": 100.62000274658203,
+       "ind": "석유·가스",
+       "drop": -15.0,
+       "ret20": -0.5,
+       "close": 44.88999938964844,
+       "why": ""
+      },
+      {
+       "code": "ZBRA",
+       "name": "Zebra Technologies",
+       "market": "US",
+       "ind": "산업 기계",
+       "drop": -17.2,
+       "ret20": 0.7,
+       "close": 323.6300048828125,
        "why": ""
       }
      ],
-     "more": 43
+     "more": 28
     }
    ],
    "hot": []

@@ -15,6 +15,7 @@
   .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
   .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
   .pages b { background:var(--accent); color:#fff; }
+  @media (max-width:430px) { .pages { gap:5px; } .pages a, .pages b { padding:6px 8px; font-size:12px; white-space:nowrap; } }
   .tabs { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:6px; margin:12px 0 4px; max-width:760px; }
   .tabs button { border:1px solid var(--accent); background:var(--card); color:var(--text); border-radius:10px; padding:10px 6px; font-size:14px; font-weight:700; cursor:pointer; }
   .tabs button.on { background:var(--accent); color:#fff; }
@@ -33,7 +34,7 @@
 </style></head>
 <body>
 <header>
-  <nav class="pages"><a href="../">📈 감시 종목</a><b>📋 매매 기준</b><a href="../semi/">반도체</a></nav>
+  <nav class="pages"><a href="../">📈 감시 종목</a><b>📋 매매 기준</b><a href="../cycle/">⏳ 상승 주기</a><a href="../semi/">반도체</a></nav>
   <h1>매매 기준 비교</h1>
   <div class="sub">프로그램이 쓰는 기준 전부 · 2026-12-10 현재. 바꾸고 싶은 기준은 <b>번호</b>(예: 깡6)로 말씀하시면 됩니다.</div>
   <div class="legend">출처: <span class="who w깡토">깡토</span><span class="who w미너비니">미너비니</span><span class="who w와인스타인">와인스타인</span><span class="who w오닐">오닐</span><span class="who w클로드">클로드</span> = 책에 없어 클로드(프로그램)가 정함</div>
