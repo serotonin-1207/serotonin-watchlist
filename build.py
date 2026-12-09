@@ -43,7 +43,8 @@ def get(url, params=None, tries=3):
 
 
 def kr_days(code):
-    raw = get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=code, timeframe="day", count=300, requestType=0))
+    # 330 bars: the 주도주 test of the 눌림 marks looks for a one-year high in the last 60 sessions (310 closes).
+    raw = get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=code, timeframe="day", count=330, requestType=0))
     out = []
     for node in ET.fromstring(raw.decode("euc-kr", "replace")).iter("item"):
         parts = node.attrib.get("data", "").split("|")
@@ -92,6 +93,31 @@ def _pct(a, b):
     return round((a / b - 1) * 100, 2) if a and b else None
 
 
+def pullback(days, region, now=None):
+    """What the page's 눌림 marks are made from; the page sets them against the latest price.
+
+    hi60    the highest close of the last 60 sessions
+    ma50 / ma150
+    vol     the average volume of the last 3 finished sessions / of the last 20 (a session still trading is left out)
+    leader  주도주 as trading/leader_pullback.py has it (one-year low x2, a one-year closing high within 60 sessions,
+            50-day over 200-day, 200-day rising); None when the history is too short to tell
+    """
+    c = [float(d["close"]) for d in days]
+    n = len(c)
+    avg = lambda a: sum(a) / len(a)
+    when = datetime.fromtimestamp(now or time.time(), ZoneInfo(weinstein.ZONES[region]))
+    trading = days[-1]["time"][:10] == when.date().isoformat() and (when.hour, when.minute) < weinstein.CLOSE[region]
+    vols = [float(d.get("volume") or 0) for d in (days[:-1] if trading else days)]
+    vol = round(avg(vols[-3:]) / avg(vols[-20:]), 2) if len(vols) >= 20 and avg(vols[-20:]) else None
+    leader = None
+    if n >= 310:
+        ma50, ma200, then = avg(c[-50:]), avg(c[-200:]), avg(c[-220:-20])
+        new_high = any(c[i] >= max(c[i - 250:i]) for i in range(n - 60, n))
+        leader = bool(c[-1] >= 2 * min(c[-250:]) and new_high and ma50 > ma200 > then)
+    return dict(hi60=max(c[-60:]), ma50=round(avg(c[-50:]), 4) if n >= 50 else None,
+                ma150=round(avg(c[-150:]), 4) if n >= 150 else None, vol=vol, leader=leader)
+
+
 def figures(item, days, now=None):
     """One stock's figures from its daily bars ({time, close, volume}, oldest first)."""
     days = [d for d in days or [] if d.get("close")]
@@ -110,6 +136,7 @@ def figures(item, days, now=None):
         from_hi=_pct(last, max(year)), from_lo=_pct(last, min(year)),
         spark=closes[-SPARK_DAYS:], ma=ma[-SPARK_DAYS:],
         stage=st and dict(stage=st["stage"], name=st["name"], weeks=st["weeks"], slope=st["slope"], live=st["live"]),
+        pull=pullback(days, "US" if item["market"] == "US" else "KR", now),
     )
     out.pop("day_change", None)
     return out
