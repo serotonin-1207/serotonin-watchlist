@@ -88,6 +88,7 @@
   .chart .yl { position:absolute; left:4px; font-size:11px; color:var(--sub); background:var(--card); padding:0 3px; border-radius:4px; }
   .chtip { min-height:20px; font-size:13px; color:var(--sub); margin:4px 0; }
   .chnote { font-size:12px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .minie { height:64px; margin-top:6px; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:12px; }
   .chlink { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent); }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
 </style></head>
@@ -96,6 +97,8 @@
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="tabs" id="mk"></div>
+  <div class="tfs" id="gtfs" style="max-width:420px"></div>
+  <div class="sub" id="tfnote"></div>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
   <div class="bar" id="grp"></div>
@@ -164,7 +167,7 @@ function card(r) {
     ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
-    ${spark(r)}
+    <div class="mini">${mini(r)}</div>
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
@@ -290,7 +293,7 @@ async function pollLive() {
 const KR_EVERY = 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
-  recordTick(row); scheduleRender(row);
+  recordTick(row); scheduleRender(row); miniUpdate(row);
   const el = document.getElementById(`c-${row.market}-${row.code}`);
   if (!el) return;
   const px = el.querySelector(".px");
@@ -389,6 +392,13 @@ function usStream() {
 // 일·주: build.py 가 만든 chart.json 의 종가(주봉은 일봉을 주 단위로 묶음), 마지막 점은 지금 가격.
 const TICKS = {}, TICK_MAX = 4000, MIN_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/minute.json";
 let CH = null, CHP = null, MIN = null, minTimer = null, cur = null, renderAt = 0, renderT = null;
+let gtf = sessionStorage.getItem("gtf") || "day";  // 맨 위 버튼: 모든 카드와 차트 창이 같은 보기로 바뀐다
+const TF_NOTE = {
+  tick: "틱: 카드마다 이 화면이 받은 체결을 이어 그립니다. 화면을 연 뒤부터 쌓입니다 (국내 1초 · 미국 체결마다).",
+  min: "1분: 장중 서버 분봉에 이 화면이 받은 가격을 겹칩니다. 장 마감 뒤에는 마지막 장의 분봉입니다. 한국시간.",
+  day: "일: 최근 약 6개월 종가와 약 30주(150일) 평균(점선).",
+  week: "주: 일봉을 주 단위로 묶은 종가, 최근 약 2년.",
+};
 const TFS = [["tick", "틱"], ["min", "1분"], ["day", "일"], ["week", "주"]];
 const keyOf = (r) => `${r.market}:${r.code}`;
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -438,6 +448,30 @@ function seriesFor(row, tf) {
   return { pts: pts.slice(-250), label: (t) => new Date(t).toISOString().slice(0, 10), note: "일 종가 최근 약 1년이고, 마지막 점은 지금 가격입니다. 이평선·거래량은 그리지 않습니다." };
 }
 const num = (row, v) => row.market === "US" ? "$" + v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString() + "원";
+function mini(r) {
+  if (gtf === "day") return spark(r);
+  const s = seriesFor(r, gtf), pts = s.pts || [];
+  if (pts.length < 2) return `<div class="minie">${esc(gtf === "tick" ? "체결 대기 중…" : s.empty || "자료 없음")}</div>`;
+  const v = pts.map((p) => p[1]).concat(s.base ? [s.base] : []);
+  const lo = Math.min(...v), hi = Math.max(...v), W = 300, H = 64, pd = 3;
+  const x = (i) => (i / (pts.length - 1)) * W, y = (c) => H - pd - ((c - lo) / ((hi - lo) || 1)) * (H - pd * 2);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const color = pts[pts.length - 1][1] >= (s.base ?? pts[0][1]) ? "var(--up)" : "var(--down)";
+  const base = s.base ? `<line x1="0" x2="${W}" y1="${y(s.base).toFixed(1)}" y2="${y(s.base).toFixed(1)}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : "";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${base}<path d="${line}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const miniAt = {};
+function miniUpdate(row) {
+  if (gtf !== "tick" && gtf !== "min") return;
+  const k = keyOf(row), now = Date.now();
+  if (now - (miniAt[k] || 0) < 1000) return;
+  miniAt[k] = now;
+  const el = document.querySelector(`#c-${row.market}-${row.code} .mini`);
+  if (el) el.innerHTML = mini(row);
+}
+function refreshMinis() {
+  mine().forEach((r) => { const el = document.querySelector(`#c-${r.market}-${r.code} .mini`); if (el && r.ok) el.innerHTML = mini(r); });
+}
 function renderChart() {
   renderAt = Date.now();
   if (!cur) return;
@@ -492,6 +526,7 @@ async function loadChart() {
   if (CH || CHP) return;
   CHP = fetch("chart.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { CH = j; }).catch(() => { CH = {}; });
   await CHP; renderChart();
+  if (gtf === "week") refreshMinis();
 }
 async function loadMinute() {
   try {
@@ -499,26 +534,33 @@ async function loadMinute() {
     if (r.ok) MIN = await r.json();
   } catch (e) { if (!MIN) MIN = { m: {} }; }
   if (cur && cur.tf === "min") renderChart();
+  if (gtf === "min") refreshMinis();
+}
+function tfButtons(el, tf) {
+  el.innerHTML = TFS.map(([v, l]) => `<button class="${v === tf ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach((b) => b.onclick = () => setTf(b.dataset.v));
 }
 function setTf(tf) {
-  cur.tf = tf; cur.hover = null; sessionStorage.setItem("chtf", tf);
-  $("tfs").innerHTML = TFS.map(([v, l]) => `<button class="${v === tf ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
-  $("tfs").querySelectorAll("button").forEach((b) => b.onclick = () => setTf(b.dataset.v));
+  gtf = tf; sessionStorage.setItem("gtf", tf);
+  if (cur) { cur.tf = tf; cur.hover = null; }
+  tfButtons($("gtfs"), tf); tfButtons($("tfs"), tf);
+  $("tfnote").textContent = TF_NOTE[tf];
   clearInterval(minTimer);
   if (tf === "min") { loadMinute(); minTimer = setInterval(loadMinute, 60000); }
-  if (tf === "day" || tf === "week") loadChart();
-  renderChart();
+  if (tf === "week" || (cur && tf === "day")) loadChart();
+  if (D && D.rows) draw();
+  if (cur) renderChart();
 }
 function openChart(m, code) {
   const row = D.rows.find((r) => r.market === m && r.code === code);
   if (!row || !row.ok) return;
-  cur = { row, tf: "min", hover: null, s: null };
+  cur = { row, tf: gtf, hover: null, s: null };
   $("chnm").innerHTML = `${esc(row.name)}<span class="cd">${esc(row.code)}${m === "US" ? " · 미국" : ""}</span>`;
   $("chlink").href = row.link;
   $("mask").classList.add("on"); document.body.style.overflow = "hidden";
-  setTf(sessionStorage.getItem("chtf") || "min");
+  setTf(gtf);
 }
-function closeChart() { cur = null; clearInterval(minTimer); $("mask").classList.remove("on"); document.body.style.overflow = ""; }
+function closeChart() { cur = null; $("mask").classList.remove("on"); document.body.style.overflow = ""; }
 $("chx").onclick = closeChart;
 $("mask").addEventListener("click", (e) => { if (e.target === $("mask")) closeChart(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeChart(); });
@@ -529,6 +571,6 @@ $("list").addEventListener("click", (e) => {
   e.preventDefault(); openChart(m, code);
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); } });
-boot().then(() => { krTick(); usStream(); });
+boot().then(() => { setTf(gtf); krTick(); usStream(); });
 </script>
 </body></html>
