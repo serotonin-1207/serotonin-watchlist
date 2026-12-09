@@ -83,6 +83,15 @@
   .rule { font-size:12px; line-height:1.75; margin-top:6px; }
   .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
   .steps .kbuy { border:3px solid var(--s2); }
+  .steps .krt { border:3px solid #e8468c; }
+  /* ⚡ 실시간 판정: 분홍. 종가 매수 조건(초록) 다음으로 앞선다. */
+  .grid .card.rt { border:3px solid #e8468c; box-shadow:0 0 0 4px rgba(232,70,140,.30); }
+  .grid .card.buy.rt { border-color:var(--s2); }
+  .boxes .brt { border-color:#e8468c; background:rgba(232,70,140,.15); } .boxes .brt.on { background:#e8468c; }
+  .rtline { margin-top:8px; font-size:12px; line-height:1.7; }
+  .rtline:empty { display:none; }
+  .rtline div { padding:4px 8px; border-radius:8px; border:1px dashed var(--line); margin-top:4px; color:var(--sub); }
+  .rtline div.ok { background:#e8468c; border:1px solid #e8468c; color:#fff; font-weight:700; }
   .btag { display:inline-block; background:var(--s2); color:#fff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; margin:0 4px 6px 0; }
   .watch { margin-top:8px; padding:6px 8px; border-radius:8px; background:rgba(127,127,127,.12); font-size:12px; line-height:1.75; }
   .watch:empty { display:none; }
@@ -119,7 +128,9 @@
   .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
   .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
   .pages b { background:var(--accent); color:#fff; }
-  footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
+  .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
+            background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
+  footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
 </style></head>
 <body>
 <header>
@@ -147,16 +158,23 @@
     </div>
     <h4>카드 테두리</h4>
     <div class="steps">
-      <div class="kbuy"><em style="background:var(--s2)">✅ 매수 조건</em><strong>초록 굵은 테두리</strong>마지막 종가에 아래 매수 조건이 <b>실제로 걸린</b> 종목</div>
+      <div class="kbuy"><em style="background:var(--s2)">✅ 종가 매수 조건</em><strong>초록 굵은 테두리</strong>마지막 종가에 아래 매수 조건이 <b>실제로 걸린</b> 종목. 확정된 판정</div>
+      <div class="krt"><em style="background:#e8468c">⚡ 지금 실시간</em><strong>분홍색 굵은 테두리</strong><b>지금 가격·거래량</b>으로 보면 새로 조건에 걸리는 종목. 마감 때 달라질 수 있음</div>
       <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>보라색 굵은 테두리</strong>주도주가 60일 고점에서 <b>15~25%</b> 내려온 상태 <i class="src">클로드</i></div>
       <div class="knear"><em style="background:#1d8fc7">▼ 눌림 가는 중</em><strong>하늘색 점선 테두리</strong>주도주가 고점에서 <b>8~15%</b> 내려온 상태 <i class="src">클로드</i></div>
       <div class="kstar"><em style="background:var(--s3)">★ 지켜볼 주도주</em><strong>금색 테두리</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>지켜볼 가격</b>에 오는지 봅니다</div>
     </div>
+    <details class="more2"><summary>⚡ 실시간 판정은 종가 판정과 뭐가 다른가요? (누르면 펼침)</summary>
+    <div class="rule"><b>✅ 종가</b>: 장이 끝난 가격과 하루 거래량으로 판단. 바뀌지 않습니다.<br>
+      <b>⚡ 실시간</b>: 장중에 지금 가격으로 미리 봅니다. 장 끝에 도로 내려오면 사라집니다.<br>
+      · 돌파: 저항선을 넘고 <i class="src">깡토</i>, 지금까지 거래량이 <b>이 시간 평소의 1.3배 이상</b> <i class="src">클로드</i>, 저항선 위 15% 안 <i class="src">클로드</i><br>
+      · 눌림: 주도주가 지금 가격으로 15~25% 구간에 <b>새로</b> 들어옴 <i class="src">클로드</i><br>
+      · 거래량 판단은 정규장에서만 합니다(국내 09:00~15:30, 미국 밤 11:30~아침 6시)</div></details>
     <details class="more2"><summary>✅ 매수 조건은 무엇인가요? (누르면 펼침)</summary>
     <div class="rule"><b>눌림 매수</b>: 주도주가 60일 <i class="src">클로드</i> 고점에서 15~25% <i class="src">클로드</i> 구간에 <b>처음 들어온 날</b><br>
       <b>돌파 매수</b>: 아래가 모두 맞을 때<br>
       · 오른 폭의 절반 이하만 되돌리며 쉬었고 <i class="src">깡토</i>, 20일 이상 쉼 <i class="src">클로드</i><br>
-      · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.5배 이상 <i class="src">클로드</i><br>
+      · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.3배 이상 <i class="src">클로드</i><br>
       · 30주선 2단계 <i class="src">와인스타인</i> · 지수보다 강함 <i class="src">깡토</i> · 지수가 60일선 위 <i class="src">깡토</i></div></details>
     <details class="more2"><summary>★ 금색 종목은 어떻게 뽑나요? (누르면 펼침)</summary>
     <div class="rule"><b>① 먼저 주도주만</b><br>
@@ -191,7 +209,13 @@
 </header>
 <main id="list"></main>
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
+<button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script>
+// 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
+document.getElementById("reload").onclick = (e) => {
+  e.target.textContent = "갱신 중…";
+  location.replace(location.pathname + "?r=" + Date.now() + location.hash);
+};
 let D = /*DATA*/null;
 // 보는 법은 접어 두면 다음에도 접힌 채로.
 const guideBox = document.getElementById("guide");
@@ -260,6 +284,51 @@ function buys(r) {
   if (r.kk && r.kk.state === "buy") out.push(`돌파 (${r.kk.date.slice(5)} 종가)`);
   return out;
 }
+// ⚡ 실시간 판정: 지금 가격과 지금까지의 거래량으로. 종가 판정(buys)과 따로이고 장 마감 때 달라질 수 있다.
+// ok 인 줄만 '지금 조건에 걸림', 나머지는 왜 아직 아닌지(또는 종가 판정이 지금도 유효한지).
+const CHASE = 1.15, VOLUME_X = 1.3;
+const OPEN_AT = { KR: ["Asia/Seoul", 9 * 60], US: ["America/New_York", 9 * 60 + 30] };  // 정규장 시작, 둘 다 390분
+function sessionShare(market, at = new Date()) {
+  const [zone, open] = OPEN_AT[market];
+  const [h, m] = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at).split(":").map(Number);
+  return Math.min(1, Math.max(0, (h * 60 + m - open) / 390));
+}
+// 지금까지 거래량 ÷ 이 시간까지 평소 거래량. 하루의 12%는 장 시작에 몰리고 나머지는 고르게 (모의 계좌와 같은 계산).
+function volumePace(r, at) {
+  const n = r.pull && r.pull.now;
+  if (!n || !n.avgvol || !r.vol) return null;
+  return r.vol / (n.avgvol * (0.12 + 0.88 * sessionShare(r.market, at)));
+}
+function live(r, at) {
+  const out = [], p = r.pull, n = p && p.now, k = r.kk;
+  if (!r.ok || !r.price) return out;
+  const say = (ok, text) => out.push({ ok, text });
+  if (k) {
+    const gap = (r.price / k.pivot - 1) * 100, over = "+" + gap.toFixed(1) + "%";
+    if (k.state === "buy") {
+      if (r.price <= k.pivot) say(false, "⚠️ 종가엔 돌파였지만 지금은 저항선 아래");
+      else if (r.price > k.pivot * CHASE) say(false, `⚠️ 지금 저항선 ${over} · 너무 올라 추격 안 함`);
+    } else if (k.state === "wait" && r.price > k.pivot) {
+      const pace = volumePace(r, at);
+      if (r.price > k.pivot * CHASE) say(false, `저항선 ${over} · 너무 올라 추격 안 함`);
+      else if (k.market === false) say(false, `저항선 ${over} 넘음 · 지수가 60일선 아래라 보류`);
+      else if (!r.reg) say(false, `저항선 ${over} · 정규장이 아니라 거래량은 아직 판단 안 함`);
+      else if (pace == null) say(false, `저항선 ${over} 넘음 · 거래량 확인 중`);
+      else if (pace < VOLUME_X) say(false, `저항선 ${over} 넘음 · 거래량 ${pace.toFixed(1)}배 (${VOLUME_X}배 필요)`);
+      else if (!(r.day > 0)) say(false, `저항선 위지만 어제보다 낮음`);
+      else say(true, `⚡ 지금 돌파 중 ${over} · 거래량 ${pace.toFixed(1)}배`);
+    } else if (k.state === "wait" && gap > -3) say(false, `⏳ 저항선까지 ${(-gap).toFixed(1)}% 남음`);
+  }
+  if (p && n) {
+    const drop = (r.price / Math.max(n.hi, r.price) - 1) * 100, inBand = drop <= -15 && drop > -25;
+    if (p.leader && n.fresh && n.liquid && inBand && r.price >= (r.market === "US" ? 5 : 1000))
+      say(true, `⚡ 지금 눌림 구간에 새로 들어옴 ${drop.toFixed(1)}%${r.reg ? "" : " (정규장 밖 가격)"}`);
+    else if (p.buy && !inBand) say(false, `⚠️ 종가엔 눌림 조건이었지만 지금은 구간 밖 (${drop.toFixed(1)}%)`);
+  }
+  return out;
+}
+const isLive = (r, at) => live(r, at).some((x) => x.ok);
+const liveInner = (r) => live(r).map((x) => `<div class="${x.ok ? "ok" : ""}">${x.ok ? "" : "지금: "}${x.text}</div>`).join("");
 // 지켜볼 가격: 어디까지 오면 살 자리가 되는지. 금색 종목과 돌파를 기다리는 종목에만.
 function watchInner(r) {
   const p = r.pull, k = r.kk;
@@ -285,8 +354,8 @@ function card(r) {
   const star = r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
   const v = pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
   const b = buys(r);
-  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
-    ${b.length ? `<span class="btag">✅ 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
+  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+    ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${r.cap ? `<div class="cap">시총 <b>${capText(r.cap)}원</b></div>` : ""}
@@ -295,6 +364,7 @@ function card(r) {
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
+    <div class="rtline">${liveInner(r)}</div>
     <div class="watch">${watchInner(r)}</div>
   </a>`;
 }
@@ -318,11 +388,12 @@ function sectorList(rows) {
     .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.n < 3) - (b.n < 3) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
 }
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
-const BOXES = [["buy", "bbuy", "✅ 매수 조건"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"], ["star", "bstar", "★ 지켜볼 주도주"]];
+const BOXES = [["buy", "bbuy", "✅ 종가 매수 조건"], ["rt", "brt", "⚡ 지금 실시간"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"], ["star", "bstar", "★ 지켜볼 주도주"]];
 let box = "";
 function inBox(r, k) {
   if (k === "star") return r.group === FOCUS_GROUP;
   if (k === "buy") return !!r.ok && buys(r).length > 0;
+  if (k === "rt") return isLive(r);
   const v = r.ok && pull(r);
   return !!v && v.state === (k === "pin" ? "in" : "near");
 }
@@ -330,6 +401,18 @@ function boxes() {
   $("boxes").innerHTML = BOXES.map(([k, cls, label]) => `<button class="${cls}${box === k ? " on" : ""}" data-v="${k}"><b>${mine().filter((r) => inBox(r, k)).length}</b>${label}</button>`).join("");
   $("boxes").querySelectorAll("button").forEach((b) => b.onclick = () => { box = box === b.dataset.v ? "" : b.dataset.v; grp = "all"; init(); });
 }
+// 가격이 움직이면 네모의 숫자도 따라간다. ⚡만 보고 있을 때는 목록도 다시 그린다.
+let rtShown = "";
+setInterval(() => {
+  if (!D || document.hidden) return;
+  $("boxes").querySelectorAll("button").forEach((b) => {
+    const e = b.querySelector("b"), n = String(mine().filter((r) => inBox(r, b.dataset.v)).length);
+    if (e.textContent !== n) e.textContent = n;
+  });
+  const now = box === "rt" ? mine().filter((r) => isLive(r)).map((r) => r.code).join() : "";
+  if (box === "rt" && now !== rtShown) draw();
+  rtShown = now;
+}, 3000);
 function draw() {
   let rows = mine().filter((r) => (grp === "all" || bucket(r) === grp) && (!box || inBox(r, box)));
   const sort = $("sort").value;
@@ -463,6 +546,9 @@ let krSeq = 0, krTimer = null;
 function patch(row) {
   const el = document.getElementById(`c-${row.market}-${row.code}`);
   if (!el) return;
+  const rt = el.querySelector(".rtline"), lines = liveInner(row);  // 거래량만 늘어도 판정이 바뀐다
+  if (rt && rt.innerHTML !== lines) rt.innerHTML = lines;
+  el.classList.toggle("rt", isLive(row));
   const px = el.querySelector(".px");
   const html = pxHtml(row);
   if (px.innerHTML === html) return;
@@ -497,6 +583,7 @@ function krTick() {
         if (d.ms === "OPEN") open = true;
         row._prev = row.price;
         row.price = d.nv; row.day = Math.round((d.nv / d.sv - 1) * 10000) / 100;
+        row.vol = d.aq; row.reg = d.ms === "OPEN";
         if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = d.nv;
         patch(row);
       });
@@ -547,6 +634,8 @@ function usStream() {
       row._prev = row.price;
       row.price = Math.round(d[2] * 100) / 100;
       if (d[8] != null) row.day = Math.round(d[8] * 100) / 100;
+      if (d[9]) row.vol = d[9] / 2;  // 하루 누적 거래량 (zigzag)
+      row.reg = d[7] === 1;
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = row.price;
       const now = Date.now();
       if (now - (usLastPaint[row.code] || 0) < 250) return;  // at most four repaints a second per stock

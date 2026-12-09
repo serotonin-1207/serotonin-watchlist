@@ -84,7 +84,8 @@
    "kk": {
     "date": "2026-12-09",
     "pivot": 2640.0,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -113,7 +114,8 @@
    "kk": {
     "date": "2026-12-09",
     "pivot": 180300.0,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -331,7 +333,8 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 196.9,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -372,7 +375,8 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 13.335,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -393,7 +397,8 @@
    "kk": {
     "date": "2026-12-09",
     "pivot": 196600.0,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -894,7 +899,8 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 18.56,
-    "state": "market"
+    "state": "market",
+    "market": false
    }
   },
   {
@@ -998,7 +1004,8 @@
    "kk": {
     "date": "2026-12-08",
     "pivot": 40.0,
-    "state": "wait"
+    "state": "wait",
+    "market": false
    }
   },
   {
@@ -1285,7 +1292,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-10 07:00",
+   "at": "2026-12-10 07:14",
    "date": "2026-12-09",
    "leaders": 72,
    "uptrend": true,
@@ -1664,7 +1671,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-10 07:00",
+   "at": "2026-12-10 07:14",
    "date": "2026-12-08",
    "leaders": 572,
    "uptrend": false,

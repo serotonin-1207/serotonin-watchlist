@@ -136,6 +136,9 @@ def pullback(days, region, now=None):
             50-day over 200-day, 200-day rising); None when the history is too short to tell
     times   the last close over the one-year low
     buy     the date, when the last finished close is the first one inside BAND for a 주도주 with FLOOR met
+    now     for the page's judgement on the price right now: hi (the 59 finished closes' highest; with the price it
+            makes the 60-day high), fresh (the last finished close is not yet inside BAND, so being there now is new),
+            liquid (the traded value floor is met), avgvol (20 finished sessions' average volume)
     """
     c = [float(d["close"]) for d in days]
     n = len(c)
@@ -147,7 +150,11 @@ def pullback(days, region, now=None):
     vol = round(avg(vols[-3:]) / avg(vols[-20:]), 2) if len(vols) >= 20 and avg(vols[-20:]) else None
     d = [float(x["close"]) for x in done]
     m = len(d)
-    leader = buy = None
+    leader = buy = live = None
+    if m >= 60 and len(vols) >= 20:
+        live = dict(hi=max(d[-59:]), fresh=bool((d[-1] / max(d[-60:]) - 1) * 100 > -BAND[0]),
+                    liquid=bool(avg([a * b for a, b in zip(d[-20:], vols[-20:])]) >= FLOOR[region][1]),
+                    avgvol=round(avg(vols[-20:])))
     if m >= 310:
         ma50, ma200, then = avg(d[-50:]), avg(d[-200:]), avg(d[-220:-20])
         new_high = any(d[i] >= max(d[i - 250:i]) for i in range(m - 60, m))
@@ -160,7 +167,7 @@ def pullback(days, region, now=None):
             buy = done[-1]["time"][:10]
     return dict(hi60=max(c[-60:]), ma50=round(avg(c[-50:]), 4) if n >= 50 else None,
                 ma150=round(avg(c[-150:]), 4) if n >= 150 else None, vol=vol, leader=leader,
-                times=round(c[-1] / min(c[-250:]), 1), buy=buy)
+                times=round(c[-1] / min(c[-250:]), 1), buy=buy, now=live)
 
 
 def figures(item, days, now=None):
