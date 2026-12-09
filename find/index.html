@@ -333,7 +333,7 @@ function render() {
     <div class="card"><div class="top">
       <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : "코스닥") : "미국"}${d.cap ? ` · 시총 ${won(d.cap)}원` : ""}</div></div>
       <div class="px"><b>${money(d.m, price)}</b><br><span class="${tone(day)}">${pct(day, 2)}</span></div></div>
-      <div class="sub">${esc(when)}${NOW && NOW.extra ? ` · ${esc(NOW.extra)}` : ""}${NOW ? ` · ${d.date.slice(5)} 종가 ${money(d.m, d.price)}` : ""}</div></div>
+      <div class="sub">${esc(when)}${NOW && NOW.extra ? ` · ${esc(NOW.extra)}` : ""}${NOW && NOW.price !== d.price ? ` · ${d.date.slice(5)} 종가 ${money(d.m, d.price)}` : ""}</div></div>
     <div class="card verdict ${v.cls}"><h3>${v.title}</h3><ul>${v.why.map((w) => `<li>${w}</li>`).join("")}</ul></div>
     ${st ? `<div class="card"><div class="stages">${STAGE_NAMES.map((n, i) => `<div class="${st.stage === i + 1 ? "on" : ""}">${i + 1}단계<br>${n}</div>`).join("")}</div>
       <div class="sub" style="margin-top:6px">${st.weeks}주째 ${st.stage}단계 · 지난 금요일 종가까지로 판정 ${who("와인스타인")}</div></div>` : ""}
@@ -365,12 +365,14 @@ function krTick() {
     if (mine !== seq || !q || !q.nv || !q.sv) return;
     open = q.ms === "OPEN";
     const nx = q.nxtOverMarketPriceInfo, over = nx && Number(String(nx.overPrice || "").replace(/,/g, ""));
-    const price = q.nv, extra = !open && over && over !== price ? `장외(NXT) ${money("KR", over)}` : "";
-    const day = Math.round((q.nv / q.sv - 1) * 10000) / 100;
+    const price = q.nv, extra = !open && over && over !== price ? `장외(NXT) ${money("KR", over)} (${pct((over / price - 1) * 100)})` : "";
+    // 장 시작 전에는 네이버가 어제 종가를 오늘 가격으로 줘서 0% 가 된다: 계산해 둔 어제 등락률을 그대로 쓴다
+    const same = !open && price === d.price;
+    const day = same ? d.day : Math.round((q.nv / q.sv - 1) * 10000) / 100;
     if (!NOW || NOW.price !== price || NOW.extra !== extra || NOW.open !== open) {
       // 장이 닫혀 있고 가격이 계산 때의 종가와 같으면 그대로 둔다
       if (open || price !== d.price || extra) {
-        NOW = { price, day, extra, open, label: open ? `실시간 ${clock()}` : "장 마감 가격" };
+        NOW = { price, day, extra, open, label: open ? `실시간 ${clock()}` : same ? `${d.date.slice(5)} 종가` : "장 마감 가격" };
         render();
       }
     }

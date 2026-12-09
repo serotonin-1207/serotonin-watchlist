@@ -198,6 +198,15 @@
   },
   {
    "market": "US",
+   "code": "TEN",
+   "name": "Tsakos Energy Navigation",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "운송",
+   "industry": "해운",
+   "shares": 30127603
+  },
+  {
+   "market": "US",
    "code": "SPT",
    "name": "Sprout Social",
    "group": "★ 다음 장에 볼 주도주",
@@ -207,12 +216,12 @@
   },
   {
    "market": "US",
-   "code": "ETSY",
-   "name": "Etsy",
+   "code": "SNOW",
+   "name": "Snowflake",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 86205886
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 356200000
   },
   {
    "market": "US",
@@ -270,12 +279,12 @@
   },
   {
    "market": "US",
-   "code": "VIR",
-   "name": "Vir Biotechnology",
+   "code": "NAT",
+   "name": "Nordic American Tankers",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 171270773
+   "sector": "운송",
+   "industry": "해운",
+   "shares": 211750663
   },
   {
    "market": "US",
@@ -285,21 +294,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 940745031
-  },
-  {
-   "market": "US",
-   "code": "MA",
-   "name": "Mastercard",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 871176114,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 681.99,
-    "state": "wait",
-    "market": false
-   }
   },
   {
    "market": "US",
@@ -354,6 +348,21 @@
    "kk": {
     "date": "2026-12-09",
     "pivot": 196.9,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "U",
+   "name": "Unity Software",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 443828709,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 54.265,
     "state": "wait",
     "market": false
    }
@@ -913,15 +922,6 @@
   },
   {
    "market": "US",
-   "code": "BMRN",
-   "name": "BioMarin Pharmaceutical",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 193694734
-  },
-  {
-   "market": "US",
    "code": "IRWD",
    "name": "Ironwood Pharmaceuticals",
    "group": "강세주 · Biotechnology",
@@ -1030,15 +1030,6 @@
   },
   {
    "market": "US",
-   "code": "ALNY",
-   "name": "Alnylam Pharmaceuticals",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 133937576
-  },
-  {
-   "market": "US",
    "code": "DRUG",
    "name": "Bright Minds Biosciences",
    "group": "강세주 · Biotechnology",
@@ -1090,6 +1081,15 @@
    "sector": "사이버 보안",
    "industry": "소프트웨어",
    "shares": 34909416
+  },
+  {
+   "market": "US",
+   "code": "S",
+   "name": "SentinelOne",
+   "group": "강세주 · Computer Software",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 346916592
   },
   {
    "market": "US",
@@ -1330,7 +1330,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-10 08:09",
+   "at": "2026-12-10 08:21",
    "date": "2026-12-09",
    "leaders": 72,
    "uptrend": true,
@@ -1709,9 +1709,9 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-10 08:09",
+   "at": "2026-12-10 08:21",
    "date": "2026-12-09",
-   "leaders": 491,
+   "leaders": 566,
    "uptrend": false,
    "timing": [
     {
@@ -1728,9 +1728,26 @@
    "note": "지수가 아직 상승 확인 전이라 참고만",
    "sectors": [
     {
+     "name": "소프트웨어",
+     "count": 50,
+     "ret20": 5.8,
+     "near": 10,
+     "hot": false,
+     "names": [
+      "Unity Software",
+      "PTC",
+      "Braze",
+      "Porch Group"
+     ],
+     "range": [
+      -19.6,
+      38.3
+     ]
+    },
+    {
      "name": "바이오·제약",
-     "count": 47,
-     "ret20": 12.4,
+     "count": 49,
+     "ret20": 11.8,
      "near": 21,
      "hot": false,
      "names": [
@@ -1745,37 +1762,54 @@
      ]
     },
     {
-     "name": "소프트웨어",
-     "count": 43,
-     "ret20": 6.2,
-     "near": 9,
-     "hot": false,
-     "names": [
-      "PTC",
-      "Braze",
-      "Porch Group",
-      "Gen Digital"
-     ],
-     "range": [
-      -19.6,
-      38.3
-     ]
-    },
-    {
      "name": "의료 기기",
-     "count": 23,
-     "ret20": 2.9,
-     "near": 6,
+     "count": 26,
+     "ret20": 2.7,
+     "near": 7,
      "hot": false,
      "names": [
       "LivaNova",
       "Avita Medical",
       "3M",
-      "Haemonetics"
+      "Teleflex"
      ],
      "range": [
       -20.3,
       65.4
+     ]
+    },
+    {
+     "name": "해운",
+     "count": 21,
+     "ret20": 9.1,
+     "near": 2,
+     "hot": false,
+     "names": [
+      "ZIM Integrated Shipping Services",
+      "Pangaea Logistics Solutions",
+      "Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares",
+      "CMB.TECH NV"
+     ],
+     "range": [
+      2.9,
+      18.9
+     ]
+    },
+    {
+     "name": "IT 서비스",
+     "count": 19,
+     "ret20": 8.1,
+     "near": 8,
+     "hot": false,
+     "names": [
+      "Automatic Data Processing",
+      "DoubleDown Interactive",
+      "CACI International",
+      "Perion Network"
+     ],
+     "range": [
+      -6.0,
+      41.1
      ]
     },
     {
@@ -1793,40 +1827,6 @@
      "range": [
       -17.9,
       42.2
-     ]
-    },
-    {
-     "name": "IT 서비스",
-     "count": 18,
-     "ret20": 8.4,
-     "near": 8,
-     "hot": false,
-     "names": [
-      "Automatic Data Processing",
-      "DoubleDown Interactive",
-      "CACI International",
-      "Perion Network"
-     ],
-     "range": [
-      -6.0,
-      41.1
-     ]
-    },
-    {
-     "name": "비즈니스 서비스",
-     "count": 17,
-     "ret20": 3.0,
-     "near": 7,
-     "hot": false,
-     "names": [
-      "RELX",
-      "QuinStreet",
-      "Mastercard",
-      "Payoneer Global"
-     ],
-     "range": [
-      -13.7,
-      27.3
      ]
     }
    ],
@@ -1897,6 +1897,16 @@
        "why": ""
       },
       {
+       "code": "TEN",
+       "name": "Tsakos Energy Navigation",
+       "market": "US",
+       "ind": "해운",
+       "drop": -15.7,
+       "ret20": 5.3,
+       "close": 47.56999969482422,
+       "why": ""
+      },
+      {
        "code": "SPT",
        "name": "Sprout Social",
        "market": "US",
@@ -1915,13 +1925,13 @@
      "hint": "60일 고점 −12~25%",
      "items": [
       {
-       "code": "ETSY",
-       "name": "Etsy",
+       "code": "SNOW",
+       "name": "Snowflake",
        "market": "US",
-       "ind": "비즈니스 서비스",
-       "drop": -16.1,
-       "ret20": -6.6,
-       "close": 80.76000213623047,
+       "ind": "소프트웨어",
+       "drop": -20.8,
+       "ret20": -1.2,
+       "close": 292.239990234375,
        "why": ""
       },
       {
@@ -1985,17 +1995,17 @@
        "why": ""
       },
       {
-       "code": "VIR",
-       "name": "Vir Biotechnology",
+       "code": "NAT",
+       "name": "Nordic American Tankers",
        "market": "US",
-       "ind": "바이오 신약",
-       "drop": -20.9,
-       "ret20": -17.9,
-       "close": 10.789999961853027,
+       "ind": "해운",
+       "drop": -16.0,
+       "ret20": 13.5,
+       "close": 7.380000114440918,
        "why": ""
       }
      ],
-     "more": 15
+     "more": 26
     },
     {
      "key": "near",
@@ -2010,16 +2020,6 @@
        "drop": -2.5,
        "ret20": -1.7,
        "close": 1407.68994140625,
-       "why": ""
-      },
-      {
-       "code": "MA",
-       "name": "Mastercard",
-       "market": "US",
-       "ind": "비즈니스 서비스",
-       "drop": -0.1,
-       "ret20": 2.7,
-       "close": 676.7000122070312,
        "why": ""
       },
       {
@@ -2073,6 +2073,16 @@
        "why": ""
       },
       {
+       "code": "U",
+       "name": "Unity Software",
+       "market": "US",
+       "ind": "소프트웨어",
+       "drop": 0.0,
+       "ret20": 7.6,
+       "close": 54.150001525878906,
+       "why": ""
+      },
+      {
        "code": "ARGX",
        "name": "argenx SE",
        "market": "US",
@@ -2083,13 +2093,23 @@
        "why": ""
       }
      ],
-     "more": 164
+     "more": 192
     },
     {
      "key": "off",
      "title": "눌림 구간이지만 주도 업종이 아님",
      "hint": "참고",
      "items": [
+      {
+       "code": "VLO",
+       "name": "Valero Energy",
+       "market": "US",
+       "ind": "정유",
+       "drop": -24.4,
+       "ret20": -0.9,
+       "close": 347.55999755859375,
+       "why": ""
+      },
       {
        "code": "MPC",
        "name": "Marathon Petroleum",
@@ -2129,19 +2149,9 @@
        "ret20": -8.3,
        "close": 64.36000061035156,
        "why": ""
-      },
-      {
-       "code": "CNQ",
-       "name": "Canadian Natural Resources",
-       "market": "US",
-       "ind": "석유·가스",
-       "drop": -15.0,
-       "ret20": -1.1,
-       "close": 47.709999084472656,
-       "why": ""
       }
      ],
-     "more": 46
+     "more": 50
     }
    ],
    "hot": []
