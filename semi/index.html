@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감시 종목</title>
+<meta name="theme-color" content="#8a5a14">
+<style>
+  :root { --bg:#f3ede2; --card:#fdf9f1; --text:#2b2620; --sub:#8a8276; --line:#e4dccd; --up:#d64545; --down:#3a6fd8; --accent:#8a5a14;
+          --s1:#7a8a99; --s2:#2f9e5b; --s3:#c98a16; --s4:#d64545; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#191714; --card:#24211d; --text:#eee7dc; --sub:#9d958a; --line:#38332c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  header { padding:18px 18px 6px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--sub); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px; }
+  .chip { border:1px solid var(--line); background:var(--card); color:inherit; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .chip b { font-weight:700; margin-left:3px; }
+  select { border:1px solid var(--line); background:var(--card); color:inherit; border-radius:8px; padding:6px 8px; font-size:13px; }
+  .sum { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .sum div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:13px; }
+  .sum b { font-size:18px; display:block; }
+  main { max-width:1280px; margin:0 auto; padding:8px 12px 30px; }
+  h2 { font-size:15px; margin:18px 6px 8px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; text-decoration:none; color:inherit; display:block; }
+  .card:hover { border-color:var(--accent); }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .nm { font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cd { color:var(--sub); font-size:12px; margin-left:4px; font-weight:400; }
+  .px { text-align:right; white-space:nowrap; }
+  .px b { font-size:16px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
+  @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
+  @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
+  .st { display:inline-block; border-radius:6px; padding:2px 7px; font-size:12px; font-weight:700; color:#fff; }
+  .st1 { background:var(--s1); } .st2 { background:var(--s2); } .st3 { background:var(--s3); } .st4 { background:var(--s4); } .st0 { background:var(--sub); }
+  .row2 { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px; color:var(--sub); gap:6px; }
+  svg { width:100%; height:64px; display:block; margin-top:6px; }
+  .nums { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; margin-top:6px; font-size:12px; text-align:center; }
+  .nums span { display:block; color:var(--sub); font-size:11px; }
+  .empty { padding:30px; text-align:center; color:var(--sub); }
+  .tabs { display:flex; gap:0; margin-top:14px; border:1px solid var(--accent); border-radius:12px; overflow:hidden; max-width:420px; }
+  .tabs button { flex:1; border:0; background:var(--card); color:var(--text); padding:10px 8px; font-size:15px; font-weight:700; cursor:pointer; }
+  .tabs button.on { background:var(--accent); color:#fff; }
+  .tabs button span { font-weight:400; font-size:12px; margin-left:4px; opacity:.85; }
+  .focus { margin-top:12px; }
+  .fbox { background:linear-gradient(135deg, rgba(201,138,22,.16), rgba(214,69,69,.08)); border:2px solid var(--s3); border-radius:16px; padding:14px 16px; }
+  .fbox h2 { margin:0 0 2px; font-size:18px; color:var(--text); }
+  .fbox .fsub { color:var(--sub); font-size:12px; }
+  .fbox .ftime { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .fbox .ftime span { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:12px; }
+  .fbox .ftime span.ok { border-color:var(--s2); color:var(--s2); font-weight:700; }
+  .fbox .warn { margin-top:8px; font-size:13px; font-weight:700; color:var(--s3); }
+  .fbox h3 { font-size:13px; margin:14px 0 6px; color:var(--sub); font-weight:700; }
+  .fbox h3 small { font-weight:400; margin-left:4px; }
+  .secs { display:flex; flex-wrap:wrap; gap:6px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:13px; }
+  .sec b { font-size:14px; }
+  .sec .n { color:var(--sub); font-size:12px; margin-left:4px; }
+  .sec.hot { border-color:var(--up); }
+  .sec .who { display:block; color:var(--sub); font-size:11px; margin-top:2px; max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fl { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:4px 14px; }
+  .fl a { display:flex; justify-content:space-between; gap:8px; padding:6px 2px; border-bottom:1px dashed var(--line); color:inherit; text-decoration:none; font-size:14px; }
+  .fl a b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fl a i { font-style:normal; color:var(--sub); font-size:12px; margin-left:4px; }
+  .fl a span { white-space:nowrap; font-size:12px; color:var(--sub); }
+  .fl.dim a { opacity:.7; }
+  .more { color:var(--sub); font-size:12px; padding:4px 2px; }
+  .hotline { margin-top:10px; font-size:13px; } .hotline b { color:var(--up); }
+  .card.star { border:2px solid var(--s3); box-shadow:0 0 0 3px rgba(201,138,22,.12); }
+  .tag { display:inline-block; background:var(--s3); color:#fff; border-radius:6px; padding:1px 6px; font-size:11px; font-weight:700; margin-bottom:4px; }
+  .card.flash { animation: fl 1.6s ease-out; }
+  @keyframes fl { from { box-shadow:0 0 0 6px rgba(201,138,22,.6); } to { box-shadow:0 0 0 3px rgba(201,138,22,.12); } }
+  footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
+</style></head>
+<body>
+<header>
+  <h1 id="title">감시 종목</h1>
+  <div class="sub" id="when"></div>
+  <div class="tabs" id="mk"></div>
+  <section class="focus" id="focus"></section>
+  <div class="sum" id="sum"></div>
+  <div class="bar" id="grp"></div>
+  <div class="bar">
+    <select id="sort">
+      <option value="group">묶음별</option>
+      <option value="day">오늘 등락 순</option>
+      <option value="m1">1개월 수익률 순</option>
+      <option value="stage">단계 순 (2→1→3→4)</option>
+      <option value="hi">52주 고점에 가까운 순</option>
+    </select>
+  </div>
+</header>
+<main id="list"></main>
+<footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
+<script>
+let D = /*DATA*/null;
+const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
+const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
+const FOCUS_TAG = { entry: "눌림 매수 대상", dip: "주도 업종 눌림", near: "고점 근처" };
+// 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
+const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+let mk = sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
+const mine = () => D.rows.filter((r) => r.market === mk);
+function focusTag(r) {
+  const f = (D.focus || {})[r.market];
+  for (const li of (f && f.lists) || []) if (FOCUS_TAG[li.key] && li.items.some((x) => x.code === r.code)) return FOCUS_TAG[li.key];
+  return "";
+}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%");
+const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: 2 })
+                                        : Math.round(r.price).toLocaleString() + "원";
+function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span>`; }
+function spark(r) {
+  const s = r.spark || [], m = r.ma || [];
+  if (s.length < 2) return "";
+  const all = s.concat(m.filter((v) => v != null));
+  const lo = Math.min(...all), hi = Math.max(...all), W = 300, H = 64, pad = 3;
+  const x = (i) => (i / (s.length - 1)) * W, y = (v) => H - pad - ((v - lo) / ((hi - lo) || 1)) * (H - pad * 2);
+  const line = s.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  let ma = "", started = false;
+  m.forEach((v, i) => { if (v == null) return; ma += `${started ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; started = true; });
+  const color = s[s.length - 1] >= s[0] ? "var(--up)" : "var(--down)";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${ma}" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function card(r) {
+  if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
+    <div class="row2">시세를 읽지 못했습니다</div></a>`;
+  const st = r.stage;
+  const badge = st ? `<span class="st st${st.stage}">${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">단계 없음</span>`;
+  const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
+  const star = r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
+  return `<a class="card${star ? " star" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+    ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}
+    <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
+      <div class="px">${pxHtml(r)}</div></div>
+    ${spark(r)}
+    <div class="row2">${badge}<span>${stText}</span></div>
+    <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
+      <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
+  </a>`;
+}
+function draw() {
+  let rows = mine().filter((r) => grp === "all" || (r.group || "묶음 없음") === grp);
+  const sort = $("sort").value;
+  const key = { day: (r) => -(r.day ?? -1e9), m1: (r) => -(r.m1 ?? -1e9), hi: (r) => -(r.from_hi ?? -1e9),
+                stage: (r) => (r.stage ? STAGE_ORDER[r.stage.stage] : 9) * 1000 - (r.stage ? r.stage.live : 0) }[sort];
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">목록이 비어 있습니다.</div>`; return; }
+  if (sort === "group") {
+    const groups = {};
+    rows.forEach((r) => (groups[r.group || "묶음 없음"] ||= []).push(r));
+    $("list").innerHTML = Object.entries(groups).map(([g, rs]) => `<h2>${esc(g)} · ${rs.length}</h2><div class="grid">${rs.map(card).join("")}</div>`).join("");
+  } else {
+    rows = rows.slice().sort((a, b) => key(a) - key(b));
+    $("list").innerHTML = `<div class="grid" style="margin-top:12px">${rows.map(card).join("")}</div>`;
+  }
+}
+function chips(el, items, get, set) {
+  el.innerHTML = items.map(([v, label, n]) => `<button class="chip ${get() === v ? "on" : ""}" data-v="${esc(v)}">${esc(label)}<b>${n}</b></button>`).join("");
+  el.querySelectorAll("button").forEach((b) => b.onclick = () => { set(b.dataset.v); init(); });
+}
+function whenText() {
+  if (D.title) { $("title").textContent = D.title; document.title = D.title; }
+  const parts = [];
+  if (D.krText) parts.push(`국내 ${D.krText}`);
+  if (D.liveText) parts.push(`미국 ${D.liveText}`);
+  $("when").textContent = parts.concat([`단계·차트 ${D.built}`]).join(" · ");
+}
+function sumHtml() {
+  const rows = mine();
+  const by = (s) => rows.filter((r) => r.stage && r.stage.stage === s).length;
+  const ups = rows.filter((r) => (r.day ?? 0) > 0).length, downs = rows.filter((r) => (r.day ?? 0) < 0).length;
+  return `<div><b class="up">${ups}</b>오늘 오름</div><div><b class="down">${downs}</b>오늘 내림</div>` +
+    [[1, "바닥 다지기"], [2, "상승"], [3, "꼭지"], [4, "하락"]].map(([s, n]) => `<div><b style="color:var(--s${s})">${by(s)}</b>${s}단계 ${n}</div>`).join("");
+}
+function tabs() {
+  const n = (m) => D.rows.filter((r) => r.market === m).length;
+  $("mk").innerHTML = [["KR", "국내"], ["US", "미국"]].map(([v, label]) =>
+    `<button class="${mk === v ? "on" : ""}" data-v="${v}">${label}<span>${n(v)}종목</span></button>`).join("");
+  $("mk").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk); init();
+  });
+}
+const sgn = (v) => (v > 0 ? "+" : "") + Math.round(v) + "%";
+function focusHtml() {
+  const f = (D.focus || {})[mk];
+  if (!f) return "";
+  const when = mk === "KR" ? "내일" : "오늘 밤";
+  const time = (f.timing || []).map((t) => `<span class="${f.uptrend ? "ok" : ""}">${esc(t.index)} ${esc(t.label)}</span>`).join("");
+  const secs = (f.sectors || []).map((s) => `<div class="sec${s.hot ? " hot" : ""}"><b>${s.hot ? "🔥 " : ""}${esc(s.name)}</b><span class="n">주도주 ${s.count} · 20일 ${sgn(s.ret20)}</span>
+    <span class="who">${esc((s.names || []).join(", "))}</span></div>`).join("");
+  const item = (x) => `<a href="#c-${x.market}-${esc(x.code)}" data-go="c-${x.market}-${esc(x.code)}"><b>${esc(x.name)}<i>${esc(x.ind)}</i></b>
+    <span>${x.drop < 0 ? "고점 " + x.drop.toFixed(1) + "%" : "신고가"} · 20일 ${sgn(x.ret20)}</span></a>`;
+  const lists = (f.lists || []).filter((li) => li.items.length).map((li) => `<h3>${esc(li.title)}<small>${esc(li.hint)}</small></h3>
+    <div class="fl${li.key === "off" ? " dim" : ""}">${li.items.map(item).join("")}</div>${li.more ? `<div class="more">… 외 ${li.more}종목</div>` : ""}`).join("");
+  const hot = (f.hot || []).length ? `<div class="hotline">🔥 <b>지금은 쫓아가기 부담</b>: ${f.hot.map((h) => `${esc(h.name)} (20일 ${sgn(h.range[0])}~${sgn(h.range[1])})`).join(", ")}</div>` : "";
+  return `<div class="fbox"><h2>🔭 ${when} 볼 섹터·주도주</h2>
+    <div class="fsub">${esc(f.date)} 종가 · 주도주 ${f.leaders}종목 기준 · 매일 장 마감 뒤 새로 만듦</div>
+    <div class="ftime">${time}</div>${f.note ? `<div class="warn">⚠️ ${esc(f.note)}</div>` : ""}
+    ${secs ? `<h3>주도 업종<small>주도주가 많은 업종</small></h3><div class="secs">${secs}</div>` : ""}
+    ${lists}${hot}</div>`;
+}
+function init() {
+  const rows = mine();
+  tabs();
+  whenText();
+  $("sum").innerHTML = sumHtml();
+  $("focus").innerHTML = focusHtml();
+  $("focus").querySelectorAll("a[data-go]").forEach((a) => a.onclick = (e) => {
+    const el = document.getElementById(a.dataset.go);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  });
+  const gs = [...new Set(rows.map((r) => r.group || "묶음 없음"))];
+  if (grp !== "all" && !gs.includes(grp)) grp = "all";
+  if (gs.length > 1) chips($("grp"), [["all", "모든 묶음", rows.length], ...gs.map((g) => [g, g, rows.filter((r) => (r.group || "묶음 없음") === g).length])], () => grp, (v) => (grp = v));
+  else $("grp").innerHTML = "";
+  draw();
+}
+$("sort").onchange = draw;
+async function boot() {
+  if (!D) {
+    try { D = await fetch("data.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); }
+    catch (e) { $("list").innerHTML = `<div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>`; return; }
+  }
+  init();
+  pollLive();
+  setInterval(pollLive, LIVE_EVERY);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
+}
+// 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
+const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
+const LIVE_EVERY = 70 * 1000;
+let liveAt = "", liveBusy = false, liveLast = 0;
+async function pollLive() {
+  if (liveBusy || document.hidden || Date.now() - liveLast < 30000) return;
+  liveBusy = true; liveLast = Date.now();
+  try {
+    const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    if (!r.ok) return;
+    const L = await r.json();
+    if (!L || !L.q || L.at === liveAt) return;
+    liveAt = L.at;
+    const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
+    D.rows.forEach((row) => {
+      const q = L.q[`${row.market}:${row.code}`];
+      if (!q || !row.ok || (row.market === "KR" && D.krText) || (row.market === "US" && D.usText)) return;  // the live streams win
+      row.price = q[0]; row.day = q[2];
+      if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
+    });
+    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
+    D.rows.forEach(patch);
+    $("sum").innerHTML = sumHtml();
+    whenText();
+  } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
+}
+// 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
+const KR_EVERY = 1000, KR_IDLE = 60000;
+let krSeq = 0, krTimer = null;
+function patch(row) {
+  const el = document.getElementById(`c-${row.market}-${row.code}`);
+  if (!el) return;
+  const px = el.querySelector(".px");
+  const html = pxHtml(row);
+  if (px.innerHTML === html) return;
+  const up = row._prev != null && row.price > row._prev, down = row._prev != null && row.price < row._prev;
+  px.innerHTML = html;
+  px.classList.remove("tick-up", "tick-down");
+  if (up || down) { void px.offsetWidth; px.classList.add(up ? "tick-up" : "tick-down"); }
+}
+function krTick() {
+  clearTimeout(krTimer);
+  const kr = D && D.rows.filter((r) => r.market === "KR" && r.ok);
+  if (!kr || !kr.length) return;
+  if (document.hidden) { krTimer = setTimeout(krTick, KR_EVERY); return; }
+  const cb = "__nv" + (++krSeq), tag = document.createElement("script");
+  let open = false;
+  const sent = Date.now();
+  window[cb] = (j) => {
+    try {
+      const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
+      const at = new Date((j.result && j.result.time) || Date.now());
+      datas.forEach((d) => {
+        const row = kr.find((r) => r.code === d.cd);
+        if (!row || !d.nv || !d.sv) return;
+        if (d.ms === "OPEN") open = true;
+        row._prev = row.price;
+        row.price = d.nv; row.day = Math.round((d.nv / d.sv - 1) * 10000) / 100;
+        if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = d.nv;
+        patch(row);
+      });
+      const hms = at.toTimeString().slice(0, 8);
+      D.krText = open ? `실시간 ${hms} (1초마다)` : `장 마감 · ${hms}`;
+      $("sum").innerHTML = sumHtml();
+      whenText();
+    } finally { delete window[cb]; }
+  };
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + kr.map((r) => r.code).join(",") + "&_callback=" + cb;
+  tag.charset = "euc-kr";
+  tag.onload = tag.onerror = () => {
+    tag.remove();
+    krTimer = setTimeout(krTick, open ? Math.max(0, KR_EVERY - (Date.now() - sent)) : KR_IDLE);
+  };
+  document.head.appendChild(tag);
+}
+// 미국: Yahoo 실시간 스트림 (웹소켓, 체결될 때마다 옴). 내용은 protobuf: 1 종목, 2 가격, 3 시각(ms, zigzag),
+// 7 거래 시간대(0 프리, 1 정규, 2 애프터, 그 밖 장외), 8 등락률(%)
+const US_SESSION = { 0: "프리마켓", 1: "정규장", 2: "애프터", 4: "야간거래" };
+let usWs = null, usRetry = 2000, usLastPaint = {};
+function pbDecode(bytes) {
+  const o = {}, dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let i = 0;
+  const vint = () => { let r = 0, s = 0, c; do { c = bytes[i++]; r += (c & 0x7f) * 2 ** s; s += 7; } while (c >= 0x80 && i < bytes.length); return r; };
+  while (i < bytes.length) {
+    const k = vint(), f = Math.floor(k / 8), w = k & 7;
+    if (w === 0) o[f] = vint();
+    else if (w === 5) { o[f] = dv.getFloat32(i, true); i += 4; }
+    else if (w === 1) { o[f] = dv.getFloat64(i, true); i += 8; }
+    else if (w === 2) { const n = vint(); o[f] = new TextDecoder().decode(bytes.subarray(i, i + n)); i += n; }
+    else break;
+  }
+  return o;
+}
+function usStream() {
+  const us = D && D.rows.filter((r) => r.market === "US" && r.ok);
+  if (!us || !us.length || (usWs && usWs.readyState <= 1)) return;
+  usWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
+  usWs.onopen = () => { usRetry = 2000; usWs.send(JSON.stringify({ subscribe: us.map((r) => r.code) })); };
+  usWs.onmessage = (ev) => {
+    try {
+      const m = JSON.parse(ev.data);
+      const raw = atob(m.message || "");
+      const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
+      const row = us.find((r) => r.code === d[1]);
+      if (!row || !d[2]) return;
+      row._prev = row.price;
+      row.price = Math.round(d[2] * 100) / 100;
+      if (d[8] != null) row.day = Math.round(d[8] * 100) / 100;
+      if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = row.price;
+      const now = Date.now();
+      if (now - (usLastPaint[row.code] || 0) < 250) return;  // at most four repaints a second per stock
+      usLastPaint[row.code] = now;
+      patch(row);
+      const t = new Date(d[3] ? d[3] / 2 : now);  // zigzag: the time is twice the milliseconds
+      D.usText = `실시간 ${t.toTimeString().slice(0, 8)} (${US_SESSION[d[7]] || "장외"})`;
+      $("sum").innerHTML = sumHtml();
+      whenText();
+    } catch (e) { /* one bad message is skipped */ }
+  };
+  usWs.onclose = () => { usWs = null; if (!document.hidden) setTimeout(usStream, usRetry); usRetry = Math.min(usRetry * 2, 60000); };
+  usWs.onerror = () => { try { usWs.close(); } catch (e) {} };
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); } });
+boot().then(() => { krTick(); usStream(); });
+</script>
+</body></html>

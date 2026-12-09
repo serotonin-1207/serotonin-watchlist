@@ -1,0 +1,247 @@
+{
+ "at": "2026-12-09T20:30:00+09:00",
+ "title": "반도체 지수 종목",
+ "items": [
+  {
+   "market": "KR",
+   "code": "005930",
+   "name": "삼성전자",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "000660",
+   "name": "SK하이닉스",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "042700",
+   "name": "한미반도체",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "222800",
+   "name": "심텍",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "403870",
+   "name": "HPSP",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "058470",
+   "name": "리노공업",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "039030",
+   "name": "이오테크닉스",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "240810",
+   "name": "원익IPS",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "KR",
+   "code": "000990",
+   "name": "DB하이텍",
+   "group": "KRX 반도체 지수 상위 10 (KODEX 반도체 구성 비중순)"
+  },
+  {
+   "market": "US",
+   "code": "AMD",
+   "name": "AMD",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ADI",
+   "name": "아날로그디바이시스",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "AMAT",
+   "name": "어플라이드머티어리얼즈",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ARM",
+   "name": "ARM",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ASML",
+   "name": "ASML",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ALAB",
+   "name": "아스테라랩스",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "AVGO",
+   "name": "브로드컴",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "COHR",
+   "name": "코히어런트",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "CRDO",
+   "name": "크레도",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ENTG",
+   "name": "엔테그리스",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "GFS",
+   "name": "글로벌파운드리",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "INTC",
+   "name": "인텔",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "KLAC",
+   "name": "KLA",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "LRCX",
+   "name": "램리서치",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "LSCC",
+   "name": "래티스반도체",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "MTSI",
+   "name": "매콤",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "MRVL",
+   "name": "마벨",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "MCHP",
+   "name": "마이크로칩",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "MU",
+   "name": "마이크론",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "MPWR",
+   "name": "모놀리식파워",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "NVDA",
+   "name": "엔비디아",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "NXPI",
+   "name": "NXP",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "ON",
+   "name": "온세미",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "Q",
+   "name": "Qnity",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "QCOM",
+   "name": "퀄컴",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "SITM",
+   "name": "사이타임",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "TSM",
+   "name": "TSMC",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "TER",
+   "name": "테라다인",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "TXN",
+   "name": "텍사스인스트루먼트",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  },
+  {
+   "market": "US",
+   "code": "TSEM",
+   "name": "타워반도체",
+   "group": "필라델피아 반도체지수(SOX) 30종목"
+  }
+ ],
+ "focus": {}
+}

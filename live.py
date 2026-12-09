@@ -99,9 +99,24 @@ def dispatch(repo, token, workflow):
     urllib.request.urlopen(req, timeout=20).read()
 
 
+def listed():
+    """Every page's stocks (the main list and semi/), once each: live.json serves them all."""
+    out, seen = [], set()
+    for name in ("watchlist.json", "semi/watchlist.json"):
+        try:
+            rows = json.loads((HERE / name).read_text(encoding="utf-8")).get("items") or []
+        except OSError:
+            continue
+        for i in rows:
+            if (i["market"], i["code"]) not in seen:
+                seen.add((i["market"], i["code"]))
+                out.append(i)
+    return out
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
-    items = json.loads((HERE / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+    items = listed()
     if "--once" in argv:
         print(json.dumps(quotes(items, datetime.now(KST)), ensure_ascii=False))
         return 0
@@ -113,7 +128,7 @@ def main(argv=None):
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
             try:
                 subprocess.run(["git", "pull", "-q", "--ff-only"], cwd=HERE, check=True, capture_output=True)
-                items = json.loads((HERE / "watchlist.json").read_text(encoding="utf-8")).get("items") or items
+                items = listed() or items
             except Exception as exc:
                 print("list refresh failed:", type(exc).__name__)
             last_list = time.time()

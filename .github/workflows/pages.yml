@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
-      - run: mkdir _site && cp index.html data.json _site/
+      - run: python build.py semi/watchlist.json semi/data.json
+      - run: mkdir -p _site/semi && cp index.html data.json _site/ && cp semi/index.html semi/data.json _site/semi/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
