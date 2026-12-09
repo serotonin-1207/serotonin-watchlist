@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T16:30:41+09:00",
+ "at": "2026-12-09T23:46:59+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -196,15 +196,255 @@
   },
   {
    "market": "US",
-   "code": "RBRK",
-   "name": "Rubrik",
-   "group": "주도주 눌림"
+   "code": "R",
+   "name": "Ryder System",
+   "group": "하락장 축소"
   },
   {
    "market": "US",
-   "code": "FTRE",
-   "name": "Fortrea",
-   "group": "주도주 눌림"
+   "code": "AMGN",
+   "name": "Amgen",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "MAR",
+   "name": "Marriott International",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "MSGK",
+   "name": "MSG Knickerbockers",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "ELF",
+   "name": "e.l.f. Beauty",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "HST",
+   "name": "Host Hotels & Resorts",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "PEB",
+   "name": "Pebblebrook Hotel Trust",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "COR",
+   "name": "Cencora",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "INTA",
+   "name": "Intapp",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "CRCT",
+   "name": "Cricut",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "MANH",
+   "name": "Manhattan Associates",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "EXPD",
+   "name": "Expeditors International of Washington",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "MA",
+   "name": "Mastercard",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "V",
+   "name": "Visa",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "ABM",
+   "name": "ABM Industries",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "MLAB",
+   "name": "Mesa Laboratories",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "LIVN",
+   "name": "LivaNova",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "PCOR",
+   "name": "Procore Technologies",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "CCK",
+   "name": "Crown",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "CON",
+   "name": "Concentra Group Holdings Parent",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "DHR",
+   "name": "Danaher",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "FOX",
+   "name": "Fox",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "PK",
+   "name": "Park Hotels & Resorts",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "LLYVK",
+   "name": "Liberty Live",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "FOXA",
+   "name": "Fox",
+   "group": "하락장 축소"
+  },
+  {
+   "market": "US",
+   "code": "PANL",
+   "name": "Pangaea Logistics Solutions",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "BEKE",
+   "name": "KE",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "KO",
+   "name": "Coca-Cola",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "MTCH",
+   "name": "Match Group",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "EXEL",
+   "name": "Exelixis",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "CL",
+   "name": "Colgate-Palmolive",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "RSKD",
+   "name": "Riskified",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "CPAY",
+   "name": "Corpay",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "JNJ",
+   "name": "Johnson & Johnson",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "ACCO",
+   "name": "Acco Brands",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "TREX",
+   "name": "Trex",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "GPN",
+   "name": "Global Payments",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "CP",
+   "name": "Canadian Pacific Kansas City",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "HURN",
+   "name": "Huron Consulting Group",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "CNI",
+   "name": "Canadian National Railway",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "KDP",
+   "name": "Keurig Dr Pepper",
+   "group": "VCP"
+  },
+  {
+   "market": "US",
+   "code": "HUM",
+   "name": "Humana",
+   "group": "VCP"
   },
   {
    "market": "KR",
@@ -811,7 +1051,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-09 16:40",
+   "at": "2026-12-09 23:50",
    "date": "2026-12-09",
    "leaders": 45,
    "uptrend": true,
@@ -1126,7 +1366,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-09 16:40",
+   "at": "2026-12-09 23:50",
    "date": "2026-12-08",
    "leaders": 182,
    "uptrend": false,

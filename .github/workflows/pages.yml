@@ -8,9 +8,6 @@ on:
     - cron: "*/15 0-6 * * 1-5"   # 09:00~15:59 한국시간 (UTC 00~06시)
     - cron: "45 7 * * 1-5"       # 16:45 한국시간: 국내 마감 뒤 한 번
     - cron: "*/30 14-21 * * 1-5" # 미국 정규장 (UTC 14~21시)
-    - cron: "*/30 9-13 * * 1-5"  # 미국 프리마켓 (04:00~09:00 뉴욕)
-    - cron: "*/30 22-23 * * 1-5" # 미국 애프터마켓 (17:00~19:00 뉴욕)
-    - cron: "*/30 0-1 * * 2-6"   # 미국 애프터마켓 끝 (19:00~21:00 뉴욕)
 
 permissions:
   contents: read
@@ -30,8 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
-      - run: python build.py semi/watchlist.json semi/data.json --bars
-      - run: mkdir -p _site/semi && cp index.html data.json _site/ && cp semi/index.html semi/data.json semi/chart.json semi/minutes.json _site/semi/
+      - run: mkdir _site && cp index.html data.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
