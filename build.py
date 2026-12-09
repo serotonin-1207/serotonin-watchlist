@@ -121,6 +121,9 @@ def link(item):
     return f"https://m.stock.naver.com/domestic/stock/{item['code']}/total"
 
 
+BARS = False  # --bars: keep each stock's daily closes for chart.json (the semi page's 일·주 charts)
+
+
 def one(item, live):
     try:
         if item["market"] == "US":
@@ -132,6 +135,8 @@ def one(item, live):
                 days[-1]["close"] = q[0]
                 item = dict(item, day_change=q[2])
         row = figures(item, days)
+        if BARS and days:
+            row["_days"] = [[d["time"][:10], d["close"]] for d in days[-600:]]
     except Exception as exc:  # one stock that cannot be read does not stop the page
         row = dict(item, ok=False, error=type(exc).__name__)
     row.pop("day_change", None)
@@ -151,7 +156,10 @@ def build(items, now=None):
 
 
 def main(argv=None):
+    global BARS
     argv = argv if argv is not None else sys.argv[1:]
+    BARS = "--bars" in argv
+    argv = [a for a in argv if a != "--bars"]
     src = Path(argv[0]) if argv else HERE / "watchlist.json"
     dst = Path(argv[1]) if len(argv) > 1 else HERE / "data.json"
     body = json.loads(src.read_text(encoding="utf-8"))
@@ -159,6 +167,9 @@ def main(argv=None):
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
+    if BARS:
+        chart = {f"{r['market']}:{r['code']}": r.pop("_days") for r in data["rows"] if r.get("_days")}
+        dst.with_name("chart.json").write_text(json.dumps(chart, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))

@@ -73,6 +73,22 @@
   .tag { display:inline-block; background:var(--s3); color:#fff; border-radius:6px; padding:1px 6px; font-size:11px; font-weight:700; margin-bottom:4px; }
   .card.flash { animation: fl 1.6s ease-out; }
   @keyframes fl { from { box-shadow:0 0 0 6px rgba(201,138,22,.6); } to { box-shadow:0 0 0 3px rgba(201,138,22,.12); } }
+  .mask { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; z-index:50; }
+  .mask.on { display:flex; align-items:flex-end; justify-content:center; }
+  .sheet { background:var(--card); width:100%; max-width:760px; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:14px 16px 18px; }
+  @media (min-width:800px) { .mask.on { align-items:center; } .sheet { border-radius:18px; } }
+  .sheet .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .sheet .hd .nm { font-size:19px; }
+  .sheet .x { border:0; background:var(--line); color:inherit; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer; flex:none; }
+  .tfs { display:flex; gap:6px; margin:12px 0 6px; }
+  .tfs button { flex:1; border:1px solid var(--line); background:var(--bg); color:inherit; border-radius:10px; padding:9px 0; font-size:15px; font-weight:700; cursor:pointer; }
+  .tfs button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .chart { position:relative; touch-action:none; }
+  .chart svg { height:240px; margin-top:0; }
+  .chart .yl { position:absolute; left:4px; font-size:11px; color:var(--sub); background:var(--card); padding:0 3px; border-radius:4px; }
+  .chtip { min-height:20px; font-size:13px; color:var(--sub); margin:4px 0; }
+  .chnote { font-size:12px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .chlink { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent); }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 24px; color:var(--sub); font-size:12px; }
 </style></head>
 <body>
@@ -94,7 +110,15 @@
   </div>
 </header>
 <main id="list"></main>
-<footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
+<div class="mask" id="mask"><div class="sheet" id="sheet">
+  <div class="hd"><div><div class="nm" id="chnm"></div><div class="px" id="chpx" style="text-align:left;margin-top:2px"></div></div><button class="x" id="chx" aria-label="닫기">✕</button></div>
+  <div class="tfs" id="tfs"></div>
+  <div class="chart" id="chbody"></div>
+  <div class="chtip" id="chtip"></div>
+  <div class="chnote" id="chnote"></div>
+  <a class="chlink" id="chlink" target="_blank" rel="noopener">종목 사이트에서 보기 ↗</a>
+</div></div>
+<footer>카드를 누르면 틱·1분·일·주 차트가 열립니다. 국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <script>
 let D = /*DATA*/null;
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
@@ -266,6 +290,7 @@ async function pollLive() {
 const KR_EVERY = 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
+  recordTick(row); scheduleRender(row);
   const el = document.getElementById(`c-${row.market}-${row.code}`);
   if (!el) return;
   const px = el.querySelector(".px");
@@ -358,6 +383,151 @@ function usStream() {
   usWs.onclose = () => { usWs = null; if (!document.hidden) setTimeout(usStream, usRetry); usRetry = Math.min(usRetry * 2, 60000); };
   usWs.onerror = () => { try { usWs.close(); } catch (e) {} };
 }
+// ---- 차트: 틱 · 1분 · 일 · 주 (종목 카드를 누르면 열림)
+// 틱: 이 화면이 받은 체결(국내 1초 시세, 미국 Yahoo 체결 스트림)을 그대로 이어 그린다. 화면을 연 뒤부터 쌓인다.
+// 1분: 서버(live.py)가 1분마다 올리는 분봉(minute.json) 위에 이 화면이 받은 가격을 겹친다.
+// 일·주: build.py 가 만든 chart.json 의 종가(주봉은 일봉을 주 단위로 묶음), 마지막 점은 지금 가격.
+const TICKS = {}, TICK_MAX = 4000, MIN_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/minute.json";
+let CH = null, CHP = null, MIN = null, minTimer = null, cur = null, renderAt = 0, renderT = null;
+const TFS = [["tick", "틱"], ["min", "1분"], ["day", "일"], ["week", "주"]];
+const keyOf = (r) => `${r.market}:${r.code}`;
+const pad2 = (n) => String(n).padStart(2, "0");
+function kst(ms) { const d = new Date(ms + 9 * 3600e3); return { y: d.getUTCFullYear(), mo: pad2(d.getUTCMonth() + 1), d: pad2(d.getUTCDate()), h: pad2(d.getUTCHours()), mi: pad2(d.getUTCMinutes()), s: pad2(d.getUTCSeconds()) }; }
+const fmtHMS = (ms) => { const k = kst(ms); return `${k.h}:${k.mi}:${k.s}`; };
+const fmtHM = (ms) => { const k = kst(ms); return `${k.mo}-${k.d} ${k.h}:${k.mi}`; };
+function recordTick(row) {
+  if (!row.ok || row.price == null) return;
+  const a = (TICKS[keyOf(row)] ||= []), last = a[a.length - 1];
+  if (last && last[1] === row.price) return;
+  a.push([Date.now(), row.price]);
+  if (a.length > TICK_MAX) a.splice(0, a.length - TICK_MAX);
+}
+function prevClose(row) { return row.day != null && row.price ? row.price / (1 + row.day / 100) : null; }
+function seriesFor(row, tf) {
+  const key = keyOf(row), now = Date.now();
+  if (tf === "tick") {
+    const pts = (TICKS[key] || []).slice();
+    if (!pts.length) pts.push([now, row.price]);
+    else if (now - pts[pts.length - 1][0] > 1000) pts.push([now, row.price]);
+    return { pts, label: fmtHMS, base: prevClose(row),
+      note: "체결이 들어올 때마다 이어 그립니다. 이 화면을 연 뒤부터 쌓이며, 닫으면 지워집니다. 국내는 1초마다, 미국은 Yahoo 체결 스트림(장중)으로 받습니다. 시간은 한국시간." };
+  }
+  if (tf === "min") {
+    const m = new Map(((MIN && MIN.m && MIN.m[key]) || []).map(([t, c]) => [t * 1000, c]));
+    const mins = [...m.keys()].sort((a, b) => a - b);
+    let from = 0;
+    for (let i = mins.length - 1; i > 0; i--) if (mins[i] - mins[i - 1] > 3 * 3600e3) { from = i; break; }
+    const keep = new Map(mins.slice(from).map((t) => [t, m.get(t)]));
+    const lastSrv = mins.length ? mins[mins.length - 1] : 0;
+    (TICKS[key] || []).forEach(([t, p]) => { const b = Math.floor(t / 60000) * 60000; if (b >= lastSrv - 60000 || !keep.size) keep.set(b, p); });
+    if (row.price && keep.size) { const b = Math.floor(now / 60000) * 60000; if (b >= lastSrv - 60000) keep.set(b, row.price); }
+    const pts = [...keep.entries()].sort((a, b) => a[0] - b[0]);
+    return { pts, label: fmtHM, base: prevClose(row), empty: MIN ? "1분 자료가 아직 없습니다." : "1분 자료를 불러오는 중…",
+      note: `분 단위 종가를 이어 그립니다. 서버 분봉은 ${MIN && MIN.at ? MIN.at.slice(11, 16) + "까지" : "아직 못 받음"}이고 그 뒤는 이 화면이 받은 가격입니다(장 마감 뒤에는 마지막 장의 분봉). 시간은 한국시간.` };
+  }
+  const days = CH && CH[key];
+  if (!days) return { pts: [], empty: CH ? "일봉 자료가 없습니다." : "일봉 자료를 불러오는 중…" };
+  let pts = days.map(([d, c]) => [Date.parse(d + "T00:00:00Z"), c]);
+  if (row.price && pts.length) pts[pts.length - 1] = [pts[pts.length - 1][0], row.price];
+  if (tf === "week") {
+    const wk = new Map();
+    pts.forEach(([t, c]) => { const dt = new Date(t), mon = t - ((dt.getUTCDay() + 6) % 7) * 86400e3; wk.set(mon, [t, c]); });
+    pts = [...wk.values()];
+    return { pts: pts.slice(-156), label: (t) => new Date(t).toISOString().slice(0, 10), note: "주 단위 종가(주의 마지막 거래일)이고, 이번 주 점은 지금 가격입니다. 최근 약 3년까지." };
+  }
+  return { pts: pts.slice(-250), label: (t) => new Date(t).toISOString().slice(0, 10), note: "일 종가 최근 약 1년이고, 마지막 점은 지금 가격입니다. 이평선·거래량은 그리지 않습니다." };
+}
+const num = (row, v) => row.market === "US" ? "$" + v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString() + "원";
+function renderChart() {
+  renderAt = Date.now();
+  if (!cur) return;
+  const row = cur.row, s = seriesFor(row, cur.tf);
+  $("chpx").innerHTML = pxHtml(row);
+  $("chnote").textContent = s.note || "";
+  if (!s.pts || s.pts.length < 2) {
+    $("chbody").innerHTML = `<div class="empty">${esc(s.pts && s.pts.length === 1 ? "체결이 들어오면 그려집니다." : s.empty || "자료 없음")}</div>`;
+    cur.s = null; $("chtip").textContent = ""; return;
+  }
+  cur.s = s;
+  const v = s.pts.map((p) => p[1]).concat(s.base ? [s.base] : []);
+  const lo = Math.min(...v), hi = Math.max(...v), W = 360, H = 240, pd = 8;
+  const x = (i) => (i / (s.pts.length - 1)) * W, y = (c) => H - pd - ((c - lo) / ((hi - lo) || 1)) * (H - pd * 2);
+  const line = s.pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const ref = s.base ?? s.pts[0][1];
+  const color = s.pts[s.pts.length - 1][1] >= ref ? "var(--up)" : "var(--down)";
+  const area = `${line}L${W},${H}L0,${H}Z`;
+  const baseLine = s.base ? `<line x1="0" x2="${W}" y1="${y(s.base).toFixed(1)}" y2="${y(s.base).toFixed(1)}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : "";
+  $("chbody").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${baseLine}
+    <path d="${area}" fill="${color}" opacity=".08"/><path d="${line}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <line id="chcross" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--text)" stroke-width="1" opacity="0" vector-effect="non-scaling-stroke"/></svg>
+    <span class="yl" style="top:2px">${esc(num(row, hi))}</span><span class="yl" style="bottom:2px">${esc(num(row, lo))}</span>`;
+  const first = s.pts[0][0], last = s.pts[s.pts.length - 1][0];
+  if (cur.hover == null) $("chtip").textContent = `${s.label(first)} → ${s.label(last)} · ${s.pts.length}점${s.base ? " · 점선은 전일 종가" : ""}`;
+  else hoverAt(cur.hover);
+}
+function hoverAt(i) {
+  const s = cur && cur.s;
+  if (!s) return;
+  i = Math.max(0, Math.min(s.pts.length - 1, i)); cur.hover = i;
+  const [t, c] = s.pts[i], ref = s.base ?? s.pts[0][1], ch = ref ? (c / ref - 1) * 100 : null;
+  $("chtip").innerHTML = `${esc(s.label(t))} · <b>${esc(num(cur.row, c))}</b> <span class="${tone(ch)}">${ch == null ? "" : pct(ch)}</span>${s.base ? "" : '<span style="color:var(--sub)"> (처음 대비)</span>'}`;
+  const cr = document.getElementById("chcross");
+  if (cr) { const X = (i / (s.pts.length - 1)) * 360; cr.setAttribute("x1", X); cr.setAttribute("x2", X); cr.setAttribute("opacity", ".5"); }
+}
+function chartEvent(e) {
+  const b = $("chbody").getBoundingClientRect();
+  if (!cur || !cur.s) return;
+  hoverAt(Math.round(((e.clientX - b.left) / b.width) * (cur.s.pts.length - 1)));
+}
+$("chbody").addEventListener("pointermove", chartEvent);
+$("chbody").addEventListener("pointerdown", chartEvent);
+$("chbody").addEventListener("pointerleave", () => { if (cur) { cur.hover = null; renderChart(); } });
+function scheduleRender(row) {
+  if (!cur || cur.row !== row) return;
+  const wait = 500 - (Date.now() - renderAt);
+  if (wait <= 0) renderChart();
+  else if (!renderT) renderT = setTimeout(() => { renderT = null; renderChart(); }, wait);
+}
+async function loadChart() {
+  if (CH || CHP) return;
+  CHP = fetch("chart.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { CH = j; }).catch(() => { CH = {}; });
+  await CHP; renderChart();
+}
+async function loadMinute() {
+  try {
+    const r = await fetch(MIN_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) MIN = await r.json();
+  } catch (e) { if (!MIN) MIN = { m: {} }; }
+  if (cur && cur.tf === "min") renderChart();
+}
+function setTf(tf) {
+  cur.tf = tf; cur.hover = null; sessionStorage.setItem("chtf", tf);
+  $("tfs").innerHTML = TFS.map(([v, l]) => `<button class="${v === tf ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
+  $("tfs").querySelectorAll("button").forEach((b) => b.onclick = () => setTf(b.dataset.v));
+  clearInterval(minTimer);
+  if (tf === "min") { loadMinute(); minTimer = setInterval(loadMinute, 60000); }
+  if (tf === "day" || tf === "week") loadChart();
+  renderChart();
+}
+function openChart(m, code) {
+  const row = D.rows.find((r) => r.market === m && r.code === code);
+  if (!row || !row.ok) return;
+  cur = { row, tf: "min", hover: null, s: null };
+  $("chnm").innerHTML = `${esc(row.name)}<span class="cd">${esc(row.code)}${m === "US" ? " · 미국" : ""}</span>`;
+  $("chlink").href = row.link;
+  $("mask").classList.add("on"); document.body.style.overflow = "hidden";
+  setTf(sessionStorage.getItem("chtf") || "min");
+}
+function closeChart() { cur = null; clearInterval(minTimer); $("mask").classList.remove("on"); document.body.style.overflow = ""; }
+$("chx").onclick = closeChart;
+$("mask").addEventListener("click", (e) => { if (e.target === $("mask")) closeChart(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeChart(); });
+$("list").addEventListener("click", (e) => {
+  const a = e.target.closest("a.card");
+  if (!a || !a.id || e.metaKey || e.ctrlKey) return;
+  const [, m, code] = a.id.split("-");
+  e.preventDefault(); openChart(m, code);
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); } });
 boot().then(() => { krTick(); usStream(); });
 </script>

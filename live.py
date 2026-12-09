@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -78,14 +79,61 @@ def quotes(items, now):
     return out
 
 
-def push_live(body, repo, token):
-    """live.json as the only commit of the `live` branch (force-pushed, so the branch never grows)."""
+def semi_items():
+    """The stocks of semi/ (the semiconductor page): they also get one-minute bars (minute.json)."""
+    try:
+        return json.loads((HERE / "semi" / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+    except OSError:
+        return []
+
+
+def minute_backfill(items):
+    """{"US:NVDA": [[epoch s, close]...]}: the latest session's one-minute closes (Yahoo for the US, Naver for Korea)."""
+    out = {}
+    for i in items:
+        key = f"{i['market']}:{i['code']}"
+        try:
+            if i["market"] == "US":
+                j = json.loads(build.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{i['code']}", dict(range="1d", interval="1m")))
+                res = j["chart"]["result"][0]
+                out[key] = [[t, round(float(c), 4)] for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]) if c]
+            else:
+                raw = build.get("https://fchart.stock.naver.com/sise.nhn", dict(symbol=i["code"], timeframe="minute", count=400, requestType=0))
+                rows = []
+                for m in re.finditer(r'data="(\d{12})\|[^|]*\|[^|]*\|[^|]*\|([\d.]+)\|', raw.decode("euc-kr", "replace")):
+                    rows.append((m.group(1), float(m.group(2))))
+                day = max((r[0][:8] for r in rows), default="")
+                out[key] = [[int(datetime.strptime(t, "%Y%m%d%H%M").replace(tzinfo=KST).timestamp()), c]
+                            for t, c in rows if t[:8] == day and "0900" <= t[8:] <= "1530"]
+        except Exception as exc:
+            print("minute backfill failed:", key, type(exc).__name__)
+    return out
+
+
+def minute_add(mins, q, items):
+    """This minute's price of every quoted stock of the page into its series (the same minute is overwritten)."""
+    now_min = int(time.time() // 60 * 60)
+    for i in items:
+        key = f"{i['market']}:{i['code']}"
+        if key not in q:
+            continue
+        s = mins.setdefault(key, [])
+        if s and s[-1][0] == now_min:
+            s[-1][1] = q[key][0]
+        elif not s or s[-1][0] < now_min:
+            s.append([now_min, q[key][0]])
+
+
+def push_live(body, repo, token, minute=None):
+    """live.json (and minute.json) as the only commit of the `live` branch (force-pushed, so the branch never grows)."""
     tmp = Path(tempfile.mkdtemp(prefix="live_"))
     try:
         (tmp / "live.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if minute:
+            (tmp / "minute.json").write_text(json.dumps(minute, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         run = lambda *a: subprocess.run(["git", *a], cwd=tmp, check=True, capture_output=True)  # noqa: E731
         run("init", "-q")
-        run("add", "live.json")
+        run("add", "live.json", *(["minute.json"] if minute else []))
         run("-c", "user.name=live", "-c", "user.email=live@users.noreply.github.com", "commit", "-q", "-m", "live")
         run("push", "-q", "-f", f"https://x-access-token:{token}@github.com/{repo}.git", "HEAD:live")
     finally:
@@ -123,6 +171,8 @@ def main(argv=None):
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     started = time.time()
     last_rebuild = last_list = time.time()
+    semi = semi_items()
+    mins = minute_backfill(semi)
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -138,8 +188,10 @@ def main(argv=None):
         if any(is_open(m, now) for m in SESSIONS):
             q = quotes(items, now)
             if q:
+                minute_add(mins, q, semi)
                 try:
-                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token)
+                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token,
+                              dict(at=now.isoformat(timespec="seconds"), m=mins))
                 except subprocess.CalledProcessError as exc:
                     print("push failed:", exc.returncode)
             if time.time() - last_rebuild >= REBUILD_EVERY:
