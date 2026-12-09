@@ -88,6 +88,11 @@
   .chart .yl { position:absolute; left:4px; font-size:11px; color:var(--sub); background:var(--card); padding:0 3px; border-radius:4px; }
   .chtip { min-height:20px; font-size:13px; color:var(--sub); margin:4px 0; }
   .chnote { font-size:12px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .tfsum { margin-top:8px; background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:8px 12px; font-size:13px; }
+  .tfsum .t { color:var(--sub); font-size:12px; margin-bottom:4px; }
+  .tfsum .n { display:flex; gap:16px; flex-wrap:wrap; align-items:baseline; }
+  .tfsum .n b { font-size:18px; margin-right:3px; }
+  .tfsum .who { margin-top:5px; font-size:12px; color:var(--sub); line-height:1.6; }
   .zoom { display:none; gap:6px; margin:2px 0 6px; align-items:center; font-size:12px; color:var(--sub); }
   .zoom button { border:1px solid var(--line); background:var(--bg); color:inherit; border-radius:8px; padding:5px 11px; font-size:14px; cursor:pointer; }
   .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--sub); margin-top:2px; }
@@ -104,6 +109,7 @@
   <div class="sub" id="tfnote"></div>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
+  <div class="tfsum" id="tfsum"></div>
   <div class="bar" id="grp"></div>
   <div class="bar">
     <select id="sort">
@@ -215,7 +221,7 @@ function tabs() {
   $("mk").innerHTML = [["KR", "국내"], ["US", "미국"]].map(([v, label]) =>
     `<button class="${mk === v ? "on" : ""}" data-v="${v}">${label}<span>${n(v)}종목</span></button>`).join("");
   $("mk").querySelectorAll("button").forEach((b) => b.onclick = () => {
-    mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk); init();
+    mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk); init(); updateTfSum(true);
   });
 }
 const sgn = (v) => (v > 0 ? "+" : "") + Math.round(v) + "%";
@@ -297,7 +303,7 @@ async function pollLive() {
 const KR_EVERY = 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
-  recordTick(row); scheduleRender(row); miniUpdate(row);
+  recordTick(row); scheduleRender(row); miniUpdate(row); updateTfSum();
   const el = document.getElementById(`c-${row.market}-${row.code}`);
   if (!el) return;
   const px = el.querySelector(".px");
@@ -489,6 +495,49 @@ function candleSvg(vis, W, H, opt) {
   });
   return { svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`, lo, hi, step };
 }
+// 맨 위 버튼으로 고른 보기 기준의 오름·내림 (오늘 오름·내림 바로 아래 상자)
+const TF_BASIS = {
+  tick: "마지막 체결 가격이 직전 체결보다 오름·내림",
+  min: "방금 1분(진행 중)의 종가가 직전 1분 종가보다 오름·내림",
+  day: "오늘 종가(현재가)가 어제 종가보다 오름·내림",
+  week: "이번 주 현재가가 지난주 마지막 종가보다 오름·내림",
+};
+function tfChange(r) {
+  if (!r.ok) return null;
+  if (gtf === "day") return r.day ?? null;
+  if (gtf === "tick") {
+    const a = TICKS[keyOf(r)] || [];
+    return a.length >= 2 ? (a[a.length - 1][1] / a[a.length - 2][1] - 1) * 100 : null;
+  }
+  if (gtf === "min") {
+    const b = minuteBars(r);
+    // 연속한 두 분일 때만: 장이 닫힌 사이의 가격 차이는 "1분 변화"가 아니다
+    return b.length >= 2 && b[b.length - 1][0] - b[b.length - 2][0] <= 120 ? (b[b.length - 1][4] / b[b.length - 2][4] - 1) * 100 : null;
+  }
+  const p = seriesFor(r, "week").pts || [];
+  return p.length >= 2 ? (p[p.length - 1][1] / p[p.length - 2][1] - 1) * 100 : null;
+}
+function tfSumHtml() {
+  const rows = mine().map((r) => [r, tfChange(r)]).filter((x) => x[1] != null);
+  const total = mine().length;
+  const ups = rows.filter((x) => x[1] > 0), downs = rows.filter((x) => x[1] < 0), flats = rows.length - ups.length - downs.length;
+  const who = (list) => list.map(([r, c]) => `${esc(r.name)} <b class="${tone(c)}">${pct(c)}</b>`).join(" · ");
+  const sorted = rows.slice().sort((a, b) => b[1] - a[1]);
+  const label = TFS.find((t) => t[0] === gtf)[1];
+  let body = `<div class="t">${label} 기준 · ${TF_BASIS[gtf]}</div>`;
+  if (!rows.length) return body + `<div class="who">${gtf === "tick" ? "체결이 두 번 이상 들어오면 계산됩니다 (장이 닫혀 있으면 비어 있음)." : gtf === "min" ? "최근 1~2분 안에 거래가 없습니다 (장이 닫혀 있거나 자료를 받는 중)." : "자료를 불러오는 중…"}</div>`;
+  body += `<div class="n"><span><b class="up">${ups.length}</b>오름</span><span><b class="down">${downs.length}</b>내림</span><span><b>${flats}</b>보합</span>${rows.length < total ? `<span style="color:var(--sub)">${total - rows.length}종목 자료 없음</span>` : ""}</div>`;
+  const top = sorted.filter((x) => x[1] > 0).slice(0, 3), low = sorted.filter((x) => x[1] < 0).slice(-3).reverse();
+  if (top.length || low.length) body += `<div class="who">${top.length ? "강한 순 " + who(top) : ""}${top.length && low.length ? "<br>" : ""}${low.length ? "약한 순 " + who(low) : ""}</div>`;
+  return body;
+}
+let tfSumAt = 0;
+function updateTfSum(force) {
+  const now = Date.now();
+  if (!force && now - tfSumAt < 1000) return;
+  tfSumAt = now;
+  $("tfsum").innerHTML = tfSumHtml();
+}
 function mini(r) {
   if (gtf === "min") {
     const bars = minuteBars(r);
@@ -633,13 +682,13 @@ async function loadChart() {
   if (CH || CHP) return;
   CHP = fetch("chart.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { CH = j; }).catch(() => { CH = {}; });
   await CHP; renderChart();
-  if (gtf === "week") refreshMinis();
+  if (gtf === "week") { refreshMinis(); updateTfSum(true); }
 }
 async function loadMinuteHist() {
   if (MINH || MINHP) return;
   MINHP = fetch("minutes.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { MINH = j; }).catch(() => { MINH = { m: {} }; });
   await MINHP;
-  if (gtf === "min") { refreshMinis(); if (cur) renderChart(); }
+  if (gtf === "min") { refreshMinis(); updateTfSum(true); if (cur) renderChart(); }
 }
 async function loadMinute() {
   try {
@@ -647,7 +696,7 @@ async function loadMinute() {
     if (r.ok) MIN = await r.json();
   } catch (e) { if (!MIN) MIN = { m: {} }; }
   if (cur && cur.tf === "min") renderChart();
-  if (gtf === "min") refreshMinis();
+  if (gtf === "min") { refreshMinis(); updateTfSum(true); }
 }
 function tfButtons(el, tf) {
   el.innerHTML = TFS.map(([v, l]) => `<button class="${v === tf ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
@@ -661,7 +710,7 @@ function setTf(tf) {
   clearInterval(minTimer);
   if (tf === "min") { loadMinuteHist(); loadMinute(); minTimer = setInterval(loadMinute, 60000); }
   if (tf === "week" || (cur && tf === "day")) loadChart();
-  if (D && D.rows) draw();
+  if (D && D.rows) { draw(); updateTfSum(true); }
   if (cur) renderChart();
 }
 function openChart(m, code) {
