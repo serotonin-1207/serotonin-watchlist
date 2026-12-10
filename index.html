@@ -125,6 +125,24 @@
   .tag { display:inline-block; background:var(--s3); color:#fff; border-radius:6px; padding:1px 6px; font-size:11px; font-weight:700; margin-bottom:4px; }
   .card.flash { animation: fl 1.6s ease-out; }
   @keyframes fl { from { box-shadow:0 0 0 6px rgba(201,138,22,.6); } to { box-shadow:0 0 0 3px rgba(201,138,22,.12); } }
+  /* 🔒 내 수급: 맨 위, 비밀번호를 넣은 기기에서만 보인다 */
+  .flows { margin-top:12px; max-width:760px; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:10px 12px; }
+  .flows:empty { display:none; }
+  .flows h2 { margin:0; font-size:15px; color:var(--text); }
+  .flows h2 small { margin-left:6px; }
+  .flows form { display:flex; gap:6px; margin-top:8px; }
+  .flows input { flex:1; min-width:0; border:1px solid var(--line); background:var(--bg); color:var(--text); border-radius:8px; padding:9px 10px; font-size:16px; }
+  .flows button { border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:700; padding:9px 16px; font-size:14px; cursor:pointer; }
+  .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
+  .fgrid h3 { margin:0 0 4px; font-size:13px; color:var(--sub); }
+  .frow { display:flex; justify-content:space-between; gap:6px; font-size:14px; padding:2px 0; white-space:nowrap; }
+  .frow i { font-style:normal; }
+  .frow i::before { content:""; display:inline-block; width:10px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle; background:var(--c); }
+  .frow b { font-size:15px; }
+  .flows svg { height:56px; margin-top:4px; }
+  .fnote { margin-top:6px; font-size:11px; color:var(--sub); }
+  .fnote a { color:inherit; margin-left:6px; white-space:nowrap; }
+  .fwarn { margin-top:6px; font-size:12px; font-weight:700; color:var(--s3); }
   .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
   .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
   .pages b { background:var(--accent); color:#fff; }
@@ -138,6 +156,7 @@
   <nav class="pages"><b>📈 감시 종목</b><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
+  <section class="flows" id="flows" aria-label="내 수급"></section>
   <div class="tabs" id="mk"></div>
   <details class="guide" id="guide" open>
     <summary>ℹ️ 보는 법 · 4단계와 테두리 색 (누르면 접힘)</summary>
@@ -517,7 +536,7 @@ async function boot() {
 }
 // 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
 const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
-const LIVE_EVERY = 70 * 1000;
+const LIVE_EVERY = 140 * 1000;  // 아래 내 수급과 합쳐 GitHub 의 시간당 60번을 넘지 않게
 let liveAt = "", liveBusy = false, liveLast = 0;
 async function pollLive() {
   if (liveBusy || document.hidden || Date.now() - liveLast < 30000) return;
@@ -535,12 +554,90 @@ async function pollLive() {
       row.price = q[0]; row.day = q[2];
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
-    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
+    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (2분마다)" : "");
     D.rows.forEach(patch);
     $("sum").innerHTML = sumHtml();
     whenText();
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
 }
+// 🔒 내 수급 (토스 합산): PC(scripts/flows_web.py)가 비밀번호로 잠가 lock 브랜치에 올린 파일. 여기서 비밀번호를
+// 넣어야 풀리고, 푼 열쇠는 이 기기에만 남는다. 토스 자료는 본인만 볼 수 있어서 잠가 둔다.
+const LOCK_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/flows.json?ref=lock";
+const LOCK_EVERY = 150 * 1000;
+const WHO = [["개인", "#8a8276"], ["외국인", "#9b6dff"], ["기관", "#e09a1a"]];
+let locked = null;  // the file as last read
+const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const saved = () => { try { return JSON.parse(localStorage.getItem("flowsKey")) || null; } catch (e) { return null; } };
+async function makeKey(password, env) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes(env.salt), iterations: env.iterations }, base, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function openLocked(key, env) {  // a wrong key throws
+  const k = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(env.iv) }, k, bytes(env.data))));
+}
+const eok = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(1) + "조" : Math.abs(v).toLocaleString() + "억");
+function flowLines(s) {
+  if (!s || s.length < 2) return "";
+  const top = Math.max(1, ...s.flatMap((p) => p.slice(1).map(Math.abs))), W = 300, H = 56;
+  const min = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const from = 540, to = Math.max(930, min(s[s.length - 1][0]));  // 09:00~15:30, 넥스트레이드 시간이면 그때까지
+  const x = (t) => Math.min(1, Math.max(0, (min(t) - from) / (to - from))) * W, y = (v) => H / 2 - (v / top) * (H / 2 - 2);
+  const lines = WHO.map(([, c], i) => `<path d="${s.map((p, n) => `${n ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[i + 1]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line)"/>${lines}</svg>`;
+}
+function flowsHtml(F, at = new Date()) {
+  const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
+  if (!have.length) return "";
+  const first = F[have[0][0]];
+  const kst = (o) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", hourCycle: "h23", ...o }).format(at);
+  const today = kst({}), clock = kst({ hour: "2-digit", minute: "2-digit" });
+  const min = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const late = first.date === today && min(clock) < 15 * 60 + 30 && min(clock) - min(first.time) > 10;
+  const box = ([k, name]) => `<div><h3>${name}</h3>${WHO.map(([who, c], i) =>
+    `<div class="frow"><i style="--c:${c}">${who}</i><b class="${tone(F[k].now[i])}">${eok(F[k].now[i])}</b></div>`).join("")}${flowLines(F[k].series)}</div>`;
+  return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
+    ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
+    <div class="fgrid">${have.map(box).join("")}</div>
+    <div class="fnote">순매수 (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
+}
+function askFlows(message = "") {
+  $("flows").innerHTML = `<h2>🔒 내 수급<small>${message || "비밀번호를 넣으면 이 기기에서 보입니다"}</small></h2>
+    <form id="fform"><input id="fpass" type="password" autocomplete="current-password" placeholder="비밀번호"><button>열기</button></form>`;
+  $("fform").onsubmit = async (e) => {
+    e.preventDefault();
+    const password = $("fpass").value;
+    if (!password || !locked) return;
+    try {
+      const key = await makeKey(password, locked);
+      await openLocked(key, locked);
+      try { localStorage.setItem("flowsKey", JSON.stringify({ salt: locked.salt, key })); } catch (err) {}
+      showFlows(key);
+    } catch (err) { askFlows("비밀번호가 맞지 않습니다"); }
+  };
+}
+async function showFlows(key) {
+  try {
+    $("flows").innerHTML = flowsHtml(await openLocked(key, locked));
+    const out = $("flock");
+    if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); askFlows(); };
+  } catch (e) { askFlows("비밀번호를 다시 넣어 주세요"); }
+}
+async function pollFlows() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch(LOCK_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    if (!r.ok) return;  // not set up yet: the section stays hidden
+    locked = await r.json();
+    const k = saved();
+    if (k && k.salt === locked.salt) await showFlows(k.key);
+    else if (!$("fform")) askFlows();
+  } catch (e) { /* the page keeps what it has */ }
+}
+pollFlows();
+setInterval(pollFlows, LOCK_EVERY);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
 const KR_EVERY = 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
