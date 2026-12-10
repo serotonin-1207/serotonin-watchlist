@@ -42,13 +42,13 @@
   .nums { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; margin-top:6px; font-size:12px; text-align:center; }
   .nums span { display:block; color:var(--sub); font-size:11px; }
   .empty { padding:30px; text-align:center; color:var(--sub); }
-  #robot-tools[hidden] { display:none; }
-  #robot-search { min-width:0; width:min(100%, 290px); padding:8px 10px; border:1px solid var(--line);
+  #theme-tools[hidden] { display:none; }
+  #theme-search { min-width:0; width:min(100%, 290px); padding:8px 10px; border:1px solid var(--line);
                   border-radius:8px; font:inherit; color:inherit; background:var(--card); }
-  .robot-note { margin-top:8px; color:var(--sub); font-size:12px; line-height:1.5; }
-  .robot-level { margin-top:6px; font-size:12px; }
-  [data-page="robot"] .nm { white-space:normal; overflow-wrap:anywhere; }
-  [data-page="robot"] .cd { white-space:nowrap; }
+  .theme-note { margin-top:8px; color:var(--sub); font-size:12px; line-height:1.5; }
+  .theme-level { margin-top:6px; font-size:12px; }
+  [data-market] .nm { white-space:normal; overflow-wrap:anywhere; }
+  [data-market] .cd { white-space:nowrap; }
   .tabs { display:flex; gap:0; margin-top:14px; border:1px solid var(--accent); border-radius:12px; overflow:hidden; max-width:420px; }
   .tabs button { flex:1; border:0; background:var(--card); color:var(--text); padding:10px 8px; font-size:15px; font-weight:700; cursor:pointer; }
   .tabs button.on { background:var(--accent); color:#fff; }
@@ -164,7 +164,7 @@
 </style></head>
 <body>
 <header>
-  <nav class="pages"><b>📈 감시 종목</b><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="robot/">로봇</a></nav>
+  <nav class="pages"><b>📈 감시 종목</b><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <section class="flows" id="flows" aria-label="내 수급"></section>
@@ -225,10 +225,10 @@
   </details>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
-  <div class="bar" id="robot-tools" hidden>
-    <input id="robot-search" type="search" aria-label="로봇 종목 검색" placeholder="종목명 또는 코드" autocomplete="off">
-    <button id="robot-priority" class="chip" type="button" aria-pressed="false">우선 감시</button>
-    <span id="robot-count" class="sub" aria-live="polite"></span>
+  <div class="bar" id="theme-tools" hidden>
+    <input id="theme-search" type="search" aria-label="종목 검색" placeholder="종목명 또는 코드" autocomplete="off">
+    <button id="theme-priority" class="chip" type="button" aria-pressed="false">우선 감시</button>
+    <span id="theme-count" class="sub" aria-live="polite"></span>
   </div>
   <div class="boxes" id="boxes"></div>
   <div class="tabs" id="view"></div>
@@ -254,20 +254,21 @@ document.getElementById("reload").onclick = (e) => {
   location.replace(location.pathname + "?r=" + Date.now() + location.hash);
 };
 let D = /*DATA*/null;
-const ROBOT_PAGE = document.body.dataset.page === "robot";
+const fixedMarket = document.body.dataset.market;
+const THEME_PAGE = Boolean(fixedMarket);
 let priorityOnly = false;
 const foldName = (name) => String(name || "").replace(/\s+/g, "").toLowerCase();
 // 보는 법은 접어 두면 다음에도 접힌 채로.
 const guideBox = document.getElementById("guide");
-const guideKey = ROBOT_PAGE ? "robot-guide" : "guide";
-guideBox.open = (localStorage.getItem(guideKey) || (ROBOT_PAGE ? "closed" : "open")) === "open";
+const guideKey = fixedMarket === "KR" ? "robot-guide" : THEME_PAGE ? "theme-guide" : "guide";
+guideBox.open = (localStorage.getItem(guideKey) || (THEME_PAGE ? "closed" : "open")) === "open";
 guideBox.ontoggle = () => localStorage.setItem(guideKey, guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
 const FOCUS_TAG = { entry: "눌림 새로 진입", dip: "주도 업종 눌림", near: "고점 근처" };
 // 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
 const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
-let mk = ROBOT_PAGE ? "KR" : sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
+let mk = fixedMarket || sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
 const mine = () => D.rows.filter((r) => r.market === mk);
 function focusTag(r) {
   const f = (D.focus || {})[r.market];
@@ -386,10 +387,11 @@ function watchInner(r) {
   }
   return lines.length ? "<b>지켜볼 가격</b><br>" + lines.join("<br>") : "";
 }
-function robotLevel(r) {
+function themeLevel(r) {
   if (!r.high20) return "20일 고가 자료 부족";
   const above = r.price > r.high20;
-  return `직전 20일 고가 <b>${r.high20.toLocaleString("ko-KR")}원</b> · <span class="${above ? "up" : ""}">${above ? "기준가 위" : "기준가 이하"}</span>`;
+  const label = r.market === "US" ? "최근 마감 20거래일 고가" : "직전 20일 고가";
+  return `${label} <b>${money({ ...r, price: r.high20 })}</b> · <span class="${above ? "up" : ""}">${above ? "기준가 위" : "기준가 이하"}</span>`;
 }
 function card(r) {
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
@@ -405,7 +407,7 @@ function card(r) {
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
-    ${ROBOT_PAGE ? `<div class="robot-level">${robotLevel(r)}</div>${r.note ? `<div class="robot-note">${esc(r.note)}</div>` : ""}` : ""}
+    ${THEME_PAGE ? `<div class="theme-level">${themeLevel(r)}</div>${r.note ? `<div class="theme-note">${esc(r.note)}</div>` : ""}` : ""}
     ${spark(r)}
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
@@ -436,7 +438,7 @@ function sectorList(rows) {
 }
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
 const BOXES = [["buy", "bbuy", "✅ 종가 매수 조건"], ["rt", "brt", "⚡ 지금 실시간"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"]];
-if (!ROBOT_PAGE) BOXES.push(["star", "bstar", "★ 지켜볼 주도주"]);
+if (!THEME_PAGE) BOXES.push(["star", "bstar", "★ 지켜볼 주도주"]);
 let box = "";
 function inBox(r, k) {
   if (k === "star") return r.group === FOCUS_GROUP;
@@ -463,17 +465,17 @@ setInterval(() => {
 }, 3000);
 function draw() {
   let rows = mine().filter((r) => (grp === "all" || bucket(r) === grp) && (!box || inBox(r, box)));
-  if (ROBOT_PAGE) {
-    const query = foldName($("robot-search").value);
-    rows = rows.filter((r) => (!priorityOnly || r.priority) && (foldName(r.name).includes(query) || r.code.includes(query)));
-    $("robot-count").textContent = `${rows.length} / ${mine().length}종목`;
+  if (THEME_PAGE) {
+    const query = foldName($("theme-search").value);
+    rows = rows.filter((r) => (!priorityOnly || r.priority) && (foldName(r.name).includes(query) || foldName(r.code).includes(query)));
+    $("theme-count").textContent = `${rows.length} / ${mine().length}종목`;
   }
   const sort = $("sort").value;
   const key = { day: (r) => -(r.day ?? -1e9), m1: (r) => -(r.m1 ?? -1e9), hi: (r) => -(r.from_hi ?? -1e9),
                 stage: (r) => (r.stage ? STAGE_ORDER[r.stage.stage] : 9) * 1000 - (r.stage ? r.stage.live : 0) }[sort];
   if (!rows.length) { $("list").innerHTML = `<div class="empty">${box ? "지금은 이 네모에 해당하는 종목이 없습니다." : "목록이 비어 있습니다."}</div>`; return; }
   if (!sort && !byGroup()) {
-    const star = (r) => (r.group === FOCUS_GROUP || (ROBOT_PAGE && r.priority) ? 1 : 0);
+    const star = (r) => (r.group === FOCUS_GROUP || (THEME_PAGE && r.priority) ? 1 : 0);
     $("list").innerHTML = sectorList(rows).map((s) => `<h2>${esc(s.name)} · ${s.rows.length}<small>1개월 <b class="${tone(s.m1)}">${pct(s.m1)}</b> · 오늘 <b class="${tone(s.day)}">${pct(s.day)}</b></small></h2>
       <div class="grid">${s.rows.slice().sort((a, b) => star(b) - star(a) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9)).map(card).join("")}</div>`).join("");
   } else if (!sort) {
@@ -493,7 +495,8 @@ function whenText() {
   if (D.title) { $("title").textContent = D.title; document.title = D.title; }
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
-  if (D.liveText && (!ROBOT_PAGE || !D.krText)) parts.push(`${ROBOT_PAGE ? "국내" : "미국"} ${D.liveText}`);
+  if (D.usText) parts.push(`미국 ${D.usText}`);
+  if (D.liveText && (fixedMarket === "KR" ? !D.krText : !D.usText)) parts.push(`${fixedMarket === "KR" ? "국내" : "미국"} ${D.liveText}`);
   $("when").textContent = parts.concat([`단계·차트 ${D.built}`]).join(" · ");
 }
 function sumHtml() {
@@ -504,7 +507,7 @@ function sumHtml() {
     [[1, "바닥 다지기"], [2, "상승"], [3, "꼭지"], [4, "하락"]].map(([s, n]) => `<div><b style="color:var(--s${s})">${by(s)}</b>${s}단계 ${n}</div>`).join("");
 }
 function tabs() {
-  if (ROBOT_PAGE) return;
+  if (THEME_PAGE) return;
   const n = (m) => D.rows.filter((r) => r.market === m).length;
   $("mk").innerHTML = [["KR", "국내"], ["US", "미국"]].map(([v, label]) =>
     `<button class="${mk === v ? "on" : ""}" data-v="${v}">${label}<span>${n(v)}종목</span></button>`).join("");
@@ -545,7 +548,7 @@ function init() {
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   });
   boxes();
-  $("view").innerHTML = ROBOT_PAGE ? "" : VIEWS.map(([v, label]) => `<button class="${view === v ? "on" : ""}" data-v="${v}">${label}</button>`).join("");
+  $("view").innerHTML = THEME_PAGE ? "" : VIEWS.map(([v, label]) => `<button class="${view === v ? "on" : ""}" data-v="${v}">${label}</button>`).join("");
   $("view").querySelectorAll("button").forEach((b) => b.onclick = () => {
     view = b.dataset.v; grp = "all"; $("sort").value = "";
     try { localStorage.setItem("view", view); } catch (e) {}
@@ -558,18 +561,20 @@ function init() {
   draw();
 }
 $("sort").onchange = draw;
-if (ROBOT_PAGE) {
+if (THEME_PAGE) {
   view = "sector";
-  $("robot-tools").hidden = false;
-  $("robot-search").oninput = () => { if (D) draw(); };
-  $("robot-priority").onclick = (e) => {
+  $("theme-tools").hidden = false;
+  $("theme-search").oninput = () => { if (D) draw(); };
+  $("theme-priority").onclick = (e) => {
     priorityOnly = !priorityOnly;
     e.currentTarget.setAttribute("aria-pressed", String(priorityOnly));
     e.currentTarget.classList.toggle("on", priorityOnly);
-    // From an individual category, start the watch filter across all robot stocks.
+    // From an individual category, start the watch filter across the theme.
     grp = "all"; box = ""; if (D) init();
   };
-  document.querySelector("footer").textContent = "가격·거래량은 네이버 금융 장중 시세, 단계·시총·20일 고가는 예약 갱신. 직전 20일 고가는 오늘을 제외한 일봉의 최고가입니다.";
+  document.querySelector("footer").textContent = fixedMarket === "KR"
+    ? "가격·거래량은 네이버 금융 장중 시세, 단계·시총·20일 고가는 예약 갱신. 직전 20일 고가는 오늘을 제외한 일봉의 최고가입니다."
+    : "미국 시세는 Yahoo Finance에서 받습니다. 단계·차트·시총·밸류에이션은 예약 갱신합니다. 20거래일 고가는 마감한 정규장 일봉으로 계산합니다.";
 }
 async function boot() {
   if (!D) {
@@ -710,13 +715,13 @@ async function pollFlows() {
     else if (!$("fform")) askFlows();
   } catch (e) { /* the page keeps what it has */ }
 }
-if (!ROBOT_PAGE) {
+if (!THEME_PAGE) {
   pollFlows();
   setInterval(pollFlows, LOCK_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
 }
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
-const KR_EVERY = ROBOT_PAGE ? 7000 : 1000, KR_IDLE = 60000;
+const KR_EVERY = fixedMarket === "KR" ? 7000 : 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
   const el = document.getElementById(`c-${row.market}-${row.code}`);
@@ -729,8 +734,8 @@ function patch(row) {
   if (px.innerHTML === html) return;
   const up = row._prev != null && row.price > row._prev, down = row._prev != null && row.price < row._prev;
   px.innerHTML = html;
-  const robot = el.querySelector(".robot-level");
-  if (robot) robot.innerHTML = robotLevel(row);
+  const level = el.querySelector(".theme-level");
+  if (level) level.innerHTML = themeLevel(row);
   const v = pull(row), cond = el.querySelector(".cond");
   if (v && cond) {  // 가격이 움직이면 눌림 표시도 같이
     cond.innerHTML = condInner(v);

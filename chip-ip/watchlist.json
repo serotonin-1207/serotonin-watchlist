@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-10",
+  "title": "반도체 IP 감시 종목",
+  "items": [
+    {
+      "market": "US", "code": "SNPS", "name": "시놉시스", "sector": "설계 소프트웨어·IP", "priority": true,
+      "note": "칩 설계·검증 소프트웨어와 공정별 설계 IP를 판매. 실적 발표 뒤 최근 고가를 다시 시험하는지 감시."
+    },
+    {
+      "market": "US", "code": "CDNS", "name": "케이던스 디자인 시스템즈", "sector": "설계 소프트웨어·IP",
+      "note": "칩 설계·검증과 시스템 시뮬레이션. 고객 설계 과정에 통합되는 소프트웨어가 반복 매출의 기반."
+    },
+    {
+      "market": "US", "code": "RMBS", "name": "램버스", "sector": "메모리·CPU IP", "priority": true,
+      "note": "서버용 DDR5 메모리 인터페이스 칩과 라이선스. 서버 메모리 채용 확대와 부품 출하량을 확인."
+    },
+    {
+      "market": "US", "code": "ARM", "name": "Arm 홀딩스", "sector": "메모리·CPU IP",
+      "note": "CPU 설계 라이선스와 칩당 로열티. 데이터센터 채택 속도와 예상 이익 대비 주가를 함께 확인."
+    }
+  ]
+}

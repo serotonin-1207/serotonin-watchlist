@@ -100,9 +100,11 @@ def main():
     import build
 
     base = Path(__file__).resolve().parent
-    paths = ("watchlist.json", "semi/watchlist.json", "robot/watchlist.json")
-    items = {(x["market"], x["code"]) for path in paths
+    items = {(x["market"], x["code"]) for path in build.LIST_PATHS
              for x in json.loads((base / path).read_text(encoding="utf-8"))["items"]}
+    theme_stocks = {(item["market"], item["code"])
+                    for route, (_, market) in build.THEME_PAGES.items() if market == "US"
+                    for item in json.loads((base / route / "watchlist.json").read_text(encoding="utf-8"))["items"]}
     board = json.loads((base / "lead/data.json").read_text(encoding="utf-8"))
     leaders = {(market, s["code"]) for market, part in board.get("markets", {}).items()
                for group in part["sectors"] for s in group["stocks"]}
@@ -112,8 +114,9 @@ def main():
 
     def one(symbol):
         market, code = symbol
-        return f"{market}:{code}", lookup(market, code, fetch, cap=symbol in leaders)
+        return f"{market}:{code}", lookup(market, code, fetch, cap=symbol in caps)
 
+    caps = leaders | theme_stocks
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = dict(pool.map(one, sorted(items | leaders)))
     result = dict(at=datetime.now(build.KST).isoformat(timespec="seconds"), rows=rows)

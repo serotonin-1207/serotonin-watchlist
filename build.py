@@ -24,6 +24,13 @@ sys.path.insert(0, str(HERE))
 import weinstein  # noqa: E402
 
 KST = ZoneInfo("Asia/Seoul")
+US_EASTERN = ZoneInfo("America/New_York")
+THEME_PAGES = {
+    "robot": ("로봇", "KR"),
+    "chip-ip": ("반도체 IP", "US"),
+    "chip-security": ("보안반도체", "US"),
+}
+LIST_PATHS = ("watchlist.json", "semi/watchlist.json", *(f"{page}/watchlist.json" for page in THEME_PAGES))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
 SPARK_DAYS = 130  # about half a year of sessions
 MA_DAYS = 150     # about the 30-week average, on daily bars
@@ -108,9 +115,12 @@ def us_days(code):
     tz = ZoneInfo(res["meta"].get("exchangeTimezoneName") or "America/New_York")
     q = res["indicators"]["quote"][0]
     out = []
-    for t, c, v in zip(res.get("timestamp") or [], q.get("close") or [], q.get("volume") or []):
+    timestamps = res.get("timestamp") or []
+    highs = q.get("high") or [None] * len(timestamps)
+    for t, c, v, h in zip(timestamps, q.get("close") or [], q.get("volume") or [], highs):
         if c:
-            out.append(dict(time=datetime.fromtimestamp(t, tz).date().isoformat(), close=float(c), volume=float(v or 0)))
+            out.append(dict(time=datetime.fromtimestamp(t, tz).date().isoformat(), close=float(c), volume=float(v or 0),
+                            high=float(h or 0)))
     meta = res["meta"]
     if out and meta.get("regularMarketPrice"):  # the last bar at the latest price
         out[-1]["close"] = float(meta["regularMarketPrice"])
@@ -190,9 +200,12 @@ def figures(item, days, now=None):
         stage=st and dict(stage=st["stage"], name=st["name"], weeks=st["weeks"], slope=st["slope"], live=st["live"]),
         pull=pullback(days, "US" if item["market"] == "US" else "KR", now),
     )
-    if item.get("robot"):
-        today = datetime.fromtimestamp(now if now is not None else time.time(), KST).date().isoformat()
-        last20 = [day for day in days if day["time"][:10] < today][-20:]
+    if item.get("robot") or item.get("show_high20"):
+        us = item["market"] == "US"
+        local = datetime.fromtimestamp(now if now is not None else time.time(), US_EASTERN if us else KST)
+        today = local.date().isoformat()
+        include_today = us and local.hour >= 16
+        last20 = [day for day in days if day["time"][:10] < today or (include_today and day["time"][:10] == today)][-20:]
         if len(last20) == 20 and all(day.get("high", 0) > 0 for day in last20):
             out["high20"] = max(day["high"] for day in last20)
     out.pop("day_change", None)
@@ -273,6 +286,7 @@ def one(item, live):
     except Exception as exc:  # one stock that cannot be read does not stop the page
         row = dict(item, ok=False, error=type(exc).__name__)
     row.pop("day_change", None)
+    row.pop("show_high20", None)
     row["link"] = link(row)
     return row
 
@@ -289,18 +303,20 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
-def robot_page(template):
-    """Render the standalone robot route from the shared watchlist page."""
+def theme_page(template, route):
+    """Render a themed route from the shared watchlist page."""
+    label, market = THEME_PAGES[route]
+    title = f"{label} 감시 종목"
     before, nav, after = template.partition('<nav class="pages">')
     links, end, body = after.partition("</nav>")
     if not nav or not end:
         raise ValueError("watchlist navigation not found")
     links = links.replace('href="', 'href="../')
     links = links.replace("<b>📈 감시 종목</b>", '<a href="../">📈 감시 종목</a>')
-    links = links.replace('<a href="../robot/">로봇</a>', '<b aria-current="page">로봇</b>')
-    page = (before + nav + links + end + body).replace("<body>", '<body data-page="robot">', 1).replace(
-        "<title>감시 종목</title>", "<title>로봇 감시 종목</title>", 1
-    ).replace('<h1 id="title">감시 종목</h1>', '<h1 id="title">로봇 감시 종목</h1>', 1)
+    links = links.replace(f'<a href="../{route}/">{label}</a>', f'<b aria-current="page">{label}</b>')
+    page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}">', 1).replace(
+        "<title>감시 종목</title>", f"<title>{title}</title>", 1
+    ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
     return page.replace('href="valuation.css"', 'href="../valuation.css"', 1).replace(
         'src="valuation.js"', 'src="../valuation.js"', 1
     )
@@ -311,11 +327,16 @@ def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     BARS = "--bars" in argv
     make_robot_page = "--robot-page" in argv
-    argv = [a for a in argv if a not in ("--bars", "--robot-page")]
+    make_theme_page = "--theme-page" in argv or make_robot_page
+    argv = [a for a in argv if a not in ("--bars", "--robot-page", "--theme-page")]
     src = Path(argv[0]) if argv else HERE / "watchlist.json"
     dst = Path(argv[1]) if len(argv) > 1 else HERE / "data.json"
+    route = "robot" if make_robot_page else src.parent.name
     body = json.loads(src.read_text(encoding="utf-8"))
-    data = build(body.get("items") or [])
+    items = body.get("items") or []
+    if make_theme_page:
+        items = [dict(item, show_high20=True) for item in items]
+    data = build(items)
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
@@ -325,9 +346,9 @@ def main(argv=None):
         mins = {f"{r['market']}:{r['code']}": r.pop("_mins") for r in data["rows"] if r.get("_mins")}
         dst.with_name("minutes.json").write_text(json.dumps(dict(at=data["built_at"], m=mins), separators=(",", ":")), encoding="utf-8")
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if make_robot_page:
+    if make_theme_page:
         template = (HERE / "index.html").read_text(encoding="utf-8")
-        dst.with_name("index.html").write_text(robot_page(template), encoding="utf-8")
+        dst.with_name("index.html").write_text(theme_page(template, route), encoding="utf-8")
     bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))
 

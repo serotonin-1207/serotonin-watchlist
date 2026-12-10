@@ -143,7 +143,7 @@ def dispatch(repo, token, workflow):
 def listed():
     """Every page's stocks, once each: live.json serves them all."""
     out, seen = [], set()
-    for name in ("watchlist.json", "semi/watchlist.json", "robot/watchlist.json"):
+    for name in build.LIST_PATHS:
         try:
             rows = json.loads((HERE / name).read_text(encoding="utf-8")).get("items") or []
         except OSError:
