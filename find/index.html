@@ -2,6 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🔍 종목 판단</title>
+<link rel="stylesheet" href="../valuation.css">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0;
           --good:#2f8f57; --wait:#c99700; --warn:#d2691e; --bad:#c9362c; --idle:#8b857a; }
@@ -76,6 +77,7 @@
   <div class="recent" id="recent"></div>
 </header>
 <main id="result"></main>
+<script src="../valuation.js"></script>
 <script>
 const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 const BASE = local ? "data/" : "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/";
@@ -331,8 +333,9 @@ function render() {
   const link = d.m === "US" ? `https://finance.yahoo.com/quote/${encodeURIComponent(d.code)}` : `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(d.code)}/total`;
   $("result").innerHTML = `
     <div class="card"><div class="top">
-      <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : "코스닥") : "미국"}${d.cap ? ` · 시총 ${won(d.cap)}원` : ""}</div></div>
+      <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : "코스닥") : "미국"}</div></div>
       <div class="px"><b>${money(d.m, price)}</b><br><span class="${tone(day)}">${pct(day, 2)}</span></div></div>
+      ${StockValuation.row(d.m, d.code, d.cap, d.valuation)}
       <div class="sub">${esc(when)}${NOW && NOW.extra ? ` · ${esc(NOW.extra)}` : ""}${NOW && NOW.price !== d.price ? ` · ${d.date.slice(5)} 종가 ${money(d.m, d.price)}` : ""}</div></div>
     <div class="card verdict ${v.cls}"><h3>${v.title}</h3><ul>${v.why.map((w) => `<li>${w}</li>`).join("")}</ul></div>
     ${st ? `<div class="card"><div class="stages">${STAGE_NAMES.map((n, i) => `<div class="${st.stage === i + 1 ? "on" : ""}">${i + 1}단계<br>${n}</div>`).join("")}</div>

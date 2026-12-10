@@ -1,0 +1,13 @@
+.valuation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: baseline;
+  margin-top: 5px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.valuation-row span { white-space: nowrap; }
+.valuation-row b { color: var(--text); font-weight: 650; }

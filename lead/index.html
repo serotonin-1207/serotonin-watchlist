@@ -2,6 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주도주</title>
+<link rel="stylesheet" href="../valuation.css">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0; --warn:#b35c00; --s1:#6f7d8c; --s2:#2e9e5b; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --up:#ff6b5e; --down:#6ea8ff; --warn:#ffb15c; } }
@@ -61,6 +62,7 @@
   <div class="mk"><button type="button" data-to="KR">국내</button><button type="button" data-to="US">미국</button></div>
 </header>
 <main id="main"></main>
+<script src="../valuation.js"></script>
 <script>
 // 업종·종목·뉴스는 PC가 매일 만드는 data.json (trading/lead_board.py), 가격은 여기서 실시간으로 받는다.
 // high = 검색한 날까지의 1년 최고가, month = 최근 20거래일 상승률(%), stage = 와인스타인 주봉 단계
@@ -95,6 +97,7 @@ function stockHtml(s) {
   const news = (s.news || []).map((x) => `<li><a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.date)} ${esc(x.title)}</a><span class="src">${esc(x.source)} ↗</span></li>`).join("");
   return `<div class="card" id="s-${esc(s.code)}">
   <div class="head"><div><strong>${esc(s.name)}</strong><div class="what">${esc((n && n.what) || s.what)}</div></div><div class="price">${priceHtml(s)}</div></div>
+  ${StockValuation.row(market, s.code, s.cap)}
   <div class="tags">${STAGE[s.stage] ? `<span class="tag s${s.stage}">${STAGE[s.stage]}</span>` : ""}<span class="tag">한 달 ${s.month > 0 ? "+" : ""}${s.month}%</span>${s.month >= 100 ? '<span class="tag hot">⚠️ 과열</span>' : ""}</div>
   ${n ? `<div><b>왜?</b> ${esc(n.why)}${link([n.source, n.url])} <span class="sub">(${esc(n.date)} 정리)</span></div>${n.warn ? `<div class="caution">⚠️ ${esc(n.warn)}</div>` : ""}` : ""}
   ${news ? `<ul class="news">${news}</ul>` : n ? "" : '<div class="sub">최근 2주 회사 이름이 나온 뉴스 없음</div>'}

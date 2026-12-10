@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402
+import valuation  # noqa: E402
 import weinstein  # noqa: E402
 
 US_MIN_CAP = 20e6       # 이보다 작은 미국 회사는 목록에서 뺀다 (달러)
@@ -95,7 +96,8 @@ def listing_us(fetch=get):
                 continue
             seen.add(code)
             en = s.get("stockNameEng") or ""
-            out.append(dict(m="US", code=code, name=s.get("stockName") or en or code, en=en, ex=ex, etf=etf, cap=cap))
+            out.append(dict(m="US", code=code, name=s.get("stockName") or en or code, en=en, ex=ex, etf=etf, cap=cap,
+                            reuters=s.get("reutersCode") or ""))
     return out
 
 
@@ -270,6 +272,10 @@ def file_key(m, code):
     return f"{m}_{re.sub(r'[^A-Za-z0-9-]', '_', code)}"
 
 
+def valuation_fetch(url):
+    return build.get(url, tries=1, timeout=4)
+
+
 def run(out, only=None, now=None, log=print):
     """Writes index.json and s/*.json under out; returns {market: (read, listed)}."""
     now = now or time.time()
@@ -295,6 +301,8 @@ def run(out, only=None, now=None, log=print):
             f = judge(item, bars, bench[item["ex"] if region == "KR" else "US"], now)
             f["cap"] = round(item["cap"] * (1 if region == "KR" else fx or 0)) or None
             f["_wr"] = weighted_return(bars)
+            f["valuation"] = valuation.lookup(region, item["code"], valuation_fetch,
+                                              reuters=item.get("reuters", ""), etf=item["etf"])
             return f
         except Exception:
             return None

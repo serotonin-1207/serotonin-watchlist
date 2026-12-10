@@ -29,12 +29,12 @@ SPARK_DAYS = 130  # about half a year of sessions
 MA_DAYS = 150     # about the 30-week average, on daily bars
 
 
-def get(url, params=None, tries=3):
+def get(url, params=None, tries=3, timeout=20):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
         except Exception:
             if i == tries - 1:
@@ -298,9 +298,12 @@ def robot_page(template):
     links = links.replace('href="', 'href="../')
     links = links.replace("<b>📈 감시 종목</b>", '<a href="../">📈 감시 종목</a>')
     links = links.replace('<a href="../robot/">로봇</a>', '<b aria-current="page">로봇</b>')
-    return (before + nav + links + end + body).replace("<body>", '<body data-page="robot">', 1).replace(
+    page = (before + nav + links + end + body).replace("<body>", '<body data-page="robot">', 1).replace(
         "<title>감시 종목</title>", "<title>로봇 감시 종목</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', '<h1 id="title">로봇 감시 종목</h1>', 1)
+    return page.replace('href="valuation.css"', 'href="../valuation.css"', 1).replace(
+        'src="valuation.js"', 'src="../valuation.js"', 1
+    )
 
 
 def main(argv=None):

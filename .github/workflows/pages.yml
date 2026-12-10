@@ -32,9 +32,10 @@ jobs:
       - run: python build.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
       - run: python build.py robot/watchlist.json robot/data.json --robot-page
+      - run: python valuation.py valuation.json
       - run: |
           mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/robot
-          cp index.html data.json _site/
+          cp index.html data.json valuation.json valuation.js valuation.css _site/
           cp rules/index.html _site/rules/
           cp cycle/index.html _site/cycle/
           cp find/index.html _site/find/

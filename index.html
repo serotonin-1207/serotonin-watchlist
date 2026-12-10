@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>감시 종목</title>
+<link rel="stylesheet" href="valuation.css">
 <meta name="theme-color" content="#8a5a14">
 <style>
   :root { --bg:#f3ede2; --card:#fdf9f1; --text:#2b2620; --sub:#8a8276; --line:#e4dccd; --up:#d64545; --down:#3a6fd8; --accent:#8a5a14;
@@ -31,8 +32,6 @@
   .px { text-align:right; white-space:nowrap; }
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
-  .cap { color:var(--sub); font-size:12px; margin-top:2px; }
-  .cap b { color:var(--text); font-weight:700; }
   .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
   @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
   @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
@@ -247,6 +246,7 @@
 <main id="list"></main>
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
+<script src="valuation.js"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -404,7 +404,7 @@ function card(r) {
     ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
-    ${r.cap ? `<div class="cap">시총 <b>${capText(r.cap)}원</b></div>` : ""}
+    ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
     ${ROBOT_PAGE ? `<div class="robot-level">${robotLevel(r)}</div>${r.note ? `<div class="robot-note">${esc(r.note)}</div>` : ""}` : ""}
     ${spark(r)}
     <div class="row2">${badge}<span>${stText}</span></div>

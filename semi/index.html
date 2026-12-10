@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>감시 종목</title>
 <meta name="theme-color" content="#8a5a14">
+<link rel="stylesheet" href="../valuation.css">
 <style>
   :root { --bg:#f3ede2; --card:#fdf9f1; --text:#2b2620; --sub:#8a8276; --line:#e4dccd; --up:#d64545; --down:#3a6fd8; --accent:#8a5a14;
           --s1:#7a8a99; --s2:#2f9e5b; --s3:#c98a16; --s4:#d64545; }
@@ -168,6 +169,7 @@
 </div></div>
 <footer>카드를 누르면 틱·1분·일·주 차트가 열립니다. 국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
+<script src="../valuation.js"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -222,6 +224,7 @@ function card(r) {
     ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
+    ${StockValuation.row(r.market, r.code, r.cap)}
     <div class="mini">${mini(r)}</div>
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
