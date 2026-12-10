@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:45:21+09:00",
+ "at": "2026-12-11T05:59:16+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -417,7 +417,7 @@
   },
   {
    "market": "US",
-   "code": "FOX",
+   "code": "FOXA",
    "name": "Fox",
    "group": "하락장 축소",
    "sector": "미디어·콘텐츠",
@@ -441,45 +441,6 @@
   },
   {
    "market": "US",
-   "code": "PCOR",
-   "name": "Procore Technologies",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 149598774,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 79.8,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "LIVN",
-   "name": "LivaNova",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 55086809
-  },
-  {
-   "market": "US",
-   "code": "DBX",
-   "name": "Dropbox",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 223556983,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 38.218,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
    "code": "PK",
    "name": "Park Hotels & Resorts",
    "group": "하락장 축소",
@@ -489,36 +450,6 @@
    "kk": {
     "date": "2026-12-09",
     "pivot": 17.14,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "OSW",
-   "name": "OneSpaWorld",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "호텔",
-   "shares": 100104908,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 33.05,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "ABM",
-   "name": "ABM Industries",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 58614592,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 55.7,
     "state": "wait",
     "market": false
    }
@@ -540,6 +471,30 @@
   },
   {
    "market": "US",
+   "code": "LIVN",
+   "name": "LivaNova",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 55086809
+  },
+  {
+   "market": "US",
+   "code": "OSW",
+   "name": "OneSpaWorld",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔",
+   "shares": 100104908,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 33.05,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
    "code": "WEC",
    "name": "WEC Energy Group",
    "group": "하락장 축소",
@@ -549,15 +504,15 @@
   },
   {
    "market": "US",
-   "code": "DOCU",
-   "name": "DocuSign",
+   "code": "ABM",
+   "name": "ABM Industries",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 185272124,
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 58614592,
    "kk": {
     "date": "2026-12-09",
-    "pivot": 85.9,
+    "pivot": 55.7,
     "state": "wait",
     "market": false
    }
@@ -579,15 +534,75 @@
   },
   {
    "market": "US",
-   "code": "ELF",
-   "name": "e.l.f. Beauty",
+   "code": "PCOR",
+   "name": "Procore Technologies",
    "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 59147637,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 149598774,
    "kk": {
     "date": "2026-12-09",
-    "pivot": 123.13,
+    "pivot": 79.8,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "DOCU",
+   "name": "DocuSign",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 185272124,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 85.9,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "HST",
+   "name": "Host Hotels & Resorts",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 685156063,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 26.19,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "DBX",
+   "name": "Dropbox",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 223556983,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 38.218,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "EXPD",
+   "name": "Expeditors International of Washington",
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 129110669,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 207.93,
     "state": "wait",
     "market": false
    }
@@ -618,6 +633,39 @@
   },
   {
    "market": "US",
+   "code": "ELF",
+   "name": "e.l.f. Beauty",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "화장품",
+   "shares": 59147637,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 123.13,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "FOX",
+   "name": "Fox",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414
+  },
+  {
+   "market": "US",
+   "code": "CRCT",
+   "name": "Cricut",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 208296263
+  },
+  {
+   "market": "US",
    "code": "MSGK",
    "name": "MSG Knickerbockers",
    "group": "하락장 축소",
@@ -642,48 +690,15 @@
   },
   {
    "market": "US",
-   "code": "FOXA",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414
-  },
-  {
-   "market": "US",
-   "code": "EXPD",
-   "name": "Expeditors International of Washington",
-   "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Integrated Freight & Logistics",
-   "shares": 129110669,
+   "code": "ARDT",
+   "name": "Ardent Health",
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "병원",
+   "shares": 140936393,
    "kk": {
     "date": "2026-12-09",
-    "pivot": 207.93,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "CRCT",
-   "name": "Cricut",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 208296263
-  },
-  {
-   "market": "US",
-   "code": "HST",
-   "name": "Host Hotels & Resorts",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 685156063,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 26.19,
+    "pivot": 18.57,
     "state": "wait",
     "market": false
    }
@@ -696,33 +711,6 @@
    "sector": "리츠·부동산",
    "industry": "Real Estate",
    "shares": 1129839914
-  },
-  {
-   "market": "US",
-   "code": "CL",
-   "name": "Colgate-Palmolive",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 794920513
-  },
-  {
-   "market": "US",
-   "code": "PANL",
-   "name": "Pangaea Logistics Solutions",
-   "group": "VCP",
-   "sector": "운송",
-   "industry": "해운",
-   "shares": 65473772
-  },
-  {
-   "market": "US",
-   "code": "KO",
-   "name": "Coca-Cola",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "Beverages (Production/Distribution)",
-   "shares": 4301902335
   },
   {
    "market": "US",
@@ -741,6 +729,15 @@
   },
   {
    "market": "US",
+   "code": "KO",
+   "name": "Coca-Cola",
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "Beverages (Production/Distribution)",
+   "shares": 4301902335
+  },
+  {
+   "market": "US",
    "code": "MTCH",
    "name": "Match Group",
    "group": "VCP",
@@ -750,12 +747,21 @@
   },
   {
    "market": "US",
-   "code": "AII",
-   "name": "American Integrity Insurance Group",
+   "code": "HUM",
+   "name": "Humana",
    "group": "VCP",
-   "sector": "금융·결제",
-   "industry": "손해보험",
-   "shares": 19595167
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 120103250
+  },
+  {
+   "market": "US",
+   "code": "CL",
+   "name": "Colgate-Palmolive",
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "화장품",
+   "shares": 794920513
   },
   {
    "market": "US",
@@ -774,18 +780,12 @@
   },
   {
    "market": "US",
-   "code": "ARDT",
-   "name": "Ardent Health",
+   "code": "PANL",
+   "name": "Pangaea Logistics Solutions",
    "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "병원",
-   "shares": 140936393,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 18.57,
-    "state": "wait",
-    "market": false
-   }
+   "sector": "운송",
+   "industry": "해운",
+   "shares": 65473772
   },
   {
    "market": "US",
@@ -798,84 +798,12 @@
   },
   {
    "market": "US",
-   "code": "HIPO",
-   "name": "Hippo",
+   "code": "AII",
+   "name": "American Integrity Insurance Group",
    "group": "VCP",
    "sector": "금융·결제",
    "industry": "손해보험",
-   "shares": 26621710,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 39.39,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "NUE",
-   "name": "Nucor",
-   "group": "VCP",
-   "sector": "에너지·소재",
-   "industry": "Steel/Iron Ore",
-   "shares": 224944177
-  },
-  {
-   "market": "US",
-   "code": "SCL",
-   "name": "Stepan",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 22734661,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 72.67,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "PAYX",
-   "name": "Paychex",
-   "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 355980473
-  },
-  {
-   "market": "US",
-   "code": "DCTH",
-   "name": "Delcath Systems",
-   "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 34788068
-  },
-  {
-   "market": "US",
-   "code": "TREX",
-   "name": "Trex",
-   "group": "VCP",
-   "sector": "에너지·소재",
-   "industry": "Forest Products",
-   "shares": 99936893,
-   "kk": {
-    "date": "2026-12-09",
-    "pivot": 60.21,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "SXC",
-   "name": "SunCoke Energy",
-   "group": "VCP",
-   "sector": "에너지·소재",
-   "industry": "Steel/Iron Ore",
-   "shares": 84874850
+   "shares": 19595167
   },
   {
    "market": "US",
@@ -894,12 +822,84 @@
   },
   {
    "market": "US",
-   "code": "HUM",
-   "name": "Humana",
+   "code": "PAYX",
+   "name": "Paychex",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 355980473
+  },
+  {
+   "market": "US",
+   "code": "TREX",
+   "name": "Trex",
+   "group": "VCP",
+   "sector": "에너지·소재",
+   "industry": "Forest Products",
+   "shares": 99936893,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 60.21,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "CP",
+   "name": "Canadian Pacific Kansas City",
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "Railroads",
+   "shares": 869554740
+  },
+  {
+   "market": "US",
+   "code": "DCTH",
+   "name": "Delcath Systems",
    "group": "VCP",
    "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 120103250
+   "industry": "의료 기기",
+   "shares": 34788068
+  },
+  {
+   "market": "US",
+   "code": "NUE",
+   "name": "Nucor",
+   "group": "VCP",
+   "sector": "에너지·소재",
+   "industry": "Steel/Iron Ore",
+   "shares": 224944177
+  },
+  {
+   "market": "US",
+   "code": "HIPO",
+   "name": "Hippo",
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "손해보험",
+   "shares": 26621710,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 39.39,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "SCL",
+   "name": "Stepan",
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "화장품",
+   "shares": 22734661,
+   "kk": {
+    "date": "2026-12-09",
+    "pivot": 72.67,
+    "state": "wait",
+    "market": false
+   }
   },
   {
    "market": "US",
@@ -918,15 +918,6 @@
   },
   {
    "market": "US",
-   "code": "CP",
-   "name": "Canadian Pacific Kansas City",
-   "group": "VCP",
-   "sector": "운송",
-   "industry": "Railroads",
-   "shares": 869554740
-  },
-  {
-   "market": "US",
    "code": "ACCO",
    "name": "Acco Brands",
    "group": "VCP",
@@ -939,6 +930,15 @@
     "state": "wait",
     "market": false
    }
+  },
+  {
+   "market": "US",
+   "code": "SXC",
+   "name": "SunCoke Energy",
+   "group": "VCP",
+   "sector": "에너지·소재",
+   "industry": "Steel/Iron Ore",
+   "shares": 84874850
   },
   {
    "market": "KR",
@@ -1417,7 +1417,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-10 23:50",
+   "at": "2026-12-11 07:00",
    "date": "2026-12-10",
    "leaders": 75,
    "uptrend": true,
@@ -1755,7 +1755,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-10 23:50",
+   "at": "2026-12-11 07:00",
    "date": "2026-12-09",
    "leaders": 573,
    "uptrend": false,
