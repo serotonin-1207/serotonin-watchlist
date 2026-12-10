@@ -169,6 +169,7 @@
   <div class="sub" id="when"></div>
   <section class="flows" id="flows" aria-label="내 수급"></section>
   <div class="tabs" id="mk"></div>
+  <div class="tabs" id="strategy-tabs"></div>
   <details class="guide" id="guide" open>
     <summary>ℹ️ 보는 법 · 4단계와 테두리 색 (누르면 접힘)</summary>
     <h4>주가의 4단계 (와인스타인)</h4>
@@ -269,7 +270,8 @@ const FOCUS_TAG = { entry: "눌림 새로 진입", dip: "주도 업종 눌림", 
 // 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
 const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
 let mk = fixedMarket || sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
-const mine = () => D.rows.filter((r) => r.market === mk);
+let canslimOnly = !THEME_PAGE && location.hash === "#canslim";
+const mine = () => D.rows.filter((r) => r.market === mk && (!canslimOnly || r.canslim));
 function focusTag(r) {
   const f = (D.focus || {})[r.market];
   for (const li of (f && f.lists) || []) if (FOCUS_TAG[li.key] && li.items.some((x) => x.code === r.code)) return FOCUS_TAG[li.key];
@@ -394,27 +396,29 @@ function themeLevel(r) {
   return `${label} <b>${money({ ...r, price: r.high20 })}</b> · <span class="${above ? "up" : ""}">${above ? "기준가 위" : "기준가 이하"}</span>`;
 }
 function card(r) {
+  const setup = canslimOnly && r.canslim;
+  const detail = setup ? `<div class="theme-note"><b>CAN SLIM 7/7</b> · 컵 ${esc(setup.cup_weeks)}주 · 손잡이 ${esc(setup.handle_weeks)}주 · 깊이 ${esc(setup.depth)}%<br>돌파 기준가 ${Number(setup.pivot).toLocaleString("ko-KR", {maximumFractionDigits: 2})}${r.market === "US" ? "달러" : "원"} · ${esc(setup.date || "")}<br>${Object.entries(setup.checks || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</div>` : "";
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
-    <div class="row2">시세를 읽지 못했습니다</div></a>`;
+    ${detail}<div class="row2">시세를 읽지 못했습니다</div></a>`;
   const st = r.stage;
   const badge = st ? `<span class="st st${st.stage}">${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">단계 없음</span>`;
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
-  const star = r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
-  const v = pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
-  const b = buys(r);
-  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+  const star = !setup && r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
+  const v = setup ? null : pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
+  const b = setup ? [] : buys(r);
+  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
     ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
     ${THEME_PAGE ? `<div class="theme-level">${themeLevel(r)}</div>${r.note ? `<div class="theme-note">${esc(r.note)}</div>` : ""}` : ""}
+    ${detail}
     ${spark(r)}
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
-    <div class="rtline">${liveInner(r)}</div>
-    <div class="watch">${watchInner(r)}</div>
+    ${setup ? "" : `<div class="rtline">${liveInner(r)}</div><div class="watch">${watchInner(r)}</div>`}
   </a>`;
 }
 // 탭: 섹터별(기본) / 감시 목록별(어느 목록에서 온 종목인지). 위쪽 단추도 고른 탭을 따라간다. 고른 탭은 다음에 열 때도 유지.
@@ -473,7 +477,7 @@ function draw() {
   const sort = $("sort").value;
   const key = { day: (r) => -(r.day ?? -1e9), m1: (r) => -(r.m1 ?? -1e9), hi: (r) => -(r.from_hi ?? -1e9),
                 stage: (r) => (r.stage ? STAGE_ORDER[r.stage.stage] : 9) * 1000 - (r.stage ? r.stage.live : 0) }[sort];
-  if (!rows.length) { $("list").innerHTML = `<div class="empty">${box ? "지금은 이 네모에 해당하는 종목이 없습니다." : "목록이 비어 있습니다."}</div>`; return; }
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">${box ? "지금은 이 네모에 해당하는 종목이 없습니다." : canslimOnly ? "현재 공개된 CAN SLIM 주봉 후보가 없습니다. 모의 감시에서 조건을 충족한 종목이 나오면 이 탭에 표시됩니다." : "목록이 비어 있습니다."}</div>`; return; }
   if (!sort && !byGroup()) {
     const star = (r) => (r.group === FOCUS_GROUP || (THEME_PAGE && r.priority) ? 1 : 0);
     $("list").innerHTML = sectorList(rows).map((s) => `<h2>${esc(s.name)} · ${s.rows.length}<small>1개월 <b class="${tone(s.m1)}">${pct(s.m1)}</b> · 오늘 <b class="${tone(s.day)}">${pct(s.day)}</b></small></h2>
@@ -508,11 +512,18 @@ function sumHtml() {
 }
 function tabs() {
   if (THEME_PAGE) return;
-  const n = (m) => D.rows.filter((r) => r.market === m).length;
+  const n = (m) => D.rows.filter((r) => r.market === m && (!canslimOnly || r.canslim)).length;
   $("mk").innerHTML = [["KR", "국내"], ["US", "미국"]].map(([v, label]) =>
     `<button class="${mk === v ? "on" : ""}" data-v="${v}">${label}<span>${n(v)}종목</span></button>`).join("");
   $("mk").querySelectorAll("button").forEach((b) => b.onclick = () => {
     mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk); init();
+  });
+  const strat = $("strategy-tabs");
+  strat.innerHTML = `<button class="${canslimOnly ? "" : "on"}" data-strategy="all">전체 감시종목</button><button class="${canslimOnly ? "on" : ""}" data-strategy="canslim">CAN SLIM 주봉<span>${D.rows.filter((r) => r.market === mk && r.canslim).length}종목</span></button>`;
+  strat.querySelectorAll("button").forEach((b) => b.onclick = () => {
+    canslimOnly = b.dataset.strategy === "canslim"; grp = "all"; box = "";
+    history.replaceState(null, "", canslimOnly ? "#canslim" : location.pathname + location.search);
+    init();
   });
 }
 const sgn = (v) => (v > 0 ? "+" : "") + Math.round(v) + "%";
@@ -539,7 +550,7 @@ function init() {
   tabs();
   whenText();
   $("sum").innerHTML = sumHtml();
-  $("focus").innerHTML = focusHtml();
+  $("focus").innerHTML = canslimOnly ? "" : focusHtml();
   $("focus").querySelectorAll("a[data-go]").forEach((a) => a.onclick = (e) => {
     const el = document.getElementById(a.dataset.go);
     if (!el) return;
@@ -547,7 +558,8 @@ function init() {
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   });
-  boxes();
+  if (canslimOnly) $("boxes").replaceChildren();
+  else boxes();
   $("view").innerHTML = THEME_PAGE ? "" : VIEWS.map(([v, label]) => `<button class="${view === v ? "on" : ""}" data-v="${v}">${label}</button>`).join("");
   $("view").querySelectorAll("button").forEach((b) => b.onclick = () => {
     view = b.dataset.v; grp = "all"; $("sort").value = "";
