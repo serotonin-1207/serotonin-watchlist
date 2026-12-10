@@ -1,0 +1,595 @@
+{
+ "at": "2026-12-10 12:48",
+ "markets": {
+  "KR": {
+   "date": "2026-12-09",
+   "up": true,
+   "timing": "코스피 상승 확인 · 코스닥 상승 확인",
+   "sectors": [
+    {
+     "name": "사이버 보안",
+     "count": 23,
+     "excess": 71.7,
+     "stocks": [
+      {
+       "code": "263860",
+       "name": "지니언스",
+       "what": "소프트웨어",
+       "close": 66900.0,
+       "high": 71900.0,
+       "month": 158,
+       "stage": 2,
+       "news": [
+        {
+         "title": "해킹 사태에 상한가 찍은 지니언스…자사주 EB 투자자는 ‘잭팟’ [공...",
+         "url": "https://n.news.naver.com/mnews/article/022/0004181677",
+         "source": "세계일보",
+         "date": "12-09"
+        },
+        {
+         "title": "보안주 일제히 상한가…파이오링크·지니언스 급등 [특징주]",
+         "url": "https://n.news.naver.com/mnews/article/119/0003163440",
+         "source": "데일리안",
+         "date": "12-07"
+        },
+        {
+         "title": "지니언스, 공공 EDR 시장 1위…3분기 누적 점유율 49.6%",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495371",
+         "source": "전자신문",
+         "date": "12-10"
+        }
+       ],
+       "note": {
+        "what": "회사 전산망 접속 통제 보안",
+        "why": "해킹 사고가 이어지며 12-07 상한가.",
+        "warn": "교환사채가 주식 37만 2천 주(4.1%)로 바뀌어 매물로 나올 수 있음",
+        "source": "세계일보",
+        "url": "https://www.segye.com/newsView/20261209504445",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "053800",
+       "name": "안랩",
+       "what": "소프트웨어",
+       "close": 193300.0,
+       "high": 208500.0,
+       "month": 64,
+       "stage": 2,
+       "news": [
+        {
+         "title": "안랩, 양자보안 우려에 장 초반 급등세[종목NOW]",
+         "url": "https://n.news.naver.com/mnews/article/014/0005614287",
+         "source": "파이낸셜뉴스",
+         "date": "12-04"
+        },
+        {
+         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
+         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
+         "source": "뉴시스",
+         "date": "12-10"
+        },
+        {
+         "title": "\"망분리 완화 후 보안성 유지\"…안랩, N2SF 기반 금융권 전략 제시",
+         "url": "https://n.news.naver.com/mnews/article/138/0002251564",
+         "source": "디지털데일리",
+         "date": "12-09"
+        }
+       ],
+       "note": {
+        "what": "국내 대표 백신·보안",
+        "why": "11월 말 미국 정보기관 해킹 소식에 상한가, 12-04 암호 우려로 또 급등.",
+        "warn": "",
+        "source": "파이낸셜뉴스",
+        "url": "https://www.fnnews.com/news/202612040924038107",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "042510",
+       "name": "라온시큐어",
+       "what": "소프트웨어",
+       "close": 24950.0,
+       "high": 27100.0,
+       "month": 63,
+       "stage": 2,
+       "news": [
+        {
+         "title": "지니언스 16%·라온시큐어 10%↑…한국거래소 정보 유출에 보안주 강세...",
+         "url": "https://n.news.naver.com/mnews/article/018/0006417467",
+         "source": "이데일리",
+         "date": "11-30"
+        },
+        {
+         "title": "라온시큐어 '원해커·원태그', AI 제품·서비스 확인서 획득",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448688",
+         "source": "지디넷코리아",
+         "date": "12-08"
+        },
+        {
+         "title": "라온시큐어, 'AI확인서' 받은 제품 3종됐다…AI보안 경쟁력 강화",
+         "url": "https://n.news.naver.com/mnews/article/014/0005615497",
+         "source": "파이낸셜뉴스",
+         "date": "12-07"
+        }
+       ],
+       "note": {
+        "what": "본인 인증·딥페이크 탐지",
+        "why": "미국 정보기관 해킹과 딥페이크 걱정에 하루 22% 급등.",
+        "warn": "",
+        "source": "와이드경제",
+        "url": "https://www.widedaily.com/news/articleView.html?idxno=304916",
+        "date": "12-10"
+       }
+      }
+     ],
+     "note": {
+      "why": [
+       [
+        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
+        "한국경제TV",
+        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
+       ],
+       [
+        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ],
+       [
+        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ]
+      ],
+      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
+      "cautionLink": [
+       "기사",
+       "https://m.news.nate.com/view/20261209n32381"
+      ],
+      "date": "12-10"
+     }
+    },
+    {
+     "name": "로봇",
+     "count": 15,
+     "excess": 50.1,
+     "stocks": [
+      {
+       "code": "437730",
+       "name": "삼현",
+       "what": "자동차부품",
+       "close": 66800.0,
+       "high": 76900.0,
+       "month": 54,
+       "stage": 1,
+       "news": [
+        {
+         "title": "삼현, 코스닥 대상 기술개발기업상 수상",
+         "url": "https://n.news.naver.com/mnews/article/018/0006418548",
+         "source": "이데일리",
+         "date": "12-01"
+        }
+       ],
+       "note": {
+        "what": "로봇 관절 부품",
+        "why": "9월에 북미 로봇 회사와 첫 양산 계약, 12월 첫 출하 예정. 실제 계약이 있는 편.",
+        "warn": "",
+        "source": "와이드경제",
+        "url": "https://www.widedaily.com/news/articleView.html?idxno=306082",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "129920",
+       "name": "대성하이텍",
+       "what": "기계",
+       "close": 11690.0,
+       "high": 15350.0,
+       "month": 153,
+       "stage": 1,
+       "news": [
+        {
+         "title": "'국산화 성과'...대성하이텍, 반도체 테스트 부품 가공장비 공급",
+         "url": "https://n.news.naver.com/mnews/article/014/0005614405",
+         "source": "파이낸셜뉴스",
+         "date": "12-04"
+        },
+        {
+         "title": "대성하이텍, 휴머노이드 로봇 손 부품 양산 경쟁력 부각…“내년 턴어...",
+         "url": "https://n.news.naver.com/mnews/article/018/0006417474",
+         "source": "이데일리",
+         "date": "11-30"
+        }
+       ],
+       "note": {
+        "what": "정밀 부품 · 자율주행 로봇 제작",
+        "why": "올해 로봇 쪽 새 고객 7곳 확보, 대기업 로봇 관절용 부품도 만듦.",
+        "warn": "작은 회사라 하루 등락이 매우 큼",
+        "source": "와이드경제",
+        "url": "https://www.widedaily.com/news/articleView.html?idxno=304903",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "232680",
+       "name": "라온로보틱스",
+       "what": "반도체·장비",
+       "close": 15190.0,
+       "high": 23950.0,
+       "month": 29,
+       "stage": 1,
+       "news": [
+        {
+         "title": "\"라온로보틱스, 실적 성장 기대…기술력 주목도 커질 것\"-키움",
+         "url": "https://n.news.naver.com/mnews/article/008/0005449352",
+         "source": "머니투데이",
+         "date": "12-02"
+        }
+       ]
+      }
+     ],
+     "note": {
+      "why": [
+       [
+        "삼성전자가 사람 모양 로봇 사업을 키운다는 기대",
+        "글로벌이코노믹",
+        "https://g-enews.com/article/Economy/2026/12/20261210094009240244093b5d4e_1"
+       ],
+       [
+        "1월 6~9일 미국 전자 전시회(CES 2027)에서 로봇이 주인공이 될 것이라는 기대",
+        "서플",
+        "https://supple.kr/news/cmxgsvvbjrqlvffe89wdziwtk"
+       ],
+       [
+        "중국이 로봇 부품 수출을 막아 국내 업체가 대신 팔 것이라는 기대",
+        "매일일보",
+        "https://www.m-i.kr/news/articleView.html?idxno=2026243"
+       ]
+      ],
+      "caution": "대표 종목들이 아직 1단계(바닥)입니다. 기대가 먼저 가고 실적은 확인 전입니다.",
+      "cautionLink": null,
+      "date": "12-10"
+     }
+    },
+    {
+     "name": "IT서비스",
+     "count": 9,
+     "excess": 55.6,
+     "stocks": [
+      {
+       "code": "010280",
+       "name": "아이티센엔텍",
+       "what": "IT서비스",
+       "close": 8960.0,
+       "high": 9250.0,
+       "month": 78,
+       "stage": 1,
+       "news": [
+        {
+         "title": "아이티센엔텍·인젠트·제로퀘스트, 'AI·SW기업 ESG 경영대상'",
+         "url": "https://n.news.naver.com/mnews/article/003/0014372138",
+         "source": "뉴시스",
+         "date": "12-09"
+        },
+        {
+         "title": "아이티센엔텍, 초거대 AI 기반 군 지휘통제체계 개발 참여",
+         "url": "https://n.news.naver.com/mnews/article/003/0014362265",
+         "source": "뉴시스",
+         "date": "12-03"
+        }
+       ]
+      },
+      {
+       "code": "443670",
+       "name": "에스피소프트",
+       "what": "IT서비스",
+       "close": 9400.0,
+       "high": 10100.0,
+       "month": 60,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[서울데이터랩]코스닥 거래상위 종목 혼조…에스피소프트·하나에어로...",
+         "url": "https://n.news.naver.com/mnews/article/081/0003706983",
+         "source": "서울신문",
+         "date": "12-08"
+        }
+       ]
+      },
+      {
+       "code": "052460",
+       "name": "아이크래프트",
+       "what": "IT서비스",
+       "close": 7890.0,
+       "high": 8610.0,
+       "month": 31,
+       "stage": 2,
+       "news": []
+      }
+     ]
+    },
+    {
+     "name": "자동차부품",
+     "count": 6,
+     "excess": 41.1,
+     "stocks": [
+      {
+       "code": "212560",
+       "name": "네오오토",
+       "what": "자동차부품",
+       "close": 11930.0,
+       "high": 16100.0,
+       "month": 47,
+       "stage": 2,
+       "news": [
+        {
+         "title": "네오오토, 휴머노이드 기어 사업 진출…내년 실적 급증 기대-KB",
+         "url": "https://n.news.naver.com/mnews/article/018/0006423127",
+         "source": "이데일리",
+         "date": "12-10"
+        },
+        {
+         "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양...",
+         "url": "https://n.news.naver.com/mnews/article/015/0005363786",
+         "source": "한국경제",
+         "date": "12-09"
+        },
+        {
+         "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
+         "url": "https://n.news.naver.com/mnews/article/421/0009336829",
+         "source": "뉴스1",
+         "date": "12-10"
+        }
+       ]
+      },
+      {
+       "code": "125490",
+       "name": "한라캐스트",
+       "what": "자동차부품",
+       "close": 12190.0,
+       "high": 25350.0,
+       "month": 35,
+       "stage": 1,
+       "news": []
+      },
+      {
+       "code": "092200",
+       "name": "디아이씨",
+       "what": "자동차부품",
+       "close": 5640.0,
+       "high": 15150.0,
+       "month": 40,
+       "stage": 4,
+       "news": [
+        {
+         "title": "희토류 안쓰는 전기차 모터, 디아이씨·인천대 공동 개발",
+         "url": "https://n.news.naver.com/mnews/article/015/0005362996",
+         "source": "한국경제",
+         "date": "12-07"
+        },
+        {
+         "title": "디아이씨·인천대, 中 중희토류 뺀 전기차 모터 만든다",
+         "url": "https://n.news.naver.com/mnews/article/015/0005362780",
+         "source": "한국경제",
+         "date": "12-07"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "US": {
+   "date": "2026-12-09",
+   "up": false,
+   "timing": "나스닥 종합 반등 시도 10일째 · S&P 500 반등 시도 10일째",
+   "sectors": [
+    {
+     "name": "바이오·헬스케어",
+     "count": 30,
+     "excess": 44.0,
+     "stocks": [
+      {
+       "code": "XERS",
+       "name": "제리스 바이오파마 홀딩스",
+       "what": "바이오·제약",
+       "close": 18.83,
+       "high": 19.04,
+       "month": 19,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "MBX",
+       "name": "MBX 바이오사이언시스",
+       "what": "바이오·제약",
+       "close": 80.38,
+       "high": 81.49,
+       "month": 43,
+       "stage": 2,
+       "news": [
+        {
+         "title": "MBX 바이오사이언스, 4억 달러 규모 주식 공모 개시 후 주가 하락",
+         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
+         "source": "로이터",
+         "date": "12-10"
+        },
+        {
+         "title": "[속보] MBX 바이오사이언스, 4억 달러 규모의 보통주 공모 계획 발표",
+         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
+         "source": "로이터",
+         "date": "12-10"
+        },
+        {
+         "title": "월 1회 투여 체중 감량 약물에 대한 유망한 데이터 발표 후 MBX 바이오사이언스 주가 급등",
+         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
+         "source": "로이터",
+         "date": "12-10"
+        }
+       ],
+       "note": {
+        "what": "비만 치료제",
+        "why": "12-09 한 달에 한 번 맞는 비만약 1상 성공 (체중 10.6% 감소) → 하루 60%대 급등.",
+        "warn": "아직 1상이고 하루에 다 올라 위험",
+        "source": "Motley Fool",
+        "url": "https://www.fool.com/investing/2026/12/09/why-shares-in-mbx-biosciences-surged-more-than-60-on-weight-loss-drug-trial-results/",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "ARGX",
+       "name": "아겐스 ADR",
+       "what": "바이오 신약",
+       "close": 1191.43,
+       "high": 1215.28,
+       "month": 23,
+       "stage": 2,
+       "news": [],
+       "note": {
+        "what": "자가면역질환 치료제",
+        "why": "12-02 신경·근육 질환 신약 3상 성공 → 사상 최고가.",
+        "warn": "",
+        "source": "Benzinga",
+        "url": "https://www.benzinga.com/markets/biotech/26/12/63781674/argenx-stock-hits-52-week-high-heres-why",
+        "date": "12-10"
+       }
+      }
+     ],
+     "note": {
+      "why": [
+       [
+        "프랑스 사노피가 인스메드를 약 410억 달러에 사기로 함 (올해 최대) → 다음 인수 대상 기대",
+        "Yahoo Finance",
+        "https://finance.yahoo.com/healthcare/articles/5-biotech-stocks-watch-41b-153100426.html"
+       ],
+       [
+        "12월 들어 신약 임상 성공이 잇따름",
+        "Yahoo Finance",
+        "https://finance.yahoo.com/healthcare/articles/biotech-stocks-open-december-strong-024643499.html"
+       ]
+      ],
+      "caution": "임상 결과 하나에 하루 수십 %씩 움직입니다.",
+      "cautionLink": null,
+      "date": "12-10"
+     }
+    },
+    {
+     "name": "사이버 보안",
+     "count": 12,
+     "excess": 39.1,
+     "stocks": [
+      {
+       "code": "PANW",
+       "name": "팔로 알토 네트웍스",
+       "what": "Computer peripheral equipment",
+       "close": 455.87,
+       "high": 481.24,
+       "month": 40,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "TENB",
+       "name": "테너블 홀딩스",
+       "what": "소프트웨어",
+       "close": 55.29,
+       "high": 58.43,
+       "month": 32,
+       "stage": 2,
+       "news": [],
+       "note": {
+        "what": "해킹 약점 찾아주는 보안",
+        "why": "NSA 권고 다음 날 12% 급등, 증권사가 목표가를 올림.",
+        "warn": "",
+        "source": "24/7 Wall St.",
+        "url": "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/",
+        "date": "12-10"
+       }
+      },
+      {
+       "code": "QLYS",
+       "name": "퀄리스",
+       "what": "소프트웨어",
+       "close": 242.1,
+       "high": 255.98,
+       "month": 38,
+       "stage": 2,
+       "news": [],
+       "note": {
+        "what": "보안 점검 소프트웨어",
+        "why": "NSA 권고 다음 날 15% 급등.",
+        "warn": "",
+        "source": "24/7 Wall St.",
+        "url": "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/",
+        "date": "12-10"
+       }
+      }
+     ],
+     "note": {
+      "why": [
+       [
+        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
+        "한국경제TV",
+        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
+       ],
+       [
+        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ],
+       [
+        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ]
+      ],
+      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
+      "cautionLink": [
+       "기사",
+       "https://m.news.nate.com/view/20261209n32381"
+      ],
+      "date": "12-10"
+     }
+    },
+    {
+     "name": "산업재·기계",
+     "count": 10,
+     "excess": 36.8,
+     "stocks": [
+      {
+       "code": "UPBD",
+       "name": "업바운드 그룹",
+       "what": "상업 서비스",
+       "close": 30.66,
+       "high": 30.78,
+       "month": 24,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "TGLS",
+       "name": "테크노글래스 홀딩스",
+       "what": "전자 부품",
+       "close": 58.92,
+       "high": 59.89,
+       "month": 30,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "BAH",
+       "name": "부즈 앨런 해밀턴 홀딩",
+       "what": "Professional Services",
+       "close": 107.71,
+       "high": 112.59,
+       "month": 23,
+       "stage": 2,
+       "news": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "kept": []
+}

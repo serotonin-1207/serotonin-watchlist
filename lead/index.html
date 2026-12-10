@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내일 볼 주도주</title>
+<title>주도주</title>
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0; --warn:#b35c00; --s1:#6f7d8c; --s2:#2e9e5b; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --up:#ff6b5e; --down:#6ea8ff; --warn:#ffb15c; } }
@@ -40,6 +40,12 @@
   .tag { border-radius:6px; padding:1px 7px; font-size:12px; font-weight:700; border:1px solid var(--line); }
   .tag.s1 { background:var(--s1); border-color:var(--s1); color:#fff; }
   .tag.s2 { background:var(--s2); border-color:var(--s2); color:#fff; }
+  .tag.s3 { background:#c77d1a; border-color:#c77d1a; color:#fff; }
+  .tag.s4 { background:var(--down); border-color:var(--down); color:#fff; }
+  .news { margin:6px 0 0; padding:0; list-style:none; }
+  .news li { padding:5px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.45; }
+  .news a { text-decoration:none; }
+  .old { border-color:var(--warn); color:var(--warn); font-weight:700; }
   .tag.hot { color:var(--warn); border-color:var(--warn); }
   .level { background:var(--bg); border-radius:9px; padding:7px 10px; margin-top:7px; font-size:13px; }
   .level b { font-size:14px; }
@@ -50,115 +56,31 @@
 <body>
 <header>
   <nav class="pages"><a href="../">📈 감시 종목</a><b>🔥 주도주</b><a href="../find/">🔍 종목 판단</a><a href="../rules/">📋 매매 기준</a><a href="../cycle/">⏳ 상승 주기</a><a href="../semi/">반도체</a></nav>
-  <h1>내일 볼 주도주</h1>
-  <div class="sub">12-11(금)에 볼 것 · 12-10 낮에 정리 · 가격은 실시간, 이유는 정리한 날의 뉴스</div>
+  <h1>주도주</h1>
+  <div class="sub" id="made">불러오는 중…</div>
   <div class="mk"><button type="button" data-to="KR">국내</button><button type="button" data-to="US">미국</button></div>
 </header>
 <main id="main"></main>
 <script>
-// 이 페이지는 하루치 정리: 업종·종목·이유는 여기 적고, 가격만 실시간으로 받는다.
-// high = 12-09까지의 1년 최고가, month = 최근 20거래일 상승률(%), close = 12-09 종가, stage = 와인스타인 주봉 단계
-const MARKETS = {
-  KR: {
-    now: "<b>시장: 상승 확인됨</b> (11-27부터). 주도주를 볼 때입니다.",
-    sectors: [
-      { id: "kr-sec", icon: "🔐", name: "사이버 보안", power: "가장 강한 업종 · 한 달 상승 상위에 가장 많이 들어 있음",
-        why: [
-          ["AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고", "한국경제TV", "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"],
-          ["미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름", "네이트 뉴스", "https://news.nate.com/view/20261129n11894"],
-          ["정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함", "네이트 뉴스", "https://news.nate.com/view/20261129n11894"],
-        ],
-        caution: "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.", cautionLink: ["기사", "https://m.news.nate.com/view/20261209n32381"],
-        stocks: [
-          { code: "053800", name: "안랩", what: "국내 대표 백신·보안", stage: 2, month: 64, close: 193300, high: 208500,
-            why: "11월 말 미국 정보기관 해킹 소식에 상한가, 12-04 암호 우려로 또 급등.", src: ["파이낸셜뉴스", "https://www.fnnews.com/news/202612040924038107"] },
-          { code: "263860", name: "지니언스", what: "회사 전산망 접속 통제 보안", stage: 2, month: 158, close: 66900, high: 71900,
-            why: "해킹 사고가 이어지며 12-07 상한가.", warn: "교환사채가 주식 37만 2천 주(4.1%)로 바뀌어 매물로 나올 수 있음", src: ["세계일보", "https://www.segye.com/newsView/20261209504445"] },
-          { code: "042510", name: "라온시큐어", what: "본인 인증·딥페이크 탐지", stage: 2, month: 63, close: 24950, high: 27100,
-            why: "미국 정보기관 해킹과 딥페이크 걱정에 하루 22% 급등.", src: ["와이드경제", "https://www.widedaily.com/news/articleView.html?idxno=304916"] },
-          { code: "170790", name: "파이오링크", what: "네트워크 보안 장비", stage: 1, month: 105, close: 19310, high: 21350,
-            why: "해킹 사고에 데이터센터 투자 기대가 겹쳐 12-07 상한가.", src: ["남도일보", "https://www.namdonews.com/news/articleView.html?idxno=931483"] },
-        ] },
-      { id: "kr-robot", icon: "🤖", name: "로봇", power: "한 달 사이 바닥에서 크게 반등",
-        why: [
-          ["삼성전자가 사람 모양 로봇 사업을 키운다는 기대", "글로벌이코노믹", "https://g-enews.com/article/Economy/2026/12/20261210094009240244093b5d4e_1"],
-          ["1월 6~9일 미국 전자 전시회(CES 2027)에서 로봇이 주인공이 될 것이라는 기대", "서플", "https://supple.kr/news/cmxgsvvbjrqlvffe89wdziwtk"],
-          ["중국이 로봇 부품 수출을 막아 국내 업체가 대신 팔 것이라는 기대", "매일일보", "https://www.m-i.kr/news/articleView.html?idxno=2026243"],
-        ],
-        caution: "대표 종목들이 아직 1단계(바닥)입니다. 기대가 먼저 가고 실적은 확인 전입니다.",
-        stocks: [
-          { code: "437730", name: "삼현", what: "로봇 관절 부품", stage: 1, month: 54, close: 66800, high: 76900,
-            why: "9월에 북미 로봇 회사와 첫 양산 계약, 12월 첫 출하 예정. 실제 계약이 있는 편.", src: ["와이드경제", "https://www.widedaily.com/news/articleView.html?idxno=306082"] },
-          { code: "277810", name: "레인보우로보틱스", what: "삼성전자가 대주주인 로봇 회사", stage: 1, month: 52, close: 529000, high: 979000,
-            why: "레인보우는 개발, 삼성은 대량 생산을 맡을 것이라는 증권사 분석.", src: ["글로벌이코노믹", "https://g-enews.com/article/Economy/2026/12/20261210094009240244093b5d4e_1"] },
-          { code: "129920", name: "대성하이텍", what: "정밀 부품 · 자율주행 로봇 제작", stage: 1, month: 153, close: 11690, high: 15350,
-            why: "올해 로봇 쪽 새 고객 7곳 확보, 대기업 로봇 관절용 부품도 만듦.", warn: "작은 회사라 하루 등락이 매우 큼", src: ["와이드경제", "https://www.widedaily.com/news/articleView.html?idxno=304903"] },
-        ] },
-      { id: "kr-chip", icon: "💾", name: "반도체 기판·장비", power: "12-10에 업종 전체가 반등",
-        why: [
-          ["미국 브로드컴이 예상보다 좋은 실적을 내고 \"기판이 아직 모자란다\"고 확인", "한국경제", "https://www.hankyung.com/article/2026121010636"],
-          ["엔비디아가 6일 만에 반등하면서 국내 반도체로 매수세가 번짐", "한국경제", "https://www.hankyung.com/article/2026121010636"],
-        ],
-        caution: "미국 반도체 대형주(엔비디아·브로드컴·TSMC)는 4단계(하락)에 있어 하루 반등일 수 있습니다.", cautionLink: ["상승 주기", "../cycle/#us"],
-        stocks: [
-          { code: "036710", name: "심텍홀딩스", what: "반도체 기판 회사 심텍의 지주사", stage: 2, month: 44, close: 7250, high: 8220,
-            why: "기판 부족 소식에 기판 관련주가 같이 오름.", src: ["한국경제", "https://www.hankyung.com/article/2026121010636"] },
-          { code: "281820", name: "케이씨텍", what: "반도체 연마 장비·재료", stage: 2, month: 28, close: 94200, high: 134100,
-            why: "삼성전자·SK하이닉스가 메모리 공장을 늘리면 장비가 더 팔린다는 기대.", warn: "12월에 나온 회사만의 뉴스는 찾지 못함", src: ["파이낸셜뉴스(10월)", "https://www.fnnews.com/news/202610070930119815"] },
-        ] },
-      { id: "kr-bio", icon: "💊", name: "제약", power: "개별 신약 소식으로 오름",
-        why: [["업종 전체보다 임상 결과가 나온 회사가 따로 오르는 흐름", "", ""]],
-        stocks: [
-          { code: "009420", name: "한올바이오파마", what: "자가면역질환 신약", stage: 2, month: 36, close: 67300, high: 73000,
-            why: "11-10 미국 협력사의 류머티즘 관절염 신약 임상이 성공.", warn: "12-10 낮에는 6% 안팎 밀림", src: ["한국경제", "https://www.hankyung.com/article/2026111082481"] },
-        ] },
-    ],
-  },
-  US: {
-    now: "<b>시장: 아직 상승 확인 전</b> (반등 시도 중). 서두르지 말고 지켜볼 때입니다.",
-    sectors: [
-      { id: "us-bio", icon: "💊", name: "바이오·제약", power: "가장 강한 업종 · 한 달 상승 상위에 가장 많이 들어 있음",
-        why: [
-          ["프랑스 사노피가 인스메드를 약 410억 달러에 사기로 함 (올해 최대) → 다음 인수 대상 기대", "Yahoo Finance", "https://finance.yahoo.com/healthcare/articles/5-biotech-stocks-watch-41b-153100426.html"],
-          ["12월 들어 신약 임상 성공이 잇따름", "Yahoo Finance", "https://finance.yahoo.com/healthcare/articles/biotech-stocks-open-december-strong-024643499.html"],
-        ],
-        caution: "임상 결과 하나에 하루 수십 %씩 움직입니다.",
-        stocks: [
-          { code: "MBX", name: "MBX 바이오사이언스", what: "비만 치료제", stage: 2, month: 43, close: 80.38, high: 81.49,
-            why: "12-09 한 달에 한 번 맞는 비만약 1상 성공 (체중 10.6% 감소) → 하루 60%대 급등.", warn: "아직 1상이고 하루에 다 올라 위험", src: ["Motley Fool", "https://www.fool.com/investing/2026/12/09/why-shares-in-mbx-biosciences-surged-more-than-60-on-weight-loss-drug-trial-results/"] },
-          { code: "ARGX", name: "아르젠엑스", what: "자가면역질환 치료제", stage: 2, month: 23, close: 1191.43, high: 1215.28,
-            why: "12-02 신경·근육 질환 신약 3상 성공 → 사상 최고가.", src: ["Benzinga", "https://www.benzinga.com/markets/biotech/26/12/63781674/argenx-stock-hits-52-week-high-heres-why"] },
-          { code: "BIIB", name: "바이오젠", what: "신경·면역질환 대형 제약", stage: 2, month: 19, close: 302.15, high: 310.84,
-            why: "12-03 피부 루푸스 신약 3상 성공 (전신 루푸스 시험 2건은 실패).", src: ["IBTimes", "https://www.ibtimes.com.au/biogen-shares-lupus-drug-skin-trial-1879755"] },
-        ] },
-      { id: "us-sec", icon: "🔐", name: "사이버 보안", power: "국내와 같이 오르는 중",
-        why: [
-          ["NSA가 새 암호로 서둘러 바꾸라고 권고 → 기업이 보안에 돈을 앞당겨 씀", "24/7 Wall St.", "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/"],
-          ["12-08 세일포인트가 좋은 실적을 내며 \"AI 해킹 때문에 주문이 는다\"고 밝혀 업종이 같이 오름", "TipRanks", "https://www.tipranks.com/news/cybersecurity-stocks-rally-as-sailpoint-q3-earnings-lift-sentiment"],
-        ],
-        caution: "이익에 비해 주가가 비싸다는 지적이 있고 공매도도 나왔습니다.", cautionLink: ["기사", "https://m.news.nate.com/view/20261209n32381"],
-        stocks: [
-          { code: "TENB", name: "테너블", what: "해킹 약점 찾아주는 보안", stage: 2, month: 32, close: 55.29, high: 58.43,
-            why: "NSA 권고 다음 날 12% 급등, 증권사가 목표가를 올림.", src: ["24/7 Wall St.", "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/"] },
-          { code: "QLYS", name: "퀄리스", what: "보안 점검 소프트웨어", stage: 2, month: 38, close: 242.1, high: 255.98,
-            why: "NSA 권고 다음 날 15% 급등.", src: ["24/7 Wall St.", "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/"] },
-          { code: "ZS", name: "지스케일러", what: "클라우드 접속 보안", stage: 2, month: 41, close: 275.07, high: 309.58,
-            why: "세일포인트 실적에 업종이 같이 오를 때 함께 상승.", src: ["TipRanks", "https://www.tipranks.com/news/cybersecurity-stocks-rally-as-sailpoint-q3-earnings-lift-sentiment"] },
-        ] },
-    ],
-  },
-};
-
+// 업종·종목·뉴스는 PC가 매일 만드는 data.json (trading/lead_board.py), 가격은 여기서 실시간으로 받는다.
+// high = 검색한 날까지의 1년 최고가, month = 최근 20거래일 상승률(%), stage = 와인스타인 주봉 단계
+let DATA = null;
 const $ = (id) => document.getElementById(id);
-const STAGE = { 1: "1단계 바닥", 2: "2단계 상승" };
+const STAGE = { 1: "1단계 바닥", 2: "2단계 상승", 3: "3단계 천장", 4: "4단계 하락" };
+const ICON = { "사이버 보안": "🔐", "로봇": "🤖", "바이오·헬스케어": "💊", "제약": "💊", "생물공학": "💊", "반도체와반도체장비": "💾", "반도체": "💾", "IT서비스": "🖥️", "소프트웨어": "🖥️", "소프트웨어·IT": "🖥️", "자동차부품": "🚗", "산업재·기계": "🏭", "금융·결제": "🏦", "에너지·소재": "🛢️" };
 const live = {};  // code -> {price, day}
 let market = location.hash === "#us" ? "US" : "KR";
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safe = (url) => (/^(https:\/\/|\.\.\/)/.test(url || "") ? esc(url) : "");
 const money = (v) => (market === "US" ? "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString() + "원");
-const link = ([text, url]) => (url ? `<a class="src" href="${url}" target="_blank" rel="noopener">${text} ↗</a>` : "");
+const link = (pair) => (pair && safe(pair[1]) ? `<a class="src" href="${safe(pair[1])}" target="_blank" rel="noopener">${esc(pair[0])} ↗</a>` : "");
+const part = () => (DATA && DATA.markets[market]) || null;
+const stocks = () => (part() ? part().sectors.flatMap((g) => g.stocks) : []);
+const md = (day) => String(day).slice(5, 10);
 
 function priceHtml(s) {
   const q = live[s.code];
-  if (!q) return `${money(s.close)}<span class="sub">12-09 종가</span>`;
+  if (!q) return `${money(s.close)}<span class="sub">${md(part().date)} 종가</span>`;
   return `${money(q.price)}<span class="${q.day > 0 ? "up" : q.day < 0 ? "down" : ""}">${q.day > 0 ? "+" : ""}${q.day.toFixed(2)}%</span>`;
 }
 function levelHtml(s) {
@@ -168,35 +90,47 @@ function levelHtml(s) {
     : `<b>${(-gap).toFixed(0)}% 아래</b> · 아직 멀어서 지켜보기`;
   return `1년 최고가 ${money(s.high)} → ${where}`;
 }
-const stockHtml = (s) => `<div class="card" id="s-${s.code}">
-  <div class="head"><div><strong>${s.name}</strong><div class="what">${s.what}</div></div><div class="price">${priceHtml(s)}</div></div>
-  <div class="tags"><span class="tag s${s.stage}">${STAGE[s.stage]}</span><span class="tag">한 달 +${s.month}%</span>${s.month >= 100 ? '<span class="tag hot">⚠️ 과열</span>' : ""}</div>
-  <div><b>왜?</b> ${s.why}${link(s.src)}</div>
-  ${s.warn ? `<div class="caution">⚠️ ${s.warn}</div>` : ""}
+function stockHtml(s) {
+  const n = s.note;
+  const news = (s.news || []).map((x) => `<li><a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.date)} ${esc(x.title)}</a><span class="src">${esc(x.source)} ↗</span></li>`).join("");
+  return `<div class="card" id="s-${esc(s.code)}">
+  <div class="head"><div><strong>${esc(s.name)}</strong><div class="what">${esc((n && n.what) || s.what)}</div></div><div class="price">${priceHtml(s)}</div></div>
+  <div class="tags">${STAGE[s.stage] ? `<span class="tag s${s.stage}">${STAGE[s.stage]}</span>` : ""}<span class="tag">한 달 ${s.month > 0 ? "+" : ""}${s.month}%</span>${s.month >= 100 ? '<span class="tag hot">⚠️ 과열</span>' : ""}</div>
+  ${n ? `<div><b>왜?</b> ${esc(n.why)}${link([n.source, n.url])} <span class="sub">(${esc(n.date)} 정리)</span></div>${n.warn ? `<div class="caution">⚠️ ${esc(n.warn)}</div>` : ""}` : ""}
+  ${news ? `<ul class="news">${news}</ul>` : n ? "" : '<div class="sub">최근 2주 회사 이름이 나온 뉴스 없음</div>'}
   <div class="level">${levelHtml(s)}</div>
 </div>`;
-const sectorHtml = (g, n) => `<section id="${g.id}">
-  <h2>${g.icon} ${n + 1}. ${g.name}</h2>
-  <div class="sub">${g.power}</div>
-  <div class="card"><b>업종이 오른 이유</b><ul class="why">${g.why.map(([text, ...src]) => `<li>${text}${link(src)}</li>`).join("")}</ul>
-    ${g.caution ? `<div class="caution">⚠️ ${g.caution}${g.cautionLink ? link(g.cautionLink) : ""}</div>` : ""}</div>
+}
+function sectorHtml(g, i) {
+  const n = g.note;
+  return `<section id="g${i}">
+  <h2>${ICON[g.name] || "📌"} ${i + 1}. ${esc(g.name)}</h2>
+  <div class="sub">많이 오른 종목 120개 중 ${g.count}개 · 지수보다 평균 +${Math.round(g.excess)}%</div>
+  ${n ? `<div class="card"><b>업종이 오른 이유</b> <span class="sub">(${esc(n.date)} 정리)</span><ul class="why">${n.why.map(([text, ...src]) => `<li>${esc(text)}${link(src)}</li>`).join("")}</ul>
+    ${n.caution ? `<div class="caution">⚠️ ${esc(n.caution)}${link(n.cautionLink)}</div>` : ""}</div>` : ""}
   ${g.stocks.map(stockHtml).join("")}
 </section>`;
-const stocks = () => MARKETS[market].sectors.flatMap((g) => g.stocks);
+}
 
 function render() {
-  const m = MARKETS[market];
-  $("main").innerHTML = `<div class="card now">${m.now}</div>
-    <div class="toc">${m.sectors.map((g, n) => `<a href="#" data-go="${g.id}">${g.icon} ${n + 1}. ${g.name}</a>`).join("")}</div>
+  document.querySelectorAll(".mk button").forEach((b) => b.classList.toggle("on", b.dataset.to === market));
+  const m = part();
+  if (!m) { $("main").innerHTML = '<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'; return; }
+  const days = (Date.now() - new Date(m.date + "T00:00:00+09:00").getTime()) / 864e5;
+  $("made").textContent = `매일 자동 갱신 · ${md(m.date)} 마감 기준 · ${md(DATA.at)} ${DATA.at.slice(11)}에 정리 · 가격은 실시간`;
+  $("main").innerHTML = `${days > 4.5 ? `<div class="card old">⚠️ ${md(m.date)} 이후 새 검색이 없습니다 (PC가 꺼져 있었을 수 있음)</div>` : ""}
+    <div class="card now">${m.up ? "<b>시장: 상승 확인됨.</b> 주도주를 볼 때입니다." : "<b>시장: 아직 상승 확인 전.</b> 서두르지 말고 지켜볼 때입니다."}<div class="sub">${esc(m.timing)}</div></div>
+    <div class="toc">${m.sectors.map((g, i) => `<a href="#" data-go="g${i}">${ICON[g.name] || "📌"} ${i + 1}. ${esc(g.name)}</a>`).join("")}</div>
     ${m.sectors.map(sectorHtml).join("")}
     <h2>보는 법</h2>
     <div class="card"><ul class="plain">
       <li>주도 업종 = 한 달 동안 지수보다 많이 오른 종목이 몰린 업종 <span class="who w클로드">클로드</span></li>
-      <li>1·2단계 = 30주 평균선으로 나눈 흐름. 2단계가 사는 구간 <span class="who w와인스타인">와인스타인</span></li>
+      <li>1~4단계 = 30주 평균선으로 나눈 흐름. 2단계가 사는 구간 <span class="who w와인스타인">와인스타인</span></li>
       <li>1년 최고가 근처에서 넘어서는 종목을 봄 <span class="who w미너비니">미너비니</span></li>
       <li>⚠️ 과열 = 한 달에 2배 이상 <span class="who w클로드">클로드</span></li>
+      <li>뉴스 = 회사 이름이 나온 최근 2주 기사 제목. 오른 이유가 아닐 수도 있음</li>
+      <li>"왜?" 설명은 직접 조사한 날부터 7일 동안만 보임</li>
     </ul></div>`;
-  document.querySelectorAll(".mk button").forEach((b) => b.classList.toggle("on", b.dataset.to === market));
   document.querySelectorAll("[data-go]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: "smooth" }); }; });
 }
 function paint(code) {
@@ -209,7 +143,7 @@ function paint(code) {
 // 국내: 네이버 실시간 시세 (JSONP)
 let seq = 0;
 function krTick() {
-  if (document.hidden || market !== "KR") return;
+  if (document.hidden || market !== "KR" || !stocks().length) return;
   const cb = "__nv" + (++seq), tag = document.createElement("script");
   window[cb] = (j) => {
     ((((j || {}).result || {}).areas || [{}])[0].datas || []).forEach((d) => {
@@ -241,9 +175,9 @@ function pb(bytes) {
   return o;
 }
 function usStream() {
-  if (ws && ws.readyState <= 1) return;
+  if (!DATA || !DATA.markets.US || (ws && ws.readyState <= 1)) return;
   ws = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
-  ws.onopen = () => ws.send(JSON.stringify({ subscribe: MARKETS.US.sectors.flatMap((g) => g.stocks.map((s) => s.code)) }));
+  ws.onopen = () => ws.send(JSON.stringify({ subscribe: DATA.markets.US.sectors.flatMap((g) => g.stocks.map((s) => s.code)) }));
   ws.onmessage = (ev) => {
     try {
       const d = pb(Uint8Array.from(atob(JSON.parse(ev.data).message || ""), (c) => c.charCodeAt(0)));
@@ -259,7 +193,20 @@ function pick(to) {
   if (market === "US") usStream(); else krTick();
 }
 document.querySelectorAll(".mk button").forEach((b) => { b.onclick = () => { pick(b.dataset.to); history.replaceState(null, "", b.dataset.to === "US" ? "#us" : location.pathname); }; });
-pick(market);
+async function load() {
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const next = await r.json();
+    if (DATA && DATA.at === next.at) return;
+    DATA = next;
+    if (ws) ws.close();
+    ws = null;
+  } catch (e) { if (DATA) return; }
+  pick(market);
+}
+load();
+setInterval(load, 10 * 60 * 1000);
 setInterval(krTick, 5000);
 setInterval(() => { if (market === "US" && !document.hidden) usStream(); }, 15000);
 </script>
