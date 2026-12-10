@@ -125,19 +125,6 @@
   .tag { display:inline-block; background:var(--s3); color:#fff; border-radius:6px; padding:1px 6px; font-size:11px; font-weight:700; margin-bottom:4px; }
   .card.flash { animation: fl 1.6s ease-out; }
   @keyframes fl { from { box-shadow:0 0 0 6px rgba(201,138,22,.6); } to { box-shadow:0 0 0 3px rgba(201,138,22,.12); } }
-  /* 수급: 맨 위, 코스피·코스닥 나란히 */
-  .flows { margin-top:12px; max-width:760px; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:10px 12px; }
-  .flows:empty { display:none; }
-  .flows h2 { margin:0; font-size:15px; color:var(--text); }
-  .flows h2 small { margin-left:6px; }
-  .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
-  .fgrid h3 { margin:0 0 4px; font-size:13px; color:var(--sub); }
-  .frow { display:flex; justify-content:space-between; gap:6px; font-size:14px; padding:2px 0; white-space:nowrap; }
-  .frow i { font-style:normal; }
-  .frow i::before { content:""; display:inline-block; width:10px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle; background:var(--c); }
-  .frow b { font-size:15px; }
-  .flows svg { height:56px; margin-top:4px; }
-  .fnote { margin-top:6px; font-size:11px; color:var(--sub); }
   .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
   .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
   .pages b { background:var(--accent); color:#fff; }
@@ -151,7 +138,6 @@
   <nav class="pages"><b>📈 감시 종목</b><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
-  <section class="flows" id="flows" aria-label="오늘 수급"></section>
   <div class="tabs" id="mk"></div>
   <details class="guide" id="guide" open>
     <summary>ℹ️ 보는 법 · 4단계와 테두리 색 (누르면 접힘)</summary>
@@ -542,7 +528,6 @@ async function pollLive() {
     const L = await r.json();
     if (!L || !L.q || L.at === liveAt) return;
     liveAt = L.at;
-    $("flows").innerHTML = flowsHtml(L.flows);
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
     D.rows.forEach((row) => {
       const q = L.q[`${row.market}:${row.code}`];
@@ -555,28 +540,6 @@ async function pollLive() {
     $("sum").innerHTML = sumHtml();
     whenText();
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
-}
-// 수급: live.py 가 같이 올리는 투자자별 순매수(억 원). 선은 오늘 하루의 흐름, 가운데 가로선이 0.
-const WHO = [["개인", "#8a8276"], ["외국인", "#9b6dff"], ["기관", "#e09a1a"]];
-const eok = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(1) + "조" : Math.abs(v).toLocaleString() + "억");
-function flowLines(s) {
-  if (!s || s.length < 2) return "";
-  const top = Math.max(1, ...s.flatMap((p) => p.slice(1).map(Math.abs))), W = 300, H = 56;
-  const min = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const x = (t) => Math.min(1, Math.max(0, (min(t) - 540) / 390)) * W, y = (v) => H / 2 - (v / top) * (H / 2 - 2);
-  const lines = WHO.map(([, c], i) => `<path d="${s.map((p, n) => `${n ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[i + 1]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line)"/>${lines}</svg>`;
-}
-function flowsHtml(F) {
-  const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
-  if (!have.length) return "";
-  const first = F[have[0][0]];
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-  const when = (first.date === today ? "" : first.date.slice(5) + " ") + first.time;
-  const box = ([k, name]) => `<div><h3>${name}</h3>${WHO.map(([who, c], i) =>
-    `<div class="frow"><i style="--c:${c}">${who}</i><b class="${tone(F[k].now[i])}">${eok(F[k].now[i])}</b></div>`).join("")}${flowLines(F[k].series)}</div>`;
-  return `<h2>💰 오늘 수급<small>${when} 기준</small></h2><div class="fgrid">${have.map(box).join("")}</div>
-    <div class="fnote">순매수 (+ 샀음 · − 팔았음) · 1~2분마다 · 거래소(KRX)만이라 넥스트레이드 합산과 다를 수 있음 · 다음 금융 잠정 집계</div>`;
 }
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
 const KR_EVERY = 1000, KR_IDLE = 60000;

@@ -79,35 +79,6 @@ def quotes(items, now):
     return out
 
 
-def flow_rows(market):
-    """다음 금융의 오늘 투자자별 순매수(분 단위, 원)."""
-    req = urllib.request.Request(f"https://finance.daum.net/api/investor/{market}/times?details=true&perPage=500",
-                                 headers=dict(build.UA, Referer="https://finance.daum.net/domestic/investors"))
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read()).get("data") or []
-
-
-def flows(old=None, read=flow_rows):
-    """수급 for the top of the page: {"KOSPI": {date, time, now: [개인, 외국인, 기관], series: [[time, 개인, 외국인,
-    기관]]}} in 억 원, a point every 5 minutes. 거래소(KRX) only: 토스 API's combined figures may be used for one's own
-    trading only, so they are never published. A market that cannot be read keeps what it had."""
-    keys = ("individualStraightPurchasePrice", "foreignStraightPurchasePrice", "institutionStraightPurchasePrice")
-    out = dict(old or {})
-    for market in ("KOSPI", "KOSDAQ"):
-        try:
-            rows = sorted(read(market), key=lambda r: (str(r.get("date"))[:10], str(r.get("time") or str(r.get("date"))[11:16])))
-            if not rows:
-                continue
-            day = str(rows[-1]["date"])[:10]
-            points = [[str(r.get("time") or str(r["date"])[11:16])[:5]] + [round(float(r.get(k) or 0) / 1e8) for k in keys]
-                      for r in rows if str(r["date"])[:10] == day]
-            every5 = {int(p[0][:2]) * 60 // 5 + int(p[0][3:]) // 5: p for p in points}
-            out[market] = dict(date=day, time=points[-1][0], now=points[-1][1:], series=[every5[k] for k in sorted(every5)])
-        except Exception as exc:
-            print("flows failed:", market, type(exc).__name__)
-    return out
-
-
 def semi_items():
     """The stocks of semi/ (the semiconductor page): they also get one-minute bars (minute.json)."""
     try:
@@ -189,14 +160,12 @@ def main(argv=None):
     items = listed()
     if "--once" in argv:
         print(json.dumps(quotes(items, datetime.now(KST)), ensure_ascii=False))
-        print(json.dumps({m: dict(f, series=len(f["series"])) for m, f in flows().items()}, ensure_ascii=False))
         return 0
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     started = time.time()
     last_rebuild = last_list = time.time()
     semi = semi_items()
     mins, last_fill = minute_backfill(semi), time.time()
-    money = {}  # 수급, kept between looks (in the US session it is the last Korean day's)
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -215,9 +184,8 @@ def main(argv=None):
                 if time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
                     mins, last_fill = minute_backfill(semi) or mins, time.time()
                 minute_add(mins, q, semi)
-                money = flows(money)
                 try:
-                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q, flows=money), repo, token,
+                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token,
                               dict(at=now.isoformat(timespec="seconds"), m=mins))
                 except subprocess.CalledProcessError as exc:
                     print("push failed:", exc.returncode)
