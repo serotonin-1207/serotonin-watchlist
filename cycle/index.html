@@ -44,15 +44,21 @@
   .who { display:inline-block; border-radius:5px; padding:0 6px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
   .w와인스타인 { background:#7c4ddb; } .w클로드 { background:#d2691e; }
   ul { margin:4px 0; padding-left:18px; }
+  .mk { display:flex; margin-top:12px; border:1px solid var(--accent); border-radius:12px; overflow:hidden; max-width:420px; }
+  .mk button { flex:1; border:0; background:transparent; color:inherit; padding:11px; font:inherit; font-weight:700; cursor:pointer; }
+  body:not([data-m=us]) .mk [data-to=kr], body[data-m=us] .mk [data-to=us] { background:var(--accent); color:#fff; }
+  body:not([data-m=us]) .us, body[data-m=us] .kr { display:none; }
 </style></head>
 <body>
 <header>
   <nav class="pages"><a href="../">📈 감시 종목</a><a href="../find/">🔍 종목 판단</a><a href="../rules/">📋 매매 기준</a><b>⏳ 상승 주기</b><a href="../semi/">반도체</a></nav>
   <h1>급등 뒤 다시 오르기까지</h1>
   <div class="sub">한번 크게 오른 주도주가 꺾이면 언제 다시 오를까 · 2026-12-10에 계산한 과거 기록</div>
+  <div class="mk"><button type="button" data-to="kr">국내</button><button type="button" data-to="us">미국</button></div>
 </header>
 <main>
-  <div class="card answer">급등한 국내 주도주는 고점을 찍은 뒤 제대로 다시 오르기까지 <b>보통 2년 넘게</b>, 느린 쪽은 <b>3~4년</b> 걸렸습니다.</div>
+  <div class="card answer kr">급등한 국내 주도주는 고점을 찍은 뒤 제대로 다시 오르기까지 <b>보통 2년 넘게</b>, 느린 쪽은 <b>3~4년</b> 걸렸습니다.</div>
+  <div class="card answer us">급등한 미국 주도주는 고점을 찍은 뒤 제대로 다시 오르기까지 <b>보통 1년 6개월</b>, 느린 쪽은 <b>2~3년</b> 걸렸습니다. 국내보다 8개월쯤 빨랐습니다.</div>
 
   <div class="card">
     <svg viewBox="0 0 360 198" role="img" aria-label="급등 뒤 하락하고 가짜 반등을 되풀이한 다음에야 다시 오르는 모양">
@@ -65,40 +71,57 @@
       <text x="222" y="110" text-anchor="middle">또 가짜</text>
       <text x="350" y="40" text-anchor="end">진짜 상승</text>
       <path d="M78 168 V176 H290 V168" fill="none" stroke="var(--sub)" stroke-width="1.5"/>
-      <text x="184" y="193" text-anchor="middle" font-weight="700">보통 2년 2개월 (국내)</text>
+      <text class="kr" x="184" y="193" text-anchor="middle" font-weight="700">보통 2년 2개월 (국내)</text>
+      <text class="us" x="184" y="193" text-anchor="middle" font-weight="700">보통 1년 6개월 (미국)</text>
     </svg>
     <div class="sub">흐름을 단순하게 그린 그림입니다.</div>
   </div>
 
   <h2>고점에서 다시 오르기까지</h2>
   <div class="sub">6개월 넘게 버틴 상승만 셌습니다. 진한 막대 = 보통, 연한 막대 = 느린 4분의 1.</div>
-  <div class="card">
+  <div class="card kr">
     <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
     <div class="item">
-      <div class="head"><strong>국내 · 2배 이상 급등</strong><span>2년 2개월</span></div>
+      <div class="head"><strong>2배 이상 급등</strong><span>2년 2개월</span></div>
       <div class="bar"><i class="slow" style="width:65%"></i><i class="mid" style="width:43.3%"></i></div>
       <div class="sub">느린 4분의 1은 3년 3개월 이상 · 고점에서 −68% 하락</div>
     </div>
     <div class="item">
-      <div class="head"><strong>국내 · 5배 이상 급등</strong><span>2년 6개월</span></div>
+      <div class="head"><strong>5배 이상 급등</strong><span>2년 6개월</span></div>
       <div class="bar"><i class="slow" style="width:80%"></i><i class="mid" style="width:50%"></i></div>
       <div class="sub">느린 4분의 1은 4년 이상 · 고점에서 −78% 하락</div>
     </div>
+  </div>
+  <div class="card us">
+    <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
     <div class="item">
-      <div class="head"><strong>미국 · 2배 이상 급등</strong><span>1년 6개월</span></div>
+      <div class="head"><strong>2배 이상 급등</strong><span>1년 6개월</span></div>
       <div class="bar"><i class="slow" style="width:45%"></i><i class="mid" style="width:30%"></i></div>
       <div class="sub">느린 4분의 1은 2년 3개월 이상 · 고점에서 −55% 하락</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>5배 이상 급등</strong><span>1년 11개월</span></div>
+      <div class="bar"><i class="slow" style="width:60%"></i><i class="mid" style="width:38%"></i></div>
+      <div class="sub">느린 4분의 1은 3년 이상 · 고점에서 −79% 하락</div>
     </div>
   </div>
 
   <h2>옛 고점을 되찾았나</h2>
-  <div class="card">
+  <div class="card kr">
     <table>
-      <tr><th></th><th>국내 2배+</th><th>국내 5배+</th><th>미국 2배+</th></tr>
-      <tr><td>5년 안에 회복</td><td>47%</td><td><b>33%</b></td><td>64%</td></tr>
-      <tr><td>3년 안에 회복</td><td>36%</td><td>25%</td><td>53%</td></tr>
+      <tr><th></th><th>2배 이상 급등</th><th>5배 이상 급등</th></tr>
+      <tr><td>5년 안에 회복</td><td>47%</td><td><b>33%</b></td></tr>
+      <tr><td>3년 안에 회복</td><td>36%</td><td>25%</td></tr>
     </table>
     <p>크게 오른 종목일수록 더 깊게 빠지고 더 오래 걸렸습니다. 국내 5배 급등주는 <b>셋 중 둘이 5년이 지나도 옛 고점을 못 넘었습니다.</b></p>
+  </div>
+  <div class="card us">
+    <table>
+      <tr><th></th><th>2배 이상 급등</th><th>5배 이상 급등</th></tr>
+      <tr><td>5년 안에 회복</td><td>64%</td><td><b>46%</b></td></tr>
+      <tr><td>3년 안에 회복</td><td>53%</td><td>35%</td></tr>
+    </table>
+    <p>미국이 국내보다 잘 돌아왔지만, 5배 급등주는 <b>절반 넘게 5년이 지나도 옛 고점을 못 넘었습니다.</b></p>
   </div>
 
   <h2>단계 사이에 걸린 기간</h2>
@@ -110,16 +133,22 @@
     </table>
     <p>숫자만 보면 금방 같지만, <b>처음 나오는 바닥과 반등은 자주 가짜</b>였습니다.</p>
   </div>
-  <div class="card">
+  <div class="card kr">
     <div class="fake"><b>62%</b><div>첫 바닥에서 상승으로 못 가고 <br>다시 하락</div></div>
     <div class="fake"><b>46%</b><div>첫 상승이 6개월 안에 <br>다시 하락</div></div>
     <div class="fake"><b>3번</b><div>진짜 상승 전까지 보통 <br>되풀이한 하락 횟수</div></div>
     <div class="sub">국내, 2배 이상 급등한 종목 기준</div>
   </div>
+  <div class="card us">
+    <div class="fake"><b>52%</b><div>첫 바닥에서 상승으로 못 가고 <br>다시 하락</div></div>
+    <div class="fake"><b>34%</b><div>첫 상승이 6개월 안에 <br>다시 하락</div></div>
+    <div class="fake"><b>2번</b><div>진짜 상승 전까지 보통 <br>되풀이한 하락 횟수</div></div>
+    <div class="sub">미국, 2배 이상 급등한 종목 기준</div>
+  </div>
 
   <h2>아는 종목으로 보면</h2>
   <div class="sub">고점에서 다시 제대로 오를 때까지</div>
-  <div class="card">
+  <div class="card kr">
     <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
     <div class="item">
       <div class="head"><strong>셀트리온</strong><span>2년 1개월</span></div>
@@ -148,9 +177,43 @@
     </div>
   </div>
 
+  <div class="card us">
+    <div class="axis"><span>고점</span><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></div>
+    <div class="item">
+      <div class="head"><strong>엔비디아</strong><span>1년 2개월</span></div>
+      <div class="bar"><i class="mid" style="width:23.8%"></i></div>
+      <div class="sub">고점 2021-11 → 다시 상승 2023-01 · 옛 고점은 2023-05 회복</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>메타</strong><span>1년 6개월</span></div>
+      <div class="bar"><i class="mid" style="width:29.5%"></i></div>
+      <div class="sub">고점 2021-09 → 다시 상승 2023-02 · 옛 고점은 2024-01 회복</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>테슬라</strong><span>1년 7개월</span></div>
+      <div class="bar"><i class="mid" style="width:32.2%"></i></div>
+      <div class="sub">고점 2021-11 → 다시 상승 2023-06 · 옛 고점은 2024-12 회복</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>페이팔</strong><span>2년 9개월</span></div>
+      <div class="bar"><i class="mid" style="width:55.6%"></i></div>
+      <div class="sub">고점 2021-07 → 다시 상승 2024-04 · 옛 고점은 아직</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>줌</strong><span>4년 1개월</span></div>
+      <div class="bar"><i class="mid" style="width:81%"></i></div>
+      <div class="sub">고점 2020-10 → 다시 상승 2024-10 · 옛 고점은 아직</div>
+    </div>
+    <div class="item">
+      <div class="head"><strong>모더나</strong><span>4년 3개월</span></div>
+      <div class="bar"><i class="mid" style="width:85.5%"></i></div>
+      <div class="sub">고점 2021-09 → 다시 상승 2025-12 · 옛 고점은 아직</div>
+    </div>
+  </div>
+
   <h2>올해 고점을 찍고 4단계인 종목</h2>
   <div class="sub">2026-12-10 기준. 지금 상태는 <a href="../" style="color:inherit">감시 종목</a>에서 확인하세요.</div>
-  <div class="card">
+  <div class="card kr">
     <table>
       <tr><th>종목</th><th>올해 고점</th><th>4단계 시작</th></tr>
       <tr><td>SK하이닉스</td><td>6월</td><td>12월</td></tr>
@@ -160,6 +223,19 @@
       <tr><td>엘앤에프</td><td>4월</td><td>7월</td></tr>
     </table>
     <p>과거대로라면 금방 돌아올 것으로 기대하기는 어렵습니다.</p>
+  </div>
+
+  <div class="card us">
+    <table>
+      <tr><th>종목</th><th>올해 고점</th><th>4단계 시작</th></tr>
+      <tr><td>엔비디아</td><td>9월</td><td>11월</td></tr>
+      <tr><td>알파벳(구글)</td><td>5월</td><td>11월</td></tr>
+      <tr><td>브로드컴</td><td>5월</td><td>11월</td></tr>
+      <tr><td>TSMC</td><td>9월</td><td>11월</td></tr>
+      <tr><td>인텔</td><td>6월</td><td>11월</td></tr>
+      <tr><td>알리바바</td><td>1월</td><td>4월</td></tr>
+    </table>
+    <p>11월에 <b>반도체 대형주가 한꺼번에</b> 4단계로 들어왔습니다. 과거대로라면 금방 돌아올 것으로 기대하기는 어렵습니다.</p>
   </div>
 
   <h2>어떻게 셌나</h2>
@@ -173,4 +249,9 @@
     </ul>
   </div>
 </main>
+<script>
+  const pick = (m) => { document.body.dataset.m = m; };
+  document.querySelectorAll(".mk button").forEach((b) => { b.onclick = () => { pick(b.dataset.to); history.replaceState(null, "", b.dataset.to === "us" ? "#us" : location.pathname); }; });
+  if (location.hash === "#us") pick("us");
+</script>
 </body></html>
