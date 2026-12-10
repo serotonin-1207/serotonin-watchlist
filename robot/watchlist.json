@@ -1,0 +1,786 @@
+{
+  "at": "2026-12-10",
+  "title": "로봇 감시 종목",
+  "items": [
+    {
+      "market": "KR",
+      "code": "212560",
+      "name": "네오오토",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "자동차 유성기어 양산 기반. 휴머노이드 유성·편심 감속기 사업 추진."
+    },
+    {
+      "market": "KR",
+      "code": "129920",
+      "name": "대성하이텍",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true,
+      "priority": true,
+      "note": "스위스턴 정밀가공과 로봇 손·이송 로봇 부품 사업 추진."
+    },
+    {
+      "market": "KR",
+      "code": "232680",
+      "name": "라온로보틱스",
+      "group": "로봇",
+      "sector": "반도체 이송 로봇",
+      "robot": true,
+      "priority": true,
+      "note": "고진공 웨이퍼 이송 로봇. 반도체 양산라인 공급 이력."
+    },
+    {
+      "market": "KR",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true,
+      "priority": true,
+      "note": "이족보행 기반의 구동·제어 기술. 삼성전자 지분 35%."
+    },
+    {
+      "market": "KR",
+      "code": "108490",
+      "name": "로보티즈",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "관절 모듈 다이나믹셀. Pollen Robotics 공급계약 공시."
+    },
+    {
+      "market": "KR",
+      "code": "437730",
+      "name": "삼현",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "모터·감속기·제어기 통합. 북미 휴머노이드 관절 모듈 초도 수주."
+    },
+    {
+      "market": "KR",
+      "code": "475400",
+      "name": "씨메스로보틱스",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true,
+      "priority": true,
+      "note": "3D 비전과 로봇 제어를 결합한 물류·제조 자동화."
+    },
+    {
+      "market": "KR",
+      "code": "389500",
+      "name": "에스비비테크",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "하모닉 감속기. 휴머노이드용 정밀 감속기 공급계약 공시."
+    },
+    {
+      "market": "KR",
+      "code": "058610",
+      "name": "에스피지",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "정밀감속기·모터. 북미 3개 고객사 액추에이터 샘플 평가."
+    },
+    {
+      "market": "KR",
+      "code": "264850",
+      "name": "이랜시스",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "priority": true,
+      "note": "생활가전·로봇용 감속모터와 스테핑모터 생산."
+    },
+    {
+      "market": "KR",
+      "code": "448900",
+      "name": "한국피아이엠",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true,
+      "priority": true,
+      "note": "금속분말사출성형. 로봇 손 관절용 초소형 감속기 개발."
+    },
+    {
+      "market": "KR",
+      "code": "125490",
+      "name": "한라캐스트",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true,
+      "priority": true,
+      "note": "알루미늄·마그네슘 정밀 주조로 로봇 경량 구동 부품 생산."
+    },
+    {
+      "market": "KR",
+      "code": "204320",
+      "name": "HL만도",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "396300",
+      "name": "HT로보틱스",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "060720",
+      "name": "KH바텍",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "011070",
+      "name": "LG이노텍",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "066570",
+      "name": "LG전자",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "079550",
+      "name": "LIG디펜스앤에어로스페이스",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "322180",
+      "name": "LS티라유텍",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "056190",
+      "name": "SFA",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "033530",
+      "name": "SJG세종",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "048770",
+      "name": "TPC로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "012200",
+      "name": "계양전기",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "098460",
+      "name": "고영",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "190510",
+      "name": "나무가",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "459510",
+      "name": "나우로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "348340",
+      "name": "뉴로메카",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "000490",
+      "name": "대동",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "008830",
+      "name": "대동기어",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "000150",
+      "name": "두산",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "454910",
+      "name": "두산로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true,
+      "note": "다관절 협동로봇과 제조 현장 자동화."
+    },
+    {
+      "market": "KR",
+      "code": "092200",
+      "name": "디아이씨",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "217500",
+      "name": "러셀",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "215100",
+      "name": "로보로보",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "090360",
+      "name": "로보스타",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "474650",
+      "name": "링크솔루션",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "049950",
+      "name": "미래컴퍼니",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "251630",
+      "name": "브이원텍",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "005930",
+      "name": "삼성전자",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "004380",
+      "name": "삼익THK",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "100660",
+      "name": "서암기계공업",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "099440",
+      "name": "스맥",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "065350",
+      "name": "신성델타테크",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "160980",
+      "name": "싸이맥스",
+      "group": "로봇",
+      "sector": "반도체 이송 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "413630",
+      "name": "씨피시스템",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "066430",
+      "name": "아이로보틱스",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "368600",
+      "name": "아이씨에이치",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "307180",
+      "name": "아이엘",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "084850",
+      "name": "아이티엠반도체",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "059120",
+      "name": "아진엑스텍",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "140670",
+      "name": "알에스오토메이션",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "138360",
+      "name": "앤로보틱스",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "270660",
+      "name": "에브리봇",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "005850",
+      "name": "에스엘",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "464080",
+      "name": "에스오에스랩",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "317830",
+      "name": "에스피시스템스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "471800",
+      "name": "에이엘로봇",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true,
+      "note": "로봇의 힘·토크 측정 센서와 제어장치."
+    },
+    {
+      "market": "KR",
+      "code": "455900",
+      "name": "엔젤로보틱스",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "007820",
+      "name": "엠엑스로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "192410",
+      "name": "오늘이엔엠",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "011690",
+      "name": "와이투솔루션",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "101170",
+      "name": "우림피티에스",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "030530",
+      "name": "원익홀딩스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "388720",
+      "name": "유일로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "056080",
+      "name": "유진로봇",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "049070",
+      "name": "인탑스",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "381620",
+      "name": "제닉스로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "079370",
+      "name": "제우스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "054950",
+      "name": "제이브이엠",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "090470",
+      "name": "제이스로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "153890",
+      "name": "져스텍",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "093640",
+      "name": "케이알엠",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "199430",
+      "name": "케이엔알시스템",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "024880",
+      "name": "케이피에프",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "391710",
+      "name": "코닉오토메이션",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "439960",
+      "name": "코스모로보틱스",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "282880",
+      "name": "코윈로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "060280",
+      "name": "큐렉소",
+      "group": "로봇",
+      "sector": "의료·재활·보조",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "466100",
+      "name": "클로봇",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true,
+      "note": "여러 제조사의 로봇을 하나의 시스템에서 운영하는 관제 소프트웨어."
+    },
+    {
+      "market": "KR",
+      "code": "117730",
+      "name": "티로보틱스",
+      "group": "로봇",
+      "sector": "반도체 이송 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "484810",
+      "name": "티엑스알로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "130740",
+      "name": "티피씨글로벌",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "010820",
+      "name": "퍼스텍",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "119500",
+      "name": "포메탈",
+      "group": "로봇",
+      "sector": "정밀부품",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "094940",
+      "name": "푸른로보틱스",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "460940",
+      "name": "피앤에스로보틱스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "006140",
+      "name": "피제이전자",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "160190",
+      "name": "하이젠알앤엠",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "059270",
+      "name": "해성에어로보틱스",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "012330",
+      "name": "현대모비스",
+      "group": "로봇",
+      "sector": "구동장치·감속기",
+      "robot": true,
+      "note": "아틀라스 양산 시 액추에이터 공급 방침을 회사가 발표."
+    },
+    {
+      "market": "KR",
+      "code": "319400",
+      "name": "현대무벡스",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "011210",
+      "name": "현대위아",
+      "group": "로봇",
+      "sector": "물류·이송 자동화",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "005380",
+      "name": "현대차",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "robot": true
+    },
+    {
+      "market": "KR",
+      "code": "090710",
+      "name": "휴림로봇",
+      "group": "로봇",
+      "sector": "산업·서비스 로봇",
+      "robot": true
+    }
+  ]
+}

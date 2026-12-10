@@ -51,11 +51,11 @@ def kr_days(code):
         if len(parts) != 6 or "null" in parts:
             continue
         try:
-            close, volume = float(parts[4]), float(parts[5])
+            high, close, volume = float(parts[2]), float(parts[4]), float(parts[5])
         except ValueError:
             continue
         if close > 0:
-            out.append(dict(time=f"{parts[0][:4]}-{parts[0][4:6]}-{parts[0][6:8]}", close=close, volume=volume))
+            out.append(dict(time=f"{parts[0][:4]}-{parts[0][4:6]}-{parts[0][6:8]}", high=high, close=close, volume=volume))
     return out
 
 
@@ -190,6 +190,11 @@ def figures(item, days, now=None):
         stage=st and dict(stage=st["stage"], name=st["name"], weeks=st["weeks"], slope=st["slope"], live=st["live"]),
         pull=pullback(days, "US" if item["market"] == "US" else "KR", now),
     )
+    if item.get("robot"):
+        today = datetime.fromtimestamp(now if now is not None else time.time(), KST).date().isoformat()
+        last20 = [day for day in days if day["time"][:10] < today][-20:]
+        if len(last20) == 20 and all(day.get("high", 0) > 0 for day in last20):
+            out["high20"] = max(day["high"] for day in last20)
     out.pop("day_change", None)
     return out
 
@@ -284,11 +289,26 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def robot_page(template):
+    """Render the standalone robot route from the shared watchlist page."""
+    before, nav, after = template.partition('<nav class="pages">')
+    links, end, body = after.partition("</nav>")
+    if not nav or not end:
+        raise ValueError("watchlist navigation not found")
+    links = links.replace('href="', 'href="../')
+    links = links.replace("<b>📈 감시 종목</b>", '<a href="../">📈 감시 종목</a>')
+    links = links.replace('<a href="../robot/">로봇</a>', '<b aria-current="page">로봇</b>')
+    return (before + nav + links + end + body).replace("<body>", '<body data-page="robot">', 1).replace(
+        "<title>감시 종목</title>", "<title>로봇 감시 종목</title>", 1
+    ).replace('<h1 id="title">감시 종목</h1>', '<h1 id="title">로봇 감시 종목</h1>', 1)
+
+
 def main(argv=None):
     global BARS
     argv = argv if argv is not None else sys.argv[1:]
     BARS = "--bars" in argv
-    argv = [a for a in argv if a != "--bars"]
+    make_robot_page = "--robot-page" in argv
+    argv = [a for a in argv if a not in ("--bars", "--robot-page")]
     src = Path(argv[0]) if argv else HERE / "watchlist.json"
     dst = Path(argv[1]) if len(argv) > 1 else HERE / "data.json"
     body = json.loads(src.read_text(encoding="utf-8"))
@@ -302,6 +322,9 @@ def main(argv=None):
         mins = {f"{r['market']}:{r['code']}": r.pop("_mins") for r in data["rows"] if r.get("_mins")}
         dst.with_name("minutes.json").write_text(json.dumps(dict(at=data["built_at"], m=mins), separators=(",", ":")), encoding="utf-8")
     dst.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if make_robot_page:
+        template = (HERE / "index.html").read_text(encoding="utf-8")
+        dst.with_name("index.html").write_text(robot_page(template), encoding="utf-8")
     bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))
 

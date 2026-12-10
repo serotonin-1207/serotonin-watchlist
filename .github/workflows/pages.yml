@@ -31,7 +31,16 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
-      - run: mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead && cp index.html data.json _site/ && cp rules/index.html _site/rules/ && cp cycle/index.html _site/cycle/ && cp find/index.html _site/find/ && cp lead/index.html lead/data.json _site/lead/ && cp semi/index.html semi/data.json semi/chart.json semi/minutes.json _site/semi/
+      - run: python build.py robot/watchlist.json robot/data.json --robot-page
+      - run: |
+          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/robot
+          cp index.html data.json _site/
+          cp rules/index.html _site/rules/
+          cp cycle/index.html _site/cycle/
+          cp find/index.html _site/find/
+          cp lead/index.html lead/data.json _site/lead/
+          cp semi/index.html semi/data.json semi/chart.json semi/minutes.json _site/semi/
+          cp robot/index.html robot/data.json _site/robot/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -141,9 +141,9 @@ def dispatch(repo, token, workflow):
 
 
 def listed():
-    """Every page's stocks (the main list and semi/), once each: live.json serves them all."""
+    """Every page's stocks, once each: live.json serves them all."""
     out, seen = [], set()
-    for name in ("watchlist.json", "semi/watchlist.json"):
+    for name in ("watchlist.json", "semi/watchlist.json", "robot/watchlist.json"):
         try:
             rows = json.loads((HERE / name).read_text(encoding="utf-8")).get("items") or []
         except OSError:
