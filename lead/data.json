@@ -1,23 +1,60 @@
 {
- "at": "2026-12-10 13:16",
+ "at": "2026-12-10 16:40",
  "markets": {
   "KR": {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 23,
-     "excess": 71.7,
+     "count": 22,
+     "excess": 75.8,
      "stocks": [
+      {
+       "code": "042510",
+       "name": "라온시큐어",
+       "what": "소프트웨어",
+       "close": 25650.0,
+       "high": 27100.0,
+       "month": 76,
+       "stage": 2,
+       "news": [
+        {
+         "title": "지니언스 16%·라온시큐어 10%↑…한국거래소 정보 유출에 보안주 강세...",
+         "url": "https://n.news.naver.com/mnews/article/018/0006417467",
+         "source": "이데일리",
+         "date": "11-30"
+        },
+        {
+         "title": "라온시큐어, AX CEO상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338537",
+         "source": "뉴스1",
+         "date": "12-10"
+        },
+        {
+         "title": "라온시큐어, AI·로봇으로 신원인증 영역 확장…'AX CEO상' 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338443",
+         "source": "뉴스1",
+         "date": "12-10"
+        }
+       ],
+       "note": {
+        "what": "본인 인증·딥페이크 탐지",
+        "why": "미국 정보기관 해킹과 딥페이크 걱정에 하루 22% 급등.",
+        "warn": "",
+        "source": "와이드경제",
+        "url": "https://www.widedaily.com/news/articleView.html?idxno=304916",
+        "date": "12-10"
+       }
+      },
       {
        "code": "263860",
        "name": "지니언스",
        "what": "소프트웨어",
-       "close": 66900.0,
-       "high": 71900.0,
-       "month": 158,
+       "close": 72100.0,
+       "high": 76600.0,
+       "month": 130,
        "stage": 2,
        "news": [
         {
@@ -33,9 +70,9 @@
          "date": "12-07"
         },
         {
-         "title": "지니언스, EDR 공공 조달 시장 점유율 1위…3분기 누적 점유율 49.6%",
-         "url": "https://n.news.naver.com/mnews/article/421/0009337667",
-         "source": "뉴스1",
+         "title": "지니언스 \"공공 EDR 조달시장 점유율 1위 49.6% \"",
+         "url": "https://n.news.naver.com/mnews/article/018/0006423404",
+         "source": "이데일리",
          "date": "12-10"
         }
        ],
@@ -52,9 +89,9 @@
        "code": "053800",
        "name": "안랩",
        "what": "소프트웨어",
-       "close": 193300.0,
-       "high": 208500.0,
-       "month": 64,
+       "close": 213500.0,
+       "high": 228500.0,
+       "month": 85,
        "stage": 2,
        "news": [
         {
@@ -64,16 +101,16 @@
          "date": "12-04"
         },
         {
-         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
-         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
-         "source": "뉴시스",
+         "title": "안랩, AX 트러스트상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338535",
+         "source": "뉴스1",
          "date": "12-10"
         },
         {
-         "title": "\"망분리 완화 후 보안성 유지\"…안랩, N2SF 기반 금융권 전략 제시",
-         "url": "https://n.news.naver.com/mnews/article/138/0002251564",
-         "source": "디지털데일리",
-         "date": "12-09"
+         "title": "안랩, AI 기반 보안 설루션 확대…AX 트러스트상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338429",
+         "source": "뉴스1",
+         "date": "12-10"
         }
        ],
        "note": {
@@ -82,43 +119,6 @@
         "warn": "",
         "source": "파이낸셜뉴스",
         "url": "https://www.fnnews.com/news/202612040924038107",
-        "date": "12-10"
-       }
-      },
-      {
-       "code": "042510",
-       "name": "라온시큐어",
-       "what": "소프트웨어",
-       "close": 24950.0,
-       "high": 27100.0,
-       "month": 63,
-       "stage": 2,
-       "news": [
-        {
-         "title": "지니언스 16%·라온시큐어 10%↑…한국거래소 정보 유출에 보안주 강세...",
-         "url": "https://n.news.naver.com/mnews/article/018/0006417467",
-         "source": "이데일리",
-         "date": "11-30"
-        },
-        {
-         "title": "라온시큐어 '원해커·원태그', AI 제품·서비스 확인서 획득",
-         "url": "https://n.news.naver.com/mnews/article/092/0002448688",
-         "source": "지디넷코리아",
-         "date": "12-08"
-        },
-        {
-         "title": "라온시큐어, 'AI확인서' 받은 제품 3종됐다…AI보안 경쟁력 강화",
-         "url": "https://n.news.naver.com/mnews/article/014/0005615497",
-         "source": "파이낸셜뉴스",
-         "date": "12-07"
-        }
-       ],
-       "note": {
-        "what": "본인 인증·딥페이크 탐지",
-        "why": "미국 정보기관 해킹과 딥페이크 걱정에 하루 22% 급등.",
-        "warn": "",
-        "source": "와이드경제",
-        "url": "https://www.widedaily.com/news/articleView.html?idxno=304916",
         "date": "12-10"
        }
       }
@@ -151,16 +151,16 @@
     },
     {
      "name": "로봇",
-     "count": 15,
-     "excess": 50.1,
+     "count": 17,
+     "excess": 58.7,
      "stocks": [
       {
        "code": "437730",
        "name": "삼현",
        "what": "자동차부품",
-       "close": 66800.0,
-       "high": 76900.0,
-       "month": 54,
+       "close": 83300.0,
+       "high": 84800.0,
+       "month": 93,
        "stage": 1,
        "news": [
         {
@@ -183,9 +183,9 @@
        "code": "129920",
        "name": "대성하이텍",
        "what": "기계",
-       "close": 11690.0,
+       "close": 12080.0,
        "high": 15350.0,
-       "month": 153,
+       "month": 183,
        "stage": 1,
        "news": [
         {
@@ -214,9 +214,9 @@
        "code": "232680",
        "name": "라온로보틱스",
        "what": "반도체·장비",
-       "close": 15190.0,
+       "close": 15880.0,
        "high": 23950.0,
-       "month": 29,
+       "month": 33,
        "stage": 1,
        "news": [
         {
@@ -253,16 +253,26 @@
     },
     {
      "name": "IT서비스",
-     "count": 9,
-     "excess": 55.6,
+     "count": 13,
+     "excess": 52.9,
      "stocks": [
+      {
+       "code": "052460",
+       "name": "아이크래프트",
+       "what": "IT서비스",
+       "close": 8280.0,
+       "high": 8610.0,
+       "month": 54,
+       "stage": 2,
+       "news": []
+      },
       {
        "code": "010280",
        "name": "아이티센엔텍",
        "what": "IT서비스",
-       "close": 8960.0,
-       "high": 9250.0,
-       "month": 78,
+       "close": 10820.0,
+       "high": 11640.0,
+       "month": 111,
        "stage": 1,
        "news": [
         {
@@ -283,7 +293,7 @@
        "code": "443670",
        "name": "에스피소프트",
        "what": "IT서비스",
-       "close": 9400.0,
+       "close": 8970.0,
        "high": 10100.0,
        "month": 60,
        "stage": 1,
@@ -295,31 +305,21 @@
          "date": "12-08"
         }
        ]
-      },
-      {
-       "code": "052460",
-       "name": "아이크래프트",
-       "what": "IT서비스",
-       "close": 7890.0,
-       "high": 8610.0,
-       "month": 31,
-       "stage": 2,
-       "news": []
       }
      ]
     },
     {
      "name": "자동차부품",
-     "count": 6,
-     "excess": 41.1,
+     "count": 7,
+     "excess": 51.8,
      "stocks": [
       {
        "code": "212560",
        "name": "네오오토",
        "what": "자동차부품",
-       "close": 11930.0,
+       "close": 13720.0,
        "high": 16100.0,
-       "month": 47,
+       "month": 73,
        "stage": 2,
        "news": [
         {
@@ -346,32 +346,26 @@
        "code": "125490",
        "name": "한라캐스트",
        "what": "자동차부품",
-       "close": 12190.0,
+       "close": 14500.0,
        "high": 25350.0,
-       "month": 35,
+       "month": 48,
        "stage": 1,
        "news": []
       },
       {
-       "code": "092200",
-       "name": "디아이씨",
+       "code": "354320",
+       "name": "알멕",
        "what": "자동차부품",
-       "close": 5640.0,
-       "high": 15150.0,
-       "month": 40,
+       "close": 48700.0,
+       "high": 104000.0,
+       "month": 37,
        "stage": 4,
        "news": [
         {
-         "title": "희토류 안쓰는 전기차 모터, 디아이씨·인천대 공동 개발",
-         "url": "https://n.news.naver.com/mnews/article/015/0005362996",
-         "source": "한국경제",
-         "date": "12-07"
-        },
-        {
-         "title": "디아이씨·인천대, 中 중희토류 뺀 전기차 모터 만든다",
-         "url": "https://n.news.naver.com/mnews/article/015/0005362780",
-         "source": "한국경제",
-         "date": "12-07"
+         "title": "엔비디아 '우주 데이터센터' 기대…알멕 14%·하나에어로 12%↑[핫종목...",
+         "url": "https://n.news.naver.com/mnews/article/421/0009324799",
+         "source": "뉴스1",
+         "date": "12-03"
         }
        ]
       }
