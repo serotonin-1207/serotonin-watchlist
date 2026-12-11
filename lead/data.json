@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11 10:57",
+ "at": "2026-12-11 11:49",
  "markets": {
   "KR": {
    "date": "2026-12-10",
@@ -430,6 +430,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "[속보] MBX 바이오사이언스, 주당 76.00달러에 530만 주 공개 공모 가격 확정",
+         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
+         "source": "로이터",
+         "date": "12-11"
+        },
+        {
          "title": "MBX 바이오사이언스, 4억 달러 규모 주식 공모 개시 후 주가 하락",
          "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
          "source": "로이터",
@@ -437,12 +443,6 @@
         },
         {
          "title": "[속보] MBX 바이오사이언스, 4억 달러 규모의 보통주 공모 계획 발표",
-         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
-         "source": "로이터",
-         "date": "12-10"
-        },
-        {
-         "title": "월 1회 투여 체중 감량 약물에 대한 유망한 데이터 발표 후 MBX 바이오사이언스 주가 급등",
          "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
          "source": "로이터",
          "date": "12-10"

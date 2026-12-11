@@ -866,13 +866,18 @@ function ixCard(x, q) {
     else if (q.date > last && (q.open || Math.abs(q.price - close) > 0.005)) { days.push([q.date, q.price]); used = true; }
   }
   const c = days.map((d) => d[1]), n = c.length;
-  const line = (p) => ({ period: p, ok: n < p ? null : c[n - 1] > c.slice(-p).reduce((a, b) => a + b, 0) / p });
+  const line = (p) => {
+    if (n < p) return { period: p, ok: null, gap: null };
+    const average = c.slice(-p).reduce((a, b) => a + b, 0) / p;
+    return { period: p, ok: c[n - 1] > average, gap: (c[n - 1] / average - 1) * 100 };
+  };
   const live = used && q.open && Date.now() - q.seen < 3 * 60000, day = n ? days[n - 1][0].slice(5) : "";
   return { name: x.name, price: c[n - 1], change: used ? q.change : n > 1 ? (c[n - 1] / c[n - 2] - 1) * 100 : null,
     when: live ? `${day} ${q.time} 장중` : `${day} 마감`, short: line(20), long: line(x.long) };
 }
 function ixRow(c) {
-  const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}</b>`;
+  const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
+    + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + mark(c.long) + "</div>";
