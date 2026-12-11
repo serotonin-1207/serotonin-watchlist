@@ -151,6 +151,11 @@
   .flows .ftabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .flows .ftabs button { background:transparent; color:var(--text); border:1px solid var(--accent); padding:5px 12px; border-radius:999px; font-size:13px; }
   .flows .ftabs button.on { background:var(--accent); color:#fff; }
+  .cap-now { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); line-height: 1.55; }
+  .cap-now.on { border: 2px solid #d93025; background: color-mix(in srgb, #d93025 12%, transparent); }
+  .cap-now.on b { color: #d93025; }
+  .cap-list { margin-top: 6px; font-size: 13px; line-height: 1.7; }
+  .cap-list div { display: flex; justify-content: space-between; gap: 8px; }
   .flows .ftabs.years { margin-top:6px; }
   .flows .ftabs.years button { flex:1 0 52px; max-width:76px; padding:5px 0; }
   .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; }
@@ -695,7 +700,51 @@ function periodDays(rows, recent, mode, today) {
   const [from, to] = mode === "five" ? [`${Number(today.slice(0, 4)) - 5}${today.slice(4)}`, today] : [`${mode}-01-01`, `${mode}-12-31`];
   return [...all.keys()].filter((d) => d >= from && d <= to).sort().map((d) => all.get(d));
 }
-function flowsHtml(F, mode, at = new Date(), past = null, note = "") {
+// 항복 그림: 점 하나 = 하루. 가로 = 지수 등락(%), 세로 = 개인 순매수(억). 왼쪽 아래(3사분면) = 지수도 내리고 개인도 판 날
+const capDown = (p) => p[1] < 0 && p[2] < 0;
+const capSum = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
+const capPct = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "%";
+function capView(points, now) {
+  const today = now && now.individual != null && now.change != null ? [now.date, now.change, now.individual] : null;
+  const all = today ? points.concat([today]) : points;
+  if (!all.length) return "";
+  const most = Math.max(...all.map((p) => Math.abs(p[2]))), step = most > 40000 ? 20000 : most > 10000 ? 10000 : 5000;
+  const ym = Math.max(step, Math.ceil(most / step) * step), xm = Math.max(5, Math.ceil(Math.max(...all.map((p) => Math.abs(p[1]))) / 5) * 5);
+  const W = 340, H = 290, L = 38, R = 8, T = 8, B = 30;
+  const x = (v) => +(L + ((v + xm) / (2 * xm)) * (W - L - R)).toFixed(1), y = (v) => +(T + ((ym - v) / (2 * ym)) * (H - T - B)).toFixed(1);
+  const text = (px, py, t, more = "") => `<text x="${px}" y="${py}" font-size="10" fill="currentColor" ${more}>${t}</text>`;
+  const line = (x1, y1, x2, y2, strong) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-opacity="${strong ? 0.5 : 0.13}"/>`;
+  let s = `<rect x="${L}" y="${y(0)}" width="${x(0) - L}" height="${H - B - y(0)}" fill="#d93025" opacity=".13"/>`;
+  [-1, -0.5, 0, 0.5, 1].forEach((f) => {
+    s += line(L, y(f * ym), W - R, y(f * ym), !f) + text(L - 4, y(f * ym) + 3.5, f ? (f > 0 ? "+" : "−") + Math.abs(f * ym) / 10000 + "조" : "0", 'text-anchor="end" opacity=".65"');
+    s += line(x(f * xm), T, x(f * xm), H - B, !f) + text(x(f * xm), H - B + 13, (f > 0 ? "+" : f < 0 ? "−" : "") + Math.abs(f * xm) + "%", `text-anchor="${f === -1 ? "start" : f === 1 ? "end" : "middle"}" opacity=".65"`);
+  });
+  s += text(W - R, H - 3, "지수 등락 →", 'text-anchor="end" opacity=".65"') + text(L + 3, T + 11, "내렸는데 개인은 삼", 'opacity=".65"')
+    + text(W - R - 3, H - B - 6, "올랐는데 개인은 팖", 'text-anchor="end" opacity=".65"')
+    + `<text x="${L + 4}" y="${H - B - 6}" font-size="13" font-weight="700" fill="#d93025">항복 (3사분면)</text>`;
+  points.forEach((p) => { s += `<circle cx="${x(p[1])}" cy="${y(p[2])}" r="${capDown(p) ? 3.8 : 2.6}" fill="${capDown(p) ? "#d93025" : "#8f8f8f"}" opacity="${capDown(p) ? 0.9 : 0.45}"/>`; });
+  points.filter(capDown).slice(-2).reverse().forEach((p, i) => { s += `<text x="${x(p[1]) - 5}" y="${y(p[2]) + (i ? -7 : 15)}" font-size="10" font-weight="700" fill="#d93025" text-anchor="end">${p[0].slice(5)}</text>`; });
+  if (today) s += `<circle cx="${x(today[1])}" cy="${y(today[2])}" r="7" fill="${capDown(today) ? "#d93025" : "#f0a202"}" stroke="currentColor" stroke-width="2"/>`
+    + `<text x="${x(today[1]) + (today[1] > 0 ? -11 : 11)}" y="${y(today[2]) + 4}" font-size="12" font-weight="700" fill="currentColor" text-anchor="${today[1] > 0 ? "end" : "start"}">${now.label || "오늘"}</text>`;
+  const down = today && today[1] < 0, sold = today && today[2] < 0;
+  const head = !today ? "오늘 값을 아직 받지 못했습니다" : down && sold ? "🚨 항복 신호 · 개인도 던지는 중"
+    : down ? "항복 아님 · 개인이 받는 중" : sold ? "항복 아님 · 오르는데 개인은 팖" : "항복 아님 · 오르고 개인도 삼";
+  const found = all.filter(capDown).reverse();
+  return `<div class="cap-now${down && sold ? " on" : ""}"><b>${head}</b>${today ? `<div>${now.time || today[0].slice(5)} · 지수 ${capPct(today[1])} · 개인 ${capSum(today[2])}</div>` : ""}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="지수 등락과 개인 순매수의 4분면">${s}</svg>
+    <div class="cap-list"><b>항복한 날 (최근 ${all.length}일 중 ${found.length}일)</b>${found.slice(0, 5).map((p) => `<div><span>${p[0].slice(5)}</span><span>지수 ${capPct(p[1])}</span><span>개인 ${capSum(p[2])}</span></div>`).join("") || "<div>없음</div>"}</div>`;
+}
+function capBoxes(F, past, note, quotes) {
+  return [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F[k]).map(([k, name]) => {
+    const points = past && past.cap && past.cap[k];
+    if (!points) return `<div><h3>${name}</h3><div class="fnote">${past ? "항복 기록이 아직 없습니다" : note || "지난 기록을 받는 중…"}</div></div>`;
+    const q = quotes[k], ex = F[k].krx && F[k].krx.length ? F[k].krx : null;  // 거래소 값이 아직 없으면 합산
+    const now = q ? { date: F[k].date, time: ex ? ex[0] : F[k].time, change: q.change, individual: ex ? ex[1] : F[k].now[0],
+      label: ex ? "오늘" : "오늘(합산)" } : null;
+    return `<div><h3>${name}</h3>${capView(points.filter((p) => p[0] < F[k].date), now)}</div>`;
+  }).join("");
+}
+function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}) {
   const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
   if (!have.length) return "";
   const first = F[have[0][0]], sessions = (first.days || []).length;
@@ -716,30 +765,32 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "") {
     return `<div><h3>${name}</h3><div class="fvals">${WHO.map(([who, c], i) =>
       `<div><i style="--c:${c}">${who}</i><b class="${tone(g.total[i])}">${eok(g.total[i])}</b></div>`).join("")}</div>${g.chart}</div>`;
   };
-  const on = period ? mode : long ? "days" : "day";
+  const cap = mode === "cap";
+  const on = cap || period ? mode : long ? "days" : "day";
   const button = ([m, text]) => `<button type="button" data-m="${m}" class="${on === m ? "on" : ""}">${text}</button>`;
-  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["days", `최근 ${sessions}일`], ["five", "5년"]].map(button).join("")}</div>
+  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["cap", "🚨 항복"], ["days", `최근 ${sessions}일`], ["five", "5년"]].map(button).join("")}</div>
     <div class="ftabs years">${yearsOf(first.date).map((y) => button([y, y + "년"])).join("")}</div>` : "";
-  const boxes = have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
+  const boxes = cap ? capBoxes(F, past, note, quotes) : have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
   const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
     : long ? "날마다의 순매수를 더한 값" : "순매수";
-  const dotted = !long && !period && have.some(([k]) => (F[k].series || []).some((p) => p[4]));
+  const dotted = !cap && !long && !period && have.some(([k]) => (F[k].series || []).some((p) => p[4]));
   return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     ${tabs}<div class="fgrid">${boxes}</div>
-    <div class="fnote">${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
+    <div class="fnote">${cap ? "항복 = 지수가 내린 날 개인도 순매도 · 점 하나 = 하루 · 거래소 기준 · 지수는 실시간, 개인은 2분마다"
+      : `${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다`}<a href="#" id="flock">잠그기</a></div>`;
 }
 let shown = null, fmode = "day";  // the opened figures, and which graph is up
 let past = null, pastAt = 0, pastNote = "";  // 지난 연도의 날마다 수급
 function drawFlows() {
-  $("flows").innerHTML = flowsHtml(shown, fmode, new Date(), past, pastNote);
+  $("flows").innerHTML = flowsHtml(shown, fmode, new Date(), past, pastNote, ixQuote);
   const out = $("flock");
   if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); past = null; askFlows(); };
   $("flows").querySelectorAll(".ftabs button").forEach((b) => { b.onclick = () => { fmode = b.dataset.m; drawFlows(); loadPast(); }; });
 }
 async function loadPast() {
   const k = saved();
-  if (!k || !isPeriod(fmode) || (past && Date.now() - pastAt < 3600 * 1000)) return;
+  if (!k || !(isPeriod(fmode) || fmode === "cap") || (past && Date.now() - pastAt < 3600 * 1000)) return;
   try {
     const r = await fetch(LONG_URL, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
@@ -930,7 +981,9 @@ function drawIndices() {
   if (!D || !D.indices) return;
   const html = D.indices.map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
+  if (fmode === "cap" && shown && Date.now() - capAt > 5000) { capAt = Date.now(); drawFlows(); }  // 항복 점도 지금 지수로
 }
+let capAt = 0;
 let ixTimer = null, ixSeq = 0;
 function ixTick() {  // 국내 지수: 네이버 (JSONP), 장중 5초마다
   clearTimeout(ixTimer);
