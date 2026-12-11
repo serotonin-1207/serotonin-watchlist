@@ -79,12 +79,19 @@ def quotes(items, now):
     return out
 
 
+MINUTE_PAGES = ("semi", "scalp")  # pages whose stocks also get one-minute bars (minute.json); scalp/ = ⚡ 스캘핑
+EXTRA_LISTS = ("scalp/watchlist.json",)  # quoted every minute too, but not on the valuation list (build.LIST_PATHS)
+
+
 def semi_items():
-    """The stocks of semi/ (the semiconductor page): they also get one-minute bars (minute.json)."""
-    try:
-        return json.loads((HERE / "semi" / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
-    except OSError:
-        return []
+    """The stocks of semi/ (the semiconductor page) and scalp/ (스캘핑): they also get one-minute bars (minute.json)."""
+    out = []
+    for page in MINUTE_PAGES:
+        try:
+            out += json.loads((HERE / page / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+        except OSError:
+            pass
+    return out
 
 
 def minute_backfill(items):
@@ -143,7 +150,7 @@ def dispatch(repo, token, workflow):
 def listed():
     """Every page's stocks, once each: live.json serves them all."""
     out, seen = [], set()
-    for name in build.LIST_PATHS:
+    for name in (*build.LIST_PATHS, *EXTRA_LISTS):
         try:
             rows = json.loads((HERE / name).read_text(encoding="utf-8")).get("items") or []
         except OSError:

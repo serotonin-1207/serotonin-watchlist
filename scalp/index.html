@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ SOXL 스캘핑</title>
+<script src="../app/lib/lightweight-charts.js"></script>
+<script src="signals.js"></script>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#22201c; --sub:#7a746a; --line:#e6e1d6; --accent:#8a5a14; --up:#c9362c; --down:#2f6fd0;
+          --buy:#1e9e57; --sell:#d93025; --hold:#c77d1a; --warn:#b35c00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1815; --card:#24211c; --text:#efeae0; --sub:#a49d90; --line:#37332b; --up:#ff6b5e; --down:#6ea8ff;
+          --buy:#3ecf7f; --sell:#ff6b5e; --hold:#ffb15c; --warn:#ffb15c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",-apple-system,sans-serif; font-size:14px; line-height:1.55; }
+  header, main { max-width:1200px; margin:0 auto; padding:0 16px; }
+  header { padding-top:18px; }
+  main { padding-bottom:60px; }
+  h1 { margin:0 0 2px; font-size:22px; }
+  h2 { font-size:17px; margin:26px 0 6px; }
+  a { color:inherit; }
+  .sub { color:var(--sub); font-size:12px; }
+  .pages { display:flex; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+  .pages a, .pages b { border:1px solid var(--accent); border-radius:999px; padding:6px 14px; text-decoration:none; color:inherit; font-size:13px; }
+  .pages b { background:var(--accent); color:#fff; }
+  @media (max-width:430px) { .pages { gap:5px; } .pages a, .pages b { padding:6px 8px; font-size:12px; white-space:nowrap; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; }
+  .cols { display:grid; grid-template-columns:1fr; gap:0 16px; }
+  @media (min-width:980px) { .cols { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:start; } }
+  .quote { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; }
+  .quote .px { font-size:30px; font-weight:800; letter-spacing:-0.5px; font-variant-numeric:tabular-nums; }
+  .quote .chg { font-size:15px; font-weight:700; margin-left:6px; }
+  .facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:10px; }
+  .facts div { background:var(--bg); border-radius:9px; padding:6px 8px; font-size:12px; color:var(--sub); }
+  .facts b { display:block; color:var(--text); font-size:14px; font-variant-numeric:tabular-nums; }
+  @media (max-width:430px) { .facts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .signal { border:2px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; background:var(--card); }
+  .signal.buy { border-color:var(--buy); } .signal.sell { border-color:var(--sell); } .signal.hold { border-color:var(--hold); }
+  .signal > b { font-size:18px; display:block; }
+  .signal.buy > b { color:var(--buy); } .signal.sell > b { color:var(--sell); } .signal.hold > b { color:var(--hold); }
+  .signal .line { font-size:13.5px; margin-top:3px; }
+  .chart { height:340px; margin-top:8px; }
+  @media (max-width:560px) { .chart { height:280px; } }
+  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
+  .chips button { border:1px solid var(--line); background:transparent; color:inherit; border-radius:999px; padding:4px 11px; font:inherit; font-size:12.5px; cursor:pointer; }
+  .chips button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .legend { font-size:12px; color:var(--sub); margin-top:4px; }
+  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin:0 3px 0 8px; border-radius:2px; }
+  .strat .head { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .strat .head strong { font-size:16px; }
+  .badge { border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800; color:#fff; white-space:nowrap; }
+  .badge.buy { background:var(--buy); } .badge.sell { background:var(--sell); } .badge.hold { background:var(--hold); } .badge.wait { background:var(--sub); }
+  .how { color:var(--sub); font-size:12.5px; margin-top:4px; }
+  .hint { font-size:13px; margin-top:6px; background:var(--bg); border-radius:9px; padding:6px 9px; }
+  .pos { font-size:13px; margin-top:6px; }
+  .trades { margin-top:6px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .trades div { display:grid; grid-template-columns:auto 1fr auto; gap:6px; padding:3px 0; border-top:1px solid var(--line); }
+  .past { font-size:12px; color:var(--sub); margin-top:6px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .src { display:inline-block; border-radius:5px; padding:0 6px; font-size:11px; font-weight:700; color:#fff; background:#d2691e; white-space:nowrap; margin-left:3px; font-style:normal; }
+  .src.std { background:#5f6b7a; }
+  table.bt { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  table.bt th, table.bt td { padding:6px 6px; border-top:1px solid var(--line); text-align:right; }
+  table.bt th:first-child, table.bt td:first-child { text-align:left; }
+  table.bt th { color:var(--sub); font-weight:600; font-size:12px; }
+  ul.rules { margin:4px 0; padding-left:18px; } ul.rules li { margin:4px 0; }
+  .note { font-size:12.5px; color:var(--sub); margin-top:6px; }
+</style></head>
+<body>
+<header>
+  <nav class="pages"><a href="../">📈 감시 종목</a><a href="../app/">📱 모의운용</a><a href="../app/#ftd">📊 FTD</a><a href="../app/#btc">₿ 비트코인</a><a href="../app/#fear">😨 공포·변동성</a><b>⚡ 스캘핑</b><a href="../lead/">🔥 주도주</a><a href="../find/">🔍 종목 판단</a><a href="../rules/">📋 매매 기준</a><a href="../cycle/">⏳ 상승 주기</a><a href="../semi/">반도체</a><a href="../chip-ip/">반도체 IP</a><a href="../chip-security/">보안반도체</a><a href="../robot/">로봇</a></nav>
+  <h1>⚡ SOXL 초단타 스캘핑</h1>
+  <div class="sub" id="when">불러오는 중…</div>
+</header>
+<main>
+  <div class="cols">
+    <div>
+      <section class="card">
+        <div class="quote"><div><span class="px" id="px">–</span><span class="chg" id="chg"></span></div><div class="sub" id="session"></div></div>
+        <div class="facts" id="facts"></div>
+      </section>
+      <div class="signal" id="signal"><b>불러오는 중…</b></div>
+      <section class="card">
+        <div class="sub" id="chartTitle">1분봉 · 정규장</div>
+        <div class="chart" id="chart"></div>
+        <div class="legend"><i style="background:#e8890c"></i>VWAP<i style="background:#2f6fd0"></i>9 EMA<i style="background:#8e44ad"></i>20 EMA · ▲ 매수 ▼ 매도 · 한국시간</div>
+        <div class="chips" id="chips"></div>
+      </section>
+    </div>
+    <div id="strats"></div>
+  </div>
+
+  <h2>지난 1분봉으로 점검</h2>
+  <section class="card" id="bt"></section>
+
+  <h2>스캘핑 기본 규칙</h2>
+  <section class="card">
+    <ul class="rules">
+      <li><b>정규장만</b>: 뉴욕 09:30~16:00 (한국시간 겨울 23:30~06:00, 여름 22:30~05:00). 프리·애프터마켓은 거래가 적어 신호를 내지 않습니다. <i class="src">클로드</i></li>
+      <li><b>봉이 끝나야 확정</b>: 1분봉이 마감한 뒤의 신호만 씁니다. 지금 움직이는 봉은 가격만 보여 줍니다.</li>
+      <li><b>손절 먼저</b>: 사는 순간 손절가를 정합니다. 매수가에서 1분봉 ATR(14) 1개만큼 아래, 최소 0.3% <i class="src">클로드</i>. 목표가는 그 위험의 1.5배 위 <i class="src">클로드</i>.</li>
+      <li><b>당일 정리</b>: 15:45 뒤에는 새로 사지 않고 15:55에 모두 팝니다(뉴욕 시각). 밤을 넘기지 않습니다. <i class="src">클로드</i></li>
+      <li><b>하루 손실 한도</b>: 같은 날 손절이 3번 나오면 그날은 멈춥니다. <i class="src">클로드</i></li>
+      <li><b>SOXL은 반도체 지수의 3배</b>: 하루에 5~10%씩 움직이는 날이 많습니다. 수량은 손절 때 잃을 금액으로 정합니다(예: 계좌의 0.5%).</li>
+      <li>신호는 알림일 뿐입니다. 주문은 직접 넣습니다.</li>
+    </ul>
+    <div class="note">출처: VWAP은 기관이 하루 평균 매입가로 쓰는 기준선, 오프닝 레인지 돌파는 Toby Crabel(1990), 볼린저 밴드 20·2는 John Bollinger, RSI·ATR은 J. Welles Wilder(1978)의 지표입니다. 이 화면의 숫자 중 <i class="src">클로드</i> 표시는 여기서 정한 값입니다.</div>
+  </section>
+  <div class="note" style="margin-top:14px">가격: 지난 2거래일은 Yahoo 1분봉(30분마다 갱신), 장중에는 1분마다 갱신되는 분봉 위에 Yahoo 실시간 체결을 겹칩니다. 1분 늦을 수 있습니다.</div>
+</main>
+<script>
+const KEY = "US:SOXL", CODE = "SOXL";
+const MIN_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/minute.json";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const usd = (v) => v == null ? "–" : "$" + Number(v).toFixed(2);
+const sp = (v, d = 2) => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(d) + "%";
+const tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+const hm = (t) => { const d = new Date((t + 9 * 3600) * 1000); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
+const SHORT = { vwap: "V", ema: "E", orb: "O", mr: "B" };
+const STATE = { buy: "🟢 매수 신호", sell: "🔴 매도 신호", hold: "🟡 보유 중", wait: "⚪ 대기" };
+
+let HIST = [], LIVE = [], liveAt = "", histAt = "";
+const TICKS = new Map();   // minute start (s) -> [t, o, h, l, c, 0] from the live stream
+let BT = null, pick = sessionStorage.getItem("scalpPick") || "all";
+
+async function loadHist() {
+  try {
+    const j = await fetch("minutes.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json());
+    HIST = (j.m || {})[KEY] || []; histAt = j.at || "";
+  } catch (e) { /* keeps what it has */ }
+}
+async function loadLive() {
+  try {
+    const j = await fetch(MIN_URL + "?" + Date.now(), { cache: "no-store" }).then((r) => r.json());
+    LIVE = (j.m || {})[KEY] || []; liveAt = j.at || "";
+  } catch (e) { /* off-session: there may be none */ }
+}
+async function loadBt() {
+  try { BT = await fetch("backtest.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); } catch (e) { BT = null; }
+}
+
+/** Every source in one series: the saved sessions, the minute file (real bars carry volume), then the stream. */
+function allBars() {
+  const m = new Map();
+  for (const b of HIST) m.set(b[0], b.slice());
+  for (const b of LIVE) {
+    const o = m.get(b[0]);
+    m.set(b[0], !o || b[5] ? b.slice() : [b[0], o[1], Math.max(o[2], b[2]), Math.min(o[3], b[3]), b[4], o[5]]);
+  }
+  for (const [t, b] of TICKS) {
+    const o = m.get(t);
+    if (!o) m.set(t, b.slice());
+    else if (!o[5] || t === nowMin()) m.set(t, [t, o[1], Math.max(o[2], b[2]), Math.min(o[3], b[3]), b[4], o[5]]);
+  }
+  return [...m.values()].sort((a, b) => a[0] - b[0]);
+}
+const nowMin = () => Math.floor(Date.now() / 60000) * 60;
+
+const WD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" });
+function sessionNow() {
+  const e = Scalp.et(Date.now() / 1000), wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(WD.format(new Date()));
+  const m = e.min;
+  if (wd === 0 || wd === 6) return { key: "closed", text: "주말 휴장" };
+  if (m >= 570 && m < 960) return { key: "open", text: "정규장" };
+  if (m >= 240 && m < 570) return { key: "pre", text: "프리마켓" };
+  if (m >= 960 && m < 1200) return { key: "post", text: "애프터마켓" };
+  return { key: "closed", text: "장 마감" };
+}
+
+let chart = null, candle = null, lines = {}, markers = null;
+function drawChart(day, results) {
+  const L = window.LightweightCharts;
+  if (!L) return;
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  if (!chart) {
+    chart = L.createChart($("chart"), {
+      autoSize: true,
+      layout: { background: { color: "transparent" }, textColor: dark ? "#a49d90" : "#7a746a", fontSize: 11 },
+      grid: { vertLines: { color: dark ? "#2c2924" : "#efebe3" }, horzLines: { color: dark ? "#2c2924" : "#efebe3" } },
+      timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 4 },
+      rightPriceScale: { scaleMargins: { top: 0.08, bottom: 0.08 } },
+      crosshair: { mode: 0 },
+    });
+    candle = chart.addSeries(L.CandlestickSeries, { upColor: "#c9362c", downColor: "#2f6fd0", borderVisible: false, wickUpColor: "#c9362c", wickDownColor: "#2f6fd0" });
+    lines.vwap = chart.addSeries(L.LineSeries, { color: "#e8890c", lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+    lines.e9 = chart.addSeries(L.LineSeries, { color: "#2f6fd0", lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
+    lines.e20 = chart.addSeries(L.LineSeries, { color: "#8e44ad", lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
+    markers = L.createSeriesMarkers(candle, []);
+  }
+  const k = (t) => t + 9 * 3600;  // shown in Korean time
+  candle.setData(day.bars.map((b) => ({ time: k(b.t), open: b.o, high: b.h, low: b.l, close: b.c })));
+  lines.vwap.setData(day.bars.map((b) => ({ time: k(b.t), value: b.vwap })));
+  lines.e9.setData(day.bars.map((b) => ({ time: k(b.t), value: b.e9 })));
+  lines.e20.setData(day.bars.map((b) => ({ time: k(b.t), value: b.e20 })));
+  const ms = [];
+  for (const r of results) {
+    if (pick !== "all" && pick !== r.key) continue;
+    for (const t of r.trades.filter((x) => x.day === day.day)) {
+      ms.push({ time: k(t.t), position: "belowBar", color: "#1e9e57", shape: "arrowUp", text: SHORT[r.key] });
+      if (t.exit) ms.push({ time: k(t.exit.t), position: "aboveBar", color: "#d93025", shape: "arrowDown", text: SHORT[r.key] });
+    }
+  }
+  ms.sort((a, b) => a.time - b.time);
+  markers.setMarkers(ms);
+  if (drawChart.day !== day.day) { drawChart.day = day.day; chart.timeScale().fitContent(); }  // a new day: the whole session in view
+}
+
+function chips(results) {
+  const all = [["all", "전체"], ...results.map((r) => [r.key, `${SHORT[r.key]} ${r.name}`])];
+  $("chips").innerHTML = all.map(([k, n]) => `<button data-k="${k}" class="${pick === k ? "on" : ""}">${esc(n)}</button>`).join("");
+}
+$("chips").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-k]");
+  if (!b) return;
+  pick = b.dataset.k; sessionStorage.setItem("scalpPick", pick); render();
+});
+
+function tradeRow(t) {
+  const out = t.exit ? `${hm(t.exit.t)} ${usd(t.exit.px)} · ${esc(t.exit.why)}` : "보유 중";
+  const ret = t.exit ? `<b class="${tone(t.ret)}">${sp(t.ret)}</b>` : "";
+  return `<div><span>${hm(t.t)} ${usd(t.px)}</span><span>→ ${out}</span>${ret}</div>`;
+}
+
+function render() {
+  const raw = allBars();
+  const live = nowMin();
+  const done = raw.filter((b) => b[0] < live);  // finished minutes only: the running one shows its price, no signal
+  const days = Scalp.sessions(done);
+  const ses = sessionNow();
+  const last = raw[raw.length - 1];
+  const regAll = Scalp.sessions(raw);
+  const dayAll = regAll[regAll.length - 1];
+  const prevClose = regAll.length > 1 ? regAll[regAll.length - 2].bars.slice(-1)[0].c : null;
+  // the price and change: the newest price of any session, against the last finished regular close
+  const px = last ? last[4] : null;
+  const refUse = ses.key === "pre" || ses.key === "closed" ? (dayAll ? dayAll.bars.slice(-1)[0].c : null) : prevClose;
+  $("px").textContent = usd(px);
+  const ch = px && refUse ? (px / refUse - 1) * 100 : null;
+  $("chg").className = "chg " + tone(ch);
+  $("chg").textContent = ch == null ? "" : sp(ch);
+  $("session").textContent = `${ses.text}` + (last ? ` · ${hm(last[0])} 기준` : "");
+  if (!days.length) { $("signal").innerHTML = "<b>분봉 자료가 아직 없습니다</b>"; return; }
+  const results = Scalp.run(days);
+  const states = Scalp.now(days, results);
+  const day = days[days.length - 1];
+  const b = day.bars[day.bars.length - 1];
+  const today = ses.key === "open" && day.day === Scalp.et(Date.now() / 1000).day;
+  $("facts").innerHTML = [
+    ["VWAP", `${usd(b.vwap)} <span class="${tone(b.c - b.vwap)}">${sp((b.c / b.vwap - 1) * 100)}</span>`],
+    ["9·20 EMA", b.e9 > b.e20 ? `<span class="up">9 > 20 오름</span>` : `<span class="down">9 < 20 내림</span>`],
+    ["RSI(7)", b.rsi.toFixed(0)],
+    ["1분 ATR", `${usd(b.atr)} (${(b.atr / b.c * 100).toFixed(2)}%)`],
+  ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("") + (today ? "" : `<div style="grid-column:1/-1">위 네 값은 마지막 정규장(${day.day.slice(5)}) 마감 기준</div>`);
+  $("chartTitle").textContent = `1분봉 · ${today ? "오늘" : day.day.slice(5) + " (뉴욕 날짜)"} 정규장`;
+  // the one-line answer on top: buy / sell / hold / wait, the freshest first
+  const order = { buy: 0, sell: 1, hold: 2, wait: 3 };
+  const top = today ? states.slice().sort((x, y) => order[x.state] - order[y.state])[0] : null;
+  const sig = $("signal");
+  if (!today) {
+    sig.className = "signal";
+    sig.innerHTML = `<b>⚪ 지금은 신호 없음 · ${esc(ses.text)}</b><div class="line">신호는 정규장(한국시간 밤 11:30~새벽 6시, 여름 10:30~5시)에만 나옵니다. 아래는 마지막 정규장(${day.day.slice(5)}) 기록입니다.</div>`;
+  } else {
+    sig.className = "signal " + (top.state === "wait" ? "" : top.state);
+    const lines = states.filter((s) => s.state !== "wait").map((s) => {
+      if (s.state === "sell") return `<div class="line">🔴 <b>${esc(s.name)}</b> 매도 ${hm(s.last.exit.t)} ${usd(s.last.exit.px)} · ${esc(s.last.exit.why)} · <span class="${tone(s.last.ret)}">${sp(s.last.ret)}</span></div>`;
+      const o = s.open, g = (b.c / o.px - 1) * 100;
+      return `<div class="line">${s.state === "buy" ? "🟢" : "🟡"} <b>${esc(s.name)}</b> 매수 ${hm(o.t)} ${usd(o.px)} · 손절 ${usd(o.stop)} · 목표 ${usd(o.target)} · 지금 <span class="${tone(g)}">${sp(g)}</span></div>`;
+    });
+    sig.innerHTML = `<b>${STATE[top.state]}</b>` + (lines.join("") || `<div class="line">네 가지 기법 모두 조건을 기다리는 중입니다.</div>`);
+  }
+  $("strats").innerHTML = states.map((s, i) => {
+    const r = results[i], bt = BT && BT.rows.find((x) => x.key === s.key);
+    const st = today ? s.state : "wait";
+    const pos = today && s.open ? `<div class="pos">매수 ${hm(s.open.t)} ${usd(s.open.px)} · 손절 <b>${usd(s.open.stop)}</b> · 목표 <b>${usd(s.open.target)}</b></div>` : "";
+    const list = s.today.length ? `<div class="trades">${s.today.slice().reverse().slice(0, 6).map(tradeRow).join("")}</div>` : `<div class="past">${today ? "오늘" : day.day.slice(5)} 신호 없음</div>`;
+    const past = bt ? `<div class="past">지난 ${BT.days}거래일: ${bt.n}번 · 이긴 비율 ${bt.win == null ? "–" : bt.win.toFixed(0) + "%"} · 한 번 평균 <span class="${tone(bt.avg)}">${sp(bt.avg)}</span></div>` : "";
+    return `<section class="card strat"><div class="head"><strong>${SHORT[s.key]} · ${esc(s.name)}</strong><span class="badge ${st}">${STATE[st].replace(/^\S+\s/, "")}</span></div>
+      <div class="how">${esc(r.how)}</div><div class="hint">${esc(s.hint)}</div>${pos}${list}${past}</section>`;
+  }).join("");
+  chips(results);
+  drawChart(day, results);
+  const liveFresh = liveAt && Date.now() - Date.parse(liveAt) < 10 * 60e3;  // the minute file is only written in a session
+  $("when").textContent = `${ses.text} · 분봉 ${liveFresh ? liveAt.slice(11, 16) + " (1분 갱신)" : histAt.slice(5, 16).replace("T", " ") + " (30분 갱신)"}` + (ws && ws.readyState === 1 ? " · 실시간 체결 연결" : "") + " · 1분봉이 끝날 때마다 다시 판정";
+  renderBt();
+}
+
+function renderBt() {
+  if (!BT) { $("bt").innerHTML = `<div class="sub">점검 자료를 읽지 못했습니다.</div>`; return; }
+  const f = (v, d = 1) => v == null ? "–" : v.toFixed(d);
+  $("bt").innerHTML = `<div class="sub">SOXL 1분봉 ${BT.from.slice(5)}~${BT.to.slice(5)} (${BT.days}거래일, 뉴욕 날짜) · 체결가는 신호 봉의 종가 · 비용 한쪽 ${BT.cost}%</div>
+    <table class="bt"><tr><th>기법</th><th>횟수</th><th>하루</th><th>이긴 비율</th><th>한 번 평균</th><th>합계</th><th>손익비</th></tr>
+    ${BT.rows.map((r) => `<tr><td>${SHORT[r.key]} ${esc(r.name)}</td><td>${r.n}</td><td>${f(r.perDay)}</td><td>${f(r.win, 0)}%</td><td class="${tone(r.avg)}">${sp(r.avg)}</td><td class="${tone(r.sum)}">${sp(r.sum, 1)}</td><td>${f(r.pf, 2)}</td></tr>`).join("")}
+    </table>
+    <div class="note">같은 기간 SOXL을 그냥 들고 있었다면 <b class="${tone(BT.hold)}">${sp(BT.hold, 1)}</b>. 반도체가 크게 빠진 달이라 사기만 하는 네 기법 모두 조금씩 잃었지만, 손절 덕분에 보유보다 훨씬 덜 잃었습니다. 손익비 1 아래 = 번 것보다 잃은 것이 많음. 점검일 ${BT.made}.</div>`;
+}
+
+// ---- 실시간 체결: Yahoo 스트림 (웹소켓, protobuf 1 종목 · 2 가격 · 3 시각 ms zigzag)
+function pbDecode(bytes) {
+  const o = {}, dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let i = 0;
+  const vint = () => { let r = 0, s = 0, c; do { c = bytes[i++]; r += (c & 0x7f) * 2 ** s; s += 7; } while (c >= 0x80 && i < bytes.length); return r; };
+  while (i < bytes.length) {
+    const k = vint(), f = Math.floor(k / 8), w = k & 7;
+    if (w === 0) o[f] = vint();
+    else if (w === 5) { o[f] = dv.getFloat32(i, true); i += 4; }
+    else if (w === 1) { o[f] = dv.getFloat64(i, true); i += 8; }
+    else if (w === 2) { const n = vint(); o[f] = new TextDecoder().decode(bytes.subarray(i, i + n)); i += n; }
+    else break;
+  }
+  return o;
+}
+let ws = null, wsRetry = 2000, paintAt = 0, paintT = null;
+function stream() {
+  if (ws && ws.readyState <= 1) return;
+  ws = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
+  ws.onopen = () => { wsRetry = 2000; ws.send(JSON.stringify({ subscribe: [CODE] })); };
+  ws.onmessage = (ev) => {
+    try {
+      const m = JSON.parse(ev.data), raw = atob(m.message || "");
+      const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
+      if (d[1] !== CODE || !d[2]) return;
+      const p = Math.round(d[2] * 100) / 100, t = Math.floor((d[3] ? d[3] / 2 : Date.now()) / 60000) * 60;
+      const b = TICKS.get(t);
+      if (b) { b[2] = Math.max(b[2], p); b[3] = Math.min(b[3], p); b[4] = p; }
+      else TICKS.set(t, [t, p, p, p, p, 0]);
+      if (TICKS.size > 900) TICKS.delete(TICKS.keys().next().value);
+      const now = Date.now();
+      if (now - paintAt > 1000) { paintAt = now; render(); }
+      else if (!paintT) paintT = setTimeout(() => { paintT = null; paintAt = Date.now(); render(); }, 1000);
+    } catch (e) { /* one bad message is skipped */ }
+  };
+  ws.onclose = () => { ws = null; if (!document.hidden) setTimeout(stream, wsRetry); wsRetry = Math.min(wsRetry * 2, 60000); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+
+let lastMinute = 0;
+async function tick() {
+  const ses = sessionNow();
+  await loadLive();
+  if (Date.now() - (tick.histAt || 0) > 10 * 60e3) { tick.histAt = Date.now(); await loadHist(); }
+  render();
+  if (ses.key !== "closed") stream();
+}
+(async () => {
+  await Promise.all([loadHist(), loadLive(), loadBt()]);
+  tick.histAt = Date.now();
+  render();
+  if (sessionNow().key !== "closed") stream();
+  setInterval(tick, 60000);
+  // a finished minute is judged again at once, not at the next file
+  setInterval(() => { const m = nowMin(); if (m !== lastMinute) { lastMinute = m; render(); } }, 2000);
+})();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+</script>
+</body></html>

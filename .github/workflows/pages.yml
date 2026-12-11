@@ -31,18 +31,20 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
+      - run: python build.py scalp/watchlist.json scalp/data.json --bars
       - run: |
           for route in robot chip-ip chip-security; do
             python build.py "$route/watchlist.json" "$route/data.json" --theme-page
           done
       - run: python valuation.py valuation.json
       - run: |
-          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib
+          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp
           cp index.html data.json valuation.json valuation.js valuation.css _site/
           cp rules/index.html _site/rules/
           cp cycle/index.html _site/cycle/
           cp find/index.html _site/find/
           cp lead/index.html lead/data.json _site/lead/
+          cp scalp/index.html scalp/signals.js scalp/backtest.json scalp/minutes.json scalp/data.json _site/scalp/
           cp app/index.html app/data.json app/charts.json _site/app/
           cp app/lib/lightweight-charts.js app/lib/lightweight-charts.LICENSE.txt _site/app/lib/
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json _site/semi/
