@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11 07:00",
+ "at": "2026-12-11 09:20",
  "markets": {
   "KR": {
    "date": "2026-12-10",
@@ -95,12 +95,6 @@
        "stage": 2,
        "news": [
         {
-         "title": "안랩, 양자보안 우려에 장 초반 급등세[종목NOW]",
-         "url": "https://n.news.naver.com/mnews/article/014/0005614287",
-         "source": "파이낸셜뉴스",
-         "date": "12-04"
-        },
-        {
          "title": "안랩, AX 트러스트상 수상",
          "url": "https://n.news.naver.com/mnews/article/421/0009338535",
          "source": "뉴스1",
@@ -110,6 +104,12 @@
          "title": "[혁신기업] \"내년 AI 자율형 사이버 공격 본격화할 것\" 안랩, 내년 키...",
          "url": "https://n.news.naver.com/mnews/article/029/0003063877",
          "source": "디지털타임스",
+         "date": "12-10"
+        },
+        {
+         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
+         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
+         "source": "뉴시스",
          "date": "12-10"
         }
        ],
@@ -335,10 +335,10 @@
          "date": "12-09"
         },
         {
-         "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
-         "url": "https://n.news.naver.com/mnews/article/421/0009336829",
-         "source": "뉴스1",
-         "date": "12-10"
+         "title": "로봇 사업 키우는 네오오토… 지배구조 개편 기대 속 오버행 부담",
+         "url": "https://n.news.naver.com/mnews/article/366/0001210936",
+         "source": "조선비즈",
+         "date": "12-11"
         }
        ]
       },
@@ -374,32 +374,59 @@
    ]
   },
   "US": {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 10일째 · S&P 500 반등 시도 10일째",
+   "timing": "나스닥 종합 반등 시도 11일째 · S&P 500 반등 시도 11일째",
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 30,
-     "excess": 44.0,
+     "count": 34,
+     "excess": 27.2,
      "stocks": [
       {
-       "code": "XERS",
-       "name": "제리스 바이오파마 홀딩스",
-       "what": "바이오·제약",
-       "close": 18.83,
-       "high": 19.04,
+       "code": "BIIB",
+       "name": "바이오젠",
+       "what": "바이오 신약",
+       "close": 301.41,
+       "high": 310.84,
        "month": 19,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "바이오젠, 루푸스 치료제 후기 임상 결과 호불호 엇갈려…주가는 상승",
+         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
+         "source": "로이터",
+         "date": "12-03"
+        },
+        {
+         "title": "바이오젠, 루푸스 후기 임상시험에서 엇갈린 결과 발표",
+         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
+         "source": "로이터",
+         "date": "12-03"
+        },
+        {
+         "title": "[속보] 바이오젠, 독일 공적 건강보험 내 ‘LEQEMBI’ 급여 조건에 합의",
+         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
+         "source": "로이터",
+         "date": "12-08"
+        }
+       ],
+       "note": {
+        "what": "신경·면역질환 대형 제약",
+        "why": "12-03 피부 루푸스 신약 3상 성공 (전신 루푸스 시험 2건은 실패).",
+        "warn": "",
+        "source": "IBTimes",
+        "url": "https://www.ibtimes.com.au/biogen-shares-lupus-drug-skin-trial-1879755",
+        "date": "12-10"
+       }
       },
       {
        "code": "MBX",
        "name": "MBX 바이오사이언시스",
        "what": "바이오·제약",
-       "close": 80.38,
-       "high": 81.49,
-       "month": 43,
+       "close": 82.95,
+       "high": 85.82,
+       "month": 44,
        "stage": 2,
        "news": [
         {
@@ -431,22 +458,14 @@
        }
       },
       {
-       "code": "ARGX",
-       "name": "아겐스 ADR",
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
        "what": "바이오 신약",
-       "close": 1191.43,
-       "high": 1215.28,
-       "month": 23,
+       "close": 14.81,
+       "high": 15.4,
+       "month": 39,
        "stage": 2,
-       "news": [],
-       "note": {
-        "what": "자가면역질환 치료제",
-        "why": "12-02 신경·근육 질환 신약 3상 성공 → 사상 최고가.",
-        "warn": "",
-        "source": "Benzinga",
-        "url": "https://www.benzinga.com/markets/biotech/26/12/63781674/argenx-stock-hits-52-week-high-heres-why",
-        "date": "12-10"
-       }
+       "news": []
       }
      ],
      "note": {
@@ -468,115 +487,74 @@
      }
     },
     {
-     "name": "사이버 보안",
-     "count": 12,
-     "excess": 39.1,
-     "stocks": [
-      {
-       "code": "PANW",
-       "name": "팔로 알토 네트웍스",
-       "what": "Computer peripheral equipment",
-       "close": 455.87,
-       "high": 481.24,
-       "month": 40,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "TENB",
-       "name": "테너블 홀딩스",
-       "what": "소프트웨어",
-       "close": 55.29,
-       "high": 58.43,
-       "month": 32,
-       "stage": 2,
-       "news": [],
-       "note": {
-        "what": "해킹 약점 찾아주는 보안",
-        "why": "NSA 권고 다음 날 12% 급등, 증권사가 목표가를 올림.",
-        "warn": "",
-        "source": "24/7 Wall St.",
-        "url": "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/",
-        "date": "12-10"
-       }
-      },
-      {
-       "code": "QLYS",
-       "name": "퀄리스",
-       "what": "소프트웨어",
-       "close": 242.1,
-       "high": 255.98,
-       "month": 38,
-       "stage": 2,
-       "news": [],
-       "note": {
-        "what": "보안 점검 소프트웨어",
-        "why": "NSA 권고 다음 날 15% 급등.",
-        "warn": "",
-        "source": "24/7 Wall St.",
-        "url": "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/",
-        "date": "12-10"
-       }
-      }
-     ],
-     "note": {
-      "why": [
-       [
-        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
-        "한국경제TV",
-        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
-       ],
-       [
-        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ],
-       [
-        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ]
-      ],
-      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
-      "cautionLink": [
-       "기사",
-       "https://m.news.nate.com/view/20261209n32381"
-      ],
-      "date": "12-10"
-     }
-    },
-    {
      "name": "산업재·기계",
      "count": 10,
-     "excess": 36.8,
+     "excess": 34.1,
      "stocks": [
       {
-       "code": "UPBD",
-       "name": "업바운드 그룹",
-       "what": "상업 서비스",
-       "close": 30.66,
-       "high": 30.78,
-       "month": 24,
+       "code": "CRCT",
+       "name": "크리컷",
+       "what": "산업 기계",
+       "close": 9.66,
+       "high": 10.1,
+       "month": 9,
        "stage": 2,
        "news": []
       },
       {
-       "code": "TGLS",
-       "name": "테크노글래스 홀딩스",
-       "what": "전자 부품",
-       "close": 58.92,
-       "high": 59.89,
-       "month": 30,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "BAH",
-       "name": "부즈 앨런 해밀턴 홀딩",
+       "code": "HURN",
+       "name": "휴런 컨설팅 그룹",
        "what": "Professional Services",
-       "close": 107.71,
-       "high": 112.59,
-       "month": 23,
+       "close": 183.65,
+       "high": 203.37,
+       "month": 9,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "PI",
+       "name": "임핀지",
+       "what": "산업 기계",
+       "close": 189.84,
+       "high": 215.25,
+       "month": 9,
+       "stage": 2,
+       "news": []
+      }
+     ]
+    },
+    {
+     "name": "소프트웨어·IT",
+     "count": 9,
+     "excess": 52.9,
+     "stocks": [
+      {
+       "code": "PUBM",
+       "name": "퍼브매틱",
+       "what": "데이터 처리",
+       "close": 22.85,
+       "high": 23.49,
+       "month": 25,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "IBEX",
+       "name": "아이벡스",
+       "what": "IT 서비스",
+       "close": 60.14,
+       "high": 62.77,
+       "month": 9,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "DBX",
+       "name": "드랍박스",
+       "what": "소프트웨어",
+       "close": 37.05,
+       "high": 39.46,
+       "month": 12,
        "stage": 2,
        "news": []
       }
@@ -585,7 +563,5 @@
    ]
   }
  },
- "kept": [
-  "미국"
- ]
+ "kept": []
 }
