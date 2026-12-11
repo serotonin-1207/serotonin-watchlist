@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:43:26+09:00",
+ "at": "2026-12-11T17:42:18+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -373,44 +373,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 194800782
-  },
-  {
-   "market": "KR",
-   "code": "036710",
-   "name": "심텍홀딩스",
-   "group": "하락장 축소",
-   "sector": "반도체",
-   "industry": "반도체·장비",
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 8220.0,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "KR",
-   "code": "294870",
-   "name": "IPARK현대산업개발",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "건설"
-  },
-  {
-   "market": "KR",
-   "code": "003490",
-   "name": "대한항공",
-   "group": "VCP",
-   "sector": "운송",
-   "industry": "항공사"
-  },
-  {
-   "market": "KR",
-   "code": "453340",
-   "name": "현대그린푸드",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "식품"
   },
   {
    "market": "US",
@@ -1326,7 +1288,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-11 16:40",
+   "at": "2026-12-11 17:50",
    "date": "2026-12-11",
    "leaders": 76,
    "uptrend": true,
@@ -1725,7 +1687,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-11 16:40",
+   "at": "2026-12-11 17:50",
    "date": "2026-12-10",
    "leaders": 551,
    "uptrend": false,
