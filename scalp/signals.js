@@ -2,11 +2,15 @@
    매도 신호를 주게 soxl을 대상으로 먼저 해줘").
 
    One file for the page (scalp/index.html) and for the check on past bars (node scalp/backtest.js): the same rules.
-   Bars: [epoch s, open, high, low, close, volume], one minute each. Only the regular session counts (New York
-   09:30-16:00): VWAP and the opening range start again each day; the EMAs, RSI, ATR and Bollinger bands run on.
+   Bars: [epoch s, open, high, low, close, volume], one minute each. Pre-market, regular and after-market all count
+   (New York 04:00-20:00, user 2026-12-11 "정규장 말고 초단위 실시간 판정해줘"): VWAP starts again at 04:00 each day,
+   the opening range is the regular session's first 5 minutes; the EMAs, RSI, ATR and Bollinger bands run on.
+   (Yahoo has no bars of the overnight session, 20:00-04:00.)
 
-   A signal is read on a finished bar and bought at its close. Each trade then ends at the first of: the stop
-   (손절), the target (목표가), the technique's own sell signal, or 15:55 (no position kept overnight). */
+   The past check reads finished bars and buys at their close. The page also feeds the running minute (its price
+   from every trade of the live stream), so a signal can show up within the second, marked as not yet final.
+   Each trade ends at the first of: the stop (손절), the target (목표가), the technique's own sell signal, or 19:55
+   (nothing kept through the overnight session). */
 (function (root, make) {
   if (typeof module === "object" && module.exports) module.exports = make();
   else root.Scalp = make();
@@ -23,12 +27,13 @@
     orVol: 1.5,                     // the breakout bar's volume at least 1.5x the last 20 bars' average (클로드)
     stopAtr: 1.0, minStopPct: 0.3,  // stop = 1 ATR under the entry, at least 0.3% (클로드)
     rr: 1.5,                        // target = 1.5 times the risk (클로드)
-    lastEntry: 15 * 60 + 45,        // no new entry after 15:45 New York (클로드)
-    flat: 15 * 60 + 55,             // everything sold by 15:55 (클로드)
+    lastEntry: 19 * 60 + 45,        // no new entry after 19:45 New York, the after-market's end (클로드)
+    flat: 19 * 60 + 55,             // everything sold by 19:55 (클로드)
     cost: 0.02,                     // % slippage and fees per side in the past-bar check (클로드)
     fresh: 3,                       // a signal of the last 3 finished bars is "now" (클로드)
   };
-  const OPEN = 9 * 60 + 30, CLOSE = 16 * 60;
+  const START = 4 * 60, OPEN = 9 * 60 + 30, CLOSE = 16 * 60, END = 20 * 60;
+  const part = (m) => (m < OPEN ? "pre" : m < CLOSE ? "reg" : "post");
 
   const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit",
     day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -38,7 +43,7 @@
     return { day: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
   }
 
-  /** Regular-session bars by New York day: [{day, bars:[{t,o,h,l,c,v,m}]}], oldest first. */
+  /** Bars of 04:00-20:00 New York by day: [{day, bars:[{t,o,h,l,c,v,m,s}]}], oldest first (s: pre / reg / post). */
   function sessions(raw) {
     const out = [];
     let cur = null;
@@ -47,9 +52,9 @@
       if (seen.has(r[0])) continue;
       seen.add(r[0]);
       const e = et(r[0]);
-      if (e.min < OPEN || e.min >= CLOSE) continue;
+      if (e.min < START || e.min >= END) continue;
       if (!cur || cur.day !== e.day) { cur = { day: e.day, bars: [] }; out.push(cur); }
-      cur.bars.push({ t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] || 0, m: e.min });
+      cur.bars.push({ t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] || 0, m: e.min, s: part(e.min) });
     }
     return out;
   }
@@ -84,10 +89,10 @@
       }
       // a bar without volume (the page's own running minute) keeps the VWAP of the bar before
       for (let i = 1; i < d.bars.length; i++) if (!d.bars[i].v && d.bars[i - 1].vwap) d.bars[i].vwap = d.bars[i - 1].vwap;
-      const or = d.bars.filter((b) => b.m < OPEN + P.orMin);
+      const or = d.bars.filter((b) => b.m >= OPEN && b.m < OPEN + P.orMin);
       d.orH = or.length ? Math.max(...or.map((b) => b.h)) : null;
       d.orL = or.length ? Math.min(...or.map((b) => b.l)) : null;
-      d.orDone = d.bars.some((b) => b.m >= OPEN + P.orMin);
+      d.orDone = or.length > 0 && d.bars.some((b) => b.m >= OPEN + P.orMin);
     }
     return days;
   }
@@ -135,10 +140,10 @@
     },
     {
       key: "orb", name: "오프닝 레인지 돌파", once: true,
-      how: "장 시작 5분의 고가를 거래량(최근 20분 평균의 1.5배 이상)과 함께 넘어 마감하면 매수 (하루 한 번). 다시 그 고가 아래로 마감하면 매도.",
+      how: "정규장 시작 5분의 고가를 거래량(최근 20분 평균의 1.5배 이상)과 함께 넘어 마감하면 매수 (하루 한 번, 정규장에서만). 다시 그 고가 아래로 마감하면 매도.",
       entry(d, i) {
         const b = d.bars[i], p = d.bars[i - 1];
-        if (!p || b.m < OPEN + P.orMin || d.orH == null) return false;
+        if (!p || b.s !== "reg" || b.m < OPEN + P.orMin || !d.orDone) return false;  // the regular session's own breakout
         const avg = avgVol(d, i, 20);
         return p.c <= d.orH && b.c > d.orH && (!avg || b.v >= P.orVol * avg);
       },
@@ -147,7 +152,7 @@
         return b.c < d.orH ? { why: "레인지 고가 아래로 되돌아옴", px: b.c } : null;
       },
       hint(d, i) {
-        if (!d.orDone) return "장 시작 5분 레인지를 만드는 중";
+        if (!d.orDone) return d.bars[i].m < OPEN ? "정규장 시작(뉴욕 09:30) 5분 동안 레인지를 만든 뒤 판정" : "장 시작 5분 레인지를 만드는 중";
         const b = d.bars[i];
         return `레인지 ${d.orL.toFixed(2)}~${d.orH.toFixed(2)} · 지금 ` + (b.c > d.orH ? `고가 위 +${pct(b.c, d.orH).toFixed(2)}%` : `고가까지 ${pct(d.orH, b.c).toFixed(2)}%`);
       },
@@ -218,8 +223,9 @@
       avg: done.length ? sum / done.length : null, sum, pf: down ? up / down : (up ? Infinity : null) };
   }
 
-  /** The last day's state of each technique, for the page: hold / buy now / sell now / wait. */
-  function now(days, results) {
+  /** The last day's state of each technique, for the page: hold / buy now / sell now / wait.
+      running: the start (epoch s) of the minute still trading, whose signal may yet change (잠정). */
+  function now(days, results, running) {
     const d = days[days.length - 1];
     if (!d || d.bars.length < 2) return [];
     const last = d.bars.length - 1;
@@ -231,9 +237,10 @@
       const freshOut = lastTrade && !lastTrade.open && lastTrade.exit &&
         d.bars.findIndex((b) => b.t === lastTrade.exit.t) >= last - P.fresh + 1;
       const state = open ? (freshIn ? "buy" : "hold") : freshOut ? "sell" : "wait";
-      return { key: s.key, name: s.name, state, open, last: lastTrade, today, hint: s.hint(d, last) };
+      const at = state === "buy" ? open.t : state === "sell" ? lastTrade.exit.t : null;
+      return { key: s.key, name: s.name, state, open, last: lastTrade, today, hint: s.hint(d, last), soft: at != null && at === running };
     });
   }
 
-  return { P, STRATS, sessions, indicators, run, stats, now, et };
+  return { P, STRATS, sessions, indicators, run, stats, now, et, part };
 });

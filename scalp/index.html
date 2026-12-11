@@ -62,6 +62,7 @@
   table.bt th:first-child, table.bt td:first-child { text-align:left; }
   table.bt th { color:var(--sub); font-weight:600; font-size:12px; }
   ul.rules { margin:4px 0; padding-left:18px; } ul.rules li { margin:4px 0; }
+  .soft { font-size:11.5px; font-weight:700; color:var(--warn); border:1px solid var(--warn); border-radius:6px; padding:0 5px; margin-left:4px; white-space:nowrap; }
   .note { font-size:12.5px; color:var(--sub); margin-top:6px; }
 </style></head>
 <body>
@@ -94,17 +95,17 @@
   <h2>스캘핑 기본 규칙</h2>
   <section class="card">
     <ul class="rules">
-      <li><b>정규장만</b>: 뉴욕 09:30~16:00 (한국시간 겨울 23:30~06:00, 여름 22:30~05:00). 프리·애프터마켓은 거래가 적어 신호를 내지 않습니다. <i class="src">클로드</i></li>
-      <li><b>봉이 끝나야 확정</b>: 1분봉이 마감한 뒤의 신호만 씁니다. 지금 움직이는 봉은 가격만 보여 줍니다.</li>
+      <li><b>프리·정규·애프터 모두</b>: 뉴욕 04:00~20:00 (한국시간 겨울 18:00~다음 날 10:00, 여름 17:00~09:00). 프리·애프터마켓은 거래가 적고 호가 차이가 커서, 지난 점검에서 손실 대부분이 여기서 나왔습니다(아래 표). 오프닝 레인지 돌파는 정규장에서만 봅니다. <i class="src">클로드</i></li>
+      <li><b>초 단위 판정</b>: 체결이 들어올 때마다(최대 1초에 한 번) 지금 움직이는 1분봉까지 넣어 다시 계산합니다. 그 봉에서 난 신호는 <b>잠정</b>으로 표시하고, 봉이 끝날 때까지 사라질 수 있습니다. 봉이 끝나면 확정입니다.</li>
       <li><b>손절 먼저</b>: 사는 순간 손절가를 정합니다. 매수가에서 1분봉 ATR(14) 1개만큼 아래, 최소 0.3% <i class="src">클로드</i>. 목표가는 그 위험의 1.5배 위 <i class="src">클로드</i>.</li>
-      <li><b>당일 정리</b>: 15:45 뒤에는 새로 사지 않고 15:55에 모두 팝니다(뉴욕 시각). 밤을 넘기지 않습니다. <i class="src">클로드</i></li>
+      <li><b>당일 정리</b>: 애프터마켓 19:45 뒤에는 새로 사지 않고 19:55에 모두 팝니다(뉴욕 시각). 밤 시간(데이마켓)으로 넘기지 않습니다. <i class="src">클로드</i></li>
       <li><b>하루 손실 한도</b>: 같은 날 손절이 3번 나오면 그날은 멈춥니다. <i class="src">클로드</i></li>
       <li><b>SOXL은 반도체 지수의 3배</b>: 하루에 5~10%씩 움직이는 날이 많습니다. 수량은 손절 때 잃을 금액으로 정합니다(예: 계좌의 0.5%).</li>
       <li>신호는 알림일 뿐입니다. 주문은 직접 넣습니다.</li>
     </ul>
     <div class="note">출처: VWAP은 기관이 하루 평균 매입가로 쓰는 기준선, 오프닝 레인지 돌파는 Toby Crabel(1990), 볼린저 밴드 20·2는 John Bollinger, RSI·ATR은 J. Welles Wilder(1978)의 지표입니다. 이 화면의 숫자 중 <i class="src">클로드</i> 표시는 여기서 정한 값입니다.</div>
   </section>
-  <div class="note" style="margin-top:14px">가격: 지난 2거래일은 Yahoo 1분봉(30분마다 갱신), 장중에는 1분마다 갱신되는 분봉 위에 Yahoo 실시간 체결을 겹칩니다. 1분 늦을 수 있습니다.</div>
+  <div class="note" style="margin-top:14px">가격: 지난 2거래일은 Yahoo 1분봉, 뉴욕 04:00~20:00에는 1분마다 갱신되는 분봉 위에 Yahoo 실시간 체결을 초 단위로 겹칩니다. 체결 연결이 끊기면 분봉 파일로 1분마다 판정합니다.</div>
 </main>
 <script>
 const KEY = "US:SOXL", CODE = "SOXL";
@@ -114,11 +115,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const usd = (v) => v == null ? "–" : "$" + Number(v).toFixed(2);
 const sp = (v, d = 2) => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(d) + "%";
 const tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+const hms = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(11, 19);
 const hm = (t) => { const d = new Date((t + 9 * 3600) * 1000); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
 const SHORT = { vwap: "V", ema: "E", orb: "O", mr: "B" };
 const STATE = { buy: "🟢 매수 신호", sell: "🔴 매도 신호", hold: "🟡 보유 중", wait: "⚪ 대기" };
 
-let HIST = [], LIVE = [], liveAt = "", histAt = "";
+let HIST = [], LIVE = [], liveAt = "", histAt = "", lastTick = 0, lastDayVol = null;
 const TICKS = new Map();   // minute start (s) -> [t, o, h, l, c, 0] from the live stream
 let BT = null, pick = sessionStorage.getItem("scalpPick") || "all";
 
@@ -149,7 +151,7 @@ function allBars() {
   for (const [t, b] of TICKS) {
     const o = m.get(t);
     if (!o) m.set(t, b.slice());
-    else if (!o[5] || t === nowMin()) m.set(t, [t, o[1], Math.max(o[2], b[2]), Math.min(o[3], b[3]), b[4], o[5]]);
+    else if (!o[5] || t === nowMin()) m.set(t, [t, o[1], Math.max(o[2], b[2]), Math.min(o[3], b[3]), b[4], Math.max(o[5], b[5])]);
   }
   return [...m.values()].sort((a, b) => a[0] - b[0]);
 }
@@ -187,7 +189,8 @@ function drawChart(day, results) {
     markers = L.createSeriesMarkers(candle, []);
   }
   const k = (t) => t + 9 * 3600;  // shown in Korean time
-  candle.setData(day.bars.map((b) => ({ time: k(b.t), open: b.o, high: b.h, low: b.l, close: b.c })));
+  const dim = (b) => b.s === "reg" ? {} : { color: b.c >= b.o ? "rgba(201,54,44,0.38)" : "rgba(47,111,208,0.38)", wickColor: b.c >= b.o ? "rgba(201,54,44,0.38)" : "rgba(47,111,208,0.38)" };
+  candle.setData(day.bars.map((b) => ({ time: k(b.t), open: b.o, high: b.h, low: b.l, close: b.c, ...dim(b) })));
   lines.vwap.setData(day.bars.map((b) => ({ time: k(b.t), value: b.vwap })));
   lines.e9.setData(day.bars.map((b) => ({ time: k(b.t), value: b.e9 })));
   lines.e20.setData(day.bars.map((b) => ({ time: k(b.t), value: b.e20 })));
@@ -223,49 +226,55 @@ function tradeRow(t) {
 function render() {
   const raw = allBars();
   const live = nowMin();
-  const done = raw.filter((b) => b[0] < live);  // finished minutes only: the running one shows its price, no signal
-  const days = Scalp.sessions(done);
+  // every trade counts at once: the running minute is in too, and a signal on it is marked 잠정 until it ends
+  const days = Scalp.sessions(raw);
   const ses = sessionNow();
   const last = raw[raw.length - 1];
   const regAll = Scalp.sessions(raw);
-  const dayAll = regAll[regAll.length - 1];
-  const prevClose = regAll.length > 1 ? regAll[regAll.length - 2].bars.slice(-1)[0].c : null;
   // the price and change: the newest price of any session, against the last finished regular close
   const px = last ? last[4] : null;
-  const refUse = ses.key === "pre" || ses.key === "closed" ? (dayAll ? dayAll.bars.slice(-1)[0].c : null) : prevClose;
+  // the change: against the last regular close before now (after-market: today's regular close)
+  const regClose = (d) => { const r = d.bars.filter((x) => x.s === "reg"); return r.length ? r[r.length - 1] : null; };
+  const refUse = (() => {
+    if (ses.key === "closed") { const c = regAll.map(regClose).filter(Boolean); return c.length > 1 ? c[c.length - 2].c : null; }
+    const today = Scalp.et(Date.now() / 1000).day;
+    const before = regAll.filter((d) => ses.key === "post" ? d.day <= today : d.day < today).map(regClose).filter(Boolean);
+    return before.length ? before[before.length - 1].c : null;
+  })();
   $("px").textContent = usd(px);
   const ch = px && refUse ? (px / refUse - 1) * 100 : null;
   $("chg").className = "chg " + tone(ch);
   $("chg").textContent = ch == null ? "" : sp(ch);
-  $("session").textContent = `${ses.text}` + (last ? ` · ${hm(last[0])} 기준` : "");
+  $("session").textContent = `${ses.text}` + (lastTick ? ` · 체결 ${hms(lastTick)}` : last ? ` · ${hm(last[0])} 분봉` : "");
   if (!days.length) { $("signal").innerHTML = "<b>분봉 자료가 아직 없습니다</b>"; return; }
   const results = Scalp.run(days);
-  const states = Scalp.now(days, results);
+  const states = Scalp.now(days, results, live);
   const day = days[days.length - 1];
   const b = day.bars[day.bars.length - 1];
-  const today = ses.key === "open" && day.day === Scalp.et(Date.now() / 1000).day;
+  const today = ses.key !== "closed" && day.day === Scalp.et(Date.now() / 1000).day;
   $("facts").innerHTML = [
     ["VWAP", `${usd(b.vwap)} <span class="${tone(b.c - b.vwap)}">${sp((b.c / b.vwap - 1) * 100)}</span>`],
     ["9·20 EMA", b.e9 > b.e20 ? `<span class="up">9 > 20 오름</span>` : `<span class="down">9 < 20 내림</span>`],
     ["RSI(7)", b.rsi.toFixed(0)],
     ["1분 ATR", `${usd(b.atr)} (${(b.atr / b.c * 100).toFixed(2)}%)`],
-  ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("") + (today ? "" : `<div style="grid-column:1/-1">위 네 값은 마지막 정규장(${day.day.slice(5)}) 마감 기준</div>`);
-  $("chartTitle").textContent = `1분봉 · ${today ? "오늘" : day.day.slice(5) + " (뉴욕 날짜)"} 정규장`;
+  ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("") + (today ? "" : `<div style="grid-column:1/-1">위 네 값은 마지막 거래(${day.day.slice(5)} 뉴욕 20:00) 기준</div>`);
+  $("chartTitle").textContent = `1분봉 · ${today ? "오늘" : day.day.slice(5) + " (뉴욕 날짜)"} 프리·정규·애프터 (흐린 봉 = 정규장 밖)`;
   // the one-line answer on top: buy / sell / hold / wait, the freshest first
   const order = { buy: 0, sell: 1, hold: 2, wait: 3 };
   const top = today ? states.slice().sort((x, y) => order[x.state] - order[y.state])[0] : null;
   const sig = $("signal");
   if (!today) {
     sig.className = "signal";
-    sig.innerHTML = `<b>⚪ 지금은 신호 없음 · ${esc(ses.text)}</b><div class="line">신호는 정규장(한국시간 밤 11:30~새벽 6시, 여름 10:30~5시)에만 나옵니다. 아래는 마지막 정규장(${day.day.slice(5)}) 기록입니다.</div>`;
+    sig.innerHTML = `<b>⚪ 지금은 신호 없음 · ${esc(ses.text)}</b><div class="line">신호는 뉴욕 04:00~20:00(한국시간 겨울 18:00~다음 날 10:00, 여름 17:00~09:00)에 나옵니다. 아래는 마지막 거래일(${day.day.slice(5)}) 기록입니다.</div>`;
   } else {
     sig.className = "signal " + (top.state === "wait" ? "" : top.state);
     const lines = states.filter((s) => s.state !== "wait").map((s) => {
-      if (s.state === "sell") return `<div class="line">🔴 <b>${esc(s.name)}</b> 매도 ${hm(s.last.exit.t)} ${usd(s.last.exit.px)} · ${esc(s.last.exit.why)} · <span class="${tone(s.last.ret)}">${sp(s.last.ret)}</span></div>`;
+      const soft = s.soft ? ` <span class="soft">잠정 · 봉 마감까지 ${60 - new Date(Date.now()).getUTCSeconds()}초</span>` : "";
+      if (s.state === "sell") return `<div class="line">🔴 <b>${esc(s.name)}</b> 매도 ${hm(s.last.exit.t)} ${usd(s.last.exit.px)} · ${esc(s.last.exit.why)} · <span class="${tone(s.last.ret)}">${sp(s.last.ret)}</span>${soft}</div>`;
       const o = s.open, g = (b.c / o.px - 1) * 100;
-      return `<div class="line">${s.state === "buy" ? "🟢" : "🟡"} <b>${esc(s.name)}</b> 매수 ${hm(o.t)} ${usd(o.px)} · 손절 ${usd(o.stop)} · 목표 ${usd(o.target)} · 지금 <span class="${tone(g)}">${sp(g)}</span></div>`;
+      return `<div class="line">${s.state === "buy" ? "🟢" : "🟡"} <b>${esc(s.name)}</b> 매수 ${hm(o.t)} ${usd(o.px)} · 손절 ${usd(o.stop)} · 목표 ${usd(o.target)} · 지금 <span class="${tone(g)}">${sp(g)}</span>${soft}</div>`;
     });
-    sig.innerHTML = `<b>${STATE[top.state]}</b>` + (lines.join("") || `<div class="line">네 가지 기법 모두 조건을 기다리는 중입니다.</div>`);
+    sig.innerHTML = `<b>${STATE[top.state]}${top.soft ? " (잠정)" : ""}</b>` + (lines.join("") || `<div class="line">네 가지 기법 모두 조건을 기다리는 중입니다.</div>`);
   }
   $("strats").innerHTML = states.map((s, i) => {
     const r = results[i], bt = BT && BT.rows.find((x) => x.key === s.key);
@@ -273,13 +282,13 @@ function render() {
     const pos = today && s.open ? `<div class="pos">매수 ${hm(s.open.t)} ${usd(s.open.px)} · 손절 <b>${usd(s.open.stop)}</b> · 목표 <b>${usd(s.open.target)}</b></div>` : "";
     const list = s.today.length ? `<div class="trades">${s.today.slice().reverse().slice(0, 6).map(tradeRow).join("")}</div>` : `<div class="past">${today ? "오늘" : day.day.slice(5)} 신호 없음</div>`;
     const past = bt ? `<div class="past">지난 ${BT.days}거래일: ${bt.n}번 · 이긴 비율 ${bt.win == null ? "–" : bt.win.toFixed(0) + "%"} · 한 번 평균 <span class="${tone(bt.avg)}">${sp(bt.avg)}</span></div>` : "";
-    return `<section class="card strat"><div class="head"><strong>${SHORT[s.key]} · ${esc(s.name)}</strong><span class="badge ${st}">${STATE[st].replace(/^\S+\s/, "")}</span></div>
+    return `<section class="card strat"><div class="head"><strong>${SHORT[s.key]} · ${esc(s.name)}</strong><span class="badge ${st}">${STATE[st].replace(/^\S+\s/, "")}${today && s.soft ? " · 잠정" : ""}</span></div>
       <div class="how">${esc(r.how)}</div><div class="hint">${esc(s.hint)}</div>${pos}${list}${past}</section>`;
   }).join("");
   chips(results);
   drawChart(day, results);
   const liveFresh = liveAt && Date.now() - Date.parse(liveAt) < 10 * 60e3;  // the minute file is only written in a session
-  $("when").textContent = `${ses.text} · 분봉 ${liveFresh ? liveAt.slice(11, 16) + " (1분 갱신)" : histAt.slice(5, 16).replace("T", " ") + " (30분 갱신)"}` + (ws && ws.readyState === 1 ? " · 실시간 체결 연결" : "") + " · 1분봉이 끝날 때마다 다시 판정";
+  $("when").textContent = `${ses.text} · 분봉 ${liveFresh ? liveAt.slice(11, 16) + " (1분 갱신)" : histAt.slice(5, 16).replace("T", " ") + " (30분 갱신)"}` + (ws && ws.readyState === 1 ? " · 실시간 체결 연결" : "") + (ws && ws.readyState === 1 ? " · 체결마다 다시 판정" : " · 1분마다 다시 판정");
   renderBt();
 }
 
@@ -290,7 +299,11 @@ function renderBt() {
     <table class="bt"><tr><th>기법</th><th>횟수</th><th>하루</th><th>이긴 비율</th><th>한 번 평균</th><th>합계</th><th>손익비</th></tr>
     ${BT.rows.map((r) => `<tr><td>${SHORT[r.key]} ${esc(r.name)}</td><td>${r.n}</td><td>${f(r.perDay)}</td><td>${f(r.win, 0)}%</td><td class="${tone(r.avg)}">${sp(r.avg)}</td><td class="${tone(r.sum)}">${sp(r.sum, 1)}</td><td>${f(r.pf, 2)}</td></tr>`).join("")}
     </table>
-    <div class="note">같은 기간 SOXL을 그냥 들고 있었다면 <b class="${tone(BT.hold)}">${sp(BT.hold, 1)}</b>. 반도체가 크게 빠진 달이라 사기만 하는 네 기법 모두 조금씩 잃었지만, 손절 덕분에 보유보다 훨씬 덜 잃었습니다. 손익비 1 아래 = 번 것보다 잃은 것이 많음. 점검일 ${BT.made}.</div>`;
+    <div class="sub" style="margin-top:12px">산 시간대별 합계 (횟수 · 합계)</div>
+    <table class="bt"><tr><th>기법</th><th>프리마켓</th><th>정규장</th><th>애프터마켓</th></tr>
+    ${BT.rows.map((r) => `<tr><td>${SHORT[r.key]} ${esc(r.name)}</td>${["pre", "reg", "post"].map((k) => { const x = (r.parts || {})[k]; return `<td>${x && x.n ? `${x.n} · <span class="${tone(x.sum)}">${sp(x.sum, 1)}</span>` : "–"}</td>`; }).join("")}</tr>`).join("")}
+    </table>
+    <div class="note">같은 기간 SOXL을 그냥 들고 있었다면(정규장 시작~끝) <b class="${tone(BT.hold)}">${sp(BT.hold, 1)}</b>. 정규장에서 산 매매는 네 기법 중 셋이 벌었고, 손실은 대부분 프리·애프터마켓에서 나왔습니다. 손익비 1 아래 = 번 것보다 잃은 것이 많음. 점검일 ${BT.made}.</div>`;
 }
 
 // ---- 실시간 체결: Yahoo 스트림 (웹소켓, protobuf 1 종목 · 2 가격 · 3 시각 ms zigzag)
@@ -319,9 +332,13 @@ function stream() {
       const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
       if (d[1] !== CODE || !d[2]) return;
       const p = Math.round(d[2] * 100) / 100, t = Math.floor((d[3] ? d[3] / 2 : Date.now()) / 60000) * 60;
+      // the day's running volume (field 9, zigzag) gives this minute's volume, so VWAP moves within the minute too
+      const dv = d[9] ? d[9] / 2 : null, add = dv != null && lastDayVol != null && dv > lastDayVol ? dv - lastDayVol : 0;
+      if (dv != null) lastDayVol = dv;
+      lastTick = d[3] ? d[3] / 2 : Date.now();
       const b = TICKS.get(t);
-      if (b) { b[2] = Math.max(b[2], p); b[3] = Math.min(b[3], p); b[4] = p; }
-      else TICKS.set(t, [t, p, p, p, p, 0]);
+      if (b) { b[2] = Math.max(b[2], p); b[3] = Math.min(b[3], p); b[4] = p; b[5] += add; }
+      else TICKS.set(t, [t, p, p, p, p, add]);
       if (TICKS.size > 900) TICKS.delete(TICKS.keys().next().value);
       const now = Date.now();
       if (now - paintAt > 1000) { paintAt = now; render(); }

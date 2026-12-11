@@ -34,7 +34,10 @@ EVERY = 60
 RUN_LIMIT = 5 * 3600 + 40 * 60   # GitHub stops a job at 6 hours
 REBUILD_EVERY = 30 * 60
 SOON = 40 * 60                    # keep running when a market opens within this
-SESSIONS = dict(KR=(KST, (8, 55), (15, 40)), US=(ET, (9, 25), (16, 10)))
+SESSIONS = dict(KR=(KST, (8, 55), (15, 40)), US=(ET, (9, 25), (16, 10)),
+                # US pre-market to after-market: only the ⚡ 스캘핑 stocks' one-minute bars (user 2026-12-11
+                # "정규장 말고 초단위 실시간 판정해줘"); prices of the other lists stay regular-session only
+                USX=(ET, (4, 0), (20, 5)))
 
 
 def is_open(market, now):
@@ -107,6 +110,22 @@ def minute_backfill(items):
     return out
 
 
+def scalp_items():
+    """The ⚡ 스캘핑 stocks (scalp/watchlist.json): their true one-minute bars every minute, pre- and after-market too."""
+    try:
+        return json.loads((HERE / "scalp" / "watchlist.json").read_text(encoding="utf-8")).get("items") or []
+    except OSError:
+        return []
+
+
+def last_live(repo):
+    """The live.json now on the `live` branch, kept as it is while only the minute bars change (outside the session)."""
+    try:
+        return json.loads(build.get(f"https://raw.githubusercontent.com/{repo}/live/live.json", {}))
+    except Exception:
+        return None
+
+
 def minute_add(mins, q, items):
     """This minute's price of every quoted stock of the page into its last bar (a new bar opens at the last close)."""
     now_min = int(time.time() // 60 * 60)
@@ -171,8 +190,9 @@ def main(argv=None):
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     started = time.time()
     last_rebuild = last_list = time.time()
-    semi = semi_items()
+    semi, scalp = semi_items(), scalp_items()
     mins, last_fill = minute_backfill(semi), time.time()
+    body = None
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -187,13 +207,17 @@ def main(argv=None):
             return 0
         if any(is_open(m, now) for m in SESSIONS):
             q = quotes(items, now)
+            if q and time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
+                mins, last_fill = minute_backfill(semi) or mins, time.time()
             if q:
-                if time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
-                    mins, last_fill = minute_backfill(semi) or mins, time.time()
                 minute_add(mins, q, semi)
+                body = dict(at=now.isoformat(timespec="seconds"), q=q)
+            fresh = minute_backfill(scalp) if is_open("USX", now) else {}  # 스캘핑: true bars every minute, 04:00-20:00
+            mins.update(fresh)
+            if q or fresh:
+                body = body or last_live(repo) or dict(at=now.isoformat(timespec="seconds"), q={})
                 try:
-                    push_live(dict(at=now.isoformat(timespec="seconds"), q=q), repo, token,
-                              dict(at=now.isoformat(timespec="seconds"), m=mins))
+                    push_live(body, repo, token, dict(at=now.isoformat(timespec="seconds"), m=mins))
                 except subprocess.CalledProcessError as exc:
                     print("push failed:", exc.returncode)
             if time.time() - last_rebuild >= REBUILD_EVERY:
