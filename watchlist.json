@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T23:46:20+09:00",
+ "at": "2026-12-12T05:59:43+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -376,12 +376,12 @@
   },
   {
    "market": "US",
-   "code": "GIB",
-   "name": "CGI",
+   "code": "PANW",
+   "name": "Palo Alto Networks",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "Professional Services",
-   "shares": 206727171
+   "sector": "사이버 보안",
+   "industry": "Computer peripheral equipment",
+   "shares": 821000000
   },
   {
    "market": "US",
@@ -391,69 +391,6 @@
    "sector": "여행·외식·레저",
    "industry": "레저",
    "shares": 24119018
-  },
-  {
-   "market": "US",
-   "code": "FOX",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414
-  },
-  {
-   "market": "US",
-   "code": "AMC",
-   "name": "AMC Entertainment",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 892604638,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 3.77,
-    "state": "market",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "CRCT",
-   "name": "Cricut",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 208296263,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 9.7,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "FOXA",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414
-  },
-  {
-   "market": "US",
-   "code": "CON",
-   "name": "Concentra Group Holdings Parent",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 125717736,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 44.22,
-    "state": "wait",
-    "market": false
-   }
   },
   {
    "market": "US",
@@ -496,6 +433,24 @@
   },
   {
    "market": "US",
+   "code": "FOXA",
+   "name": "Fox",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414
+  },
+  {
+   "market": "US",
+   "code": "RELX",
+   "name": "RELX",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 1747560462
+  },
+  {
+   "market": "US",
    "code": "PK",
    "name": "Park Hotels & Resorts",
    "group": "하락장 축소",
@@ -511,30 +466,48 @@
   },
   {
    "market": "US",
-   "code": "PANW",
-   "name": "Palo Alto Networks",
+   "code": "QLYS",
+   "name": "Qualys",
    "group": "하락장 축소",
    "sector": "사이버 보안",
-   "industry": "Computer peripheral equipment",
-   "shares": 821000000
+   "industry": "소프트웨어",
+   "shares": 34909416,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 235.55,
+    "state": "wait",
+    "market": false
+   }
   },
   {
    "market": "US",
-   "code": "RELX",
-   "name": "RELX",
+   "code": "CON",
+   "name": "Concentra Group Holdings Parent",
    "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 1747560462
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 125717736,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 44.22,
+    "state": "wait",
+    "market": false
+   }
   },
   {
    "market": "US",
-   "code": "WEC",
-   "name": "WEC Energy Group",
+   "code": "AMC",
+   "name": "AMC Entertainment",
    "group": "하락장 축소",
-   "sector": "에너지·소재",
-   "industry": "발전",
-   "shares": 328992329
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 892604638,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 3.77,
+    "state": "market",
+    "market": false
+   }
   },
   {
    "market": "US",
@@ -547,6 +520,36 @@
    "kk": {
     "date": "2026-12-10",
     "pivot": 442.23,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "PEB",
+   "name": "Pebblebrook Hotel Trust",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 111694079,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 22.4,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "EXR",
+   "name": "Extra Space Storage",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 208719831,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 163.18,
     "state": "wait",
     "market": false
    }
@@ -580,6 +583,30 @@
     "state": "wait",
     "market": false
    }
+  },
+  {
+   "market": "US",
+   "code": "U",
+   "name": "Unity Software",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 443828709,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 54.265,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "WEC",
+   "name": "WEC Energy Group",
+   "group": "하락장 축소",
+   "sector": "에너지·소재",
+   "industry": "발전",
+   "shares": 328992329
   },
   {
    "market": "US",
@@ -628,36 +655,6 @@
   },
   {
    "market": "US",
-   "code": "QLYS",
-   "name": "Qualys",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "shares": 34909416,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 235.55,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "PEB",
-   "name": "Pebblebrook Hotel Trust",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 111694079,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 22.4,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
    "code": "ED",
    "name": "Consolidated Edison",
    "group": "하락장 축소",
@@ -673,51 +670,36 @@
   },
   {
    "market": "US",
-   "code": "U",
-   "name": "Unity Software",
+   "code": "CRCT",
+   "name": "Cricut",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 443828709,
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 208296263,
    "kk": {
     "date": "2026-12-10",
-    "pivot": 54.265,
+    "pivot": 9.7,
     "state": "wait",
     "market": false
    }
   },
   {
    "market": "US",
-   "code": "EXR",
-   "name": "Extra Space Storage",
+   "code": "FOX",
+   "name": "Fox",
    "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 208719831,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 163.18,
-    "state": "wait",
-    "market": false
-   }
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414
   },
   {
    "market": "US",
-   "code": "BEKE",
-   "name": "KE",
-   "group": "VCP",
-   "sector": "리츠·부동산",
-   "industry": "Real Estate",
-   "shares": 1129839914
-  },
-  {
-   "market": "US",
-   "code": "KO",
-   "name": "Coca-Cola",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "Beverages (Production/Distribution)",
-   "shares": 4301902335
+   "code": "GIB",
+   "name": "CGI",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "Professional Services",
+   "shares": 206727171
   },
   {
    "market": "US",
@@ -727,6 +709,15 @@
    "sector": "소프트웨어·IT",
    "industry": "데이터 처리",
    "shares": 227529464
+  },
+  {
+   "market": "US",
+   "code": "KO",
+   "name": "Coca-Cola",
+   "group": "VCP",
+   "sector": "소비재·식품",
+   "industry": "Beverages (Production/Distribution)",
+   "shares": 4301902335
   },
   {
    "market": "US",
@@ -742,39 +733,6 @@
     "state": "wait",
     "market": false
    }
-  },
-  {
-   "market": "US",
-   "code": "EXEL",
-   "name": "Exelixis",
-   "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 244010895,
-   "kk": {
-    "date": "2026-12-10",
-    "pivot": 73.69,
-    "state": "wait",
-    "market": false
-   }
-  },
-  {
-   "market": "US",
-   "code": "PANL",
-   "name": "Pangaea Logistics Solutions",
-   "group": "VCP",
-   "sector": "운송",
-   "industry": "해운",
-   "shares": 65473772
-  },
-  {
-   "market": "US",
-   "code": "HUM",
-   "name": "Humana",
-   "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 120103250
   },
   {
    "market": "US",
@@ -799,6 +757,48 @@
    "sector": "소비재·식품",
    "industry": "Specialty Foods",
    "shares": 18650946
+  },
+  {
+   "market": "US",
+   "code": "EXEL",
+   "name": "Exelixis",
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 244010895,
+   "kk": {
+    "date": "2026-12-10",
+    "pivot": 73.69,
+    "state": "wait",
+    "market": false
+   }
+  },
+  {
+   "market": "US",
+   "code": "HUM",
+   "name": "Humana",
+   "group": "VCP",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 120103250
+  },
+  {
+   "market": "US",
+   "code": "PANL",
+   "name": "Pangaea Logistics Solutions",
+   "group": "VCP",
+   "sector": "운송",
+   "industry": "해운",
+   "shares": 65473772
+  },
+  {
+   "market": "US",
+   "code": "BEKE",
+   "name": "KE",
+   "group": "VCP",
+   "sector": "리츠·부동산",
+   "industry": "Real Estate",
+   "shares": 1129839914
   },
   {
    "market": "US",
@@ -1750,7 +1750,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-11 23:50",
+   "at": "2026-12-12 07:00",
    "date": "2026-12-11",
    "leaders": 76,
    "uptrend": true,
@@ -2149,7 +2149,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-11 23:50",
+   "at": "2026-12-12 07:00",
    "date": "2026-12-10",
    "leaders": 551,
    "uptrend": false,
