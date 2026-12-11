@@ -162,7 +162,8 @@
   .cap-hint { opacity: .75; }
   .cap-one + .cap-one { margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
   .cap-cmp th small { display: block; font-size: 10px; font-weight: 400; opacity: .7; }
-  .cap-cmp th:first-child { width: 26%; }
+  .cap-cmp th:first-child { white-space: nowrap; }
+  .cap-cmp th:first-child { width: 31%; padding-right: 6px; }
   .cap-cmp td b { font-size: 13px; }
   .cap-cmp tr.cap-strong th { color: #d93025; }
   .cap-key { font-size: 11px; opacity: .8; line-height: 1.7; }
@@ -172,7 +173,7 @@
   .cap-score { margin-top: 12px; font-size: 13px; line-height: 1.6; }
   .cap-score small, .cap-list small { opacity: .7; font-size: 11px; }
   .cap-score table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4px 0 2px; }
-  .cap-score th, .cap-score td { padding: 5px 1px; text-align: center; vertical-align: middle; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); font-size: 12px; line-height: 1.4; }
+  .cap-score th, .cap-score td { padding: 5px 1px; text-align: center; vertical-align: middle; border-top: 1px solid rgba(128, 128, 128, .28); font-size: 12px; line-height: 1.4; }
   .cap-score th:first-child { width: 17%; text-align: left; }
   .cap-score td b { display: block; font-size: 14px; }
   .cap-score td small { display: block; font-size: 10px; }
@@ -186,7 +187,12 @@
   .flows .ftabs.years { margin-top:6px; }
   .flows .ftabs.years button { flex:1 0 52px; max-width:76px; padding:5px 0; }
   .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; }
-  @media (max-width:560px) { .fgrid { grid-template-columns:1fr; } }
+  /* 항복: 코스피·코스닥 두 칸의 같은 부분(그림·성적표·비교표·목록)이 같은 높이에서 시작하게 */
+  .fgrid.capgrid { row-gap:0; }
+  .fgrid.capgrid > div { display:grid; grid-template-rows:subgrid; grid-row:span 9; align-content:start; }
+  .fgrid.capgrid .cap-wrap { display:contents; }
+  .fgrid.capgrid > .capnone { display:block; }
+  @media (max-width:560px) { .fgrid { grid-template-columns:1fr; } .fgrid.capgrid > div { display:block; grid-row:auto; margin-bottom:16px; } }
   .fgrid h3 { margin:0 0 4px; font-size:14px; color:var(--text); }
   .fvals { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
   .fvals i { display:block; font-style:normal; font-size:12px; color:var(--sub); }
@@ -749,7 +755,7 @@ function capReach(values, least) {
   return Math.max(a[Math.floor((a.length - 1) * 0.98)] || 0, least);
 }
 function capTable(score) {  // 항복한 뒤 지수는 어땠나 (trading/flows.py scorecard)
-  if (!score || !score.rows) return "";
+  if (!score || !score.rows) return `<div class="cap-score"></div>`;
   const cell = (s) => (s ? `<b class="${capTone(s.avg)}">${capPct(s.avg)}</b><small>${s.count}번 중 ${s.up}번 오름</small>` : "<small>아직 없음</small>");
   const few = score.rows[0].big ? score.rows[0].big.count : 0;
   return `<div class="cap-score"><b>항복한 뒤 지수는?</b> <small>평균 · ${score.since.slice(0, 7).replace("-", ".")}부터</small>
@@ -759,9 +765,9 @@ function capTable(score) {  // 항복한 뒤 지수는 어땠나 (trading/flows.
 }
 // 금리 인상기 급락과 그 밖 급락 (trading/flows.py crash_compare): 항복이 반등을 약속하지 않는다는 것을 숫자로
 function capCompare(c) {
-  if (!c || !c.rows) return "";
+  if (!c || !c.rows) return `<div class="cap-score cap-cmp"></div>`;
   const num = (v) => (v == null ? "-" : `<b class="${capTone(v)}">${capSign(v)}${Math.abs(v).toFixed(1)}%</b>`);
-  const row = (r) => `<tr class="${/cap/.test(r.key) ? "cap-strong" : ""}"><th>${r.name.length > 4 ? r.name.replace(/ (\S+)$/, "<br>$1") : r.name}<small>${r.count.toLocaleString()}번</small></th><td>${num(r.after[5])}</td><td>${num(r.after[20])}</td><td>${num(r.after[60])}</td><td>${r.lower20 == null ? "-" : r.lower20 + "%"}</td></tr>`;
+  const row = (r) => `<tr class="${/cap/.test(r.key) ? "cap-strong" : ""}"><th>${r.name}<small>${r.count.toLocaleString()}번</small></th><td>${num(r.after[5])}</td><td>${num(r.after[20])}</td><td>${num(r.after[60])}</td><td>${r.lower20 == null ? "-" : r.lower20 + "%"}</td></tr>`;
   return `<div class="cap-score cap-cmp"><b>급락한 날 비교 · 금리 인상기와 그 밖</b> <small>${c.since.slice(0, 7).replace("-", ".")}부터 · 급락 = 하루 −2% 이하 (클로드)</small>
     <table><tr><th></th><th>5일 뒤</th><th>20일 뒤</th><th>60일 뒤</th><th>20일 안<br>더 빠짐</th></tr>${c.rows.map(row).join("")}</table>
     <small>인상기 = 연준 2015.12~2018.12 · 한은 2021.08~2023.01 · 연준 2022.03~2023.07 · 더 빠짐 = 20일 안에 그날 종가보다 1% 넘게 낮은 날이 있었음 (클로드)</small></div>`;
@@ -875,7 +881,7 @@ function capStrip(F, quotes) {  // 버튼을 누르지 않아도 맨 위에 보�
 function capBoxes(F, past, note, quotes) {
   return [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F[k]).map(([k, name]) => {
     const points = past && past.cap && past.cap[k];
-    if (!points) return `<div><h3>${name}</h3><div class="fnote">${past ? "항복 기록이 아직 없습니다" : note || "지난 기록을 받는 중…"}</div></div>`;
+    if (!points) return `<div class="capnone"><h3>${name}</h3><div class="fnote">${past ? "항복 기록이 아직 없습니다" : note || "지난 기록을 받는 중…"}</div></div>`;
     const today = capNow(F, k, quotes);
     const now = today && { ...today, label: today.combined ? "오늘(합산)" : "오늘" };
     return `<div><h3>${name}</h3>${capView(now ? points.filter((p) => p[0] < F[k].date) : points, now, k, past.capScore && past.capScore[k], past.capCompare && past.capCompare[k])}</div>`;
@@ -914,7 +920,7 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
   return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     <div id="capstrip">${capStrip(F, quotes)}</div>
-    ${tabs}<div class="fgrid">${boxes}</div>
+    ${tabs}<div class="fgrid${cap ? " capgrid" : ""}">${boxes}</div>
     <div class="fnote">${cap ? "항복 = 지수가 내린 날 개인도 순매도 · 점 하나 = 하루 · 거래소 기준 · 지수는 실시간, 개인은 2분마다"
       : `${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다`}<a href="#" id="flock">잠그기</a></div>`;
 }
