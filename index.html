@@ -148,8 +148,8 @@
   .flows form { display:flex; gap:6px; margin-top:8px; }
   .flows input { flex:1; min-width:0; border:1px solid var(--line); background:var(--bg); color:var(--text); border-radius:8px; padding:9px 10px; font-size:16px; }
   .flows button { border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:700; padding:9px 16px; font-size:14px; cursor:pointer; }
-  .flows .ftabs { display:flex; gap:6px; margin-top:8px; }
-  .flows .ftabs button { background:transparent; color:var(--text); border:1px solid var(--accent); padding:5px 16px; border-radius:999px; font-size:13px; }
+  .flows .ftabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .flows .ftabs button { background:transparent; color:var(--text); border:1px solid var(--accent); padding:5px 12px; border-radius:999px; font-size:13px; }
   .flows .ftabs button.on { background:var(--accent); color:#fff; }
   .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; }
   @media (max-width:560px) { .fgrid { grid-template-columns:1fr; } }
@@ -672,13 +672,23 @@ function dayChart(series) {  // 09:00~15:30, 넥스트레이드 시간이면 그
   for (let h = 9; h * 60 <= to; h += 2) ticks.push([at(h * 60), h + "시"]);
   return flowChart(series.map((p) => [at(minutes(p[0])), ...p.slice(1)]), ticks);
 }
-function longChart(days) {  // 날마다의 순매수를 쌓은 선
+function longChart(days, label = (d) => d.slice(5).replace("-", "/")) {  // 날마다의 순매수를 쌓은 선
   let sum = [0, 0, 0];
   const points = days.map((d, n) => { sum = sum.map((v, i) => v + d[i + 1]); return [n / (days.length - 1), ...sum]; });
-  const day = (n) => days[n][0].slice(5).replace("-", "/"), mid = Math.floor((days.length - 1) / 2);
+  const day = (n) => label(days[n][0]), mid = Math.floor((days.length - 1) / 2);
   return { total: sum, chart: flowChart(points, [[0, day(0)], [mid / (days.length - 1), day(mid)], [1, day(days.length - 1)]]) };
 }
-function flowsHtml(F, mode, at = new Date()) {
+// 올해·작년·5년: 하루 한 번 올라오는 5년치(lock-long 브랜치)를 누를 때만 받는다. 같은 비밀번호로 풀린다
+const LONG_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/lock-long/history.json";
+const PERIODS = [["year", "올해"], ["last", "작년"], ["five", "5년"]];
+function periodDays(rows, recent, mode, today) {
+  const all = new Map(rows.concat(recent || []).map((d) => [d[0], d]));  // 같은 날은 방금 받은 값이 이긴다
+  const y = Number(today.slice(0, 4));
+  const [from, to] = mode === "year" ? [`${y}-01-01`, today]
+    : mode === "last" ? [`${y - 1}-01-01`, `${y - 1}-12-31`] : [`${y - 5}${today.slice(4)}`, today];
+  return [...all.keys()].filter((d) => d >= from && d <= to).sort().map((d) => all.get(d));
+}
+function flowsHtml(F, mode, at = new Date(), past = null, note = "") {
   const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
   if (!have.length) return "";
   const first = F[have[0][0]], sessions = (first.days || []).length;
@@ -686,24 +696,49 @@ function flowsHtml(F, mode, at = new Date()) {
   const today = kst({}), clock = kst({ hour: "2-digit", minute: "2-digit" });
   const late = first.date === today && minutes(clock) < 15 * 60 + 30 && minutes(clock) - minutes(first.time) > 10;
   const long = mode === "days" && have.every(([k]) => (F[k].days || []).length > 1);
+  const period = PERIODS.some(([m]) => m === mode);
+  let span = null;  // 올해·작년·5년에서 보이는 날들
   const box = ([k, name]) => {
-    const g = long ? longChart(F[k].days) : { total: F[k].now, chart: dayChart(F[k].series) };
+    let g;
+    if (period) {
+      const days = past && past[k] ? periodDays(past[k], F[k].days, mode, F[k].date) : [];
+      if (days.length < 2) return `<div><h3>${name}</h3><div class="fnote">${past ? "이 기간의 기록이 아직 없습니다" : note || "5년치를 받는 중…"}</div></div>`;
+      span = span || days;
+      g = longChart(days, mode === "five" ? (d) => d.slice(2, 7).replace("-", ".") : undefined);
+    } else g = long ? longChart(F[k].days) : { total: F[k].now, chart: dayChart(F[k].series) };
     return `<div><h3>${name}</h3><div class="fvals">${WHO.map(([who, c], i) =>
       `<div><i style="--c:${c}">${who}</i><b class="${tone(g.total[i])}">${eok(g.total[i])}</b></div>`).join("")}</div>${g.chart}</div>`;
   };
-  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["days", `최근 ${sessions}일`]].map(([m, text]) =>
-    `<button type="button" data-m="${m}" class="${(long ? "days" : "day") === m ? "on" : ""}">${text}</button>`).join("")}</div>` : "";
+  const on = period ? mode : long ? "days" : "day";
+  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["days", `최근 ${sessions}일`], ...PERIODS].map(([m, text]) =>
+    `<button type="button" data-m="${m}" class="${on === m ? "on" : ""}">${text}</button>`).join("")}</div>` : "";
+  const boxes = have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
+  const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
+    : long ? "날마다의 순매수를 더한 값" : "순매수";
   return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
-    ${tabs}<div class="fgrid">${have.map(box).join("")}</div>
-    <div class="fnote">${long ? "날마다의 순매수를 더한 값" : "순매수"} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
+    ${tabs}<div class="fgrid">${boxes}</div>
+    <div class="fnote">${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
 }
 let shown = null, fmode = "day";  // the opened figures, and which graph is up
+let past = null, pastAt = 0, pastNote = "";  // 5년치
 function drawFlows() {
-  $("flows").innerHTML = flowsHtml(shown, fmode);
+  $("flows").innerHTML = flowsHtml(shown, fmode, new Date(), past, pastNote);
   const out = $("flock");
-  if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); askFlows(); };
-  $("flows").querySelectorAll(".ftabs button").forEach((b) => { b.onclick = () => { fmode = b.dataset.m; drawFlows(); }; });
+  if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); past = null; askFlows(); };
+  $("flows").querySelectorAll(".ftabs button").forEach((b) => { b.onclick = () => { fmode = b.dataset.m; drawFlows(); loadPast(); }; });
+}
+async function loadPast() {
+  const k = saved();
+  if (!k || !PERIODS.some(([m]) => m === fmode) || (past && Date.now() - pastAt < 3600 * 1000)) return;
+  try {
+    const r = await fetch(LONG_URL, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    past = await openLocked(k.key, await r.json());
+    pastAt = Date.now();
+    pastNote = "";
+  } catch (e) { pastNote = "지난 기록을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요"; }
+  drawFlows();
 }
 function askFlows(message = "") {
   $("flows").innerHTML = `<h2>🔒 내 수급<small>${message || "비밀번호를 넣으면 이 기기에서 보입니다"}</small></h2>
