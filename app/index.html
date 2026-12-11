@@ -9,7 +9,13 @@
 /* 웹에서 보기 (scripts/app_web.py): the phone's bridge answered from data.json, read only. */
 (function () {
   var HIDE = ["watch", "flow", "live", "livecfg", "guard", "settings"];
-  try { if (HIDE.indexOf(localStorage.getItem("tab")) >= 0) localStorage.setItem("tab", "accounts"); } catch (e) {}
+  var OPEN = ["accounts", "ftd", "btc", "fear", "fills", "be"];
+  function fromHash() { var h = (location.hash || "").slice(1); return OPEN.indexOf(h) >= 0 ? h : ""; }
+  try {
+    if (fromHash()) localStorage.setItem("tab", fromHash());
+    else if (HIDE.indexOf(localStorage.getItem("tab")) >= 0) localStorage.setItem("tab", "accounts");
+  } catch (e) {}
+  window.addEventListener("hashchange", function () { var t = fromHash(); if (t && window.showTabWeb) window.showTabWeb(t); });
   var data = null, dataAt = 0, charts = null;
   function get(f) { return fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }); }
   function load() {
@@ -39,15 +45,56 @@
   };
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("web");
+    // the public web's menu on top, with FTD · 비트코인 · 공포·변동성 as their own entries (user 2026-12-11)
+    var nav = document.createElement("nav");
+    nav.className = "web-pages";
+    nav.innerHTML = "<a href=\"../\">📈 감시 종목</a><a href=\"#accounts\" data-tab=\"accounts\">📱 모의운용</a><a href=\"#ftd\" data-tab=\"ftd\">📊 FTD</a><a href=\"#btc\" data-tab=\"btc\">₿ 비트코인</a><a href=\"#fear\" data-tab=\"fear\">😨 공포·변동성</a><a href=\"../lead/\">🔥 주도주</a><a href=\"../find/\">🔍 종목 판단</a><a href=\"../rules/\">📋 매매 기준</a><a href=\"../cycle/\">⏳ 상승 주기</a><a href=\"../semi/\">반도체</a><a href=\"../chip-ip/\">반도체 IP</a><a href=\"../chip-security/\">보안반도체</a><a href=\"../robot/\">로봇</a>";
+    document.body.insertBefore(nav, document.body.firstChild);
+    function mark() {
+      var t = fromHash() || "accounts";
+      nav.querySelectorAll("a").forEach(function (a) { a.classList.toggle("on", a.dataset.tab === t); });
+    }
+    mark();
+    window.addEventListener("hashchange", mark);
+    document.querySelectorAll(".tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (OPEN.indexOf(b.dataset.tab) >= 0) history.replaceState(null, "", "#" + b.dataset.tab);
+        mark();
+      });
+    });
+    window.showTabWeb = function (t) { var b = document.querySelector('.tab[data-tab="' + t + '"]'); if (b) b.click(); };
     window.webStamp = function (d) {
       var sub = document.querySelector("header .sub");
       var t = (d.exported || d.at || "").slice(5, 16).replace("T", " ");
-      if (sub) sub.innerHTML = '<a href="../">← 감시 종목</a> · 휴대폰 기록 ' + t + ' 기준 · 웹은 볼 수만 있음';
+      if (sub) sub.textContent = "휴대폰 기록 " + t + " 기준 · 웹은 볼 수만 있음";
     };
   });
 })();
 </script>
 <style>
+  .web-pages { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px 0; max-width: 1280px; margin: 0 auto; }
+  .web-pages a { border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; text-decoration: none; color: inherit; font-size: 13px; }
+  .web-pages a.on { background: var(--accent); color: #fff; }
+  @media (max-width: 430px) { .web-pages { gap: 5px; padding: 10px 12px 0; } .web-pages a { padding: 5px 8px; font-size: 12px; white-space: nowrap; } }
+  /* 넓은 화면: 휴대폰 화면을 늘리지 않고 웹 크기로 (user 2026-12-11 "모바일처럼 너무 확대되게 하지 말고 웹에서 보는 크기로") */
+  @media (min-width: 900px) {
+    body.web { font-size: 14px; }
+    body.web header, body.web main { max-width: 1280px; margin-left: auto; margin-right: auto; }
+    body.web header h1 { font-size: 19px; }
+    body.web .tabs { display: inline-flex; flex-wrap: nowrap; }
+    body.web .tab { flex: 0 0 auto; padding: 7px 16px; font-size: 13.5px; }
+    body.web .card { padding: 14px; }
+    body.web .equity { font-size: 19px; }
+    body.web .acct-name, body.web .ret { font-size: 15px; }
+    body.web .status { font-size: 16px; }
+    body.web .sell-top { padding: 8px 12px; }
+    body.web #tab-accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); column-gap: 14px; align-items: start; }
+    body.web #tab-accounts > h2, body.web #tab-accounts > :first-child { grid-column: 1 / -1; }
+    body.web #ftdList { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
+    body.web #tab-btc, body.web #tab-fear, body.web #tab-fills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }
+    body.web #tab-fills { grid-template-rows: auto auto; grid-auto-flow: column; }
+    body.web #tab-be { max-width: 720px; }
+  }
   body.web #toggle, body.web #openSearch, body.web .phone-only, body.web #ixStrip, body.web #lastRecord, body.web .no-web, body.web .tab[data-tab="watch"], body.web .tab[data-tab="flow"], body.web .tab[data-tab="live"], body.web .tab[data-tab="livecfg"], body.web .tab[data-tab="guard"], body.web .tab[data-tab="settings"] { display: none !important; }
   body.web header .sub a { color: inherit; }
 </style>
