@@ -32,6 +32,15 @@
   .px { text-align:right; white-space:nowrap; }
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
+  .ix-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:6px; margin-top:10px; }
+  .ix-strip:empty { display:none; }
+  .ix-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
+  .ix-row .n { font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .ix-row small { display:block; font-size:11px; font-weight:500; }
+  .ix-row .n small { color:var(--sub); }
+  .ix-row .p { text-align:right; }
+  .ix-row b { font-size:12px; min-width:52px; text-align:center; padding:3px 4px; border-radius:7px; border:1px solid currentColor; color:var(--sub); }
+  .ix-row b.y { color:var(--s2); } .ix-row b.x { color:var(--s4); }
   .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
   @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
   @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
@@ -167,6 +176,7 @@
   <nav class="pages"><b>📈 감시 종목</b><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
+  <div class="ix-strip" id="ix" aria-label="지수 20일선 · 60일선"></div>
   <section class="flows" id="flows" aria-label="내 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs" id="strategy-tabs"></div>
@@ -844,7 +854,82 @@ function usStream() {
   usWs.onclose = () => { usWs = null; if (!document.hidden) setTimeout(usStream, usRetry); usRetry = Math.min(usRetry * 2, 60000); };
   usWs.onerror = () => { try { usWs.close(); } catch (e) {} };
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); } });
-boot().then(() => { krTick(); usStream(); });
+// 맨 위 지수 5개: 20일선 · 60일선(코스닥 120일선) 위인지, 지금 가격으로 (PC·휴대폰 앱과 같은 계산: trading/index_live.py)
+const ixQuote = {};  // code -> {price, change, date, time, open, seen}
+function ixCard(x, q) {
+  const days = x.days.slice();
+  let used = false;
+  if (q && days.length) {
+    const [last, close] = days[days.length - 1];
+    if (q.date === last) { days[days.length - 1] = [last, q.price]; used = true; }
+    // 닫힌 시장이 마지막 종가를 다음 날짜로 되풀이하는 것은 새 날이 아니다
+    else if (q.date > last && (q.open || Math.abs(q.price - close) > 0.005)) { days.push([q.date, q.price]); used = true; }
+  }
+  const c = days.map((d) => d[1]), n = c.length;
+  const line = (p) => ({ period: p, ok: n < p ? null : c[n - 1] > c.slice(-p).reduce((a, b) => a + b, 0) / p });
+  const live = used && q.open && Date.now() - q.seen < 3 * 60000, day = n ? days[n - 1][0].slice(5) : "";
+  return { name: x.name, price: c[n - 1], change: used ? q.change : n > 1 ? (c[n - 1] / c[n - 2] - 1) * 100 : null,
+    when: live ? `${day} ${q.time} 장중` : `${day} 마감`, short: line(20), long: line(x.long) };
+}
+function ixRow(c) {
+  const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}</b>`;
+  return `<div class="ix-row"><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
+    + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
+    + mark(c.short) + mark(c.long) + "</div>";
+}
+function drawIndices() {
+  if (!D || !D.indices) return;
+  const html = D.indices.map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
+  if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
+}
+let ixTimer = null, ixSeq = 0;
+function ixTick() {  // 국내 지수: 네이버 (JSONP), 장중 5초마다
+  clearTimeout(ixTimer);
+  if (!D || !D.indices) return;
+  if (document.hidden) { ixTimer = setTimeout(ixTick, 5000); return; }
+  const cb = "__ix" + (++ixSeq), tag = document.createElement("script");
+  let open = false;
+  window[cb] = (j) => {
+    try {
+      const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
+      const kst = new Date(((j.result && j.result.time) || Date.now()) + 9 * 3600000).toISOString();
+      const weekday = new Date(kst.slice(0, 10) + "T00:00:00Z").getUTCDay() % 6 !== 0;
+      datas.forEach((d) => {
+        const x = D.indices.find((i) => i.code === d.cd);
+        if (!x || !d.nv) return;
+        open = open || d.ms === "OPEN";
+        ixQuote[d.cd] = { price: d.nv / 100, change: d.cr, date: weekday ? kst.slice(0, 10) : x.days[x.days.length - 1][0],
+          time: kst.slice(11, 16), open: d.ms === "OPEN", seen: Date.now() };
+      });
+      drawIndices();
+    } finally { delete window[cb]; }
+  };
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_INDEX:KOSPI,KOSDAQ&_callback=" + cb;
+  tag.onload = tag.onerror = () => { tag.remove(); drawIndices(); ixTimer = setTimeout(ixTick, open ? 5000 : 60000); };
+  document.head.appendChild(tag);
+}
+let ixWs = null, ixRetry = 2000, ixPaint = 0;
+function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
+  if (!D || !D.indices || (ixWs && ixWs.readyState <= 1)) return;
+  const codes = D.indices.map((x) => x.code).filter((c) => c[0] === "^");
+  ixWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
+  ixWs.onopen = () => { ixRetry = 2000; ixWs.send(JSON.stringify({ subscribe: codes })); };
+  ixWs.onmessage = (ev) => {
+    try {
+      const d = pbDecode(Uint8Array.from(atob(JSON.parse(ev.data).message || ""), (c) => c.charCodeAt(0)));
+      if (!codes.includes(d[1]) || !d[2] || d[7] !== 1) return;  // 정규장 값만
+      const at = new Date(d[3] ? d[3] / 2 : Date.now()), ny = { timeZone: "America/New_York" };
+      const time = new Intl.DateTimeFormat("en-GB", { ...ny, hour: "2-digit", minute: "2-digit" }).format(at);
+      // 마감 뒤에도 지수 값이 한 번씩 옵니다 (17:15 나스닥): 09:30~16:00 의 것만 '장중'
+      ixQuote[d[1]] = { price: d[2], change: d[8] || 0, date: new Intl.DateTimeFormat("en-CA", ny).format(at),
+        time, open: time >= "09:30" && time < "16:00", seen: at.getTime() };
+      if (Date.now() - ixPaint > 500) { ixPaint = Date.now(); drawIndices(); }
+    } catch (e) { /* one bad message is skipped */ }
+  };
+  ixWs.onclose = () => { ixWs = null; if (!document.hidden) setTimeout(ixStream, ixRetry); ixRetry = Math.min(ixRetry * 2, 60000); };
+  ixWs.onerror = () => { try { ixWs.close(); } catch (e) {} };
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); ixTick(); ixStream(); } });
+boot().then(() => { krTick(); usStream(); drawIndices(); ixTick(); ixStream(); });
 </script>
 </body></html>

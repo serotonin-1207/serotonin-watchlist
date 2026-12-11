@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11 09:20",
+ "at": "2026-12-11 10:57",
  "markets": {
   "KR": {
    "date": "2026-12-10",
@@ -95,6 +95,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "안랩, 양자보안 우려에 장 초반 급등세[종목NOW]",
+         "url": "https://n.news.naver.com/mnews/article/014/0005614287",
+         "source": "파이낸셜뉴스",
+         "date": "12-04"
+        },
+        {
          "title": "안랩, AX 트러스트상 수상",
          "url": "https://n.news.naver.com/mnews/article/421/0009338535",
          "source": "뉴스1",
@@ -104,12 +110,6 @@
          "title": "[혁신기업] \"내년 AI 자율형 사이버 공격 본격화할 것\" 안랩, 내년 키...",
          "url": "https://n.news.naver.com/mnews/article/029/0003063877",
          "source": "디지털타임스",
-         "date": "12-10"
-        },
-        {
-         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
-         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
-         "source": "뉴시스",
          "date": "12-10"
         }
        ],
@@ -380,8 +380,8 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 34,
-     "excess": 27.2,
+     "count": 28,
+     "excess": 45.1,
      "stocks": [
       {
        "code": "BIIB",
@@ -458,12 +458,12 @@
        }
       },
       {
-       "code": "FENC",
-       "name": "페넥 파머수티컬스",
-       "what": "바이오 신약",
-       "close": 14.81,
-       "high": 15.4,
-       "month": 39,
+       "code": "VRDN",
+       "name": "비리디안 테라퓨틱스",
+       "what": "바이오·제약",
+       "close": 38.54,
+       "high": 40.0,
+       "month": 23,
        "stage": 2,
        "news": []
       }
@@ -487,46 +487,90 @@
      }
     },
     {
-     "name": "산업재·기계",
-     "count": 10,
-     "excess": 34.1,
+     "name": "사이버 보안",
+     "count": 11,
+     "excess": 37.8,
      "stocks": [
       {
-       "code": "CRCT",
-       "name": "크리컷",
-       "what": "산업 기계",
-       "close": 9.66,
-       "high": 10.1,
-       "month": 9,
+       "code": "S",
+       "name": "센티넬원",
+       "what": "소프트웨어",
+       "close": 31.92,
+       "high": 34.19,
+       "month": 34,
+       "stage": 2,
+       "news": [
+        {
+         "title": "센티넬원, 연간 실적 전망 상향 조정 후 주가 급등…증권사들, 목표주가 상향",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-05"
+        },
+        {
+         "title": "[속보] 센티넬원, 브라이언 베산세니를 이사회 이사로 선임",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "미국 증시 동향-센티넬원, 일라이 릴리, 젠맙 A/S",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-05"
+        }
+       ]
+      },
+      {
+       "code": "TLS",
+       "name": "텔로스",
+       "what": "IT 서비스",
+       "close": 9.6,
+       "high": 10.32,
+       "month": 25,
        "stage": 2,
        "news": []
       },
       {
-       "code": "HURN",
-       "name": "휴런 컨설팅 그룹",
-       "what": "Professional Services",
-       "close": 183.65,
-       "high": 203.37,
-       "month": 9,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "PI",
-       "name": "임핀지",
-       "what": "산업 기계",
-       "close": 189.84,
-       "high": 215.25,
-       "month": 9,
+       "code": "NTSK",
+       "name": "넷스코프",
+       "what": "소프트웨어",
+       "close": 34.44,
+       "high": 37.7,
+       "month": 54,
        "stage": 2,
        "news": []
       }
-     ]
+     ],
+     "note": {
+      "why": [
+       [
+        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
+        "한국경제TV",
+        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
+       ],
+       [
+        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ],
+       [
+        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
+        "네이트 뉴스",
+        "https://news.nate.com/view/20261129n11894"
+       ]
+      ],
+      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
+      "cautionLink": [
+       "기사",
+       "https://m.news.nate.com/view/20261209n32381"
+      ],
+      "date": "12-10"
+     }
     },
     {
      "name": "소프트웨어·IT",
-     "count": 9,
-     "excess": 52.9,
+     "count": 8,
+     "excess": 62.9,
      "stocks": [
       {
        "code": "PUBM",
@@ -539,23 +583,42 @@
        "news": []
       },
       {
-       "code": "IBEX",
-       "name": "아이벡스",
-       "what": "IT 서비스",
-       "close": 60.14,
-       "high": 62.77,
-       "month": 9,
+       "code": "NAVN",
+       "name": "나반",
+       "what": "소프트웨어",
+       "close": 31.49,
+       "high": 34.93,
+       "month": 19,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "나반, 2027 회계연도 실적 전망 상향 조정 및 3분기 매출 예상치 상회로 주가 급등",
+         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "나반, 2027년 매출 9억 6,300만~9억 6,500만 달러 전망…IBES 추정치는 9억 3,110만 달러",
+         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "나반, 꾸준한 기업 출장 수요에 힘입어 2027 회계연도 전망치 상향 조정",
+         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        }
+       ]
       },
       {
-       "code": "DBX",
-       "name": "드랍박스",
-       "what": "소프트웨어",
-       "close": 37.05,
-       "high": 39.46,
-       "month": 12,
-       "stage": 2,
+       "code": "GRND",
+       "name": "그라인더",
+       "what": "데이터 처리",
+       "close": 16.27,
+       "high": 18.5,
+       "month": 16,
+       "stage": 3,
        "news": []
       }
      ]

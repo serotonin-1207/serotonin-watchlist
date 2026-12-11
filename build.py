@@ -291,6 +291,27 @@ def one(item, live):
     return row
 
 
+# 맨 위 지수 줄: (코드, 이름, 장기선 일수). 국내는 네이버, ^ 로 시작하면 Yahoo.
+INDEXES = (("KOSPI", "KOSPI", 60), ("KOSDAQ", "KOSDAQ", 120), ("^GSPC", "S&P 500", 60), ("^IXIC", "나스닥 종합", 60),
+           ("^SOX", "필라델피아 반도체", 60))
+
+
+def indices(kr=None, us=None):
+    """Recent closes of each index; the page puts the live price on top and compares it with the 20 and 60(120) day lines.
+    An index that cannot be read is left out."""
+    kr, us = kr or kr_days, us or us_days
+    out = []
+    for code, name, long_days in INDEXES:
+        try:
+            days = us(code.replace("^", "%5E")) if code.startswith("^") else kr(code)
+        except Exception:
+            continue
+        if days:
+            out.append(dict(code=code, name=name, long=long_days,
+                            days=[[d["time"], round(d["close"], 2)] for d in days[-(long_days + 5):]]))
+    return out
+
+
 def build(items, now=None):
     now = now or datetime.now(KST)
     try:
@@ -340,6 +361,8 @@ def main(argv=None):
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
+    if src.resolve() == (HERE / "watchlist.json").resolve():
+        data["indices"] = indices()
     if BARS:
         chart = {f"{r['market']}:{r['code']}": r.pop("_days") for r in data["rows"] if r.get("_days")}
         dst.with_name("chart.json").write_text(json.dumps(chart, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
