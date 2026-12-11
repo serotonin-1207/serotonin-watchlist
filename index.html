@@ -654,16 +654,18 @@ async function openLocked(key, env) {  // a wrong key throws
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(env.iv) }, k, bytes(env.data))));
 }
 const eok = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(1) + "조" : Math.abs(v).toLocaleString() + "억");
-// 그래프 한 장. points = [[가로 0~1, 개인, 외국인, 기관]], ticks = [[가로 0~1, 글자]]
-function flowChart(points, ticks) {
-  if (points.length < 2) return `<div class="fnote">그래프는 숫자가 두 번 쌓이면 나타납니다 (2분 뒤)</div>`;
-  const all = points.flatMap((p) => p.slice(1)), hi = Math.max(0, ...all), lo = Math.min(0, ...all), range = hi - lo || 1;
+// 그래프 한 장. points = [[가로 0~1, 개인, 외국인, 기관]], ticks = [[가로 0~1, 글자]], early = 점선으로 그릴 앞부분
+function flowChart(points, ticks, early = []) {
+  if (points.length + early.length < 2) return `<div class="fnote">그래프는 숫자가 두 번 쌓이면 나타납니다 (2분 뒤)</div>`;
+  const all = points.concat(early).flatMap((p) => p.slice(1)), hi = Math.max(0, ...all), lo = Math.min(0, ...all), range = hi - lo || 1;
   const W = 340, H = 170, L = 50, R = 6, T = 8, B = 20;
   const x = (f) => (L + Math.min(1, Math.max(0, f)) * (W - L - R)).toFixed(1), y = (v) => T + ((hi - v) / range) * (H - T - B);
   const marks = [0, hi, lo, hi / 2, lo / 2].filter((v, i, a) => !i || a.slice(0, i).every((u) => Math.abs(y(u) - y(v)) > 14));
   const grid = marks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--${v ? "line" : "sub"})"${v ? ' stroke-dasharray="3 3"' : ""}/><text x="${L - 4}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${v ? eok(Math.round(v)) : "0"}</text>`).join("");
   const last = points[points.length - 1];
-  const lines = WHO.map(([, c], i) => `<path d="${points.map((p, n) => `${n ? "L" : "M"}${x(p[0])},${y(p[i + 1]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${x(last[0])}" cy="${y(last[i + 1]).toFixed(1)}" r="3" fill="${c}"/>`).join("");
+  const path = (rows, i) => rows.map((p, n) => `${n ? "L" : "M"}${x(p[0])},${y(p[i + 1]).toFixed(1)}`).join("");
+  const lines = WHO.map(([, c], i) => (early.length ? `<path d="${path(early, i)}" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="2 3"/>` : "")
+    + `<path d="${path(points, i)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${x(last[0])}" cy="${y(last[i + 1]).toFixed(1)}" r="3" fill="${c}"/>`).join("");
   const labels = ticks.map(([f, text]) => `<text x="${x(f)}" y="${H - 5}" text-anchor="${f < 0.03 ? "start" : f > 0.97 ? "end" : "middle"}">${text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="개인 · 외국인 · 기관 순매수 흐름">${grid}${lines}${labels}</svg>`;
 }
@@ -672,7 +674,8 @@ function dayChart(series) {  // 09:00~15:30, 넥스트레이드 시간이면 그
   const from = 540, to = Math.max(930, series.length ? minutes(series[series.length - 1][0]) : 0), at = (m) => (m - from) / (to - from);
   const ticks = [];
   for (let h = 9; h * 60 <= to; h += 2) ticks.push([at(h * 60), h + "시"]);
-  return flowChart(series.map((p) => [at(minutes(p[0])), ...p.slice(1)]), ticks);
+  const xy = (p) => [at(minutes(p[0])), ...p.slice(1, 4)];  // 다섯째 값 1 = 거래소만(합산 기록 전)
+  return flowChart(series.filter((p) => !p[4]).map(xy), ticks, series.filter((p) => p[4]).map(xy));
 }
 function longChart(days, label = (d) => d.slice(5).replace("-", "/")) {  // 날마다의 순매수를 쌓은 선
   let sum = [0, 0, 0];
@@ -720,10 +723,11 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "") {
   const boxes = have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
   const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
     : long ? "날마다의 순매수를 더한 값" : "순매수";
+  const dotted = !long && !period && have.some(([k]) => (F[k].series || []).some((p) => p[4]));
   return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     ${tabs}<div class="fgrid">${boxes}</div>
-    <div class="fnote">${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
+    <div class="fnote">${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다<a href="#" id="flock">잠그기</a></div>`;
 }
 let shown = null, fmode = "day";  // the opened figures, and which graph is up
 let past = null, pastAt = 0, pastNote = "";  // 지난 연도의 날마다 수급
