@@ -154,8 +154,28 @@
   .cap-now { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); line-height: 1.55; }
   .cap-now.on { border: 2px solid #d93025; background: color-mix(in srgb, #d93025 12%, transparent); }
   .cap-now.on b { color: #d93025; }
-  .cap-list { margin-top: 6px; font-size: 13px; line-height: 1.7; }
-  .cap-list div { display: flex; justify-content: space-between; gap: 8px; }
+  .cap-span { display: flex; gap: 6px; margin: 6px 0; }
+  .cap-wrap .cap-span button { flex: 1; margin: 0; padding: 6px 0; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+  .cap-wrap .cap-span button.on { background: color-mix(in srgb, currentColor 16%, transparent); font-weight: 700; }
+  .cap-wrap svg { cursor: pointer; touch-action: manipulation; }
+  .cap-pick { margin: 6px 0; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 7%, transparent); font-size: 13px; line-height: 1.65; }
+  .cap-hint { opacity: .75; }
+  .cap-key { font-size: 11px; opacity: .8; line-height: 1.7; }
+  .cap-red { color: #d93025; font-weight: 700; }
+  .cap-up { color: #d93025; }
+  .cap-dn { color: #2f6fd0; }
+  .cap-score { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+  .cap-score small, .cap-list small { opacity: .7; font-size: 11px; }
+  .cap-score table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4px 0 2px; }
+  .cap-score th, .cap-score td { padding: 5px 1px; text-align: center; vertical-align: middle; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); font-size: 12px; line-height: 1.4; }
+  .cap-score th:first-child { width: 17%; text-align: left; }
+  .cap-score td b { display: block; font-size: 14px; }
+  .cap-score td small { display: block; font-size: 10px; }
+  .cap-list { margin-top: 12px; font-size: 13px; line-height: 1.7; }
+  .cap-list .cap-cols, .cap-wrap .cap-list button { display: grid; grid-template-columns: 0.8fr 1fr 1.2fr 1fr; gap: 4px; width: 100%; text-align: right; }
+  .cap-list .cap-cols { font-size: 11px; opacity: .7; }
+  .cap-list .cap-cols span:first-child, .cap-list button span:first-child { text-align: left; }
+  .cap-wrap .cap-list button { margin: 0; padding: 5px 0; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 400; cursor: pointer; }
   .flows button.capstrip { display:block; width:100%; margin:8px 0 2px; padding:8px 10px; border-radius:10px; text-align:left; font:inherit; font-size:13px; font-weight:400; line-height:1.55; cursor:pointer; background:transparent; color:inherit; border:1px solid var(--line); }
   .flows button.capstrip.on { border:2px solid #d93025; background:color-mix(in srgb, #d93025 13%, transparent); color:#d93025; font-weight:700; font-size:14px; }
   .flows .ftabs.years { margin-top:6px; }
@@ -704,38 +724,119 @@ function periodDays(rows, recent, mode, today) {
 }
 // 항복 그림: 점 하나 = 하루. 가로 = 지수 등락(%), 세로 = 개인 순매수(억). 왼쪽 아래(3사분면) = 지수도 내리고 개인도 판 날
 const capDown = (p) => p[1] < 0 && p[2] < 0;
-const capSum = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
-const capPct = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "%";
-function capView(points, now) {
+const capSign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "");
+const capSum = (v) => capSign(v) + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
+const capPct = (v) => capSign(v) + Math.abs(v).toFixed(2) + "%";
+const capTone = (v) => (v > 0 ? "cap-up" : v < 0 ? "cap-dn" : "");
+const CAP_SPANS = [[20, "1개월"], [60, "3개월"], [250, "1년"]];
+const capKept = {};    // 시장 -> 마지막으로 그린 자료 (누르면 다시 그림)
+const capChoice = {};  // 시장 -> { span: 보이는 거래일 수, pick: 누른 날 }
+// i번째 날 뒤 n거래일 동안의 지수 등락(%). 아직 안 지났으면 null
+function capLater(days, i, n) {
+  if (i < 0 || i + n >= days.length) return null;
+  let v = 1;
+  for (let j = i + 1; j <= i + n; j++) v *= 1 + days[j][1] / 100;
+  return (v - 1) * 100;
+}
+// 거의 모든 점이 들어가는 크기. 크게 튄 며칠 때문에 나머지가 뭉치지 않게 그런 점은 가장자리에 붙임
+function capReach(values, least) {
+  const a = values.map(Math.abs).sort((p, q) => p - q);
+  return Math.max(a[Math.floor((a.length - 1) * 0.98)] || 0, least);
+}
+function capTable(score) {  // 항복한 뒤 지수는 어땠나 (trading/flows.py scorecard)
+  if (!score || !score.rows) return "";
+  const cell = (s) => (s ? `<b class="${capTone(s.avg)}">${capPct(s.avg)}</b><small>${s.count}번 중 ${s.up}번 오름</small>` : "<small>아직 없음</small>");
+  const few = score.rows[0].big ? score.rows[0].big.count : 0;
+  return `<div class="cap-score"><b>항복한 뒤 지수는?</b> <small>평균 · ${score.since.slice(0, 7).replace("-", ".")}부터</small>
+    <table><tr><th></th><th>항복한 날</th><th>2% 넘게<br>빠진 항복</th><th>아무 날</th></tr>
+    ${score.rows.map((r) => `<tr><th>${r.n}일 뒤</th><td>${cell(r.hit)}</td><td>${cell(r.big)}</td><td>${cell(r.usual)}</td></tr>`).join("")}</table>
+    ${few < 10 ? `<small>2% 넘게 빠진 항복은 ${few}번뿐이라 참고만</small>` : ""}</div>`;
+}
+function capView(points, now, key, score) {
+  capKept[key] = { points, now, score };
+  const choice = capChoice[key] || (capChoice[key] = { span: 250, pick: "" });
   const today = now && now.individual != null && now.change != null ? [now.date, now.change, now.individual] : null;
   const all = today ? points.concat([today]) : points;
   if (!all.length) return "";
-  const most = Math.max(...all.map((p) => Math.abs(p[2]))), step = most > 40000 ? 20000 : most > 10000 ? 10000 : 5000;
-  const ym = Math.max(step, Math.ceil(most / step) * step), xm = Math.max(5, Math.ceil(Math.max(...all.map((p) => Math.abs(p[1]))) / 5) * 5);
-  const W = 340, H = 290, L = 38, R = 8, T = 8, B = 30;
-  const x = (v) => +(L + ((v + xm) / (2 * xm)) * (W - L - R)).toFixed(1), y = (v) => +(T + ((ym - v) / (2 * ym)) * (H - T - B)).toFixed(1);
+  const shown = points.slice(-choice.span), seen = today ? shown.concat([today]) : shown;
+  const sizeX = capReach(points.map((p) => p[1]), today ? Math.abs(today[1]) : 0), sizeY = capReach(points.map((p) => p[2]), today ? Math.abs(today[2]) : 0);
+  const step = sizeY > 40000 ? 20000 : sizeY > 10000 ? 10000 : 5000;
+  const ym = Math.max(step, Math.ceil(sizeY / step) * step), xm = Math.max(4, Math.ceil(sizeX / 2) * 2);
+  const W = 340, H = 300, L = 38, R = 8, T = 8, B = 30;
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+  const x = (v) => +(L + ((clamp(v, xm) + xm) / (2 * xm)) * (W - L - R)).toFixed(1), y = (v) => +(T + ((ym - clamp(v, ym)) / (2 * ym)) * (H - T - B)).toFixed(1);
   const text = (px, py, t, more = "") => `<text x="${px}" y="${py}" font-size="10" fill="currentColor" ${more}>${t}</text>`;
-  const line = (x1, y1, x2, y2, strong) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-opacity="${strong ? 0.5 : 0.13}"/>`;
+  const line = (x1, y1, x2, y2, more) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${more}/>`;
   let s = `<rect x="${L}" y="${y(0)}" width="${x(0) - L}" height="${H - B - y(0)}" fill="#d93025" opacity=".13"/>`;
   [-1, -0.5, 0, 0.5, 1].forEach((f) => {
-    s += line(L, y(f * ym), W - R, y(f * ym), !f) + text(L - 4, y(f * ym) + 3.5, f ? (f > 0 ? "+" : "−") + Math.abs(f * ym) / 10000 + "조" : "0", 'text-anchor="end" opacity=".65"');
-    s += line(x(f * xm), T, x(f * xm), H - B, !f) + text(x(f * xm), H - B + 13, (f > 0 ? "+" : f < 0 ? "−" : "") + Math.abs(f * xm) + "%", `text-anchor="${f === -1 ? "start" : f === 1 ? "end" : "middle"}" opacity=".65"`);
+    s += line(L, y(f * ym), W - R, y(f * ym), `stroke-opacity="${f ? 0.13 : 0.5}"`) + text(L - 4, y(f * ym) + 3.5, capSign(f) + (f ? Math.abs(f * ym) / 10000 + "조" : "0"), 'text-anchor="end" opacity=".65"');
+    s += line(x(f * xm), T, x(f * xm), H - B, `stroke-opacity="${f ? 0.13 : 0.5}"`) + text(x(f * xm), H - B + 13, capSign(f) + Math.abs(f * xm) + "%", `text-anchor="${f === -1 ? "start" : f === 1 ? "end" : "middle"}" opacity=".65"`);
   });
   s += text(W - R, H - 3, "지수 등락 →", 'text-anchor="end" opacity=".65"') + text(L + 3, T + 11, "내렸는데 개인은 삼", 'opacity=".65"')
     + text(W - R - 3, H - B - 6, "올랐는데 개인은 팖", 'text-anchor="end" opacity=".65"')
     + `<text x="${L + 4}" y="${H - B - 6}" font-size="13" font-weight="700" fill="#d93025">항복 (3사분면)</text>`;
-  points.forEach((p) => { s += `<circle cx="${x(p[1])}" cy="${y(p[2])}" r="${capDown(p) ? 3.8 : 2.6}" fill="${capDown(p) ? "#d93025" : "#8f8f8f"}" opacity="${capDown(p) ? 0.9 : 0.45}"/>`; });
-  points.filter(capDown).slice(-2).reverse().forEach((p, i) => { s += `<text x="${x(p[1]) - 5}" y="${y(p[2]) + (i ? -7 : 15)}" font-size="10" font-weight="700" fill="#d93025" text-anchor="end">${p[0].slice(5)}</text>`; });
+  // 평소선: 지난 1년에 지수가 이만큼 움직인 날 개인이 보통 얼마를 샀나
+  const mx = points.reduce((a, p) => a + p[1], 0) / (points.length || 1), my = points.reduce((a, p) => a + p[2], 0) / (points.length || 1);
+  const sxx = points.reduce((a, p) => a + (p[1] - mx) ** 2, 0), slope = sxx ? points.reduce((a, p) => a + (p[1] - mx) * (p[2] - my), 0) / sxx : 0, base = my - slope * mx;
+  if (points.length > 20 && slope) {
+    const ends = [(-ym - base) / slope, (ym - base) / slope].sort((p, q) => p - q), lo = Math.max(-xm, ends[0]), hi = Math.min(xm, ends[1]);
+    if (lo < hi) s += line(x(lo), y(base + slope * lo), x(hi), y(base + slope * hi), 'stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="2 4"');
+  }
+  const trail = today ? points.slice(-4).concat([today]) : points.slice(-5);  // 최근 5일이 지나온 길
+  s += `<polyline points="${trail.map((p) => x(p[1]) + "," + y(p[2])).join(" ")}" fill="none" stroke="#f0a202" stroke-width="1.8" stroke-opacity=".85" stroke-linejoin="round"/>`;
+  const biggest = Math.max(1, ...shown.filter(capDown).map((p) => -p[2]));
+  shown.forEach((p) => {
+    const red = capDown(p), r = red ? 3 + 4 * Math.sqrt(-p[2] / biggest) : choice.span < 250 ? 3.6 : 2.6;
+    s += `<circle cx="${x(p[1])}" cy="${y(p[2])}" r="${r.toFixed(1)}" fill="${red ? "#d93025" : "#8f8f8f"}" opacity="${red ? 0.85 : choice.span < 250 ? 0.7 : 0.4}"/>`;
+  });
+  trail.slice(0, today ? -1 : undefined).forEach((p) => { s += `<circle cx="${x(p[1])}" cy="${y(p[2])}" r="4.6" fill="none" stroke="#f0a202" stroke-width="1.6"/>`; });
+  shown.filter(capDown).slice(-2).reverse().forEach((p, i) => { s += `<text x="${x(p[1]) - 6}" y="${y(p[2]) + (i ? -8 : 16)}" font-size="10" font-weight="700" fill="#d93025" text-anchor="end">${p[0].slice(5)}</text>`; });
   if (today) s += `<circle cx="${x(today[1])}" cy="${y(today[2])}" r="7" fill="${capDown(today) ? "#d93025" : "#f0a202"}" stroke="currentColor" stroke-width="2"/>`
     + `<text x="${x(today[1]) + (today[1] > 0 ? -11 : 11)}" y="${y(today[2]) + 4}" font-size="12" font-weight="700" fill="currentColor" text-anchor="${today[1] > 0 ? "end" : "start"}">${now.label || "오늘"}</text>`;
+  const picked = seen.find((p) => p[0] === choice.pick);
+  if (picked) s += line(x(picked[1]), T, x(picked[1]), H - B, 'stroke-opacity=".55" stroke-dasharray="4 3"') + line(L, y(picked[2]), W - R, y(picked[2]), 'stroke-opacity=".55" stroke-dasharray="4 3"')
+    + `<circle cx="${x(picked[1])}" cy="${y(picked[2])}" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/>`;
+  capKept[key].spots = seen.map((p) => [x(p[1]), y(p[2]), p[0]]);
+  const at = picked ? all.findIndex((p) => p[0] === picked[0]) : -1;
+  const later = (n) => { const v = capLater(all, at, n); return v == null ? `${n}일 아직` : `${n}일 <b class="${capTone(v)}">${capPct(v)}</b>`; };
+  const detail = picked
+    ? `<div class="cap-pick"><b>${today && picked[0] === today[0] ? "오늘" : picked[0]}</b>${capDown(picked) ? ' <span class="cap-red">항복</span>' : ""}<br>지수 ${capPct(picked[1])} · 개인 ${capSum(picked[2])}<br>그 뒤 지수: ${[1, 5, 20].map(later).join(" · ")}</div>`
+    : `<div class="cap-pick cap-hint">👆 점을 누르면 그날과 그 뒤 지수가 보입니다</div>`;
   const down = today && today[1] < 0, sold = today && today[2] < 0;
   const head = !today ? "오늘 값을 아직 받지 못했습니다" : down && sold ? "🚨 항복 신호 · 개인도 던지는 중"
     : down ? "항복 아님 · 개인이 받는 중" : sold ? "항복 아님 · 오르는데 개인은 팖" : "항복 아님 · 오르고 개인도 삼";
-  const found = all.filter(capDown).reverse();
-  return `<div class="cap-now${down && sold ? " on" : ""}"><b>${head}</b>${today ? `<div>${now.time || today[0].slice(5)} · 지수 ${capPct(today[1])} · 개인 ${capSum(today[2])}</div>` : ""}</div>
+  const found = seen.map((p, i) => i).filter((i) => capDown(seen[i])).reverse();
+  const rows = found.slice(0, 5).map((i) => {
+    const p = seen[i], after = capLater(all, all.findIndex((q) => q[0] === p[0]), 5);
+    return `<button type="button" data-pick="${p[0]}"><span>${p[0].slice(5)}</span><span>${capPct(p[1])}</span><span>${capSum(p[2])}</span><span class="${after == null ? "" : capTone(after)}">${after == null ? "아직" : capPct(after)}</span></button>`;
+  }).join("");
+  const span = (CAP_SPANS.find(([n]) => n === choice.span) || [0, ""])[1];
+  return `<div class="cap-wrap" data-k="${key}">
+    <div class="cap-now${down && sold ? " on" : ""}"><b>${head}</b>${today ? `<div>${now.time || today[0].slice(5)} · 지수 ${capPct(today[1])} · 개인 ${capSum(today[2])}</div>` : ""}</div>
+    <div class="cap-span">${CAP_SPANS.map(([n, name]) => `<button type="button" data-span="${n}" class="${n === choice.span ? "on" : ""}">${name}</button>`).join("")}</div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="지수 등락과 개인 순매수의 4분면">${s}</svg>
-    <div class="cap-list"><b>항복한 날 (최근 ${all.length}일 중 ${found.length}일)</b>${found.slice(0, 5).map((p) => `<div><span>${p[0].slice(5)}</span><span>지수 ${capPct(p[1])}</span><span>개인 ${capSum(p[2])}</span></div>`).join("") || "<div>없음</div>"}</div>`;
+    ${detail}
+    <div class="cap-key"><span class="cap-red">●</span> 항복 (클수록 많이 팖) · <span style="color:#f0a202">━</span> 최근 5일 · ┈ 평소선 (선 아래 = 평소보다 많이 팖)</div>
+    ${capTable(score)}
+    <div class="cap-list"><b>항복한 날</b> <small>${span} 동안 ${found.length}번</small>
+      <div class="cap-cols"><span>날짜</span><span>지수</span><span>개인</span><span>5일 뒤</span></div>${rows || "<div>없음</div>"}</div></div>`;
 }
+document.addEventListener("click", (e) => {  // 기간 · 점 · 목록 누르기
+  const wrap = e.target.closest && e.target.closest(".cap-wrap");
+  if (!wrap) return;
+  const key = wrap.dataset.k, kept = capKept[key], choice = capChoice[key];
+  if (!kept) return;
+  const span = e.target.closest("[data-span]"), row = e.target.closest("[data-pick]"), svg = e.target.closest("svg");
+  if (span) { choice.span = Number(span.dataset.span); choice.pick = ""; }
+  else if (row) choice.pick = row.dataset.pick;
+  else if (svg) {
+    const box = svg.getBoundingClientRect(), px = ((e.clientX - box.left) / box.width) * 340, py = ((e.clientY - box.top) / box.height) * 300;
+    let near = "", far = 20 * 20;
+    kept.spots.forEach(([sx, sy, day]) => { const d = (sx - px) ** 2 + (sy - py) ** 2; if (d <= far) { far = d; near = day; } });
+    choice.pick = near;
+  } else return;
+  wrap.outerHTML = capView(kept.points, kept.now, key, kept.score);
+});
 // 오늘의 지수와 개인: 지수는 실시간, 개인은 2분마다. 두 값의 날짜가 다르면(아침 첫 올리기 전) 없음
 function capNow(F, k, quotes) {
   const q = quotes[k];
@@ -760,7 +861,7 @@ function capBoxes(F, past, note, quotes) {
     if (!points) return `<div><h3>${name}</h3><div class="fnote">${past ? "항복 기록이 아직 없습니다" : note || "지난 기록을 받는 중…"}</div></div>`;
     const today = capNow(F, k, quotes);
     const now = today && { ...today, label: today.combined ? "오늘(합산)" : "오늘" };
-    return `<div><h3>${name}</h3>${capView(now ? points.filter((p) => p[0] < F[k].date) : points, now)}</div>`;
+    return `<div><h3>${name}</h3>${capView(now ? points.filter((p) => p[0] < F[k].date) : points, now, k, past.capScore && past.capScore[k])}</div>`;
   }).join("");
 }
 function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}) {
