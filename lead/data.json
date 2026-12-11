@@ -1,10 +1,36 @@
 {
- "at": "2026-12-11 13:21",
+ "at": "2026-12-11 14:16",
  "markets": {
   "KR": {
    "date": "2026-12-10",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
+   "indices": [
+    {
+     "index": "코스피",
+     "key": "KOSPI",
+     "state": "uptrend",
+     "label": "상승 확인",
+     "text": "FTD 11-27 뒤 9거래일: 주도주를 볼 때",
+     "ftd": "2026-11-27",
+     "line": 4586.8,
+     "rally_day": 0,
+     "dist": 0,
+     "close": 5351.09
+    },
+    {
+     "index": "코스닥",
+     "key": "KOSDAQ",
+     "state": "uptrend",
+     "label": "상승 확인",
+     "text": "FTD 11-27 뒤 9거래일: 주도주를 볼 때",
+     "ftd": "2026-11-27",
+     "line": 618.74,
+     "rally_day": 0,
+     "dist": 2,
+     "close": 733.78
+    }
+   ],
    "sectors": [
     {
      "name": "사이버 보안",
@@ -195,6 +221,12 @@
          "date": "12-04"
         },
         {
+         "title": "대성하이텍, K-DEX 참가 성료…기술협력 미팅 진행",
+         "url": "https://n.news.naver.com/mnews/article/003/0014378277",
+         "source": "뉴시스",
+         "date": "12-11"
+        },
+        {
          "title": "대성하이텍, 휴머노이드 로봇 손 부품 양산 경쟁력 부각…“내년 턴어...",
          "url": "https://n.news.naver.com/mnews/article/018/0006417474",
          "source": "이데일리",
@@ -377,6 +409,32 @@
    "date": "2026-12-10",
    "up": false,
    "timing": "나스닥 종합 반등 시도 11일째 · S&P 500 반등 시도 11일째",
+   "indices": [
+    {
+     "index": "나스닥 종합",
+     "key": "NASDAQ",
+     "state": "correction",
+     "label": "반등 시도 11일째",
+     "text": "반등 시도 11일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "ftd": null,
+     "line": 22632.400390625,
+     "rally_day": 11,
+     "dist": 0,
+     "close": 23334.33984375
+    },
+    {
+     "index": "S&P 500",
+     "key": "SPX",
+     "state": "correction",
+     "label": "반등 시도 11일째",
+     "text": "반등 시도 11일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "ftd": null,
+     "line": 6970.10986328125,
+     "rally_day": 11,
+     "dist": 0,
+     "close": 7046.56982421875
+    }
+   ],
    "sectors": [
     {
      "name": "바이오·헬스케어",

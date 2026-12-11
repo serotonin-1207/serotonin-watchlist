@@ -25,6 +25,9 @@
   .mk button.on { background:var(--accent); color:#fff; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; }
   .now { border:2px solid var(--accent); font-size:15px; }
+  .now.alert { border-color:#d93025; }
+  .now.alert > b { color:#d93025; }
+  .idx { margin-top:5px; font-size:13px; }
   .toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .toc a { text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:13px; font-weight:700; }
   .why { margin:4px 0 0; padding-left:18px; }
@@ -51,7 +54,7 @@
   .level { background:var(--bg); border-radius:9px; padding:7px 10px; margin-top:7px; font-size:13px; }
   .level b { font-size:14px; }
   .who { display:inline-block; border-radius:5px; padding:0 6px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
-  .w미너비니 { background:#1f7a8c; } .w와인스타인 { background:#7c4ddb; } .w클로드 { background:#d2691e; }
+  .w미너비니 { background:#1f7a8c; } .w와인스타인 { background:#7c4ddb; } .w클로드 { background:#d2691e; } .w오닐 { background:#3d6b35; }
   ul.plain { margin:4px 0; padding-left:18px; }
 </style></head>
 <body>
@@ -92,6 +95,46 @@ function levelHtml(s) {
     : `<b>${(-gap).toFixed(0)}% 아래</b> · 아직 멀어서 지켜보기`;
   return `1년 최고가 ${money(s.high)} → ${where}`;
 }
+// 시장 판정: PC가 마감 일봉으로 정한 상태(data.json 의 indices)를 지금 지수에 다시 대 봄. 규칙은 trading/leaders.judge_now 와 같음
+const idx = {};  // key -> {price, low, change, open}
+const US_INDEX = { "^IXIC": "NASDAQ", "^GSPC": "SPX" };
+const sign = (v) => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const level = (v) => Math.round(v).toLocaleString();
+function judge(t) {
+  const q = idx[t.key], up = t.state === "uptrend";
+  if (!q) return { tone: up ? "go" : "wait", text: t.label };
+  const line = t.line, when = `${q.open ? "지금" : "마감"} ${sign(q.change)}`;
+  const counted = !q.open && Math.abs(q.price - t.close) < 0.005;  // 저장된 판정에 이미 들어간 날
+  const broke = line != null && (q.low || q.price) < line;
+  if (up && broke) return { tone: "broke", text: `${when} · 상승 확인 깨짐 (${level(line)} 아래로 내려감)` };
+  if (up) {
+    const guard = line != null ? ` · ${level(line)} 아래로 가면 깨짐` : "";
+    if (q.change <= -3) return { tone: "warn", text: `${when} · 급락, 상승 확인은 아직 유지${guard}` };
+    if (!counted && q.change <= -0.2 && t.dist + 1 >= 6) return { tone: "warn", text: `${when} · 거래량 늘며 마감하면 조정 (분산일 ${t.dist + 1}회)${guard}` };
+    return { tone: "go", text: `${when} · ${t.label}${guard}` };
+  }
+  if (broke) return { tone: "wait", text: `${when} · 반등 시도 실패 (1일째 저점 ${level(line)} 아래)` };
+  if (!counted && line != null && t.rally_day + 1 >= 4 && q.change >= 1.5) return { tone: "wait", text: `${when} · 거래량이 어제보다 많게 마감하면 상승 확인` };
+  return { tone: "wait", text: `${when} · ${t.label}` };
+}
+function nowHtml(m) {
+  const list = (m.indices || []).map((t) => ({ name: t.index, ...judge(t) }));
+  const has = (tone) => list.some((x) => x.tone === tone);
+  const [head, tail, alert] = !list.length
+    ? (m.up ? ["상승 확인됨.", "주도주를 볼 때입니다.", false] : ["아직 상승 확인 전.", "서두르지 말고 지켜볼 때입니다.", false])
+    : has("broke") ? ["상승 확인이 깨졌습니다.", "새로 사지 말고 지켜볼 때입니다.", true]
+    : has("wait") ? ["아직 상승 확인 전.", "서두르지 말고 지켜볼 때입니다.", false]
+    : has("warn") ? ["급락 주의.", "상승 확인은 남아 있지만 서두르지 말 때입니다.", true]
+    : ["상승 확인됨.", "주도주를 볼 때입니다.", false];
+  const lines = list.length ? list.map((x) => `<div class="idx"><b>${esc(x.name)}</b> ${esc(x.text)}</div>`).join("") : `<div class="sub">${esc(m.timing)}</div>`;
+  return `<div class="card now${alert ? " alert" : ""}" id="now"><b>시장: ${head}</b> ${tail}${lines}</div>`;
+}
+function paintNow() {
+  const el = $("now"), m = part();
+  if (!el || !m) return;
+  const html = nowHtml(m);
+  if (el.outerHTML !== html) el.outerHTML = html;
+}
 function stockHtml(s) {
   const n = s.note;
   const news = (s.news || []).map((x) => `<li><a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.date)} ${esc(x.title)}</a><span class="src">${esc(x.source)} ↗</span></li>`).join("");
@@ -122,11 +165,13 @@ function render() {
   const days = (Date.now() - new Date(m.date + "T00:00:00+09:00").getTime()) / 864e5;
   $("made").textContent = `매일 자동 갱신 · ${md(m.date)} 마감 기준 · ${md(DATA.at)} ${DATA.at.slice(11)}에 정리 · 가격은 실시간`;
   $("main").innerHTML = `${days > 4.5 ? `<div class="card old">⚠️ ${md(m.date)} 이후 새 검색이 없습니다 (PC가 꺼져 있었을 수 있음)</div>` : ""}
-    <div class="card now">${m.up ? "<b>시장: 상승 확인됨.</b> 주도주를 볼 때입니다." : "<b>시장: 아직 상승 확인 전.</b> 서두르지 말고 지켜볼 때입니다."}<div class="sub">${esc(m.timing)}</div></div>
+    ${nowHtml(m)}
     <div class="toc">${m.sectors.map((g, i) => `<a href="#" data-go="g${i}">${ICON[g.name] || "📌"} ${i + 1}. ${esc(g.name)}</a>`).join("")}</div>
     ${m.sectors.map(sectorHtml).join("")}
     <h2>보는 법</h2>
     <div class="card"><ul class="plain">
+      <li>시장 판정은 지금 지수로 다시 봄. 상승 확인 = 반등 4일째 이후 크게 오르며 거래가 는 날(FTD)이 나온 뒤, 그 반등의 저점을 지키는 동안 <span class="who w오닐">오닐</span></li>
+      <li>급락 주의 = 상승 확인 중 지수가 하루 3% 이상 내림 <span class="who w클로드">클로드</span></li>
       <li>주도 업종 = 한 달 동안 지수보다 많이 오른 종목이 몰린 업종 <span class="who w클로드">클로드</span></li>
       <li>1~4단계 = 30주 평균선으로 나눈 흐름. 2단계가 사는 구간 <span class="who w와인스타인">와인스타인</span></li>
       <li>1년 최고가 근처에서 넘어서는 종목을 봄 <span class="who w미너비니">미너비니</span></li>
@@ -161,6 +206,20 @@ function krTick() {
   tag.onload = tag.onerror = () => tag.remove();
   document.head.appendChild(tag);
 }
+function idxTick() {  // 국내 지수 지금 값 (JSONP, 100배 된 값)
+  if (document.hidden || market !== "KR" || !DATA) return;
+  const cb = "__ix" + (++seq), tag = document.createElement("script");
+  window[cb] = (j) => {
+    ((((j || {}).result || {}).areas || [{}])[0].datas || []).forEach((d) => {
+      if (d.nv) idx[d.cd] = { price: d.nv / 100, low: d.lv / 100, change: d.cr, open: d.ms === "OPEN" };
+    });
+    paintNow();
+    delete window[cb];
+  };
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_INDEX:KOSPI,KOSDAQ&_callback=" + cb;
+  tag.onload = tag.onerror = () => tag.remove();
+  document.head.appendChild(tag);
+}
 // 미국: Yahoo 실시간 스트림 (감시 종목 페이지와 같은 것). 장이 열려 있을 때만 값이 온다
 let ws = null;
 function pb(bytes) {
@@ -180,11 +239,19 @@ function pb(bytes) {
 function usStream() {
   if (!DATA || !DATA.markets.US || (ws && ws.readyState <= 1)) return;
   ws = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
-  ws.onopen = () => ws.send(JSON.stringify({ subscribe: DATA.markets.US.sectors.flatMap((g) => g.stocks.map((s) => s.code)) }));
+  ws.onopen = () => ws.send(JSON.stringify({ subscribe: [...Object.keys(US_INDEX), ...DATA.markets.US.sectors.flatMap((g) => g.stocks.map((s) => s.code))] }));
   ws.onmessage = (ev) => {
     try {
       const d = pb(Uint8Array.from(atob(JSON.parse(ev.data).message || ""), (c) => c.charCodeAt(0)));
       if (!d[1] || !d[2] || d[8] == null) return;
+      if (US_INDEX[d[1]]) {
+        if (d[7] !== 1) return;  // 정규장 값만
+        const at = new Date(d[3] ? d[3] / 2 : Date.now());
+        const time = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(at);
+        idx[US_INDEX[d[1]]] = { price: d[2], low: d[11], change: d[8], open: time >= "09:30" && time < "16:00" };
+        if (market === "US") paintNow();
+        return;
+      }
       live[d[1]] = { price: d[2], day: d[8] };
       if (market === "US") paint(d[1]);
     } catch (e) { /* 다음 값에서 */ }
@@ -193,7 +260,7 @@ function usStream() {
 function pick(to) {
   market = to;
   render();
-  if (market === "US") usStream(); else krTick();
+  if (market === "US") usStream(); else { krTick(); idxTick(); }
 }
 document.querySelectorAll(".mk button").forEach((b) => { b.onclick = () => { pick(b.dataset.to); history.replaceState(null, "", b.dataset.to === "US" ? "#us" : location.pathname); }; });
 async function load() {
@@ -211,6 +278,7 @@ async function load() {
 load();
 setInterval(load, 10 * 60 * 1000);
 setInterval(krTick, 5000);
+setInterval(idxTick, 5000);
 setInterval(() => { if (market === "US" && !document.hidden) usStream(); }, 15000);
 </script>
 </body></html>
