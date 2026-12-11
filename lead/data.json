@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11 14:50",
+ "at": "2026-12-11 15:23",
  "markets": {
   "KR": {
    "date": "2026-12-10",
@@ -121,12 +121,6 @@
        "stage": 2,
        "news": [
         {
-         "title": "안랩, 양자보안 우려에 장 초반 급등세[종목NOW]",
-         "url": "https://n.news.naver.com/mnews/article/014/0005614287",
-         "source": "파이낸셜뉴스",
-         "date": "12-04"
-        },
-        {
          "title": "안랩, AX 트러스트상 수상",
          "url": "https://n.news.naver.com/mnews/article/421/0009338535",
          "source": "뉴스1",
@@ -136,6 +130,12 @@
          "title": "[혁신기업] \"내년 AI 자율형 사이버 공격 본격화할 것\" 안랩, 내년 키...",
          "url": "https://n.news.naver.com/mnews/article/029/0003063877",
          "source": "디지털타임스",
+         "date": "12-10"
+        },
+        {
+         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
+         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
+         "source": "뉴시스",
          "date": "12-10"
         }
        ],
