@@ -1,8 +1,8 @@
 {
- "at": "2026-12-11 15:43",
+ "at": "2026-12-11 16:40",
  "markets": {
   "KR": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -34,61 +34,18 @@
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 22,
-     "excess": 75.8,
+     "count": 19,
+     "excess": 78.0,
      "stocks": [
       {
-       "code": "042510",
-       "name": "라온시큐어",
-       "what": "소프트웨어",
-       "close": 25650.0,
-       "high": 27100.0,
-       "month": 76,
+       "code": "170790",
+       "name": "파이오링크",
+       "what": "통신장비",
+       "close": 20300.0,
+       "high": 21350.0,
+       "month": 120,
        "stage": 2,
        "news": [
-        {
-         "title": "지니언스 16%·라온시큐어 10%↑…한국거래소 정보 유출에 보안주 강세...",
-         "url": "https://n.news.naver.com/mnews/article/018/0006417467",
-         "source": "이데일리",
-         "date": "11-30"
-        },
-        {
-         "title": "라온시큐어, AX CEO상 수상",
-         "url": "https://n.news.naver.com/mnews/article/421/0009338537",
-         "source": "뉴스1",
-         "date": "12-10"
-        },
-        {
-         "title": "라온시큐어, AI·로봇으로 신원인증 영역 확장…'AX CEO상' 수상",
-         "url": "https://n.news.naver.com/mnews/article/421/0009338443",
-         "source": "뉴스1",
-         "date": "12-10"
-        }
-       ],
-       "note": {
-        "what": "본인 인증·딥페이크 탐지",
-        "why": "미국 정보기관 해킹과 딥페이크 걱정에 하루 22% 급등.",
-        "warn": "",
-        "source": "와이드경제",
-        "url": "https://www.widedaily.com/news/articleView.html?idxno=304916",
-        "date": "12-10"
-       }
-      },
-      {
-       "code": "263860",
-       "name": "지니언스",
-       "what": "소프트웨어",
-       "close": 72100.0,
-       "high": 76600.0,
-       "month": 130,
-       "stage": 2,
-       "news": [
-        {
-         "title": "해킹 사태에 상한가 찍은 지니언스…자사주 EB 투자자는 ‘잭팟’ [공...",
-         "url": "https://n.news.naver.com/mnews/article/022/0004181677",
-         "source": "세계일보",
-         "date": "12-09"
-        },
         {
          "title": "보안주 일제히 상한가…파이오링크·지니언스 급등 [특징주]",
          "url": "https://n.news.naver.com/mnews/article/119/0003163440",
@@ -96,18 +53,24 @@
          "date": "12-07"
         },
         {
-         "title": "지니언스 \"공공 EDR 조달시장 점유율 1위 49.6% \"",
-         "url": "https://n.news.naver.com/mnews/article/018/0006423404",
-         "source": "이데일리",
+         "title": "\"내부망 침해 확산 차단\"…파이오링크, 솔루션 '혁신 기술' 지정",
+         "url": "https://n.news.naver.com/mnews/article/003/0014376039",
+         "source": "뉴시스",
          "date": "12-10"
+        },
+        {
+         "title": "파이오링크-망고부스트, 'AI 팩토리 보안' 협력",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448690",
+         "source": "지디넷코리아",
+         "date": "12-08"
         }
        ],
        "note": {
-        "what": "회사 전산망 접속 통제 보안",
-        "why": "해킹 사고가 이어지며 12-07 상한가.",
-        "warn": "교환사채가 주식 37만 2천 주(4.1%)로 바뀌어 매물로 나올 수 있음",
-        "source": "세계일보",
-        "url": "https://www.segye.com/newsView/20261209504445",
+        "what": "네트워크 보안 장비",
+        "why": "해킹 사고에 데이터센터 투자 기대가 겹쳐 12-07 상한가.",
+        "warn": "",
+        "source": "남도일보",
+        "url": "https://www.namdonews.com/news/articleView.html?idxno=931483",
         "date": "12-10"
        }
       },
@@ -115,9 +78,9 @@
        "code": "053800",
        "name": "안랩",
        "what": "소프트웨어",
-       "close": 213500.0,
+       "close": 215000.0,
        "high": 228500.0,
-       "month": 85,
+       "month": 92,
        "stage": 2,
        "news": [
         {
@@ -147,6 +110,16 @@
         "url": "https://www.fnnews.com/news/202612040924038107",
         "date": "12-10"
        }
+      },
+      {
+       "code": "067920",
+       "name": "이글루",
+       "what": "IT서비스",
+       "close": 13100.0,
+       "high": 14430.0,
+       "month": 114,
+       "stage": 2,
+       "news": []
       }
      ],
      "note": {
@@ -178,15 +151,15 @@
     {
      "name": "로봇",
      "count": 17,
-     "excess": 58.7,
+     "excess": 55.3,
      "stocks": [
       {
        "code": "437730",
        "name": "삼현",
        "what": "자동차부품",
-       "close": 83300.0,
+       "close": 81400.0,
        "high": 84800.0,
-       "month": 93,
+       "month": 73,
        "stage": 2,
        "news": [
         {
@@ -209,9 +182,9 @@
        "code": "129920",
        "name": "대성하이텍",
        "what": "기계",
-       "close": 12080.0,
+       "close": 10800.0,
        "high": 15350.0,
-       "month": 183,
+       "month": 154,
        "stage": 1,
        "news": [
         {
@@ -243,19 +216,19 @@
        }
       },
       {
-       "code": "232680",
-       "name": "라온로보틱스",
-       "what": "반도체·장비",
-       "close": 15880.0,
-       "high": 23950.0,
-       "month": 33,
-       "stage": 1,
+       "code": "058610",
+       "name": "에스피지",
+       "what": "전기 제품",
+       "close": 109200.0,
+       "high": 165700.0,
+       "month": 54,
+       "stage": 4,
        "news": [
         {
-         "title": "\"라온로보틱스, 실적 성장 기대…기술력 주목도 커질 것\"-키움",
-         "url": "https://n.news.naver.com/mnews/article/008/0005449352",
-         "source": "머니투데이",
-         "date": "12-02"
+         "title": "에스피지, 美 빅테크 3사에 휴머노이드 액추에이터 샘플 공급",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448395",
+         "source": "지디넷코리아",
+         "date": "12-05"
         }
        ]
       }
@@ -285,16 +258,16 @@
     },
     {
      "name": "IT서비스",
-     "count": 13,
-     "excess": 52.9,
+     "count": 14,
+     "excess": 51.1,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
-       "close": 8280.0,
+       "close": 8250.0,
        "high": 8610.0,
-       "month": 54,
+       "month": 52,
        "stage": 2,
        "news": []
       },
@@ -302,9 +275,9 @@
        "code": "010280",
        "name": "아이티센엔텍",
        "what": "IT서비스",
-       "close": 10820.0,
+       "close": 9730.0,
        "high": 11640.0,
-       "month": 111,
+       "month": 76,
        "stage": 2,
        "news": [
         {
@@ -325,10 +298,10 @@
        "code": "443670",
        "name": "에스피소프트",
        "what": "IT서비스",
-       "close": 8970.0,
+       "close": 7850.0,
        "high": 10100.0,
-       "month": 60,
-       "stage": 2,
+       "month": 44,
+       "stage": 1,
        "news": [
         {
          "title": "[서울데이터랩]코스닥 거래상위 종목 혼조…에스피소프트·하나에어로...",
@@ -343,15 +316,15 @@
     {
      "name": "자동차부품",
      "count": 7,
-     "excess": 51.8,
+     "excess": 60.2,
      "stocks": [
       {
        "code": "212560",
        "name": "네오오토",
        "what": "자동차부품",
-       "close": 13720.0,
+       "close": 14500.0,
        "high": 16100.0,
-       "month": 73,
+       "month": 65,
        "stage": 2,
        "news": [
         {
@@ -378,9 +351,9 @@
        "code": "125490",
        "name": "한라캐스트",
        "what": "자동차부품",
-       "close": 14500.0,
+       "close": 14850.0,
        "high": 25350.0,
-       "month": 48,
+       "month": 53,
        "stage": 1,
        "news": []
       },
@@ -388,9 +361,9 @@
        "code": "354320",
        "name": "알멕",
        "what": "자동차부품",
-       "close": 48700.0,
+       "close": 52600.0,
        "high": 104000.0,
-       "month": 37,
+       "month": 52,
        "stage": 4,
        "news": [
         {
@@ -438,8 +411,8 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 28,
-     "excess": 45.1,
+     "count": 27,
+     "excess": 45.9,
      "stocks": [
       {
        "code": "BIIB",
