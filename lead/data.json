@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 07:00",
+ "at": "2026-12-13 14:02",
  "markets": {
   "KR": {
    "date": "2026-12-11",
@@ -84,6 +84,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
+         "url": "https://n.news.naver.com/mnews/article/665/0000008759",
+         "source": "더스쿠프",
+         "date": "12-12"
+        },
+        {
          "title": "안랩, AX 트러스트상 수상",
          "url": "https://n.news.naver.com/mnews/article/421/0009338535",
          "source": "뉴스1",
@@ -93,12 +99,6 @@
          "title": "[혁신기업] \"내년 AI 자율형 사이버 공격 본격화할 것\" 안랩, 내년 키...",
          "url": "https://n.news.naver.com/mnews/article/029/0003063877",
          "source": "디지털타임스",
-         "date": "12-10"
-        },
-        {
-         "title": "안랩블록체인컴퍼니, 양자내성암호 기술 특허 출원…\"AI발 암호 위협 ...",
-         "url": "https://n.news.naver.com/mnews/article/003/0014374744",
-         "source": "뉴시스",
          "date": "12-10"
         }
        ],
@@ -379,21 +379,21 @@
    ]
   },
   "US": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 11일째 · S&P 500 반등 시도 12일째",
+   "timing": "나스닥 종합 반등 시도 12일째 · S&P 500 반등 시도 12일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "correction",
-     "label": "반등 시도 11일째",
-     "text": "반등 시도 11일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 12일째",
+     "text": "반등 시도 12일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 22632.400390625,
-     "rally_day": 11,
+     "rally_day": 12,
      "dist": 0,
-     "close": 23334.33984375
+     "close": 23587.9609375
     },
     {
      "index": "S&P 500",
@@ -411,16 +411,36 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 27,
-     "excess": 45.9,
+     "count": 33,
+     "excess": 47.8,
      "stocks": [
+      {
+       "code": "SGHT",
+       "name": "사이트 사이언시스",
+       "what": "의료 기기",
+       "close": 13.09,
+       "high": 13.13,
+       "month": 19,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
+       "what": "바이오 신약",
+       "close": 15.14,
+       "high": 15.4,
+       "month": 39,
+       "stage": 2,
+       "news": []
+      },
       {
        "code": "BIIB",
        "name": "바이오젠",
        "what": "바이오 신약",
-       "close": 301.41,
+       "close": 301.84,
        "high": 310.84,
-       "month": 19,
+       "month": 20,
        "stage": 2,
        "news": [
         {
@@ -450,53 +470,6 @@
         "url": "https://www.ibtimes.com.au/biogen-shares-lupus-drug-skin-trial-1879755",
         "date": "12-10"
        }
-      },
-      {
-       "code": "MBX",
-       "name": "MBX 바이오사이언시스",
-       "what": "바이오·제약",
-       "close": 82.95,
-       "high": 85.82,
-       "month": 44,
-       "stage": 2,
-       "news": [
-        {
-         "title": "[속보] MBX 바이오사이언스, 주당 76.00달러에 530만 주 공개 공모 가격 확정",
-         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
-         "source": "로이터",
-         "date": "12-11"
-        },
-        {
-         "title": "MBX 바이오사이언스, 4억 달러 규모 주식 공모 개시 후 주가 하락",
-         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
-         "source": "로이터",
-         "date": "12-10"
-        },
-        {
-         "title": "[속보] MBX 바이오사이언스, 4억 달러 규모의 보통주 공모 계획 발표",
-         "url": "https://m.stock.naver.com/worldstock/stock/MBX.O/localNews",
-         "source": "로이터",
-         "date": "12-10"
-        }
-       ],
-       "note": {
-        "what": "비만 치료제",
-        "why": "12-09 한 달에 한 번 맞는 비만약 1상 성공 (체중 10.6% 감소) → 하루 60%대 급등.",
-        "warn": "아직 1상이고 하루에 다 올라 위험",
-        "source": "Motley Fool",
-        "url": "https://www.fool.com/investing/2026/12/09/why-shares-in-mbx-biosciences-surged-more-than-60-on-weight-loss-drug-trial-results/",
-        "date": "12-10"
-       }
-      },
-      {
-       "code": "VRDN",
-       "name": "비리디안 테라퓨틱스",
-       "what": "바이오·제약",
-       "close": 38.54,
-       "high": 40.0,
-       "month": 23,
-       "stage": 2,
-       "news": []
       }
      ],
      "note": {
@@ -519,57 +492,64 @@
     },
     {
      "name": "사이버 보안",
-     "count": 11,
-     "excess": 37.8,
+     "count": 12,
+     "excess": 38.7,
      "stocks": [
-      {
-       "code": "S",
-       "name": "센티넬원",
-       "what": "소프트웨어",
-       "close": 31.92,
-       "high": 34.19,
-       "month": 34,
-       "stage": 2,
-       "news": [
-        {
-         "title": "센티넬원, 연간 실적 전망 상향 조정 후 주가 급등…증권사들, 목표주가 상향",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-05"
-        },
-        {
-         "title": "[속보] 센티넬원, 브라이언 베산세니를 이사회 이사로 선임",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        },
-        {
-         "title": "미국 증시 동향-센티넬원, 일라이 릴리, 젠맙 A/S",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-05"
-        }
-       ]
-      },
       {
        "code": "TLS",
        "name": "텔로스",
        "what": "IT 서비스",
-       "close": 9.6,
+       "close": 10.02,
        "high": 10.32,
-       "month": 25,
+       "month": 30,
        "stage": 2,
        "news": []
       },
       {
-       "code": "NTSK",
-       "name": "넷스코프",
-       "what": "소프트웨어",
-       "close": 34.44,
-       "high": 37.7,
-       "month": 54,
+       "code": "ATEN",
+       "name": "A10 네트웍스",
+       "what": "통신 장비",
+       "close": 37.98,
+       "high": 40.85,
+       "month": 30,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "[속보] A10 네트웍스, 1억 달러 규모 보통주 공모 가격 확정 발표",
+         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "A10 Networks, 1억 5,250만 달러 규모의 주식 공모 후 주가 상승",
+         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
+         "source": "로이터",
+         "date": "12-04"
+        },
+        {
+         "title": "A10 네트웍스, 1억 달러 규모의 직접 주식 거래로 사상 최고치에서 하락",
+         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
+         "source": "로이터",
+         "date": "12-10"
+        }
+       ]
+      },
+      {
+       "code": "PANW",
+       "name": "팔로 알토 네트웍스",
+       "what": "Computer peripheral equipment",
+       "close": 439.82,
+       "high": 481.24,
+       "month": 36,
+       "stage": 2,
+       "news": [
+        {
+         "title": "시장 분석: 팔로알토 주가, 조정 국면 진입 전망",
+         "url": "https://m.stock.naver.com/worldstock/stock/PANW.O/localNews",
+         "source": "로이터",
+         "date": "12-11"
+        }
+       ]
       }
      ],
      "note": {
@@ -600,16 +580,26 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 8,
-     "excess": 62.9,
+     "count": 10,
+     "excess": 57.2,
      "stocks": [
+      {
+       "code": "ZIP",
+       "name": "집리크루터",
+       "what": "데이터 처리",
+       "close": 6.81,
+       "high": 6.99,
+       "month": 21,
+       "stage": 2,
+       "news": []
+      },
       {
        "code": "PUBM",
        "name": "퍼브매틱",
        "what": "데이터 처리",
-       "close": 22.85,
+       "close": 22.76,
        "high": 23.49,
-       "month": 25,
+       "month": 20,
        "stage": 2,
        "news": []
       },
@@ -617,9 +607,9 @@
        "code": "NAVN",
        "name": "나반",
        "what": "소프트웨어",
-       "close": 31.49,
+       "close": 32.21,
        "high": 34.93,
-       "month": 19,
+       "month": 23,
        "stage": 2,
        "news": [
         {
@@ -641,16 +631,6 @@
          "date": "12-09"
         }
        ]
-      },
-      {
-       "code": "GRND",
-       "name": "그라인더",
-       "what": "데이터 처리",
-       "close": 16.27,
-       "high": 18.5,
-       "month": 16,
-       "stage": 3,
-       "news": []
       }
      ]
     }

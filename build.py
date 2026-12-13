@@ -361,6 +361,7 @@ def main(argv=None):
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
+    data["strategies"] = body.get("strategies") or []
     if src.resolve() == (HERE / "watchlist.json").resolve():
         data["indices"] = indices()
     if BARS:

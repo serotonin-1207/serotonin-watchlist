@@ -701,7 +701,7 @@
           <label><input type="checkbox" data-wopt="km"> 깡토 원문(하락장 축소)</label>
           <label><input type="checkbox" data-wopt="kt"> 깡토+추세템플릿</label>
           <label><input type="checkbox" data-wopt="kc"> CAN SLIM 주봉</label>
-          <label><input type="checkbox" data-wopt="dn"> 다바스 니콜스</label>
+          <label><input type="checkbox" data-wopt="dn"> 다바스 니콜라스</label>
           <label><input type="checkbox" data-wopt="v"> 미너비니 VCP</label>
           <label><input type="checkbox" data-wopt="dip"> 하락장 바닥 줍기</label>
           <label><input type="checkbox" data-wopt="ixz"> 지수이지</label>
@@ -1541,7 +1541,8 @@
     const t = x.trail;
     const trail = t ? `<div class="r"><span>${t.n}일선 매도</span><b>${price(t.price, cur)}</b>
         <em class="${t.under ? "bad" : ""}">${t.under ? "지금 아래 · 오늘 종가가 아래면 다음 거래일 매도" : `종가가 이 아래면 다음 거래일 매도 (${pct(t.gap)})`}</em></div>` : "";
-    const steps = [x.breakeven_at ? `${price(x.breakeven_at, cur)} 오르면 손절선을 본전으로` : "",
+    const steps = [x.stop1_at ? `${price(x.stop1_at, cur)}(-${x.stop1_pct}%)에서 절반 1차 손절` : "",
+                   x.breakeven_at ? `${price(x.breakeven_at, cur)} 오르면 손절선을 본전으로` : "",
                    x.pilot_at ? `${price(x.pilot_at, cur)}(${x.pilot_r}R)에서 시험 매수 전량 익절` : "",
                    x.half_at && !x.ask && !x.declined ? `${price(x.half_at, cur)}(${x.half_r}R)에서 절반 익절${x.half_confirm ? " 여부를 물어봄" : ""}` : "",
                    x.declined ? "절반 익절 안 하기로 함 (보유)" : ""].filter(Boolean).join(" · ");
@@ -1692,7 +1693,7 @@
     chipIp: { name: "반도체 IP", reason: "반도체 설계 도구, 메모리 인터페이스 또는 CPU 설계 IP를 사업으로 하는 미국 종목입니다." },
     chipSecurity: { name: "보안반도체", reason: "양자내성암호, 펌웨어 보호 또는 기기에 내장되는 보안 칩과 관련된 미국 종목입니다." },
   };
-  const WATCH_TABS = [["k", "깡토 원문"], ["km", "하락장 축소"], ["kt", "깡토+템플릿"], ["kc", "CAN SLIM 주봉"], ["dn", "다바스 니콜스"], ["v", "VCP"],
+  const WATCH_TABS = [["k", "깡토 원문"], ["km", "하락장 축소"], ["kt", "깡토+템플릿"], ["kc", "CAN SLIM 주봉"], ["dn", "다바스 니콜라스"], ["v", "VCP"],
     ["dip", "바닥 줍기"], ["ixz", "지수이지"], ["pb", "주도주 눌림"], ["lead", "강세주"]];
   if (IS_PC) WATCH_TABS.push(["weinstein", "와인스타인"], ...Object.entries(THEME_WATCH).map(([key, theme]) => [key, theme.name]));
   const visibleWatchTabs = (o) => WATCH_TABS.filter(([key]) => o[key] && (o.us || !THEME_WATCH[key]));
