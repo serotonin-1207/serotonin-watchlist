@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T18:00:00+09:00",
+ "at": "2026-12-14T23:47:53+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -426,111 +426,15 @@
   },
   {
    "market": "US",
-   "code": "FOX",
-   "name": "Fox",
+   "code": "AMC",
+   "name": "AMC Entertainment",
    "group": "하락장 축소",
    "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "COR",
-   "name": "Cencora",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Other Pharmaceuticals",
-   "shares": 190379777,
+   "industry": "엔터",
+   "shares": 892604638,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 363.95,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FOXA",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "LIVN",
-   "name": "LivaNova",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 55086809,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 99.38,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "RELX",
-   "name": "RELX",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 1747560462,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 42.15,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "PK",
-   "name": "Park Hotels & Resorts",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "호텔",
-   "shares": 202082128,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 17.14,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "APLE",
-   "name": "Apple Hospitality REIT",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 236102620,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 20.25,
+    "pivot": 3.77,
     "state": "wait",
     "market": false
    },
@@ -558,6 +462,72 @@
   },
   {
    "market": "US",
+   "code": "RELX",
+   "name": "RELX",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 1747560462,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 42.15,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "COR",
+   "name": "Cencora",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Other Pharmaceuticals",
+   "shares": 190379777,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 363.95,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "LIVN",
+   "name": "LivaNova",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 55086809,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 99.38,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FOXA",
+   "name": "Fox",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "MICC",
    "name": "The Magnum Ice Cream",
    "group": "하락장 축소",
@@ -576,15 +546,15 @@
   },
   {
    "market": "US",
-   "code": "CCK",
-   "name": "Crown",
+   "code": "ALRM",
+   "name": "Alarm.com",
    "group": "하락장 축소",
-   "sector": "에너지·소재",
-   "industry": "Containers/Packaging",
-   "shares": 108051473,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 49049132,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 126.36,
+    "pivot": 69.395,
     "state": "wait",
     "market": false
    },
@@ -594,15 +564,15 @@
   },
   {
    "market": "US",
-   "code": "AMC",
-   "name": "AMC Entertainment",
+   "code": "APLE",
+   "name": "Apple Hospitality REIT",
    "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 892604638,
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 236102620,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 3.77,
+    "pivot": 20.25,
     "state": "wait",
     "market": false
    },
@@ -612,15 +582,15 @@
   },
   {
    "market": "US",
-   "code": "TOP",
-   "name": "TOP Financial Group",
+   "code": "PK",
+   "name": "Park Hotels & Resorts",
    "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "증권",
-   "shares": 123706506,
+   "sector": "여행·외식·레저",
+   "industry": "호텔",
+   "shares": 202082128,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 18.0,
+    "pivot": 17.14,
     "state": "wait",
     "market": false
    },
@@ -666,15 +636,15 @@
   },
   {
    "market": "US",
-   "code": "MSGE",
-   "name": "Madison Square Garden Entertainment",
+   "code": "TOP",
+   "name": "TOP Financial Group",
    "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 47426142,
+   "sector": "금융·결제",
+   "industry": "증권",
+   "shares": 123706506,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 90.41,
+    "pivot": 18.0,
     "state": "wait",
     "market": false
    },
@@ -684,15 +654,52 @@
   },
   {
    "market": "US",
-   "code": "ALRM",
-   "name": "Alarm.com",
+   "code": "CCK",
+   "name": "Crown",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 49049132,
+   "sector": "에너지·소재",
+   "industry": "Containers/Packaging",
+   "shares": 108051473,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 69.395,
+    "pivot": 126.36,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "RLJ",
+   "name": "RLJ Lodging Trust",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 152336663,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 13.4,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MSGE",
+   "name": "Madison Square Garden Entertainment",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 47426142,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 90.41,
     "state": "wait",
     "market": false
    },
@@ -720,21 +727,14 @@
   },
   {
    "market": "US",
-   "code": "RLJ",
-   "name": "RLJ Lodging Trust",
+   "code": "FOX",
+   "name": "Fox",
    "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 152336663,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 13.4,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414,
    "tabs": [
-    "하락장 축소",
-    "VCP"
+    "하락장 축소"
    ]
   },
   {
@@ -1898,7 +1898,7 @@
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 545483
+   "shares": 833035
   },
   {
    "market": "US",
@@ -1988,7 +1988,7 @@
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 260410493
+   "shares": 264173319
   },
   {
    "market": "US",
@@ -2066,7 +2066,7 @@
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
    "industry": "소프트웨어",
-   "shares": 16720340
+   "shares": 19434623
   },
   {
    "market": "US",
@@ -2111,7 +2111,7 @@
    "group": "강세주 · EDP Services",
    "sector": "소프트웨어·IT",
    "industry": "IT 서비스",
-   "shares": 7654882
+   "shares": 7704212
   },
   {
    "market": "US",
@@ -2174,14 +2174,14 @@
    "group": "강세주 · Packaged Foods",
    "sector": "소비재·식품",
    "industry": "Packaged Foods",
-   "shares": 74154
+   "shares": 724861
   }
  ],
  "focus": {
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-14 19:30",
+   "at": "2026-12-14 23:50",
    "date": "2026-12-14",
    "leaders": 79,
    "uptrend": true,
@@ -2539,7 +2539,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-14 19:30",
+   "at": "2026-12-14 23:50",
    "date": "2026-12-11",
    "leaders": 538,
    "uptrend": false,

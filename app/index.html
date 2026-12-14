@@ -1006,7 +1006,8 @@
     <h2>보유 종목 · 손절 · 목표가 매도 <span class="muted" style="font-size:12.5px;font-weight:400">종목을 누르면 차트</span></h2>
     <section class="card">
       <div id="guardList"><div class="empty">불러오는 중…</div></div>
-      <div class="muted" style="margin-top:6px">기본은 <b>손절 안 함</b>입니다. 종목별로 <b>매수 평균가 −<span id="guardPctNote">8</span>% 매도</b>를 켜거나 손절가를 직접 정할 수 있습니다.
+      <div class="muted" style="margin-top:6px">기본은 모든 종목(새로 산 종목 포함) <b>매수 평균가 −<span id="guardPctNote">8</span>% 매도</b>이고, 새 종목에 손절선이 잡히면 텔레그램으로 알립니다.
+        종목별로 손절가를 직접 정하거나 <b>손절 안 함</b>으로 바꿀 수 있습니다. 실제 주문 기능이 꺼져 있으면 손절선에 닿을 때 알림만 갑니다.
         <b>장 시작 후 매도</b>를 켜면 정규장에서 그날 시초가 대비 설정한 %만큼 떨어졌을 때 팝니다.
         <b>목표가 매도</b>는 넣은 종목만 씁니다. 파란 버튼이 켜진 것입니다.
         닿으면 <b>전량</b>을 지정가로 팝니다. 처음 볼 때부터 매도선 아래(또는 목표가 위)면 팔지 않고 알립니다.</div>
@@ -1015,6 +1016,22 @@
     <section class="card">
       <details id="guardOrdersBox"><summary>오늘 주문 <span id="guardOrdersCount">…</span></summary>
         <div id="guardOrders" style="margin-top:6px"><div class="empty">불러오는 중…</div></div></details>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:600">보유 종목 진단</div>
+      <div class="muted" style="margin-top:4px">매일 아침 07:40(월~토) 텔레그램으로 옵니다. 종목마다 섹터 지수(반도체는 SOX, 미국은 나스닥,
+        국내는 코스피·코스닥)의 경고·절반·전량 단계와 종목의 단계·손절선·비중을 봅니다. 기준은 원칙 문서 4장이고, 주문은 나가지 않습니다.</div>
+      <div class="btns" style="margin-top:8px"><button class="btn small" id="guardCheck">지금 진단 보내기</button></div>
+      <div class="msg hidden" id="guardCheckMsg" style="white-space:pre-wrap"></div>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:600">올해 매매 내역 받기</div>
+      <div class="muted" style="margin-top:4px">1월 1일부터 오늘까지 이 계좌의 국내·미국 체결, 실현손익, 거래내역을 메리츠에서 읽어
+        PC로 내보냅니다(PC 분석용). 읽기만 하며 주문은 나가지 않습니다. 1분쯤 걸릴 수 있습니다.</div>
+      <div class="btns" style="margin-top:8px"><button class="btn small" id="guardHistory">올해 매매 내역 받기</button></div>
+      <div class="msg hidden" id="guardHistoryMsg"></div>
     </section>
 
     <h2>지정가 바로 주문</h2>
@@ -3868,6 +3885,25 @@
   $("guardRefresh").onclick = guardLoad;
   try { $("guardOrdersBox").open = localStorage.getItem("guardOrdersOpen") === "1"; } catch (e) {}
   $("guardOrdersBox").addEventListener("toggle", () => { try { localStorage.setItem("guardOrdersOpen", $("guardOrdersBox").open ? "1" : "0"); } catch (e) {} });
+  $("guardCheck").addEventListener("click", async () => {
+    const btn = $("guardCheck");
+    btn.disabled = true;
+    note("guardCheckMsg", "지수와 보유 종목을 읽는 중… (1분쯤)", true);
+    const r = await live("guard_check");
+    btn.disabled = false;
+    if (!r.ok) { note("guardCheckMsg", r.error || "진단하지 못했습니다.", false); return; }
+    note("guardCheckMsg", String(r.data || ""), true);
+  });
+  $("guardHistory").addEventListener("click", async () => {
+    const btn = $("guardHistory");
+    btn.disabled = true;
+    note("guardHistoryMsg", "메리츠에서 읽는 중… (1분쯤)", true);
+    const r = await live("guard_history");
+    btn.disabled = false;
+    if (!r.ok) { note("guardHistoryMsg", r.error || "읽지 못했습니다.", false); return; }
+    const bad = Object.entries(r.data.errors || {}).map(([k, v]) => `${k}: ${v}`).join(" / ");
+    note("guardHistoryMsg", r.data.message + (bad ? ` (${bad})` : ""), !bad);
+  });
   $("guardSaveKeys").onclick = async () => {
     const r = await live("guard_keys", { app_key: $("guardKey").value.trim(), app_secret: $("guardSecret").value.trim() });
     $("guardKey").value = ""; $("guardSecret").value = "";
