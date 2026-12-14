@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T23:47:53+09:00",
+ "at": "2026-12-15T06:00:03+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -406,26 +406,6 @@
   },
   {
    "market": "US",
-   "code": "TLS",
-   "name": "Telos",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
-   "industry": "IT 서비스",
-   "shares": 73532971,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 9.79,
-    "state": "market",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 니콜라스",
-    "다바스 V3"
-   ]
-  },
-  {
-   "market": "US",
    "code": "AMC",
    "name": "AMC Entertainment",
    "group": "하락장 축소",
@@ -480,18 +460,12 @@
   },
   {
    "market": "US",
-   "code": "COR",
-   "name": "Cencora",
+   "code": "FOX",
+   "name": "Fox",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Other Pharmaceuticals",
-   "shares": 190379777,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 363.95,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414,
    "tabs": [
     "하락장 축소"
    ]
@@ -516,6 +490,24 @@
   },
   {
    "market": "US",
+   "code": "COR",
+   "name": "Cencora",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Other Pharmaceuticals",
+   "shares": 190379777,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 363.95,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "FOXA",
    "name": "Fox",
    "group": "하락장 축소",
@@ -528,15 +520,15 @@
   },
   {
    "market": "US",
-   "code": "MICC",
-   "name": "The Magnum Ice Cream",
+   "code": "CRCT",
+   "name": "Cricut",
    "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 612259739,
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 208296263,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 20.685,
+    "pivot": 9.7,
     "state": "wait",
     "market": false
    },
@@ -564,42 +556,6 @@
   },
   {
    "market": "US",
-   "code": "APLE",
-   "name": "Apple Hospitality REIT",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 236102620,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 20.25,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "PK",
-   "name": "Park Hotels & Resorts",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "호텔",
-   "shares": 202082128,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 17.14,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "CON",
    "name": "Concentra Group Holdings Parent",
    "group": "하락장 축소",
@@ -618,15 +574,33 @@
   },
   {
    "market": "US",
-   "code": "AMG",
-   "name": "Affiliated Managers Group",
+   "code": "CNK",
+   "name": "Cinemark Holdings Inc Cinemark",
    "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "자산운용",
-   "shares": 24688879,
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 116074072,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 408.07,
+    "pivot": 41.67,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CCK",
+   "name": "Crown",
+   "group": "하락장 축소",
+   "sector": "에너지·소재",
+   "industry": "Containers/Packaging",
+   "shares": 108051473,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 126.36,
     "state": "wait",
     "market": false
    },
@@ -654,15 +628,69 @@
   },
   {
    "market": "US",
-   "code": "CCK",
-   "name": "Crown",
+   "code": "EXR",
+   "name": "Extra Space Storage",
    "group": "하락장 축소",
-   "sector": "에너지·소재",
-   "industry": "Containers/Packaging",
-   "shares": 108051473,
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 208719831,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 126.36,
+    "pivot": 163.18,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VAC",
+   "name": "Marriott Vacations Worldwide",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "Real Estate",
+   "shares": 34418958,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 131.34,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PK",
+   "name": "Park Hotels & Resorts",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "호텔",
+   "shares": 202082128,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 17.14,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "APLE",
+   "name": "Apple Hospitality REIT",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 236102620,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 20.25,
     "state": "wait",
     "market": false
    },
@@ -691,54 +719,6 @@
   },
   {
    "market": "US",
-   "code": "MSGE",
-   "name": "Madison Square Garden Entertainment",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 47426142,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 90.41,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "VAC",
-   "name": "Marriott Vacations Worldwide",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "Real Estate",
-   "shares": 34418958,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 131.34,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FOX",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "RCL",
    "name": "Royal Caribbean Cruises",
    "group": "하락장 축소",
@@ -757,15 +737,15 @@
   },
   {
    "market": "US",
-   "code": "CNK",
-   "name": "Cinemark Holdings Inc Cinemark",
+   "code": "MSGE",
+   "name": "Madison Square Garden Entertainment",
    "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 116074072,
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 47426142,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 41.67,
+    "pivot": 90.41,
     "state": "wait",
     "market": false
    },
@@ -775,15 +755,15 @@
   },
   {
    "market": "US",
-   "code": "EXR",
-   "name": "Extra Space Storage",
+   "code": "AMG",
+   "name": "Affiliated Managers Group",
    "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 208719831,
+   "sector": "금융·결제",
+   "industry": "자산운용",
+   "shares": 24688879,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 163.18,
+    "pivot": 408.07,
     "state": "wait",
     "market": false
    },
@@ -793,32 +773,40 @@
   },
   {
    "market": "US",
-   "code": "CRCT",
-   "name": "Cricut",
+   "code": "TLS",
+   "name": "Telos",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 208296263,
+   "sector": "사이버 보안",
+   "industry": "IT 서비스",
+   "shares": 73532971,
    "kk": {
     "date": "2026-12-11",
-    "pivot": 9.7,
+    "pivot": 9.79,
+    "state": "market",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "다바스 니콜라스",
+    "다바스 V3"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MICC",
+   "name": "The Magnum Ice Cream",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "Specialty Foods",
+   "shares": 612259739,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 20.685,
     "state": "wait",
     "market": false
    },
    "tabs": [
     "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "INN",
-   "name": "Summit Hotel Properties",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 135559161,
-   "tabs": [
-    "다바스 V4"
    ]
   },
   {
@@ -919,36 +907,12 @@
   },
   {
    "market": "US",
-   "code": "ABBV",
-   "name": "AbbVie",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 1767616306,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "TKO",
    "name": "TKO Group",
    "group": "다바스 V4",
    "sector": "여행·외식·레저",
    "industry": "레저",
    "shares": 188598846,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ELS",
-   "name": "Equity Lifestyle Properties",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 194785616,
    "tabs": [
     "다바스 V4"
    ]
@@ -967,72 +931,12 @@
   },
   {
    "market": "US",
-   "code": "ZWS",
-   "name": "Zurn Elkay Water Solutions",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 165092978,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "BMI",
-   "name": "Badger Meter",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 28563652,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "STUB",
-   "name": "StubHub",
-   "group": "다바스 V4",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 385195074,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ALH",
-   "name": "Alliance Laundry",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 196512587,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "CW",
    "name": "Curtiss-Wright",
    "group": "다바스 V4",
    "sector": "산업재·기계",
    "industry": "산업 기계",
    "shares": 36272260,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "AAL",
-   "name": "American Airlines Group",
-   "group": "다바스 V4",
-   "sector": "운송",
-   "industry": "항공 운송",
-   "shares": 662618434,
    "tabs": [
     "다바스 V4"
    ]
@@ -1087,14 +991,98 @@
   },
   {
    "market": "US",
-   "code": "CARS",
-   "name": "Cars.com",
-   "group": "VCP",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 52075947,
+   "code": "INN",
+   "name": "Summit Hotel Properties",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 135559161,
    "tabs": [
-    "VCP"
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ABBV",
+   "name": "AbbVie",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 1767616306,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ELS",
+   "name": "Equity Lifestyle Properties",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 194785616,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ZWS",
+   "name": "Zurn Elkay Water Solutions",
+   "group": "다바스 V4",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 165092978,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "BMI",
+   "name": "Badger Meter",
+   "group": "다바스 V4",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 28563652,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "STUB",
+   "name": "StubHub",
+   "group": "다바스 V4",
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 385195074,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ALH",
+   "name": "Alliance Laundry",
+   "group": "다바스 V4",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 196512587,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "AAL",
+   "name": "American Airlines Group",
+   "group": "다바스 V4",
+   "sector": "운송",
+   "industry": "항공 운송",
+   "shares": 662618434,
+   "tabs": [
+    "다바스 V4"
    ]
   },
   {
@@ -1105,24 +1093,6 @@
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
    "shares": 34788068,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "GIC",
-   "name": "Global Industrial",
-   "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 38199823,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 51.63,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "VCP"
    ]
@@ -1147,30 +1117,24 @@
   },
   {
    "market": "US",
-   "code": "JJSF",
-   "name": "J & J Snack Foods",
+   "code": "CARS",
+   "name": "Cars.com",
    "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 18650946,
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 52075947,
    "tabs": [
     "VCP"
    ]
   },
   {
    "market": "US",
-   "code": "TREX",
-   "name": "Trex",
+   "code": "JJSF",
+   "name": "J & J Snack Foods",
    "group": "VCP",
-   "sector": "에너지·소재",
-   "industry": "Forest Products",
-   "shares": 99936893,
-   "kk": {
-    "date": "2026-12-11",
-    "pivot": 60.21,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "소비재·식품",
+   "industry": "Specialty Foods",
+   "shares": 18650946,
    "tabs": [
     "VCP"
    ]
@@ -1195,6 +1159,24 @@
   },
   {
    "market": "US",
+   "code": "GIC",
+   "name": "Global Industrial",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 38199823,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 51.63,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
    "code": "EXEL",
    "name": "Exelixis",
    "group": "VCP",
@@ -1204,6 +1186,24 @@
    "kk": {
     "date": "2026-12-11",
     "pivot": 73.69,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TREX",
+   "name": "Trex",
+   "group": "VCP",
+   "sector": "에너지·소재",
+   "industry": "Forest Products",
+   "shares": 99936893,
+   "kk": {
+    "date": "2026-12-11",
+    "pivot": 60.21,
     "state": "wait",
     "market": false
    },
@@ -2181,7 +2181,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-14 23:50",
+   "at": "2026-12-15 07:00",
    "date": "2026-12-14",
    "leaders": 79,
    "uptrend": true,
@@ -2539,7 +2539,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-14 23:50",
+   "at": "2026-12-15 07:00",
    "date": "2026-12-11",
    "leaders": 538,
    "uptrend": false,
