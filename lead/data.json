@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13 14:02",
+ "at": "2026-12-14 09:22",
  "markets": {
   "KR": {
    "date": "2026-12-11",
@@ -84,6 +84,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "안랩 이명수 팀장, 한국인터넷진흥원장 표창…“신종 사이버 위협 대...",
+         "url": "https://n.news.naver.com/mnews/article/016/0002736449",
+         "source": "헤럴드경제",
+         "date": "12-14"
+        },
+        {
          "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
          "url": "https://n.news.naver.com/mnews/article/665/0000008759",
          "source": "더스쿠프",
@@ -93,12 +99,6 @@
          "title": "안랩, AX 트러스트상 수상",
          "url": "https://n.news.naver.com/mnews/article/421/0009338535",
          "source": "뉴스1",
-         "date": "12-10"
-        },
-        {
-         "title": "[혁신기업] \"내년 AI 자율형 사이버 공격 본격화할 것\" 안랩, 내년 키...",
-         "url": "https://n.news.naver.com/mnews/article/029/0003063877",
-         "source": "디지털타임스",
          "date": "12-10"
         }
        ],
@@ -224,6 +224,12 @@
        "month": 54,
        "stage": 4,
        "news": [
+        {
+         "title": "에스피지·에스비비테크 한 주 새 20%대 급등…美 공급망 재편 기대에...",
+         "url": "https://n.news.naver.com/mnews/article/011/0004692356",
+         "source": "서울경제",
+         "date": "12-13"
+        },
         {
          "title": "에스피지, 美 빅테크 3사에 휴머노이드 액추에이터 샘플 공급",
          "url": "https://n.news.naver.com/mnews/article/092/0002448395",
