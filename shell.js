@@ -1,6 +1,33 @@
 (()=>{
   const base=new URL("./",document.currentScript.src);
   const route=location.pathname.slice(base.pathname.length).split("/")[0];
+  // Distinct silhouettes stay legible even in a crowded 16px tab strip.
+  const tabs={
+    "":["감시종목","2463e8","M4 21L12 12L18 18L28 7M18 7H28V17"],
+    opening:["미국 개장","e46512","M4 23H28M9 23A7 7 0 0 1 23 23M16 5V9M5 10L8 13M27 10L24 13"],
+    find:["종목 검색","07866c","M21 13A8 8 0 1 1 5 13A8 8 0 1 1 21 13M19 19L27 27"],
+    lead:["주도주","c6434d","M5 24V18M16 24V6M27 24V12"],
+    cycle:["상승 주기","6748cc","M25 12A10 10 0 1 0 25 21M26 5V13H18"],
+    app:["모의운용","8745cb","M5 11H27V25H5ZM11 10V6H21V10M5 17H27M16 17V20"],
+    rules:["매매 기준","42617e","M5 15L13 23L27 8"],
+    scalp:["SOXL 초단타","c52464","M19 4L7 18H16L13 28L26 13H16Z"],
+    semi:["반도체","0a819e","M8 8H24V24H8ZM16 4V8M16 24V28M4 16H8M24 16H28M16 16h.1"],
+    robot:["로봇","ca4d21","M6 11H26V25H6ZM16 5V11M12 17V19M20 17V19"],
+    "chip-ip":["반도체 IP","3647ad","M6 7V25M14 25V7H21A6 6 0 0 1 21 19H14"],
+    "chip-security":["보안반도체","027c56","M16 4L26 8V15Q26 23 16 28Q6 23 6 15V8Z"]
+  };
+  const [page,color,symbol]=tabs[route]||tabs[""];
+  const favicon=document.createElement("link");
+  favicon.rel="icon";favicon.type="image/svg+xml";
+  favicon.href="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#${color}"/><path fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="${symbol}"/></svg>`);
+  document.head.append(favicon);
+  function tabName(){
+    if((!route||route==="index.html")&&document.getElementById("sectorWave"))return;
+    const section=route==="app"&&({ftd:"반등 확인",fear:"공포·변동성",btc:"비트코인",fills:"매매 기록",be:"본전 계산"})[location.hash.slice(1)];
+    document.title=(section||page)+" · 세로토닌";
+  }
+  tabName();
+  window.addEventListener("hashchange",tabName);
   const groups=[
     ["감시종목","", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
     ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]],

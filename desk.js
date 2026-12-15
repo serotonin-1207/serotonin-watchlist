@@ -59,7 +59,60 @@ window.Desk = (() => {
     }).join("");
     if($("pulse").innerHTML!==text)$("pulse").innerHTML=text;
   }
+  // Keep a single dated snapshot. Streaming prices can overwrite the last daily bar.
+  const waves={};
+  function prepare(data) {
+    const payment=new Set(["294570","052400","025770","060250","234340","462860","094480","035600","046440","064260","377300","950170"]);
+    for(const r of data.rows) {
+      if(r.market==="KR" && payment.has(r.code)) r.sector="핀테크·결제";
+    }
+    for(const m of ["KR","US"]) {
+      const all=data.rows.filter(r=>r.market===m && counted(r) && r.date);
+      const date=all.reduce((d,r)=>r.date>d?r.date:d,"");
+      const unique=new Map();
+      for(const r of all) {
+        if(r.date!==date || !r.sector || r.sector==="기타" || !Number.isFinite(r.m1) ||
+           !Number.isFinite(r.day) || !(r.spark?.at(-6)>0))continue;
+        unique.set(r.code,{...r,week:100*(r.price/r.spark.at(-6)-1)});
+      }
+      const ranked=[];
+      for(const g of sectorList([...unique.values()])) {
+        const {name,rows,n,m1,day}=g;
+        if(n<5) continue;
+        const two=rows.filter(r=>r.stage?.stage===2).length;
+        const high=rows.filter(r=>Number.isFinite(r.from_hi)&&r.from_hi>=-10).length;
+        const up=rows.filter(r=>r.day>0).length;
+        const week=median(rows.map(r=>r.week));
+        const leader=m1>=10 && two/n>=0.4 && high/n>=1/3;
+        const rising=week>=5 && up/n>=0.6 && rows.filter(r=>r.week>0).length/n>=0.6;
+        if(!leader && !rising)continue;
+        const tag=leader ? (day<0?"주도 · 조정":week<0&&day>0?"주도 · 반등":"주도") : "부상";
+        const names=rows.slice().sort((a,b)=>leader?
+          Number(b.stage?.stage===2)-Number(a.stage?.stage===2)||b.m1-a.m1:b.week-a.week)
+          .slice(0,2).map(r=>m==="US"?r.code:r.name).join(" · ");
+        ranked.push({name,n,two,up,week,m1,day,leader,tag,names});
+      }
+      const leads=ranked.filter(x=>x.leader).sort((a,b)=>b.m1-a.m1);
+      const rising=ranked.filter(x=>!x.leader).sort((a,b)=>b.week-a.week);
+      const top=[leads[0],rising[0],leads[1],rising[1],leads[2],rising[2]].filter(Boolean).slice(0,3);
+      waves[m]={date,top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
+    }
+  }
+  function showWaves(){
+    const panel=$("sectorWave"), w=waves[mk];
+    if(!panel||!w)return;
+    document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 세로토닌";
+    $("waveDate").textContent=(mk==="KR"?"국내":"미국")+" 감시목록 · "+(w.date||"집계 대기");
+    const active=view==="sector"&&!strat&&!box?grp:"";
+    $("waveList").innerHTML=w.top.map(x=>
+      `<button type="button" data-wave="${esc(x.name)}" aria-pressed="${active===x.name}" class="${x.leader?"established":"rising"}">
+        <span class="waveName"><em>${x.tag}</em><b>${esc(x.name)}</b><i>${active===x.name?"해제":"종목 보기 ›"}</i></span>
+        <span class="waveReturns">1개월 <b class="${tone(x.m1)}">${pct(x.m1)}</b> 5일 <b class="${tone(x.week)}">${pct(x.week)}</b> 하루 <b class="${tone(x.day)}">${pct(x.day)}</b></span>
+        <span class="waveBreadth">2단계 ${x.two}/${x.n} · 상승 ${x.up}/${x.n} <strong>${esc(x.names)}</strong></span>
+      </button>`).join("")||"<small>현재 주도·부상 기준을 충족한 섹터가 없습니다.</small>";
+  }
   function sync(){
+    showWaves();
     if (!$("deskTools"))return;
     $("strategy-tabs").querySelectorAll("button").forEach(b=>{
       const key=b.dataset.strategy;
@@ -90,6 +143,24 @@ window.Desk = (() => {
     if(!THEME_PAGE){
       $("when").insertAdjacentHTML("afterend",`<button id="pulse" aria-label="주요 지수와 반등 신호 보기"></button>
         <div class="quick"><button id="showIndex">지수·반등</button><button id="showSector">섹터 순위</button><button id="showBreadth">상승 추세 비율</button><button id="showFlows">국내 수급</button></div>`);
+      $("pulse").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
+        <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
+        <div id="waveList"></div>
+        <details><summary>판정 기준 · 매수 신호와 별개</summary>
+          전체 감시목록의 최신 일봉 기준입니다. 섹터당 5종목 이상, 국내 1천 원·미국 5달러 이상만 집계합니다. 수익률은 중앙값, 상승은 전일 대비 오른 종목 수입니다. 새 데이터로 페이지를 열 때 다시 계산합니다.<br>
+          <b>주도</b> 1개월 +10% 이상, 2단계 40% 이상, 52주 종가 고점과 10% 이내인 종목 ⅓ 이상. 하루 수익률이 음수면 조정, 5일 하락 중 하루 수익률이 양수면 반등입니다.<br>
+          <b>부상</b> 주도에 들기 전 5거래일 +5% 이상이며 하루와 5거래일 각각 상승 종목 60% 이상. 2단계가 적으면 반등에 그칠 수 있습니다.<br>
+          주도는 2단계 우선 1개월순, 부상은 5일순으로 대표 종목을 표시합니다. 상위 3개까지 표시하며 두 유형 모두 있으면 각 한 자리를 확보합니다. [프로그램 표시 기준]
+        </details></section>`);
+      $("waveList").onclick=e=>{
+        const button=e.target.closest("[data-wave]");
+        if(!button)return;
+        grp=button.getAttribute("aria-pressed")==="true"?"all":button.dataset.wave;
+        view="sector";strat=box=$("theme-search").value=$("sort").value="";priorityOnly=false;
+        history.replaceState(null,"",location.pathname+location.search);
+        init();
+        $("list").scrollIntoView({block:"start"});
+      };
       const market=fold("marketDesk","주요 지수와 섹터",[$("ixtabs"),$("ix")]);
       const flows=fold("flowsDesk","국내 투자자별 수급",[$("flows")]);
       $("flows").insertAdjacentHTML("afterend",'<p class="flowEmpty">수급 자료 대기 중입니다. 요청 한도에 도달하면 잠시 후 자동으로 다시 확인합니다.</p>');
@@ -134,5 +205,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,sync,summary,breadth,levels,status,ftd};
+  return {mount,prepare,sync,summary,breadth,levels,status,ftd};
 })();
