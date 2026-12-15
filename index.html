@@ -33,7 +33,10 @@
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
   .ix-strip { display:grid; gap:6px; margin-top:10px; }
-  .ix-line { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:6px; }
+  .ix-line { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 340px)); gap:6px; }
+  .tabs.ixtabs { margin-top:10px; max-width:360px; } .tabs.ixtabs button { padding:7px 6px; font-size:13px; }
+  .ix-row .f .s1 { color:var(--s1); } .ix-row .f .s2 { color:var(--s2); } .ix-row .f .s3 { color:var(--s3); } .ix-row .f .s4 { color:var(--s4); }
+  .ix-note { font-size:11px; color:var(--sub); margin-top:4px; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f .td { color:var(--text); }
@@ -242,6 +245,7 @@
   <nav class="pages"><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
+  <div class="tabs ixtabs" id="ixtabs" aria-label="지수 · 섹터"></div>
   <div class="ix-strip" id="ix" aria-label="지수 20일선 · 60일선"></div>
   <section class="flows" id="flows" aria-label="내 수급"></section>
   <div class="tabs" id="mk"></div>
@@ -1296,7 +1300,7 @@ function ixRow(c) {
   const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
-    + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
+    + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + mark(c.long) + ftdLine(c.ftd) + "</div>";
 }
 // 📊 FTD 탭의 판정 한 줄: 상승 확인(FTD 날짜·분산일) / 반등 시도 n일째(1일째·핑크 데이) / 조정
@@ -1307,6 +1311,35 @@ function ftdLine(f) {
   const today = (f.today || "").split(" · ")[0];
   return `<span class="f"><em class="${cls}">${esc(f.label)}</em> · ${short}`
     + (today ? ` · <span class="td">${f.date.slice(5)} ${esc(today)}</span>` : "") + "</span>";
+}
+// 지수 줄 위의 탭: 주요 지수 / 한국 섹터 / 미국 섹터 (user 2026-12-15). 섹터는 섹터 ETF로 대신 (build.py SECTORS)
+let ixTab = localStorage.getItem("ixTab") || "main";
+function ixTabs() {
+  const has = D && D.sectors && (D.sectors.KR || []).length + (D.sectors.US || []).length;
+  if (!has) { ixTab = "main"; $("ixtabs").innerHTML = ""; return; }
+  const html = [["main", "주요 지수"], ["KR", "한국 섹터"], ["US", "미국 섹터"]].map(([v, label]) =>
+    `<button type="button" data-ix="${v}" class="${ixTab === v ? "on" : ""}">${label}</button>`).join("");
+  if ($("ixtabs").innerHTML !== html) $("ixtabs").innerHTML = html;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#ixtabs button");
+  if (!b) return;
+  ixTab = b.dataset.ix; localStorage.setItem("ixTab", ixTab); drawIndices();
+});
+function sectorHtml(market) {
+  const rows = (D.sectors && D.sectors[market]) || [];
+  // 감시 목록의 섹터가 이 카드 하나에만 맞을 때만 종목 수를 붙인다 (에너지·소재처럼 여러 카드가 나눠 쓰면 헷갈림)
+  const uses = {};
+  rows.forEach((x) => { if (x.sector) uses[x.sector] = (uses[x.sector] || 0) + 1; });
+  const watched = (sector) => sector && uses[sector] === 1 ? D.rows.filter((r) => r.market === market && r.sector === sector).length : 0;
+  const cards = rows.map((x) => {
+    const c = ixCard(x, null), st = x.stage, n = watched(x.sector);
+    c.when = `${x.code} · ${x.days[x.days.length - 1][0].slice(5)}`;
+    if (market === "KR") c.digits = 0;
+    const word = st ? `<em class="s${st.stage}">${st.stage}단계</em> · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}% · ${st.weeks}주째` : "단계 계산 전";
+    return ixRow(c).replace(/<\/div>$/, `<span class="f">${word}${n ? ` · 감시 ${n}종목` : ""}</span></div>`);
+  }).join("");
+  return `<div class="ix-line">${cards}</div><div class="ix-note">섹터 지수 대신 섹터 ETF (${market === "KR" ? "네이버" : "Yahoo"}) · 15~30분마다 · 단계는 30주선 <i class="src">와인스타인</i></div>`;
 }
 // 코스피200 야간 선물 (live.py: TradingView 공개 시세, 20분 지연). 저녁 18시부터 다음 날 아침 9시까지만 보인다.
 let NF = null;
@@ -1327,6 +1360,8 @@ function nightRow() {
 }
 function drawIndices() {
   if (!D || !D.indices) return;
+  ixTabs();
+  if (ixTab !== "main") { const h = sectorHtml(ixTab); if ($("ix").innerHTML !== h) $("ix").innerHTML = h; return; }
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => ixRow(ixCard(x, ixQuote[x.code]));
   const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");

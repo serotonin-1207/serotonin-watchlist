@@ -296,6 +296,53 @@ INDEXES = (("KOSPI", "KOSPI", 60), ("KOSDAQ", "KOSDAQ", 120), ("^GSPC", "S&P 500
            ("^SOX", "필라델피아 반도체", 60))
 
 
+# 섹터 지수 탭 (user 2026-12-15 "위에 탭을 만들어서 섹터 지수를 각 한국 미국에서 파악해서 만들어줘"): 무료로 매번 받을
+# 수 있는 섹터 ETF를 섹터 지수 대신 쓴다 (한국 네이버, 미국 Yahoo). (이름, ETF 코드, 감시 목록의 섹터 trading/sectors.py)
+SECTORS = {
+    "KR": (("반도체", "091160", "반도체"), ("2차전지", "305720", "에너지·소재"), ("바이오·헬스케어", "266420", "바이오·헬스케어"),
+           ("자동차", "091180", ""), ("조선", "494670", ""), ("방산", "449450", ""), ("전력설비", "487240", ""),
+           ("로봇", "445290", "로봇"), ("소프트웨어", "157490", "소프트웨어·IT"), ("콘텐츠·게임", "266360", "미디어·콘텐츠"),
+           ("화장품", "228790", "소비재·식품"), ("필수소비재", "266410", "소비재·식품"), ("은행", "091170", "금융·결제"),
+           ("증권", "102970", "금융·결제"), ("건설", "117700", "산업재·기계"), ("기계장비", "102960", "산업재·기계"),
+           ("철강", "117680", "에너지·소재"), ("에너지화학", "117460", "에너지·소재"), ("운송", "140710", "운송"),
+           ("여행·레저", "228800", "여행·외식·레저")),
+    "US": (("기술", "XLK", ""), ("반도체", "SOXX", "반도체"), ("소프트웨어", "IGV", "소프트웨어·IT"),
+           ("사이버 보안", "CIBR", "사이버 보안"), ("로봇·AI", "BOTZ", "로봇"), ("커뮤니케이션", "XLC", "미디어·콘텐츠"),
+           ("헬스케어", "XLV", "바이오·헬스케어"), ("바이오", "XBI", "바이오·헬스케어"), ("금융", "XLF", "금융·결제"),
+           ("산업재", "XLI", "산업재·기계"), ("항공·방산", "ITA", "산업재·기계"), ("운송", "IYT", "운송"),
+           ("경기소비재", "XLY", "유통"), ("필수소비재", "XLP", "소비재·식품"), ("에너지", "XLE", "에너지·소재"),
+           ("소재", "XLB", "에너지·소재"), ("유틸리티", "XLU", ""), ("리츠", "XLRE", "리츠·부동산")),
+}
+
+
+def sector_indices(now=None, kr=None, us=None):
+    """{"KR": [...], "US": [...]}: each sector ETF's last 65 closes (the page draws the 20·60 day lines as on the index
+    strip) and its Weinstein stage; a sector that cannot be read is left out."""
+    kr, us = kr or kr_days, us or us_days
+
+    def one(market, name, code, sector):
+        try:
+            days = (us if market == "US" else kr)(code)
+        except Exception:
+            return None
+        days = [d for d in days or [] if d.get("close")]
+        if len(days) < 21:
+            return None
+        st = weinstein.of_days(days, market, now or time.time())
+        return dict(code=code, name=name, sector=sector, long=60,
+                    days=[[d["time"][:10], round(float(d["close"]), 2)] for d in days[-65:]],
+                    stage=st and dict(stage=st["stage"], weeks=st["weeks"], live=st["live"], slope=st["slope"]))
+
+    jobs = [(m, *s) for m, rows in SECTORS.items() for s in rows]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        done = list(pool.map(lambda j: one(*j), jobs))
+    out = {m: [] for m in SECTORS}
+    for (m, *_), r in zip(jobs, done):
+        if r:
+            out[m].append(r)
+    return out
+
+
 # 지수마다 FTD 상태 한 줄 (user 2026-12-15 "각 지수에 핑크데이 FTD 등 정보를 작은 글씨로"): 모의운용 웹의 📊 FTD 탭이
 # 쓰는 판정(trading/ftd.py, PC·휴대폰이 app/data.json 으로 올림)을 그대로 가져온다.
 FTD_SYMBOLS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "^GSPC": "^GSPC", "^IXIC": "^IXIC", "^SOX": "^SOX"}
@@ -381,6 +428,7 @@ def main(argv=None):
     data["strategies"] = body.get("strategies") or []
     if src.resolve() == (HERE / "watchlist.json").resolve():
         data["indices"] = indices()
+        data["sectors"] = sector_indices()
         notes = ftd_notes()
         for x in data["indices"]:
             if x["code"] in notes:
