@@ -31,6 +31,7 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
+      - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
       - run: python build.py scalp/watchlist.json scalp/data.json --bars
       - run: |
           for route in robot chip-ip chip-security; do
@@ -47,7 +48,7 @@ jobs:
           cp scalp/index.html scalp/signals.js scalp/backtest.json scalp/minutes.json scalp/data.json _site/scalp/
           cp app/index.html app/data.json app/charts.json _site/app/
           cp app/lib/lightweight-charts.js app/lib/lightweight-charts.LICENSE.txt _site/app/lib/
-          cp semi/index.html semi/data.json semi/chart.json semi/minutes.json _site/semi/
+          cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
           for route in robot chip-ip chip-security; do
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"

@@ -114,6 +114,23 @@
   @media (max-width:430px) { .pages { gap:5px; } .pages a, .pages b { padding:6px 8px; font-size:12px; white-space:nowrap; } }
   .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
             background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
+  /* 지수 ETF 단계와 다음 단계 확률 (2026-12-15) */
+  .odds { margin-top:12px; background:var(--card); border:2px solid var(--accent); border-radius:16px; padding:12px 14px; max-width:760px; }
+  .odds h2 { margin:0 0 4px; font-size:17px; color:var(--text); display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .odds .os { color:var(--sub); font-size:12px; line-height:1.6; }
+  .odds table { width:100%; border-collapse:collapse; margin-top:8px; font-size:13px; }
+  .odds th, .odds td { padding:6px 4px; border-bottom:1px solid var(--line); text-align:right; }
+  .odds th:first-child, .odds td:first-child { text-align:left; }
+  .odds thead th { color:var(--sub); font-weight:400; font-size:12px; }
+  .odds thead th:not(:first-child) { white-space:nowrap; }
+  .odds td b { font-size:15px; }
+  .odds tr.sec td { color:var(--sub); font-size:12px; font-weight:700; padding-top:10px; border-bottom:0; }
+  .odds .rule { margin-top:8px; font-size:13px; font-weight:700; }
+  .odds .rule.r4 { color:var(--s4); } .odds .rule.r1 { color:var(--s1); } .odds .rule.r2 { color:var(--s2); }
+  .odds details { margin-top:8px; font-size:12px; }
+  .odds summary { cursor:pointer; color:var(--sub); }
+  .odds ul { margin:6px 0 0; padding-left:18px; line-height:1.7; }
+  .wt { color:var(--sub); font-size:12px; margin-left:4px; font-weight:400; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
 </style></head>
 <body>
@@ -122,6 +139,7 @@
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="tabs" id="mk"></div>
+  <section class="odds" id="odds" hidden></section>
   <details class="guide" id="guide" open>
     <summary>ℹ️ 보는 법 · 주가의 4단계 (누르면 접힘)</summary>
     <h4>주가의 4단계 (와인스타인)</h4>
@@ -167,7 +185,7 @@
   <div class="chnote" id="chnote"></div>
   <a class="chlink" id="chlink" target="_blank" rel="noopener">종목 사이트에서 보기 ↗</a>
 </div></div>
-<footer>카드를 누르면 틱·1분·일·주 차트가 열립니다. 국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
+<footer>카드를 누르면 틱·1분·일·주 차트가 열립니다. 국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 구성 종목: KODEX 반도체 구성종목(삼성자산운용, 12-15)·SOXX 보유 종목(iShares, 12-11), 비중순 · 지수 단계 확률: 과거 같은 자리의 횟수(국내 KODEX 반도체 2006년~, 미국 SOX 1994년~) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 2배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="../valuation.js"></script>
 <script>
@@ -176,7 +194,7 @@ document.getElementById("reload").onclick = (e) => {
   e.target.textContent = "갱신 중…";
   location.replace(location.pathname + "?r=" + Date.now() + location.hash);
 };
-let D = /*DATA*/null;
+let D = /*DATA*/null, O = null;
 // 보는 법은 접어 두면 다음에도 접힌 채로.
 const guideBox = document.getElementById("guide");
 guideBox.open = localStorage.getItem("guide") !== "closed";
@@ -222,7 +240,7 @@ function card(r) {
   const star = r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
   return `<a class="card${star ? " star" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
     ${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}
-    <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
+    <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span>${r.weight ? `<span class="wt">비중 ${r.weight}%</span>` : ""}</div>
       <div class="px">${pxHtml(r)}</div></div>
     ${StockValuation.row(r.market, r.code, r.cap)}
     <div class="mini">${mini(r)}</div>
@@ -291,11 +309,58 @@ function focusHtml() {
     ${secs ? `<h3>주도 업종<small>주도주가 많은 업종</small></h3><div class="secs">${secs}</div>` : ""}
     ${lists}${hot}</div>`;
 }
+// 지수 ETF의 단계와 다음 단계 확률: semi_odds.py 가 과거에 같은 자리(같은 단계·같은 주째)에 있던 때를 모두 세어 둔 것.
+const P = (v) => (v == null ? "–" : v + "%");
+const W = (v) => (v == null ? "–" : Math.round(v) + "주");
+const MO = (w) => (w == null ? "" : `<br><small>약 ${Math.max(1, Math.round(w / 4.3))}개월</small>`);
+function oddsShow() {
+  const el = $("odds"), m = O && O[mk];
+  if (!m || m.error || !m.stage) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = oddsHtml(m);
+}
+function oddsHtml(m) {
+  const s = m.stage, h = m.history || {}, gs = m.groups || [];
+  const side = s.live >= 0 ? "위" : "아래";
+  const head = `<h2>📊 ${esc(m.name)} <span class="st st${s.stage}">${s.stage}단계 ${esc(s.name)}</span><span class="os">${s.weeks}주째</span></h2>
+    <div class="os">${esc(s.week)} 주봉 마감 · 30주선 ${Math.round(s.ma).toLocaleString()} (4주 ${s.slope > 0 ? "+" : ""}${s.slope.toFixed(1)}%) · 지금 가격 선 ${side} ${Math.abs(s.live).toFixed(1)}%</div>`;
+  const rule = { 4: ["r4", "4단계: 싸 보여도 새로 사지 않습니다 [와인스타인 · 원칙 문서 4장]"],
+                 1: ["r1", "1단계: 지켜봅니다. 30주선 위에서 선이 오르기 시작하면(2단계) 1/3로 시작 [와인스타인 · 원칙]"],
+                 2: ["r2", "2단계: 사는 구간입니다 [와인스타인]"], 3: ["", "3단계: 가진 것은 이탈을 조심합니다 [와인스타인]"] }[s.stage];
+  const ruleHtml = rule ? `<div class="rule ${rule[0]}">${rule[1]}</div>` : "";
+  if (!gs.length) return head + ruleHtml + `<div class="os" style="margin-top:6px">지금은 ${s.stage}단계라 바닥·상승으로 갈 확률은 계산하지 않습니다. 지난 기록의 1단계 ${m.ones.n}번 중 ${m.ones.to2}번이 2단계로 갔습니다.</div>`;
+  const col = (g, f) => gs.map((x) => `<td>${f(x)}</td>`).join("");
+  const thead = `<thead><tr><th>과거 ${esc(m.basis)}<br><small>깊었던 때 = 30주선 ${Math.abs(O.deep || 15)}% 넘게 아래</small></th>${gs.map((g) => `<th>${g.deep ? "깊었던 때" : "같은 자리"}<br>${g.n}번</th>`).join("")}</tr></thead>`;
+  const four = h.stage === 4;
+  const rows = (four ? [
+    [`<tr class="sec"><td colspan="${gs.length + 1}">① 바닥(1단계)까지</td></tr>`],
+    ["3개월(13주) 안", (g) => `<b>${P(g.p1_13)}</b>`], ["6개월(26주) 안", (g) => `<b>${P(g.p1_26)}</b>`],
+    ["보통 걸린 기간", (g) => W(g.t1) + MO(g.t1)],
+    ["첫 바닥이 다시 4단계로", (g) => P(g.fail)],
+  ] : [
+    [`<tr class="sec"><td colspan="${gs.length + 1}">① 다시 4단계로 무너짐</td></tr>`],
+    ["2단계 전에 4단계로", (g) => `<b>${P(g.fail)}</b>`],
+  ]).concat([
+    [`<tr class="sec"><td colspan="${gs.length + 1}">② 상승(2단계)까지</td></tr>`],
+    ["6개월(26주) 안", (g) => `<b>${P(g.p2_26)}</b>`], ["1년(52주) 안", (g) => `<b>${P(g.p2_52)}</b>`],
+    ["보통 걸린 기간", (g) => W(g.t2) + MO(g.t2)],
+    [`<tr class="sec"><td colspan="${gs.length + 1}">③ 그 사이 더 빠진 폭 (지금 주 종가 기준)</td></tr>`],
+    ["중간값", (g) => (g.low == null ? "–" : g.low.toFixed(1) + "%")], ["가장 컸던 때", (g) => (g.worst == null ? "–" : g.worst.toFixed(1) + "%")],
+  ]).map((r) => r.length === 1 ? r[0] : `<tr><td>${r[0]}</td>${col(null, r[1])}</tr>`).join("");
+  const cases = (m.rows || []).map((r) => `<li>${esc(r.week.slice(0, 7))} 시작 · 30주선 ${r.dist.toFixed(0)}% · ${four ? `바닥 ${W(r.t1)}${r.fail ? "(한 번 무너짐)" : ""} · ` : ""}상승 ${r.t2 == null ? "아직" : W(r.t2)} · 더 빠짐 ${r.low.toFixed(1)}%</li>`).join("");
+  const label = gs[gs.length - 1];
+  return head + ruleHtml + `<table>${thead}<tbody>${rows}</tbody></table>
+    <div class="os" style="margin-top:8px">기준: 과거에 ${h.stage}단계 ${h.age}주째였던 때를 모두 세어 그 뒤를 본 것입니다 [클로드 계산 · 단계는 프로그램 기본값 규칙].
+    표본이 적고(${label.n}번), 반도체는 지금까지 늘 회복한 업종이라 1년 안 확률이 높게 나옵니다(살아남은 지수라서). 예측이 아니라 과거의 횟수입니다.</div>
+    ${cases ? `<details><summary>${esc(label.label)} · ${label.n}번 보기</summary><ul>${cases}</ul></details>` : ""}
+    <div class="os">계산 ${esc(O.at)} · 매 페이지 갱신 때 다시 셈</div>`;
+}
 function init() {
   const rows = mine();
   tabs();
   whenText();
   $("sum").innerHTML = sumHtml();
+  oddsShow();
   $("focus").innerHTML = focusHtml();
   $("focus").querySelectorAll("a[data-go]").forEach((a) => a.onclick = (e) => {
     const el = document.getElementById(a.dataset.go);
@@ -316,6 +381,7 @@ async function boot() {
     try { D = await fetch("data.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); }
     catch (e) { $("list").innerHTML = `<div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>`; return; }
   }
+  try { O = await fetch("odds.json?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)); } catch (e) { O = null; }
   init();
   pollLive();
   setInterval(pollLive, LIVE_EVERY);

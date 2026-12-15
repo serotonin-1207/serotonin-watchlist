@@ -1,8 +1,8 @@
 {
- "at": "2026-12-15 17:19",
+ "at": "2026-12-15 19:32",
  "markets": {
   "KR": {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -35,50 +35,91 @@
     {
      "name": "사이버 보안",
      "count": 21,
-     "excess": 94.1,
+     "excess": 88.8,
      "stocks": [
+      {
+       "code": "053800",
+       "name": "안랩",
+       "what": "소프트웨어",
+       "close": 275000.0,
+       "high": 280000.0,
+       "month": 170,
+       "stage": 2,
+       "news": [
+        {
+         "title": "안랩 이명수 팀장, AI 위협 분석 공로 KISA 원장상 수상",
+         "url": "https://n.news.naver.com/mnews/article/092/0002449549",
+         "source": "지디넷코리아",
+         "date": "12-14"
+        },
+        {
+         "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
+         "url": "https://n.news.naver.com/mnews/article/665/0000008759",
+         "source": "더스쿠프",
+         "date": "12-12"
+        },
+        {
+         "title": "안랩, AX 트러스트상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338535",
+         "source": "뉴스1",
+         "date": "12-10"
+        }
+       ],
+       "note": {
+        "what": "국내 대표 백신·보안",
+        "why": "11월 말 미국 정보기관 해킹 소식에 상한가, 12-04 암호 우려로 또 급등.",
+        "warn": "",
+        "source": "파이낸셜뉴스",
+        "url": "https://www.fnnews.com/news/202612040924038107",
+        "date": "12-10"
+       }
+      },
       {
        "code": "041460",
        "name": "한국전자인증",
        "what": "IT서비스",
-       "close": 6150.0,
+       "close": 5820.0,
        "high": 6150.0,
-       "month": 100,
+       "month": 98,
        "stage": 1,
        "news": []
       },
       {
-       "code": "411080",
-       "name": "샌즈랩",
+       "code": "263860",
+       "name": "지니언스",
        "what": "소프트웨어",
-       "close": 10060.0,
-       "high": 10060.0,
-       "month": 81,
-       "stage": 1,
-       "news": []
-      },
-      {
-       "code": "150900",
-       "name": "파수AI",
-       "what": "소프트웨어",
-       "close": 12580.0,
-       "high": 12800.0,
-       "month": 168,
+       "close": 72800.0,
+       "high": 77700.0,
+       "month": 99,
        "stage": 2,
        "news": [
         {
-         "title": "파수AI “전례 없는 보안시장 대변혁…AI로 승부”",
-         "url": "https://n.news.naver.com/mnews/article/018/0006423763",
-         "source": "이데일리",
-         "date": "12-11"
+         "title": "해킹 사태에 상한가 찍은 지니언스…자사주 EB 투자자는 ‘잭팟’ [공...",
+         "url": "https://n.news.naver.com/mnews/article/022/0004181677",
+         "source": "세계일보",
+         "date": "12-09"
         },
         {
-         "title": "파수AI, 문서 보안에 PQC 적용 앞당긴다",
-         "url": "https://n.news.naver.com/mnews/article/011/0004691272",
-         "source": "서울경제",
-         "date": "12-10"
+         "title": "보안주 일제히 상한가…파이오링크·지니언스 급등 [특징주]",
+         "url": "https://n.news.naver.com/mnews/article/119/0003163440",
+         "source": "데일리안",
+         "date": "12-07"
+        },
+        {
+         "title": "지니언스, 임원 인사...김규석 전무 승진 솔루션사업 총괄",
+         "url": "https://n.news.naver.com/mnews/article/092/0002449530",
+         "source": "지디넷코리아",
+         "date": "12-14"
         }
-       ]
+       ],
+       "note": {
+        "what": "회사 전산망 접속 통제 보안",
+        "why": "해킹 사고가 이어지며 12-07 상한가.",
+        "warn": "교환사채가 주식 37만 2천 주(4.1%)로 바뀌어 매물로 나올 수 있음",
+        "source": "세계일보",
+        "url": "https://www.segye.com/newsView/20261209504445",
+        "date": "12-10"
+       }
       }
      ],
      "note": {
@@ -108,17 +149,92 @@
      }
     },
     {
+     "name": "IT서비스",
+     "count": 17,
+     "excess": 53.3,
+     "stocks": [
+      {
+       "code": "052460",
+       "name": "아이크래프트",
+       "what": "IT서비스",
+       "close": 8730.0,
+       "high": 9000.0,
+       "month": 53,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "294570",
+       "name": "쿠콘",
+       "what": "IT서비스",
+       "close": 35350.0,
+       "high": 39850.0,
+       "month": 80,
+       "stage": 4,
+       "news": [
+        {
+         "title": "\"지역화폐 예산 두 배↑\"…코나아이·쿠콘 급등 [특징주]",
+         "url": "https://n.news.naver.com/mnews/article/119/0003162544",
+         "source": "데일리안",
+         "date": "12-03"
+        },
+        {
+         "title": "창립 20주년 맞은 쿠콘…AI·스테이블코인 사업 확대",
+         "url": "https://n.news.naver.com/mnews/article/092/0002449446",
+         "source": "지디넷코리아",
+         "date": "12-14"
+        },
+        {
+         "title": "DB증권 \"쿠콘, AI·글로벌 결제 중심으로 사업 재편\"…3분기 매출 17%↑",
+         "url": "https://n.news.naver.com/mnews/article/138/0002251475",
+         "source": "디지털데일리",
+         "date": "12-09"
+        }
+       ]
+      },
+      {
+       "code": "465480",
+       "name": "인스피언",
+       "what": "IT서비스",
+       "close": 6230.0,
+       "high": 8140.0,
+       "month": 107,
+       "stage": 4,
+       "news": [
+        {
+         "title": "해킹 위협에 보안주 강세…휴네시온·인스피언 ‘上’ [이런국장 저런...",
+         "url": "https://n.news.naver.com/mnews/article/011/0004690085",
+         "source": "서울경제",
+         "date": "12-07"
+        },
+        {
+         "title": "인스피언, 라온시큐리티 인력 2배 확대…AI 모의해킹 시장 공략",
+         "url": "https://n.news.naver.com/mnews/article/030/0003497304",
+         "source": "전자신문",
+         "date": "12-15"
+        },
+        {
+         "title": "인스피언, SAP 암호화 솔루션에 PQC 적용",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448767",
+         "source": "지디넷코리아",
+         "date": "12-08"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "name": "로봇",
      "count": 13,
-     "excess": 59.7,
+     "excess": 68.6,
      "stocks": [
       {
        "code": "437730",
        "name": "삼현",
        "what": "자동차부품",
-       "close": 82000.0,
-       "high": 84800.0,
-       "month": 69,
+       "close": 85900.0,
+       "high": 87700.0,
+       "month": 79,
        "stage": 2,
        "news": [
         {
@@ -141,9 +257,9 @@
        "code": "129920",
        "name": "대성하이텍",
        "what": "기계",
-       "close": 10980.0,
+       "close": 12370.0,
        "high": 15350.0,
-       "month": 169,
+       "month": 202,
        "stage": 1,
        "news": [
         {
@@ -153,16 +269,16 @@
          "date": "12-14"
         },
         {
-         "title": "대성하이텍, AI 데이터센터 냉각부품 제조장비 77억원 추가 수주",
-         "url": "https://n.news.naver.com/mnews/article/014/0005618872",
-         "source": "파이낸셜뉴스",
-         "date": "12-14"
-        },
-        {
          "title": "'국산화 성과'...대성하이텍, 반도체 테스트 부품 가공장비 공급",
          "url": "https://n.news.naver.com/mnews/article/014/0005614405",
          "source": "파이낸셜뉴스",
          "date": "12-04"
+        },
+        {
+         "title": "대성하이텍, 'K-DEX' 참가…군용 드론 국산화 협력 논의",
+         "url": "https://n.news.naver.com/mnews/article/018/0006424219",
+         "source": "이데일리",
+         "date": "12-11"
         }
        ],
        "note": {
@@ -178,9 +294,9 @@
        "code": "058610",
        "name": "에스피지",
        "what": "전기 제품",
-       "close": 108300.0,
+       "close": 116100.0,
        "high": 165700.0,
-       "month": 55,
+       "month": 71,
        "stage": 4,
        "news": [
         {
@@ -222,74 +338,17 @@
      }
     },
     {
-     "name": "IT서비스",
-     "count": 13,
-     "excess": 54.0,
-     "stocks": [
-      {
-       "code": "052460",
-       "name": "아이크래프트",
-       "what": "IT서비스",
-       "close": 8810.0,
-       "high": 8900.0,
-       "month": 62,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "010280",
-       "name": "아이티센엔텍",
-       "what": "IT서비스",
-       "close": 10000.0,
-       "high": 11640.0,
-       "month": 72,
-       "stage": 2,
-       "news": [
-        {
-         "title": "아이티센엔텍·인젠트·제로퀘스트, 'AI·SW기업 ESG 경영대상'",
-         "url": "https://n.news.naver.com/mnews/article/003/0014372138",
-         "source": "뉴시스",
-         "date": "12-09"
-        },
-        {
-         "title": "아이티센엔텍, 초거대 AI 기반 군 지휘통제체계 개발 참여",
-         "url": "https://n.news.naver.com/mnews/article/003/0014362265",
-         "source": "뉴시스",
-         "date": "12-03"
-        }
-       ]
-      },
-      {
-       "code": "443670",
-       "name": "에스피소프트",
-       "what": "IT서비스",
-       "close": 8320.0,
-       "high": 10100.0,
-       "month": 64,
-       "stage": 1,
-       "news": [
-        {
-         "title": "[서울데이터랩]코스닥 거래상위 종목 혼조…에스피소프트·하나에어로...",
-         "url": "https://n.news.naver.com/mnews/article/081/0003706983",
-         "source": "서울신문",
-         "date": "12-08"
-        }
-       ]
-      }
-     ]
-    },
-    {
      "name": "자동차부품",
      "count": 11,
-     "excess": 52.2,
+     "excess": 55.8,
      "stocks": [
       {
        "code": "004100",
        "name": "태양금속",
        "what": "자동차부품",
-       "close": 4150.0,
-       "high": 4170.0,
-       "month": 32,
+       "close": 4215.0,
+       "high": 4250.0,
+       "month": 34,
        "stage": 3,
        "news": []
       },
@@ -297,9 +356,9 @@
        "code": "212560",
        "name": "네오오토",
        "what": "자동차부품",
-       "close": 14990.0,
+       "close": 15620.0,
        "high": 16100.0,
-       "month": 68,
+       "month": 78,
        "stage": 2,
        "news": [
         {
@@ -326,9 +385,9 @@
        "code": "125490",
        "name": "한라캐스트",
        "what": "자동차부품",
-       "close": 14720.0,
+       "close": 14520.0,
        "high": 25350.0,
-       "month": 57,
+       "month": 62,
        "stage": 1,
        "news": []
       }
