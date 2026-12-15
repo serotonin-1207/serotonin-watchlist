@@ -41,6 +41,7 @@
   .ix-row .p { text-align:right; }
   .ix-row b { font-size:12px; min-width:52px; text-align:center; padding:3px 4px; border-radius:7px; border:1px solid currentColor; color:var(--sub); }
   .ix-row b.y { color:var(--s2); } .ix-row b.x { color:var(--s4); }
+  .ix-row.night { border-color:#6a5acd; } .ix-row.night b { min-width:64px; } .ix-row.night .n small { white-space:normal; }
   .px.tick-up { animation: tu 1.2s ease-out; } .px.tick-down { animation: td 1.2s ease-out; }
   @keyframes tu { from { background: rgba(214,69,69,.25); } to { background: transparent; } }
   @keyframes td { from { background: rgba(58,111,216,.25); } to { background: transparent; } }
@@ -713,6 +714,7 @@ async function pollLive() {
     const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
     if (ghLimited(r) || !r.ok) return;
     const L = await r.json();
+    if (L && L.nf && (!NF || L.nf.at !== NF.at)) { NF = L.nf; drawIndices(); }
     if (!L || !L.q || L.at === liveAt) return;
     liveAt = L.at;
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
@@ -1293,9 +1295,26 @@ function ixRow(c) {
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + mark(c.long) + "</div>";
 }
+// 코스피200 야간 선물 (live.py: TradingView 공개 시세, 20분 지연). 저녁 18시부터 다음 날 아침 9시까지만 보인다.
+let NF = null;
+function nightShown() {
+  if (!NF || !NF.at) return false;
+  const k = new Date(Date.now() + 9 * 3600000), m = k.getUTCHours() * 60 + k.getUTCMinutes();
+  if (m >= 9 * 60 && m < 18 * 60) return false;  // 주간장 시간에는 지난밤 값이 헷갈린다
+  const cut = new Date(k.getTime()); cut.setUTCHours(15, 45, 0, 0);  // 가장 최근 주간 마감 뒤의 값만
+  if (m < 15 * 60 + 45) cut.setUTCDate(cut.getUTCDate() - 1);
+  return new Date(NF.at).getTime() + 9 * 3600000 > cut.getTime();
+}
+function nightRow() {
+  const n = NF, age = Date.now() - new Date(n.at).getTime(), f = (v) => Number(v).toFixed(2);
+  const when = `${n.at.slice(11, 16)} ` + (age < 40 * 60000 ? "(20분 지연)" : "마감");
+  return `<div class="ix-row night"><span class="n">🌙 야간선물<small>코스피200 · ${when}</small></span>`
+    + `<span class="p">${f(n.price)}<small class="${tone(n.change)}">${pct(n.change)}</small></span>`
+    + `<b>주간 종가<small>${f(n.base)}</small></b><b>저~고<small>${Number(n.low).toFixed(1)}~${Number(n.high).toFixed(1)}</small></b></div>`;
+}
 function drawIndices() {
   if (!D || !D.indices) return;
-  const html = D.indices.map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
+  const html = (nightShown() ? nightRow() : "") + D.indices.map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
   if (shown && Date.now() - capAt > 5000) {  // 항복 점과 알림 띠도 지금 지수로
     capAt = Date.now();

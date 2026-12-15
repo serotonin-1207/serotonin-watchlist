@@ -40,6 +40,41 @@ SESSIONS = dict(KR=(KST, (8, 55), (15, 40)), US=(ET, (9, 25), (16, 10)),
                 USX=(ET, (4, 0), (20, 5)))
 
 
+# 코스피200 야간 선물 (user 2026-12-15 "코스피 200 야간 선물이 웹에 보이게 해줘"): KRX 야간 파생시장
+# 18:00~다음 날 06:00 (2025-06-09부터 KRX 자체 운영). 네이버에는 주간 선물만 있어 TradingView 공개 시세(20분 지연)를 쓴다.
+NIGHT = ((18, 0), (6, 5))
+TV_SCAN = "https://scanner.tradingview.com/futures/scan"
+TV_NIGHT = "KRX:K2I1!"   # 최근월 연결
+TV_COLUMNS = ["close", "change_abs", "open", "high", "low", "volume", "last_bar_update_time", "description"]
+
+
+def night_open(now):
+    """KRX 야간 파생: 평일 저녁 18:00에 열려 다음 날 06:00에 닫힌다 (금요일 밤은 토요일 아침까지)."""
+    t = now.astimezone(KST)
+    if (t.hour, t.minute) >= NIGHT[0]:
+        return t.weekday() < 5
+    return (t.hour, t.minute) <= NIGHT[1] and 1 <= t.weekday() <= 5
+
+
+def in_night(t):
+    return t.hour >= NIGHT[0][0] or (t.hour, t.minute) <= NIGHT[1]
+
+
+def night_futures(post=None):
+    """{"price", "base" (주간 종가), "change" %, "open", "high", "low", "vol", "at"} or None while the last trade is
+    still the day session's (the first 20 minutes after 18:00: the quote is 20 minutes late)."""
+    post = post or (lambda url, body: urllib.request.urlopen(urllib.request.Request(
+        url, data=body, headers={"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}), timeout=20).read())
+    j = json.loads(post(TV_SCAN, json.dumps(dict(symbols=dict(tickers=[TV_NIGHT]), columns=TV_COLUMNS)).encode()))
+    price, change, open_, high, low, vol, ts, name = j["data"][0]["d"]
+    at = datetime.fromtimestamp(ts, KST)
+    if not price or not in_night(at):
+        return None
+    base = price - (change or 0)
+    return dict(name=name, price=round(price, 2), base=round(base, 2), change=round((price / base - 1) * 100, 2),
+                open=open_, high=high, low=low, vol=int(vol or 0), at=at.isoformat(timespec="seconds"))
+
+
 def is_open(market, now):
     tz, start, end = SESSIONS[market]
     t = now.astimezone(tz)
@@ -47,7 +82,8 @@ def is_open(market, now):
 
 
 def open_soon(now, within=SOON):
-    return any(is_open(m, now) or is_open(m, now + timedelta(seconds=within)) for m in SESSIONS)
+    later = now + timedelta(seconds=within)
+    return night_open(now) or night_open(later) or any(is_open(m, now) or is_open(m, later) for m in SESSIONS)
 
 
 def us_quote(code):
@@ -193,6 +229,7 @@ def main(argv=None):
     semi, scalp = semi_items(), scalp_items()
     mins, last_fill = minute_backfill(semi), time.time()
     body = None
+    nf = (last_live(repo) or {}).get("nf")  # the last night quote stays in live.json for the morning
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -205,8 +242,16 @@ def main(argv=None):
         if not open_soon(now):
             print("no market open or opening soon: done")
             return 0
-        if any(is_open(m, now) for m in SESSIONS):
+        if night_open(now) or any(is_open(m, now) for m in SESSIONS):
             q = quotes(items, now)
+            night = None
+            if night_open(now):
+                try:
+                    night = night_futures()
+                except Exception as exc:
+                    print("night futures failed:", type(exc).__name__)
+                night = night if night and night != nf else None
+                nf = night or nf
             if q and time.time() - last_fill >= 300:  # true bars again (US: real highs and lows) every five minutes
                 mins, last_fill = minute_backfill(semi) or mins, time.time()
             if q:
@@ -214,8 +259,10 @@ def main(argv=None):
                 body = dict(at=now.isoformat(timespec="seconds"), q=q)
             fresh = minute_backfill(scalp) if is_open("USX", now) else {}  # 스캘핑: true bars every minute, 04:00-20:00
             mins.update(fresh)
-            if q or fresh:
+            if q or fresh or night:
                 body = body or last_live(repo) or dict(at=now.isoformat(timespec="seconds"), q={})
+                if nf:
+                    body["nf"] = nf
                 try:
                     push_live(body, repo, token, dict(at=now.isoformat(timespec="seconds"), m=mins))
                 except subprocess.CalledProcessError as exc:
