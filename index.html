@@ -53,7 +53,8 @@
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
-  .ix-row .f .wait { color:var(--s3); } .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f .td { color:var(--text); }
+  .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
+  .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
   .ix-strip:empty { display:none; }
   .ix-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
   .ix-row .n { font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -613,7 +614,7 @@ function whenText() {
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.usText) parts.push(`미국 ${D.usText}`);
   if (D.liveText && (fixedMarket === "KR" ? !D.krText : !D.usText)) parts.push(`${fixedMarket === "KR" ? "국내" : "미국"} ${D.liveText}`);
-  $("when").textContent = parts.concat([`단계·차트 ${D.built}`]).join(" · ");
+  $("when").textContent = parts.concat([`단계·차트 계산 ${D.built}`]).join(" · ");
 }
 function sumHtml() {
   const rows = mine();
@@ -1228,7 +1229,7 @@ function krTick() {
         patch(row);
       });
       const hms = at.toTimeString().slice(0, 8);
-      D.krText = open ? `실시간 ${hms} (${KR_EVERY / 1000}초마다)` : `장 마감 · ${hms}`;
+      D.krText = open ? `실시간 ${hms} (${KR_EVERY / 1000}초마다)` : `장 마감 · 갱신 ${hms}`;
       $("sum").innerHTML = sumHtml();
       whenText();
     } finally { delete window[cb]; }
@@ -1318,16 +1319,35 @@ function ixRow(c) {
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + mark(c.long) + ftdLine(c.ftd) + "</div>";
 }
-// 📊 FTD 탭의 판정 한 줄: 상승 확인(FTD 날짜·분산일) / 반등 시도 n일째(1일째·핑크 데이) / 조정
+// 📊 FTD 탭의 판정을 줄마다 하나씩 (user 2026-12-15): ① FTD 미완성/완성 · 핑크 데이 · 반등 시도 N일째(또는 완성일·완성 후 며칠째)
+// ② 실패 저점 ③ 분산일 (다음 줄) ④ 폭락 경고. 모두 trading/ftd.py 의 판정이다 (app/data.json → build.py ftd_notes).
 function ftdLine(f) {
   if (!f || !f.label) return "";
-  const cls = f.state === "uptrend" ? "up2" : /반등/.test(f.label) ? "try" : "cor";
-  const short = esc(f.short || "").replace("핑크 데이", '<span class="pk">핑크 데이</span>');
-  const today = (f.today || "").split(" · ")[0];
-  // 반등 시도 중에는 FTD 가 아직 안 나왔다는 말을 붙인다 (user 2026-12-15 "반등 시도 13일째 아직 FTD 미완성")
-  const wait = f.state !== "uptrend" && /반등/.test(f.label) ? ' · <b class="wait">FTD 미완성</b>' : "";
-  return `<span class="f"><em class="${cls}">${esc(f.label)}</em>${wait} · ${short}`
-    + (today ? ` · <span class="td">${f.date.slice(5)} ${esc(today)}</span>` : "") + "</span>";
+  const md = (d) => String(d || "").slice(5), pc = (v) => `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
+  const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
+  const rows = [];
+  if (f.state === "uptrend" && f.ftd) {
+    rows.push(`<em class="up2">FTD 완성</em> ${md(f.ftd.date)} · 완성 후 <b>${f.ftd.since}</b>거래일째 <small>(반등 ${f.ftd.day}일째 · 1일째 ${md(f.day1)})</small>`
+      + (/압박/.test(f.label) ? ' · <b class="warnb">상승 압박</b>' : ""));
+  } else if (f.rally_day > 0) {
+    rows.push(`<em class="try">FTD 미완성</em> · ${f.pink ? `<span class="pk">핑크 데이</span> ${md(f.day1)} (1일째)` : `1일째 ${md(f.day1)} (오른 날)`} · 반등 시도 <b>${f.rally_day}</b>일째`);
+  } else {
+    rows.push('<em class="cor">조정</em> · 1일째를 기다리는 중 <small>(오르거나 핑크 데이로 마감하면 1일째)</small>');
+  }
+  if (f.low && (f.state === "uptrend" || f.rally_day > 0)) {
+    rows.push(`실패 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)})</small> · 지금보다 <b>${Math.abs(f.low.gap).toFixed(1)}%</b> 아래`
+      + ` <small>(장중 이탈 시 ${f.state === "uptrend" ? "조정 진입" : "다시 셈"})</small>`);
+  }
+  const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
+  if (f.state === "uptrend") {
+    const n = (f.dist || []).length;
+    rows.push(`분산일 <b class="${n >= 4 ? "warnb" : ""}">${n}회</b>` + (n ? ` · ${f.dist.map((d) => `${md(d.date)} ${pc(d.change)}`).join(", ")}` : "")
+      + ` <small>(25거래일 · 4회 압박 · 6회 조정)</small>`);
+    if (crash) rows.push(`<b class="warnb">${crash}</b>`);
+  } else if (crash) {
+    rows.push(`<b class="warnb">${crash}</b> <small>(반등 힘이 약해졌다는 신호)</small>`);
+  }
+  return rows.map((r) => `<span class="f">${r}</span>`).join("");
 }
 // 지수 줄 위의 탭: 주요 지수 / 한국 섹터 / 미국 섹터 (user 2026-12-15). 섹터는 섹터 ETF로 대신 (build.py SECTORS)
 let ixTab = localStorage.getItem("ixTab") || "main";

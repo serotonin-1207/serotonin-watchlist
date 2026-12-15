@@ -349,15 +349,26 @@ FTD_SYMBOLS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "^GSPC": "^GSPC", "^IXIC": "
 
 
 def ftd_notes(path=None):
-    """{index code: {state, label, short, today, date}} from app/data.json; {} when it is missing."""
+    """{index code: {...}} from app/data.json; {} when it is missing. Besides the one-line `short`, the pieces the card
+    shows in order (user 2026-12-15): rally day / pink day / the failing low, the FTD and the days since, the distribution days."""
     try:
         rows = json.loads((path or HERE / "app" / "data.json").read_text(encoding="utf-8"))["ftd"]["indices"]
     except (OSError, ValueError, KeyError, TypeError):
         return {}
     by = {r.get("symbol"): r for r in rows if isinstance(r, dict) and not r.get("error")}
-    return {code: dict(state=r.get("state", ""), label=r.get("label", ""), short=r.get("short", ""),
-                       today=r.get("today", ""), date=r.get("date", ""))
-            for code, sym in FTD_SYMBOLS.items() if (r := by.get(sym))}
+
+    def note(r):
+        ftd, ref, crash = r.get("ftd") or {}, r.get("ref") or {}, r.get("crash") or {}
+        return dict(state=r.get("state", ""), label=r.get("label", ""), short=r.get("short", ""),
+                    today=r.get("today", ""), date=r.get("date", ""),
+                    rally_day=r.get("rally_day") or 0, day1=r.get("day1_date", ""), pink=bool(r.get("day1_pink")),
+                    ftd=dict(date=ftd["date"], day=ftd.get("day"), since=r.get("since")) if ftd.get("date") else None,
+                    low=dict(price=ref.get("price"), date=ref.get("date", ""), title=ref.get("title", ""), gap=ref.get("gap"))
+                    if ref.get("price") else None,
+                    dist=[dict(date=d["date"], change=d["change"]) for d in r.get("distribution") or []],
+                    crash=dict(date=crash["date"], change=crash["change"]) if crash.get("date") else None)
+
+    return {code: note(r) for code, sym in FTD_SYMBOLS.items() if (r := by.get(sym))}
 
 
 def indices(kr=None, us=None):

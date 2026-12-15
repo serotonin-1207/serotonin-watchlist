@@ -273,7 +273,7 @@ function whenText() {
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.liveText) parts.push(`미국 ${D.liveText}`);
-  $("when").textContent = parts.concat([`단계·차트 ${D.built}`]).join(" · ");
+  $("when").textContent = parts.concat([`단계·차트 계산 ${D.built}`]).join(" · ");
 }
 function sumHtml() {
   const rows = mine();
@@ -450,7 +450,7 @@ function krTick() {
         patch(row);
       });
       const hms = at.toTimeString().slice(0, 8);
-      D.krText = open ? `실시간 ${hms} (1초마다)` : `장 마감 · ${hms}`;
+      D.krText = open ? `실시간 ${hms} (1초마다)` : `장 마감 · 갱신 ${hms}`;
       $("sum").innerHTML = sumHtml();
       whenText();
     } finally { delete window[cb]; }
