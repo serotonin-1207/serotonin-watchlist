@@ -39,8 +39,9 @@ jobs:
           done
       - run: python valuation.py valuation.json
       - run: |
-          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp
+          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
           cp index.html data.json valuation.json valuation.js valuation.css _site/
+          cp sector/*.json _site/sector/  # 섹터 온도계: 섹터 카드를 눌렀을 때 받는 구성 종목 카드 자료 (build.py)
           cp rules/index.html _site/rules/
           cp cycle/index.html _site/cycle/
           cp find/index.html _site/find/

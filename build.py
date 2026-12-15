@@ -388,28 +388,33 @@ def indices(kr=None, us=None):
 
 
 HOLDINGS_FILE = HERE / "sector_holdings.json"
+SECTOR_DIR = HERE / "sector"  # 섹터마다 구성 종목 카드 자료 한 파일 (섹터 카드를 눌렀을 때만 받는다)
 EXTRA_SPARK = 65  # 섹터 구성 종목 카드의 작은 차트는 3개월이면 된다 (자료 크기)
 
 
 def sector_tops(rows, path=None, make=None):
-    """섹터 ETF마다 비중 큰 구성 종목 (user 2026-12-15 "구성 종목 보이게 · FTD 등 판정 정보가 우리 기업들 차트처럼").
+    """섹터 ETF의 구성 종목 전체 (user 2026-12-15 "구성 종목 보이게 · FTD 등 판정이 우리 기업들 차트처럼", 12-16 "ETF 전체 종목이 다 보이게").
 
-    -> {"tops": {"KR": {ETF 코드: [{code, name, weight}]}, "US": ...}, "extra": [행...]}
-    행은 감시 목록 종목과 같은 판정(단계·눌림·차트 선)이다. 감시 목록에 이미 있는 종목은 그 행을 쓰도록 tops 에만 올리고,
-    없는 종목만 extra 에 새로 계산해 담는다. 구성 종목 자료(sector_holdings.py)가 없으면 둘 다 비어 있다."""
+    -> {"tops": {"KR": {ETF 코드: [{code, name, weight, mk}]}, "US": ...}, "extra": {"KR:091160": [행...]}}
+    tops 는 비중 큰 순서 전체 목록(mk: KR·US 는 가격 카드, FX 는 해외 상장이라 이름만). 행은 감시 목록 종목과 같은 판정(단계·차트 선)이다.
+    감시 목록에 이미 있는 종목은 그 행을 쓰도록 tops 에만 올리고, 없는 종목만 extra[섹터]에 새로 계산해 담는다 (섹터 한 파일).
+    구성 종목 자료(sector_holdings.py)가 없으면 둘 다 비어 있다."""
     try:
         held = json.loads((path or HOLDINGS_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return dict(tops={}, extra=[])
+        return dict(tops={}, extra={})
     have = {(r["market"], r["code"]) for r in rows}
     tops, need = {}, {}
     for market in ("KR", "US"):
         valid = {code for _, code, _ in SECTORS[market]}
-        tops[market] = {etf: lst for etf, lst in (held.get(market) or {}).items() if etf in valid and lst}
-        for lst in tops[market].values():
-            for h in lst:
-                if (market, h["code"]) not in have:
-                    need.setdefault((market, h["code"]), h["name"])
+        tops[market] = {}
+        for etf, lst in (held.get(market) or {}).items():
+            if etf not in valid or not lst:
+                continue
+            tops[market][etf] = [dict(code=h["code"], name=h["name"], weight=h["weight"], mk=h.get("mk") or market) for h in lst]
+            for h in tops[market][etf]:
+                if h["mk"] in ("KR", "US") and (h["mk"], h["code"]) not in have:
+                    need.setdefault((h["mk"], h["code"]), h["name"])
     items = [dict(market=m, code=c, name=n, group="섹터 구성 종목") for (m, c), n in need.items()]
     try:
         live = kr_live([i["code"] for i in items if i["market"] == "KR"])
@@ -417,14 +422,36 @@ def sector_tops(rows, path=None, make=None):
         live = {}
     make = make or (lambda it: one(it, live))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        extra = list(pool.map(make, items))
-    for r in extra:  # 자료 크기: 작은 차트는 3개월·소수 둘째 자리까지만, 눌림 계산 값은 이 카드에서 쓰지 않는다
+        made = list(pool.map(make, items))
+    by = {}
+    for r in made:  # 자료 크기: 작은 차트는 3개월·소수 둘째 자리까지만, 눌림 계산 값은 이 카드에서 쓰지 않는다
         for key in ("spark", "ma"):
             if r.get(key):
                 r[key] = [None if v is None else round(v, 2) for v in r[key][-EXTRA_SPARK:]]
         for key in ("pull", "group"):
             r.pop(key, None)
+        by[(r["market"], r["code"])] = r
+    extra = {}
+    for market, etfs in tops.items():
+        for etf, lst in etfs.items():
+            got = [by[(h["mk"], h["code"])] for h in lst if (h["mk"], h["code"]) in by]
+            if got:
+                extra[f"{market}:{etf}"] = got
     return dict(tops=tops, extra=extra)
+
+
+def write_sector_files(extra, at, directory=None):
+    """extra -> sector/KR_091160.json ... : {"at", "rows"}. 지난 파일 중 이제 없는 섹터 것은 지운다."""
+    directory = Path(directory or SECTOR_DIR)
+    directory.mkdir(parents=True, exist_ok=True)
+    names = set()
+    for key, rows in extra.items():
+        name = key.replace(":", "_") + ".json"
+        names.add(name)
+        (directory / name).write_text(json.dumps(dict(at=at, rows=rows), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for old in directory.glob("*.json"):
+        if old.name not in names:
+            old.unlink()
 
 
 def build(items, now=None):
@@ -481,7 +508,8 @@ def main(argv=None):
         data["indices"] = indices()
         data["sectors"] = sector_indices()
         held = sector_tops(data["rows"])
-        data["sector_tops"], data["sector_extra"] = held["tops"], held["extra"]
+        data["sector_tops"] = held["tops"]
+        write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:
             if x["code"] in notes:

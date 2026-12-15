@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15 23:50",
+ "at": "2026-12-16 00:28",
  "markets": {
   "KR": {
    "date": "2026-12-15",
@@ -47,6 +47,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "안철수 자산 1년 새 4000억 불어났다…비결은 바로 ‘안랩’",
+         "url": "https://n.news.naver.com/mnews/article/021/0002840298",
+         "source": "문화일보",
+         "date": "12-16"
+        },
+        {
          "title": "작년 1257억서 올해 5166억으로 폭등…안철수, 안랩 주가 뛰자 재산도...",
          "url": "https://n.news.naver.com/mnews/article/009/0005778381",
          "source": "매일경제",
@@ -57,12 +63,6 @@
          "url": "https://n.news.naver.com/mnews/article/092/0002449549",
          "source": "지디넷코리아",
          "date": "12-14"
-        },
-        {
-         "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
-         "url": "https://n.news.naver.com/mnews/article/665/0000008759",
-         "source": "더스쿠프",
-         "date": "12-12"
         }
        ],
        "note": {
@@ -236,14 +236,7 @@
        "high": 87700.0,
        "month": 79,
        "stage": 2,
-       "news": [
-        {
-         "title": "삼현, 코스닥 대상 기술개발기업상 수상",
-         "url": "https://n.news.naver.com/mnews/article/018/0006418548",
-         "source": "이데일리",
-         "date": "12-01"
-        }
-       ],
+       "news": [],
        "note": {
         "what": "로봇 관절 부품",
         "why": "9월에 북미 로봇 회사와 첫 양산 계약, 12월 첫 출하 예정. 실제 계약이 있는 편.",

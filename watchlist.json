@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T23:49:17+09:00",
+ "at": "2026-12-16T00:24:02+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -736,6 +736,24 @@
   },
   {
    "market": "US",
+   "code": "AMC",
+   "name": "AMC Entertainment",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 892604638,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 3.77,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "VRDN",
    "name": "Viridian Therapeutics",
    "group": "하락장 축소",
@@ -753,42 +771,6 @@
     "다바스 니콜라스",
     "다바스 V3",
     "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "RCEL",
-   "name": "Avita Medical",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 31687752,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 18.43,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "UPBD",
-   "name": "Upbound Group",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 58302380,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 30.7,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
    ]
   },
   {
@@ -817,15 +799,15 @@
   },
   {
    "market": "US",
-   "code": "VSTS",
-   "name": "Vestis",
+   "code": "UPBD",
+   "name": "Upbound Group",
    "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Consumer Specialties",
-   "shares": 132250224,
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 58302380,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 16.9,
+    "pivot": 30.7,
     "state": "wait",
     "market": false
    },
@@ -844,6 +826,42 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 9.7,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "RCEL",
+   "name": "Avita Medical",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 31687752,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 18.43,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VSTS",
+   "name": "Vestis",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "Consumer Specialties",
+   "shares": 132250224,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 16.9,
     "state": "wait",
     "market": false
    },
@@ -889,42 +907,6 @@
   },
   {
    "market": "US",
-   "code": "DG",
-   "name": "Dollar General",
-   "group": "하락장 축소",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 218388799,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 144.61,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MSGK",
-   "name": "MSG Knickerbockers",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 24119018,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 331.765,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "ALRM",
    "name": "Alarm.com",
    "group": "하락장 축소",
@@ -934,24 +916,6 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 69.395,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "HAE",
-   "name": "Haemonetics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 45537511,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 132.0,
     "state": "wait",
     "market": false
    },
@@ -997,15 +961,15 @@
   },
   {
    "market": "US",
-   "code": "GDYN",
-   "name": "Grid Dynamics",
+   "code": "DG",
+   "name": "Dollar General",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 80370851,
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 218388799,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 15.26,
+    "pivot": 144.61,
     "state": "wait",
     "market": false
    },
@@ -1027,6 +991,42 @@
   },
   {
    "market": "US",
+   "code": "GDYN",
+   "name": "Grid Dynamics",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 80370851,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 15.26,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MSGK",
+   "name": "MSG Knickerbockers",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 24119018,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 331.765,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "TOP",
    "name": "TOP Financial Group",
    "group": "하락장 축소",
@@ -1036,6 +1036,24 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 18.0,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "HAE",
+   "name": "Haemonetics",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 45537511,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 132.0,
     "state": "wait",
     "market": false
    },
@@ -1137,20 +1155,26 @@
   },
   {
    "market": "US",
-   "code": "AMC",
-   "name": "AMC Entertainment",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 892604638,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 3.77,
-    "state": "wait",
-    "market": false
-   },
+   "code": "FR",
+   "name": "First Industrial Realty Trust",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 132577762,
    "tabs": [
-    "하락장 축소"
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "IRT",
+   "name": "Independence Realty Trust",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 235869729,
+   "tabs": [
+    "다바스 V4"
    ]
   },
   {
@@ -1323,18 +1347,6 @@
   },
   {
    "market": "US",
-   "code": "FR",
-   "name": "First Industrial Realty Trust",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 132577762,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "RHP",
    "name": "Ryman Hospitality Properties",
    "group": "다바스 V4",
@@ -1353,18 +1365,6 @@
    "sector": "산업재·기계",
    "industry": "산업 기계",
    "shares": 142064489,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "IRT",
-   "name": "Independence Realty Trust",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 235869729,
    "tabs": [
     "다바스 V4"
    ]
@@ -1450,6 +1450,24 @@
   },
   {
    "market": "US",
+   "code": "ZBH",
+   "name": "Zimmer Biomet",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "산업 소재",
+   "shares": 189253888,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 112.55,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
    "code": "HURN",
    "name": "Huron Consulting Group",
    "group": "VCP",
@@ -1474,24 +1492,6 @@
    "sector": "소비재·식품",
    "industry": "Specialty Foods",
    "shares": 18650946,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ZBH",
-   "name": "Zimmer Biomet",
-   "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "산업 소재",
-   "shares": 189253888,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 112.55,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "VCP"
    ]
@@ -2536,7 +2536,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-15 23:50",
+   "at": "2026-12-16 00:28",
    "date": "2026-12-15",
    "leaders": 78,
    "uptrend": true,
@@ -2914,7 +2914,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-15 23:50",
+   "at": "2026-12-16 00:28",
    "date": "2026-12-14",
    "leaders": 523,
    "uptrend": false,
