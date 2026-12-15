@@ -79,8 +79,13 @@
   .boxes .bpin { border-color:#9b6dff; background:rgba(155,109,255,.16); }
   .boxes .bnear { border:3px dashed #3fb6f0; background:rgba(63,182,240,.14); }
   .boxes .bstar { border-color:var(--s3); background:rgba(201,138,22,.14); }
+  .boxes .bext { border-color:#e2872b; background:rgba(226,135,43,.16); }
   .boxes button.on { color:#fff; }
-  .boxes .bpin.on { background:#7c4ddb; } .boxes .bnear.on { background:#1d8fc7; } .boxes .bstar.on { background:var(--s3); }
+  .boxes .bpin.on { background:#7c4ddb; } .boxes .bnear.on { background:#1d8fc7; } .boxes .bstar.on { background:var(--s3); } .boxes .bext.on { background:#c4691a; }
+  .xtag { display:inline-block; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; margin:0 4px 6px 0; }
+  .xtag.am { background:rgba(226,135,43,.2); color:#b25a10; } .xtag.pm { background:rgba(88,101,242,.16); color:#4a55c4; } .xtag.no { background:rgba(128,128,128,.16); color:var(--sub); }
+  .xnote { color:var(--sub); font-size:12px; margin:6px 0 0; max-width:560px; line-height:1.5; }
+  .xnote:empty { display:none; }
   .ptag { display:inline-block; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; color:#fff; margin:0 0 6px 4px; }
   .ptag:empty { display:none; }
   .pin .ptag { background:#7c4ddb; } .pnear .ptag { background:#1d8fc7; }
@@ -298,6 +303,7 @@
     <span id="theme-count" class="sub" aria-live="polite"></span>
   </div>
   <div class="boxes" id="boxes"></div>
+  <p class="xnote" id="xnote"></p>
   <div class="tabs" id="view"></div>
   <div class="bar" id="grp"></div>
   <div class="bar">
@@ -478,7 +484,7 @@ function card(r) {
   const v = setup ? null : pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
   const b = setup ? [] : buys(r);
   return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
-    ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
+    ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
@@ -514,16 +520,27 @@ function sectorList(rows) {
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
 const BOXES = [["buy", "bbuy", "✅ 종가 매수 조건"], ["rt", "brt", "⚡ 지금 실시간"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"]];
 if (!THEME_PAGE) BOXES.push(["star", "bstar", "★ 지켜볼 주도주"]);
+// 시간외 거래(사용자 2026-12-15): 국내만. 넥스트레이드 종목은 08:00 프리부터 거래, 아닌 종목은 KRX 애프터(16~20시)뿐. 자료가 없는 페이지에는 칸을 두지 않는다.
+BOXES.push(["ext", "bext", "🌅 08시부터 거래"]);
+const extLeft = (r) => r.market === "KR" && r.ext === "nxt";
 let box = "";
 function inBox(r, k) {
   if (k === "star") return r.group === FOCUS_GROUP;
+  if (k === "ext") return extLeft(r);
   if (k === "buy") return !!r.ok && buys(r).length > 0;
   if (k === "rt") return isLive(r);
   const v = r.ok && pull(r);
   return !!v && v.state === (k === "pin" ? "in" : "near");
 }
+function extTag(r) {
+  if (r.market !== "KR" || !r.ext) return "";
+  return r.ext === "nxt" ? `<span class="xtag am">🌅 08시</span><span class="xtag pm">🌙 ~20시</span>` : `<span class="xtag no">🌙 저녁(16~20시)만</span>`;
+}
 function boxes() {
-  $("boxes").innerHTML = BOXES.map(([k, cls, label]) => `<button class="${cls}${box === k ? " on" : ""}" data-v="${k}"><b>${mine().filter((r) => inBox(r, k)).length}</b>${label}</button>`).join("");
+  const withExt = mk === "KR" && !THEME_PAGE && D.rows.some((r) => r.market === "KR" && r.ext);
+  if (box === "ext" && !withExt) box = "";
+  $("xnote").innerHTML = withExt ? "🌅 08시 = 넥스트레이드 프리(08:00~08:50)부터 거래 · 🌙 = 넥스트레이드 애프터 또는 KRX 애프터(16:00~20:00)<br>넥스트레이드 종목은 분기마다 바뀝니다. 저녁만 되는 종목은 8시에는 거래할 수 없습니다." : "";
+  $("boxes").innerHTML = BOXES.filter(([k]) => k !== "ext" || withExt).map(([k, cls, label]) => `<button class="${cls}${box === k ? " on" : ""}" data-v="${k}"><b>${mine().filter((r) => inBox(r, k)).length}</b>${label}</button>`).join("");
   $("boxes").querySelectorAll("button").forEach((b) => b.onclick = () => { box = box === b.dataset.v ? "" : b.dataset.v; grp = "all"; init(); });
 }
 // 가격이 움직이면 네모의 숫자도 따라간다. ⚡만 보고 있을 때는 목록도 다시 그린다.
@@ -632,7 +649,7 @@ function init() {
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   });
-  if (strat) $("boxes").replaceChildren();
+  if (strat) { $("boxes").replaceChildren(); $("xnote").textContent = ""; }
   else boxes();
   $("view").innerHTML = THEME_PAGE ? "" : VIEWS.map(([v, label]) => `<button class="${view === v ? "on" : ""}" data-v="${v}">${label}</button>`).join("");
   $("view").querySelectorAll("button").forEach((b) => b.onclick = () => {
