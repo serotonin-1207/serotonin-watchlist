@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 00:28",
+ "at": "2026-12-16 07:00",
  "markets": {
   "KR": {
    "date": "2026-12-15",
@@ -47,12 +47,6 @@
        "stage": 2,
        "news": [
         {
-         "title": "안철수 자산 1년 새 4000억 불어났다…비결은 바로 ‘안랩’",
-         "url": "https://n.news.naver.com/mnews/article/021/0002840298",
-         "source": "문화일보",
-         "date": "12-16"
-        },
-        {
          "title": "작년 1257억서 올해 5166억으로 폭등…안철수, 안랩 주가 뛰자 재산도...",
          "url": "https://n.news.naver.com/mnews/article/009/0005778381",
          "source": "매일경제",
@@ -63,6 +57,12 @@
          "url": "https://n.news.naver.com/mnews/article/092/0002449549",
          "source": "지디넷코리아",
          "date": "12-14"
+        },
+        {
+         "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
+         "url": "https://n.news.naver.com/mnews/article/665/0000008759",
+         "source": "더스쿠프",
+         "date": "12-12"
         }
        ],
        "note": {
@@ -391,7 +391,7 @@
   "US": {
    "date": "2026-12-14",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 13일째 · S&P 500 반등 시도 13일째",
+   "timing": "나스닥 종합 반등 시도 13일째 · S&P 500 조정",
    "indices": [
     {
      "index": "나스닥 종합",
@@ -409,13 +409,13 @@
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "반등 시도 13일째",
-     "text": "반등 시도 13일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "조정",
+     "text": "조정: 1일째를 기다리는 중 · 아래 업종이 버티는지 볼 때",
      "ftd": null,
-     "line": 6970.10986328125,
-     "rally_day": 13,
+     "line": null,
+     "rally_day": 0,
      "dist": 0,
-     "close": 6984.580078125
+     "close": 6893.4599609375
     }
    ],
    "sectors": [

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T00:24:02+09:00",
+ "at": "2026-12-16T05:59:13+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -736,6 +736,42 @@
   },
   {
    "market": "US",
+   "code": "UPBD",
+   "name": "Upbound Group",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 58302380,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 30.7,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CRCT",
+   "name": "Cricut",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 208296263,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 9.7,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "AMC",
    "name": "AMC Entertainment",
    "group": "하락장 축소",
@@ -799,60 +835,6 @@
   },
   {
    "market": "US",
-   "code": "UPBD",
-   "name": "Upbound Group",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 58302380,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 30.7,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CRCT",
-   "name": "Cricut",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 208296263,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 9.7,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "RCEL",
-   "name": "Avita Medical",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 31687752,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 18.43,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "VSTS",
    "name": "Vestis",
    "group": "하락장 축소",
@@ -862,6 +844,24 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 16.9,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FWONK",
+   "name": "Liberty Media",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 250799756,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 111.66,
     "state": "wait",
     "market": false
    },
@@ -889,15 +889,15 @@
   },
   {
    "market": "US",
-   "code": "CNK",
-   "name": "Cinemark Holdings Inc Cinemark",
+   "code": "RCEL",
+   "name": "Avita Medical",
    "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 116074072,
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 31687752,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 41.67,
+    "pivot": 18.43,
     "state": "wait",
     "market": false
    },
@@ -907,15 +907,15 @@
   },
   {
    "market": "US",
-   "code": "ALRM",
-   "name": "Alarm.com",
+   "code": "GDYN",
+   "name": "Grid Dynamics",
    "group": "하락장 축소",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 49049132,
+   "shares": 80370851,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 69.395,
+    "pivot": 15.26,
     "state": "wait",
     "market": false
    },
@@ -925,18 +925,48 @@
   },
   {
    "market": "US",
-   "code": "VAC",
-   "name": "Marriott Vacations Worldwide",
+   "code": "HAE",
+   "name": "Haemonetics",
    "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "Real Estate",
-   "shares": 34418958,
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 45537511,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 131.34,
+    "pivot": 132.0,
     "state": "wait",
     "market": false
    },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MSGK",
+   "name": "MSG Knickerbockers",
+   "group": "하락장 축소",
+   "sector": "여행·외식·레저",
+   "industry": "레저",
+   "shares": 24119018,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 331.765,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FTS",
+   "name": "Fortis",
+   "group": "하락장 축소",
+   "sector": "에너지·소재",
+   "industry": "전력",
+   "shares": 515800000,
    "tabs": [
     "하락장 축소"
    ]
@@ -979,81 +1009,15 @@
   },
   {
    "market": "US",
-   "code": "FTS",
-   "name": "Fortis",
-   "group": "하락장 축소",
-   "sector": "에너지·소재",
-   "industry": "전력",
-   "shares": 515800000,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "GDYN",
-   "name": "Grid Dynamics",
+   "code": "ALRM",
+   "name": "Alarm.com",
    "group": "하락장 축소",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 80370851,
+   "shares": 49049132,
    "kk": {
     "date": "2026-12-14",
-    "pivot": 15.26,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MSGK",
-   "name": "MSG Knickerbockers",
-   "group": "하락장 축소",
-   "sector": "여행·외식·레저",
-   "industry": "레저",
-   "shares": 24119018,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 331.765,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TOP",
-   "name": "TOP Financial Group",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "증권",
-   "shares": 123706506,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 18.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "HAE",
-   "name": "Haemonetics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 45537511,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 132.0,
+    "pivot": 69.395,
     "state": "wait",
     "market": false
    },
@@ -1072,6 +1036,60 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 681.99,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VAC",
+   "name": "Marriott Vacations Worldwide",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "Real Estate",
+   "shares": 34418958,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 131.34,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CNK",
+   "name": "Cinemark Holdings Inc Cinemark",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 116074072,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 41.67,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TOP",
+   "name": "TOP Financial Group",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "증권",
+   "shares": 123706506,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 18.0,
     "state": "wait",
     "market": false
    },
@@ -1137,20 +1155,38 @@
   },
   {
    "market": "US",
-   "code": "FWONK",
-   "name": "Liberty Media",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 250799756,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 111.66,
-    "state": "wait",
-    "market": false
-   },
+   "code": "ESRT",
+   "name": "Empire State Realty Trust",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 158355758,
    "tabs": [
-    "하락장 축소"
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CSR",
+   "name": "D/B/A Centerspace",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 16823940,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DHC",
+   "name": "Diversified Healthcare Trust",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 242529157,
+   "tabs": [
+    "다바스 V4"
    ]
   },
   {
@@ -1179,6 +1215,25 @@
   },
   {
    "market": "US",
+   "code": "DCTH",
+   "name": "Delcath Systems",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 34788068,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 22.51,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "다바스 V4",
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
    "code": "BNL",
    "name": "Broadstone Net Lease",
    "group": "다바스 V4",
@@ -1191,24 +1246,12 @@
   },
   {
    "market": "US",
-   "code": "ESRT",
-   "name": "Empire State Realty Trust",
+   "code": "AMT",
+   "name": "American Tower",
    "group": "다바스 V4",
    "sector": "리츠·부동산",
    "industry": "리츠",
-   "shares": 158355758,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CSR",
-   "name": "D/B/A Centerspace",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 16823940,
+   "shares": 463763555,
    "tabs": [
     "다바스 V4"
    ]
@@ -1311,18 +1354,6 @@
   },
   {
    "market": "US",
-   "code": "DHC",
-   "name": "Diversified Healthcare Trust",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 242529157,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "GEN",
    "name": "Gen Digital",
    "group": "다바스 V4",
@@ -1371,43 +1402,12 @@
   },
   {
    "market": "US",
-   "code": "DCTH",
-   "name": "Delcath Systems",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 34788068,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 22.51,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "다바스 V4",
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
    "code": "COLL",
    "name": "Collegium Pharmaceutical",
    "group": "다바스 V4",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 31075424,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "AMT",
-   "name": "American Tower",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 463763555,
    "tabs": [
     "다바스 V4"
    ]
@@ -1450,18 +1450,12 @@
   },
   {
    "market": "US",
-   "code": "ZBH",
-   "name": "Zimmer Biomet",
+   "code": "JJSF",
+   "name": "J & J Snack Foods",
    "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "산업 소재",
-   "shares": 189253888,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 112.55,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "소비재·식품",
+   "industry": "Specialty Foods",
+   "shares": 18650946,
    "tabs": [
     "VCP"
    ]
@@ -1486,12 +1480,18 @@
   },
   {
    "market": "US",
-   "code": "JJSF",
-   "name": "J & J Snack Foods",
+   "code": "ZBH",
+   "name": "Zimmer Biomet",
    "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 18650946,
+   "sector": "산업재·기계",
+   "industry": "산업 소재",
+   "shares": 189253888,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 112.55,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "VCP"
    ]
@@ -2536,7 +2536,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-16 00:28",
+   "at": "2026-12-16 07:00",
    "date": "2026-12-15",
    "leaders": 78,
    "uptrend": true,
@@ -2914,7 +2914,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-16 00:28",
+   "at": "2026-12-16 07:00",
    "date": "2026-12-14",
    "leaders": 523,
    "uptrend": false,
