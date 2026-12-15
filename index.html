@@ -37,6 +37,8 @@
   .tabs.ixtabs { margin-top:10px; max-width:360px; } .tabs.ixtabs button { padding:7px 6px; font-size:13px; }
   .ix-row .f .s1 { color:var(--s1); } .ix-row .f .s2 { color:var(--s2); } .ix-row .f .s3 { color:var(--s3); } .ix-row .f .s4 { color:var(--s4); }
   .ix-note { font-size:11px; color:var(--sub); margin-top:4px; }
+  .ix-sum { font-size:13px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:10px; font-variant-numeric:tabular-nums; }
+  .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f .td { color:var(--text); }
@@ -1332,14 +1334,21 @@ function sectorHtml(market) {
   const uses = {};
   rows.forEach((x) => { if (x.sector) uses[x.sector] = (uses[x.sector] || 0) + 1; });
   const watched = (sector) => sector && uses[sector] === 1 ? D.rows.filter((r) => r.market === market && r.sector === sector).length : 0;
-  const cards = rows.map((x) => {
-    const c = ixCard(x, null), st = x.stage, n = watched(x.sector);
+  // 오늘 많이 오른 섹터가 위, 많이 내린 섹터가 아래 (user 2026-12-15 "어떤 섹터가 오르고 내리는 지 쉽게")
+  const list = rows.map((x) => ({ x, c: ixCard(x, null) })).sort((a, b) => (b.c.change ?? -999) - (a.c.change ?? -999));
+  const ch = list.filter((o) => o.c.change != null), up = ch.filter((o) => o.c.change > 0).length, down = ch.filter((o) => o.c.change < 0).length;
+  const day = rows.length ? rows[0].days[rows[0].days.length - 1][0].slice(5) : "";
+  const top = (o) => `${esc(o.x.name)} <span class="${tone(o.c.change)}">${pct(o.c.change)}</span>`;
+  const summary = ch.length ? `<div class="ix-sum"><b>${day}</b> 오름 <span class="up">${up}</span> · 내림 <span class="down">${down}</span>`
+    + ` · <i>1위 ${top(ch[0])}</i> · <i>꼴찌 ${top(ch[ch.length - 1])}</i></div>` : "";
+  const cards = list.map(({ x, c }) => {
+    const st = x.stage, n = watched(x.sector);
     c.when = `${x.code} · ${x.days[x.days.length - 1][0].slice(5)}`;
     if (market === "KR") c.digits = 0;
     const word = st ? `<em class="s${st.stage}">${st.stage}단계</em> · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}% · ${st.weeks}주째` : "단계 계산 전";
     return ixRow(c).replace(/<\/div>$/, `<span class="f">${word}${n ? ` · 감시 ${n}종목` : ""}</span></div>`);
   }).join("");
-  return `<div class="ix-line">${cards}</div><div class="ix-note">섹터 지수 대신 섹터 ETF (${market === "KR" ? "네이버" : "Yahoo"}) · 15~30분마다 · 단계는 30주선 <i class="src">와인스타인</i></div>`;
+  return `${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF (${market === "KR" ? "네이버" : "Yahoo"}) · 15~30분마다 · 단계는 30주선 <i class="src">와인스타인</i></div>`;
 }
 // 코스피200 야간 선물 (live.py: TradingView 공개 시세, 20분 지연). 저녁 18시부터 다음 날 아침 9시까지만 보인다.
 let NF = null;
