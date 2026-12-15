@@ -197,6 +197,18 @@
   .fgrid.capgrid .cap-wrap { display:contents; }
   .fgrid.capgrid > .capnone { display:block; }
   @media (max-width:560px) { .fgrid { grid-template-columns:1fr; } .fgrid.capgrid > div { display:block; grid-row:auto; margin-bottom:16px; } }
+  .ret-intro { margin-top:8px; font-size:13px; line-height:1.65; }
+  .ret-intro b { color:var(--accent); }
+  .ret-sig { margin-top:6px; padding:9px 10px; border:2px solid var(--line); border-radius:12px; font-size:13px; line-height:1.6; }
+  .ret-sig h4 { margin:0 0 2px; font-size:15px; }
+  .ret-sig .act { margin-top:4px; font-weight:700; }
+  .ret-sig .gate { margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); }
+  .ret-sig small, .ret-tab small { color:var(--sub); font-size:11px; }
+  .ret-sig.g { border-color:#d93025; } .ret-sig.y { border-color:#e09a1a; } .ret-sig.r { border-color:#2f6fd0; }
+  .ret-h { margin:12px 0 2px; font-size:13px; font-weight:700; }
+  .cap-score.ret th:first-child { width:31%; font-size:12px; }
+  .cap-score.ret td { font-size:12px; }
+  .cap-score tr.now th, .cap-score tr.now td { background:color-mix(in srgb, var(--accent) 12%, transparent); }
   .fgrid h3 { margin:0 0 4px; font-size:14px; color:var(--text); }
   .fvals { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
   .fvals i { display:block; font-style:normal; font-size:12px; color:var(--sub); }
@@ -913,6 +925,113 @@ function capBoxes(F, past, note, quotes) {
     return `<div><h3>${name}</h3>${capView(now ? points.filter((p) => p[0] < F[k].date) : points, now, k, past.capScore && past.capScore[k], past.capCompare && past.capCompare[k])}</div>`;
   }).join("");
 }
+// ---- 외국인 복귀 탭 (trading/flows.py foreign_return): 복귀일 = 며칠 내리 팔던 외국인이 처음 순매수로 돌아선 날
+// 기준 숫자(5일·3천억·1조)는 [클로드]. 지난 기록의 통계이고 앞날을 약속하지 않는다.
+const RET_NAME = { crash: "🔴 대량 매도", sell5: "🟠 5일+ 연속 순매도", sell3: "🟠 3~4일 연속 순매도", return1: "🟡 복귀 첫날", return2: "⚪ 복귀 2일째", buy3: "🟢 3일+ 연속 순매수", none: "⚪ 뚜렷한 신호 없음" };
+function retStateOf(nets, r) {  // 가장 최근 날의 상태 (flows.py return_state 와 같은 규칙)
+  if (!nets.length) return ["none", 0];
+  const today = nets[nets.length - 1], side = today >= 0;
+  let run = 0, before = 0;
+  for (let i = nets.length - 1; i >= 0 && (nets[i] >= 0) === side; i--) run++;
+  if (side) for (let i = nets.length - run - 1; i >= 0 && nets[i] < 0; i--) before++;
+  if (today <= -r.big) return ["crash", run];
+  if (!side) return [run >= r.run ? "sell5" : run >= r.soft ? "sell3" : "none", run];
+  if (run === 1 && before >= r.soft) return ["return1", run];
+  if (run === 2 && before >= r.soft) return ["return2", run];
+  if (run >= 3) return ["buy3", run];
+  return ["none", run];
+}
+function retVerdict(st, base) {  // 5일 뒤 평균이 평소보다 0.7%p 이상 다르면 말한다
+  if (!st || !st.n5 || !base.n5 || st.n5.count < 8) return ["", "표본이 적어 판단 보류"];
+  const d = st.n5.avg - base.n5.avg;
+  return d >= 0.7 ? ["cap-up", "평소보다 좋았음"] : d <= -0.7 ? ["cap-dn", "평소보다 나빴음"] : ["", "평소와 비슷"];
+}
+const retCell = (s) => (s ? `<b class="${capTone(s.avg)}">${capPct(s.avg)}</b><small>${s.up}%↑</small>` : "<small>-</small>");
+function retAction(key, r, regime) {
+  const gate = regime && (regime.level === "전량" || regime.level === "절반");
+  const base = {
+    crash: `신규 매수를 쉽니다. 이런 날은 지수가 내린 날이 많았고 다음 날 이후도 평소보다 약했습니다.`,
+    sell5: `서두르지 않고 순매도가 끝나는 날(복귀일)을 기다립니다. 팔기가 길어진 뒤에는 오히려 반등이 잦았지만 같은 시기의 날들이 겹쳐 있어 참고만 합니다.`,
+    sell3: `순매도가 5일을 넘는지 지켜봅니다. 아직 사는 자리가 아닙니다.`,
+    return1: `통계상 가장 나은 자리는 복귀 첫날 마감 무렵이었습니다. 마감(15:30)과 넥스트레이드(20:00)까지 순매수가 유지되는지 보고, 작게(1/3) 시작합니다. 손절은 평단 −8%.`,
+    return2: `복귀 첫날에 안 샀다면 쫓아 사지 않습니다. 2일째 이후는 이미 오른 뒤라 통계가 평소와 비슷했습니다. 보유분은 순매도로 뒤집히는지만 봅니다.`,
+    buy3: `연속 순매수가 이어지는 중입니다. 새로 사기보다 보유분을 지킵니다. 하루 −3천억 이하 순매도로 뒤집히면 정리 신호입니다.`,
+    none: `수급만으로는 뚜렷한 신호가 없습니다. 다른 기준(지수 단계·종목 신호)을 따릅니다.`,
+  }[key];
+  return gate && ["return1", "return2", "buy3"].includes(key)
+    ? `수급은 좋아졌지만 지수가 아직 약해 <b>신규 매수는 보류</b>합니다. 지수가 회복되면 위 신호를 다시 봅니다.<br><small>(참고) ${base}</small>` : base;
+}
+function retSignal(name, k, F, r) {
+  const f = F[k], days = f && f.days ? f.days : null;
+  if (!days || !days.length) return "";
+  const nets = days.map((d) => d[2]);
+  const [key, run] = retStateOf(nets, r.rules);
+  const st = r.states.find((x) => x.key === key), v = retVerdict(st, r.base);
+  const tone5 = { crash: "r", sell5: "y", sell3: "y", return1: "y", return2: "", buy3: "g", none: "" }[key];
+  const side = nets[nets.length - 1] >= 0 ? "순매수" : "순매도";
+  const reg = r.regime;
+  const level = reg ? { 전량: "🔴", 절반: "🟠", 경고: "🟡", 정상: "🟢" }[reg.level] : "";
+  const stat = st && st.n5 ? `이런 날 마감 뒤 5일: 평균 <b class="${capTone(st.n5.avg)}">${capPct(st.n5.avg)}</b> · ${st.n5.up}%가 오름 <small>(${st.count}번 · 평소 ${capPct(r.base.n5.avg)}) ${v[1]}</small>` : "";
+  return `<div class="ret-sig ${tone5}"><h4>${name} 오늘: ${RET_NAME[key]}</h4>
+    <div>외국인 ${f.date.slice(5)} ${f.time} 기준 <b class="${tone(nets[nets.length - 1])}">${capSum(nets[nets.length - 1])}</b> · ${run}일째 ${side}</div>
+    ${stat ? `<div>${stat}</div>` : ""}
+    <div class="act">→ ${retAction(key, r, reg)}</div>
+    ${reg ? `<div class="gate">지수 상태 ${level} <b>${reg.level}</b> · ${reg.stage ? reg.stage + "단계 · " : ""}${reg.live == null ? "" : `30주선 ${reg.live >= 0 ? "위" : "아래"} ${Math.abs(reg.live).toFixed(1)}% · `}${reg.why}
+      <br><small>재진입 조건 ${["FTD", "50일선 회복", "30주선 상승"].map((t, i) => t + " " + (Object.values(reg.back)[i] ? "✓" : "✗")).join(" · ")} [원칙 문서 4장]</small></div>` : ""}
+    <small>장중 숫자는 마감까지 바뀝니다 · 기준: 5일 연속 · ±3천억 · 1조 [클로드]</small></div>`;
+}
+function retPathChart(events) {  // 복귀일 앞뒤 지수 (복귀 전날 마감 = 100). 빨강 = 복귀일에 오름, 파랑 = 내림, 굵은 검정 = 평균
+  const W = 340, H = 200, L = 34, R = 8, T = 10, B = 24, n = 11;
+  const vals = events.flatMap((e) => e.path).filter((v) => v != null).sort((a, b) => a - b);
+  const lo = Math.min(95, Math.floor((vals[Math.floor(vals.length * 0.03)] || 95) / 5) * 5), hi = Math.max(105, Math.ceil((vals[Math.floor(vals.length * 0.97)] || 105) / 5) * 5);
+  const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + ((hi - Math.min(hi, Math.max(lo, v))) / (hi - lo)) * (H - T - B);
+  const line = (path) => { let d = "", pen = false; path.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; }); return d; };
+  const mean = Array.from({ length: n }, (_, i) => { const a = events.map((e) => e.path[i]).filter((v) => v != null); return a.length ? a.reduce((p, q) => p + q, 0) / a.length : null; });
+  const step = 5, ticks = [];
+  for (let v = lo; v <= hi; v += step) ticks.push(v);
+  const grid = ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--${v === 100 ? "sub" : "line"})"${v === 100 ? "" : ' stroke-dasharray="3 3"'}/><text x="${L - 4}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
+  const thin = events.map((e) => `<path d="${line(e.path)}" fill="none" stroke="${e.change > 0 ? "#d93025" : "#2f6fd0"}" stroke-opacity=".28" stroke-width="1.2"/>`).join("");
+  const xs = [[0, "−5일"], [5, "복귀일"], [10, "+5일"]].map(([i, t]) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 10 ? "end" : "middle"}">${t}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="외국인 복귀일 앞뒤 지수">${grid}<line x1="${x(5)}" x2="${x(5)}" y1="${T}" y2="${H - B}" stroke="var(--accent)" stroke-dasharray="4 3"/>${thin}<path d="${line(mean)}" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-linejoin="round"/>${xs}</svg>`;
+}
+function retBars(events) {  // 복귀일마다 그날 지수 등락(%)
+  const W = 340, H = 170, L = 34, R = 8, T = 12, B = 22, gap = 2;
+  const a = events.map((e) => e.change), hi = Math.max(2, ...a), lo = Math.min(-2, ...a), y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+  const bw = (W - L - R) / events.length;
+  const bars = events.map((e, i) => `<rect x="${(L + i * bw + gap / 2).toFixed(1)}" y="${Math.min(y(0), y(e.change)).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${Math.max(1, Math.abs(y(e.change) - y(0))).toFixed(1)}" fill="${e.change > 0 ? "#d93025" : "#2f6fd0"}" rx="1.5"/>`).join("");
+  const at = [0, Math.floor((events.length - 1) / 2), events.length - 1].filter((v, i, q) => q.indexOf(v) === i);
+  const labels = at.map((i) => `<text x="${(L + (i + 0.5) * bw).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === events.length - 1 ? "end" : "middle"}">${events[i].date.slice(2, 7).replace("-", ".")}</text>`).join("");
+  const grid = [hi, 0, lo].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--${v ? "line" : "sub"})"${v ? ' stroke-dasharray="3 3"' : ""}/><text x="${L - 4}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(0)}%</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="복귀일의 지수 등락">${grid}${bars}${labels}</svg>`;
+}
+const retRange = (lo, hi) => (lo == null ? `${capSum(hi)} 이하` : hi == null ? `${capSum(lo)} 이상` : `${capSum(lo)} ~ ${capSum(hi)}`);
+function retBox(name, k, F, r) {
+  if (!r) return `<div class="capnone"><h3>${name}</h3><div class="fnote">외국인 복귀 기록이 아직 없습니다</div></div>`;
+  const ev = r.events, now = ev.length ? retStateOf(F[k] && F[k].days ? F[k].days.map((d) => d[2]) : [], r.rules)[0] : "none";
+  const up = r.summary.up, next5 = ev.filter((e) => e.after[5] != null), nextUp = next5.filter((e) => e.after[5] > 0).length;
+  return `<div class="ret-tab"><h3>${name}</h3>${retSignal(name, k, F, r)}
+    <div class="ret-h">복귀일 앞뒤 ${name} 지수 <small>복귀 전날 마감 = 100 · 선 하나 = 한 번 · 검정 = 평균</small></div>${ev.length ? retPathChart(ev) : ""}
+    <div class="ret-h">복귀일에 지수는 올랐나 <small>${r.since.slice(0, 7).replace("-", ".")}부터 ${ev.length}번 중 ${up}번 올랐고 평균 <b class="${capTone(r.summary.avg)}">${capPct(r.summary.avg)}</b></small></div>${ev.length ? retBars(ev) : ""}
+    <div class="fnote">복귀 5일 뒤에는 ${next5.length}번 중 ${nextUp}번 올라 있었습니다. 복귀일 하루는 거의 오르지만 그 뒤는 들쭉날쭉했습니다.</div>
+    <div class="cap-score ret"><b>상태별로 그 뒤 지수는?</b> <small>마감 뒤 평균 · 오른 비율</small>
+      <table><tr><th></th><th>횟수</th><th>1일 뒤</th><th>3일 뒤</th><th>5일 뒤</th></tr>
+      ${r.states.map((s) => `<tr class="${s.key === now ? "now" : ""}"><th>${RET_NAME[s.key].replace(/^\S+ /, "")}</th><td><small>${s.count}</small></td><td>${retCell(s.n1)}</td><td>${retCell(s.n3)}</td><td>${retCell(s.n5)}</td></tr>`).join("")}
+      <tr><th>모든 날<br><small>평소</small></th><td><small>${r.days}</small></td><td>${retCell(r.base.n1)}</td><td>${retCell(r.base.n3)}</td><td>${retCell(r.base.n5)}</td></tr></table>
+      <small>같은 사건의 연속된 날들이 겹쳐 있어 참고용입니다 · 노란 줄 = 지금 상태</small></div>
+    <div class="cap-score ret"><b>하루 외국인 순매수가 얼마나 되면?</b>
+      <table><tr><th></th><th>일수</th><th>그날 오름</th><th>그날 평균</th><th>다음날</th></tr>
+      ${r.sizes.map((z) => `<tr><th>${retRange(z.lo, z.hi)}</th><td><small>${z.count}</small></td><td><b>${z.up}%</b></td><td><b class="${capTone(z.avg)}">${capPct(z.avg)}</b></td><td><b class="${capTone(z.next)}">${capPct(z.next)}</b></td></tr>`).join("")}</table></div></div>`;
+}
+function retBoxes(F, past, note) {
+  const r = past && past.ret;
+  if (!r) return `<div class="capnone"><div class="fnote">${past ? "외국인 복귀 기록이 아직 없습니다 (내일 아침 지난 기록과 함께 올라옵니다)" : note || "지난 기록을 받는 중…"}</div></div>`;
+  return [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F[k]).map(([k, name]) => retBox(name, k, F, r[k])).join("");
+}
+function retIntro() {
+  return `<div class="ret-intro"><b>외국인 복귀</b> = 며칠 내리 순매도하던 외국인이 처음 순매수로 돌아선 날 (5일 이상 판 뒤 기준).<br>
+    ① 그날 지수가 어땠는지 ② 오늘 외국인이 어떤 상태인지 ③ 그런 상태 뒤 지수가 평소와 달랐는지를 한 곳에 모았습니다.<br>
+    <small>지난 기록의 통계입니다. 복귀일 지수는 이미 오른 경우가 많아, 오른 뒤에 따라 사면 늦을 수 있습니다. 신호가 좋아도 지수가 30주선 아래(4단계)면 신규 매수는 보류합니다 [클로드·와인스타인].</small></div>`;
+}
 function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}) {
   const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
   if (!have.length) return "";
@@ -934,20 +1053,21 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
     return `<div><h3>${name}</h3><div class="fvals">${WHO.map(([who, c], i) =>
       `<div><i style="--c:${c}">${who}</i><b class="${tone(g.total[i])}">${eok(g.total[i])}</b></div>`).join("")}</div>${g.chart}</div>`;
   };
-  const cap = mode === "cap";
-  const on = cap || period ? mode : long ? "days" : "day";
+  const cap = mode === "cap", ret = mode === "ret";
+  const on = cap || ret || period ? mode : long ? "days" : "day";
   const button = ([m, text]) => `<button type="button" data-m="${m}" class="${on === m ? "on" : ""}">${text}</button>`;
-  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["cap", "🚨 항복"], ["days", `최근 ${sessions}일`], ["five", "5년"]].map(button).join("")}</div>
+  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["cap", "🚨 항복"], ["ret", "🔄 복귀"], ["days", `최근 ${sessions}일`], ["five", "5년"]].map(button).join("")}</div>
     <div class="ftabs years">${yearsOf(first.date).map((y) => button([y, y + "년"])).join("")}</div>` : "";
-  const boxes = cap ? capBoxes(F, past, note, quotes) : have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
+  const boxes = cap ? capBoxes(F, past, note, quotes) : ret ? retBoxes(F, past, note) : have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
   const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
     : long ? "날마다의 순매수를 더한 값" : "순매수";
   const dotted = !cap && !long && !period && have.some(([k]) => (F[k].series || []).some((p) => p[4]));
   return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     <div id="capstrip">${capStrip(F, quotes)}</div>
-    ${tabs}<div class="fgrid${cap ? " capgrid" : ""}">${boxes}</div>
+    ${tabs}${ret ? retIntro() : ""}<div class="fgrid${cap ? " capgrid" : ""}">${boxes}</div>
     <div class="fnote">${cap ? "항복 = 지수가 내린 날 개인도 순매도 · 점 하나 = 하루 · 거래소 기준 · 지수는 실시간, 개인은 2분마다"
+      : ret ? "외국인 순매수 · 토스 합산(KRX+넥스트레이드) · 지수는 네이버 일봉 · 하루 한 번 새로 계산, 오늘 상태는 2분마다"
       : `${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 2분마다`}<a href="#" id="flock">잠그기</a></div>`;
 }
 let shown = null, fmode = "day";  // the opened figures, and which graph is up
@@ -968,7 +1088,7 @@ function paintCapStrip() {
 }
 async function loadPast() {
   const k = saved();
-  if (!k || !(isPeriod(fmode) || fmode === "cap") || (past && Date.now() - pastAt < 3600 * 1000)) return;
+  if (!k || !(isPeriod(fmode) || fmode === "cap" || fmode === "ret") || (past && Date.now() - pastAt < 3600 * 1000)) return;
   try {
     const r = await fetch(LONG_URL, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
