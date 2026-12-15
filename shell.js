@@ -39,6 +39,8 @@
     if(id){window.scrollTo(0,0);document.getElementById(id)?.click()}
   });
   const scheme=nav.querySelector("#scheme");
+  const refresh=document.querySelector(".reload");
+  if(route==="semi"&&refresh){refresh.textContent="새로고침";scheme.before(refresh)}
   function theme(key){
     document.documentElement.dataset.sero=key;
     scheme.innerHTML=key==="dark"?icon(groups[1][2]):icon("M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11");

@@ -686,6 +686,7 @@ function init() {
   $("focus").innerHTML = strat ? "" : focusHtml();
   $("focus").querySelectorAll("a[data-go]").forEach((a) => a.onclick = (e) => {
     $("theme-search").value = "";
+    if(!document.getElementById(a.dataset.go)){grp="all";box="";init()}
     const el = document.getElementById(a.dataset.go);
     if (!el) return;
     e.preventDefault();

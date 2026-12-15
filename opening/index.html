@@ -42,7 +42,7 @@ const labels={"^SOX":"SOX","^IXIC":"나스닥"}, num=n=>n==null?"—":n.toFixed(
 const ny=i=>String(Math.floor((570+i)/60)).padStart(2,"0")+":"+String((570+i)%60).padStart(2,"0");
 const kst=t=>new Date(t).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 const safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;");
-let feed={},ix=null,n=30,busy=false,lastBuild=0;
+let feed={},ix=null,n=30,busy=false,lastBuild=0,nextApi=0;
 function chart(m){
   if(!m)return "SOXX 시세 대기";
   const b=Session.band(m.bars,n),values=m.bars.map(r=>r[4]);
@@ -78,6 +78,24 @@ function paint(){
   $("macro").innerHTML='<a href="https://serotonin-macro-dashboard.vercel.app/schedule/">다음 주요 발표 ↗</a>'+(ev?`<b>${safe(ev.title)}</b><small>${kst(ev.at)} KST · ${Math.ceil((Date.parse(ev.at)-t)/60000).toLocaleString()}분 후</small>`:"<b>일정 확인 대기</b>");
 }
 async function get(url){const r=await fetch(url+"?v="+Math.floor(Date.now()/60000),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.json()}
+async function readLatest(now){
+  const raw="https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/";
+  const age=()=>Math.max(...codes.map(k=>now.minute-1-(feed[k]?.[now.day]?.at(-1)?.[0]??-1)));
+  // A branch's raw file may lag the collector, even after a cache-busting query.
+  for(const ref of ["refs/heads/live","live"]){
+    try{feed=Session.combine(feed,await get(raw+ref+"/opening.json"))}catch{}
+    if(age()<2)return;
+  }
+  if(Date.now()<nextApi)return;
+  nextApi=Date.now()+140000;
+  try{
+    const r=await fetch("https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/opening.json?ref=live",{
+      headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store",signal:AbortSignal.timeout(8000)
+    });
+    if(r.ok)feed=Session.combine(feed,await r.json());
+    if(r.status===403||r.status===429)nextApi=Math.max(nextApi,Number(r.headers.get("x-ratelimit-reset")||0)*1000);
+  }catch{}
+}
 async function refresh(force=false){
   if(busy)return;busy=true;$("reloadNow").disabled=true;
   try{
@@ -89,7 +107,7 @@ async function refresh(force=false){
     }
     const now=Session.clock(Date.now());
     if(now.weekday&&now.minute>=0&&now.minute<400){
-      try{feed=Session.combine(feed,await get("https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/opening.json"))}catch{}
+      await readLatest(now);
     }
     paint();
   }finally{busy=false;$("reloadNow").disabled=false}

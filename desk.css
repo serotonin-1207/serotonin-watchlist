@@ -39,6 +39,8 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk #deskTools{position:sticky;top:62px;z-index:22;background:var(--bg);padding-block:6px}
 .watchdesk #deskTools+.deskHead{padding-top:0}
 .watchdesk #list{scroll-margin-top:160px}
+.serosite:not(.watchdesk) #serobar .reload{position:static;box-shadow:none;font-size:12px;margin-left:auto;color:#e1eeff;padding-inline:6px}
+#serobar:has(.reload) #scheme{margin-left:0}
 .watchdesk .ix-row .n{overflow:visible}
 .watchdesk .ix-row .n small{overflow-wrap:anywhere}
 .watchdesk #deskTools .tabs{margin:0;flex:0 1 264px}
@@ -137,6 +139,8 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk #strategy-tabs button span{display:none}
   .watchdesk #strategy-tabs button{padding:4px 6px}
   .watchdesk #strategy-tabs{gap:4px}
+  .watchdesk #strategy-tabs button{font-size:11.5px;padding-inline:4px}
+  .watchdesk .card .btag,.watchdesk .card .ptag,.watchdesk .card .tag{font-size:10.5px;padding:2px 4px}
   .watchdesk #strategy-tabs button:first-child{font-size:0}
   .watchdesk #strategy-tabs button:first-child:after{content:"전체";font-size:12px}
   .watchdesk .moreStrats{font-size:12px;margin:0;min-height:30px}
