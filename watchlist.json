@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T23:39:11+09:00",
+ "at": "2026-12-15T23:43:40+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -889,6 +889,24 @@
   },
   {
    "market": "US",
+   "code": "DG",
+   "name": "Dollar General",
+   "group": "하락장 축소",
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 218388799,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 144.61,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "MSGK",
    "name": "MSG Knickerbockers",
    "group": "하락장 축소",
@@ -925,6 +943,60 @@
   },
   {
    "market": "US",
+   "code": "HAE",
+   "name": "Haemonetics",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 45537511,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 132.0,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VAC",
+   "name": "Marriott Vacations Worldwide",
+   "group": "하락장 축소",
+   "sector": "리츠·부동산",
+   "industry": "Real Estate",
+   "shares": 34418958,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 131.34,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CAE",
+   "name": "CAE",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 319767893,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 30.34,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "GDYN",
    "name": "Grid Dynamics",
    "group": "하락장 축소",
@@ -934,6 +1006,54 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 15.26,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FTS",
+   "name": "Fortis",
+   "group": "하락장 축소",
+   "sector": "에너지·소재",
+   "industry": "전력",
+   "shares": 515800000,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TOP",
+   "name": "TOP Financial Group",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "증권",
+   "shares": 123706506,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 18.0,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MA",
+   "name": "Mastercard",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 871176114,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 681.99,
     "state": "wait",
     "market": false
    },
@@ -1029,126 +1149,6 @@
     "state": "wait",
     "market": false
    },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MA",
-   "name": "Mastercard",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 871176114,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 681.99,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DG",
-   "name": "Dollar General",
-   "group": "하락장 축소",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 218388799,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 144.61,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "HAE",
-   "name": "Haemonetics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 45537511,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 132.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TOP",
-   "name": "TOP Financial Group",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "증권",
-   "shares": 123706506,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 18.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CAE",
-   "name": "CAE",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 319767893,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 30.34,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "VAC",
-   "name": "Marriott Vacations Worldwide",
-   "group": "하락장 축소",
-   "sector": "리츠·부동산",
-   "industry": "Real Estate",
-   "shares": 34418958,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 131.34,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FTS",
-   "name": "Fortis",
-   "group": "하락장 축소",
-   "sector": "에너지·소재",
-   "industry": "전력",
-   "shares": 515800000,
    "tabs": [
     "하락장 축소"
    ]
@@ -2536,7 +2536,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-15 23:40",
+   "at": "2026-12-15 23:46",
    "date": "2026-12-15",
    "leaders": 78,
    "uptrend": true,
@@ -2914,7 +2914,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-15 23:40",
+   "at": "2026-12-15 23:46",
    "date": "2026-12-14",
    "leaders": 523,
    "uptrend": false,
