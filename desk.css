@@ -1,0 +1,151 @@
+html[data-sero]{--bg:#f2f5fa;--card:#fff;--text:#182841;--sub:#566781;--line:#dae2ef;--up:#cc374d;--down:#2363c7;--accent:#2058c0;--s1:#67758a;--s2:#07815e;--s3:#a56912;--s4:#cb3549;--band:#805de3;--pivot:#c7840e;--soft:#e5edff;color-scheme:light}
+html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--line:#2b3b54;--up:#ff8190;--down:#74acff;--accent:#76aeff;--s1:#a6b4c9;--s2:#5dd8ad;--s3:#f0bb67;--s4:#ff8392;--band:#b092ff;--pivot:#eeb756;--soft:#233b61;color-scheme:dark}
+.serosite{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.serosite .pages,.serosite .web-pages{display:none!important}
+#serobar,#serobar *,.watchdesk *,.session *{box-sizing:border-box}
+#serobar{background:#101e37;color:#fff;display:flex;align-items:center;gap:24px;padding:0 max(18px,calc((100% - 1350px)/2));height:62px;position:sticky;top:0;z-index:110;font:600 14px -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+#serobar a,#serobar button{font:inherit;background:none;color:inherit;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap;min-height:40px;cursor:pointer;padding:0 10px;margin:0;border-radius:8px;width:auto}
+#serobar .logo{font-size:21px;letter-spacing:-.8px;padding:0;color:#fff}
+#serobar svg{width:20px;height:20px;margin:0;flex:none}
+#serobar .logo svg{width:28px;height:28px;color:#6ce5c5}
+#serobar nav{display:flex;gap:3px;color:#c7d4e9;background:#101e37;align-items:center;position:static;width:auto;margin:0;padding:0;border:0}
+#serobar .here,#serobar button:hover,#serobar a:hover,#serobar button[aria-expanded=true]{color:#fff;background:#284468}
+#serobar #scheme{margin-left:auto}
+#subnav{position:absolute;top:54px;right:5%;max-width:90%;padding:10px;background:#182d4d;border-radius:12px;box-shadow:0 12px 32px #030c2133}
+#subnav:not([hidden]){display:flex;flex-wrap:wrap}
+.serosite :focus-visible{outline:3px solid #498dff;outline-offset:2px}
+.watchdesk header,.watchdesk #list,.watchdesk footer{max-width:1380px;padding-inline:22px}
+.watchdesk header{padding-top:20px;padding-bottom:0}
+.watchdesk #title{display:inline-block;letter-spacing:-.8px;font-size:24px;margin-bottom:8px}
+.watchdesk #when{line-height:1.55;font-size:12px;margin-top:4px}
+.watchdesk .side{top:62px;background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
+.watchdesk.has-side #serobar{margin-left:-370px}
+.watchdesk .side h3{font-size:18px;letter-spacing:-.5px}
+.watchdesk .side .ix-row,.watchdesk .sec,.watchdesk .ix-sum{background:var(--card);border-color:var(--line)}
+.watchdesk .sec .ix-row{border:0;cursor:pointer}
+.watchdesk .sec{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.watchdesk .sec.open{border-color:var(--accent)}
+.watchdesk .ix-line{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.watchdesk .breadth{font-size:12px;background:var(--bg);display:flex;justify-content:space-between;padding:7px 10px;color:var(--sub)}
+.watchdesk .breadth b{color:var(--s2)}
+.watchdesk .ix-row .f{font-size:12px;line-height:1.55}
+.watchdesk .ix-row .n small{white-space:normal;line-height:1.4}
+.watchdesk .ix-row .n{min-width:0;white-space:normal}
+.watchdesk #deskTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.watchdesk #mk:empty,.watchdesk #strategy-tabs:empty{display:none}
+.watchdesk header:has(#deskTools){display:contents}
+.watchdesk #deskTools,.watchdesk .deskHead{max-width:1380px;margin:auto;padding-inline:22px}
+.watchdesk .deskHead{padding-top:14px}
+.watchdesk #deskTools{position:sticky;top:62px;z-index:22;background:var(--bg);padding-block:6px}
+.watchdesk #deskTools+.deskHead{padding-top:0}
+.watchdesk #list{scroll-margin-top:160px}
+.watchdesk .ix-row .n{overflow:visible}
+.watchdesk .ix-row .n small{overflow-wrap:anywhere}
+.watchdesk #deskTools .tabs{margin:0;flex:0 1 264px}
+.watchdesk #deskTools #theme-tools{margin:0;flex:1;min-width:0;gap:8px}
+.watchdesk #theme-tools input{min-width:0;flex:1;width:100%;max-width:420px;font-size:15px;background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:10px;min-height:42px}
+.watchdesk #reload,.watchdesk .quick button,.watchdesk dialog button,.session button{position:static;padding:9px 14px;min-height:40px;border:1px solid var(--line);color:var(--text);background:var(--card);cursor:pointer;border-radius:10px;font-size:13px;box-shadow:none}
+.watchdesk .quick{display:flex;gap:6px;margin:8px 0 12px}
+.watchdesk .quick button{flex:1;font-weight:600;color:var(--accent);padding:4px}
+#pulse{display:flex;width:100%;padding:15px 2px;margin:12px 0 0;border:none;background:linear-gradient(110deg,#162c50,#1c395b);color:#f6f9ff;border-radius:14px;text-align:left;cursor:pointer}
+#pulse>span{padding:0 4%;flex:1;border-right:1px solid #ffffff29;font-size:14px}
+#pulse>span:last-child{border:none}
+#pulse small{display:block;margin-top:5px;font-size:12px;color:#c8d7ee;line-height:1.55}
+#pulse i{font-style:normal;display:block;color:#b1c6e4}
+#pulse .up{color:#ff98a5}#pulse .down{color:#89bcff}
+.watchdesk .tabs{border:1px solid var(--line);background:var(--card);border-radius:10px}
+.watchdesk .tabs button,.watchdesk .chip{color:var(--text);min-height:38px;cursor:pointer}
+.watchdesk .tabs button.on,.watchdesk .chip.on,.watchdesk dialog button[aria-pressed=true],.session button[aria-pressed=true]{background:#2058c0;color:white;border-color:#2058c0}
+.watchdesk #strategy-tabs{display:inline-flex;width:auto;gap:5px;margin:0;vertical-align:middle;background:none;border:none}
+.watchdesk #strategy-tabs button{border-color:var(--line);background:var(--card);font-size:13px;padding:7px 12px}
+.watchdesk #strategy-tabs button.on{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.watchdesk [hidden]{display:none!important}
+.moreStrats{display:inline-flex;align-items:center;font-size:13px;min-height:36px;gap:4px;color:var(--sub);margin-left:8px;cursor:pointer}
+.watchdesk #boxes{max-width:none;display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.watchdesk #boxes button{flex:1;padding:10px 4px;background:var(--card);border:1px solid var(--line);min-height:55px;border-radius:11px;font-size:12px;color:var(--sub)}
+.watchdesk #boxes button b{font-size:20px;color:var(--text);margin-bottom:3px}
+.watchdesk #boxes button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.watchdesk #boxes button[data-v=rt] b{color:var(--s2)}
+.watchdesk .drawers{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;margin-top:9px}
+.watchdesk .drawer,.watchdesk .guide{border:0;max-width:none;margin:0;background:transparent;padding:0;font-size:13px;min-width:0}
+.watchdesk .drawer summary,.watchdesk .guide summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
+.watchdesk .drawer[open],.watchdesk .guide[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.watchdesk #marketDesk:not([open]),.watchdesk #flowsDesk:not([open]){display:none}
+.watchdesk #marketDesk,.watchdesk #flowsDesk{margin-bottom:12px}
+.watchdesk .flows:not(:empty)+.flowEmpty{display:none}
+.watchdesk .fl a,.watchdesk .fl a span{min-width:0;white-space:normal;flex-wrap:wrap}
+.watchdesk #list{padding-top:0}
+.watchdesk #list h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;color:var(--text);margin:16px 0 10px}
+.watchdesk #list h2 small{margin:0;font-size:12px;color:var(--sub)}
+.watchdesk .grid{grid-template-columns:repeat(auto-fill,minmax(min(302px,100%),1fr));gap:14px}
+.watchdesk a.card[class]{background:var(--card);border:1px solid var(--line);box-shadow:0 3px 10px #13264306;border-radius:16px;padding:16px;min-width:0}
+.watchdesk a.card[class]:hover{border-color:var(--accent)}
+.watchdesk a.card.buy{border-top:3px solid var(--s2)}
+.watchdesk a.card.rt{border-top:3px solid #db4d95}
+.watchdesk .top{align-items:flex-start;margin-top:5px;flex-wrap:wrap}
+.watchdesk .top .nm{overflow:visible;white-space:normal;font-size:17px;letter-spacing:-.3px;flex:1;min-width:92px}
+.watchdesk .nm .cd{display:block;font-size:12px;margin:3px 0 0;letter-spacing:0}
+.watchdesk .px{margin-left:auto}
+.watchdesk .px b{font-size:19px;display:block}.watchdesk .px span{font-size:13px;font-weight:700}
+.watchdesk .card .btag,.watchdesk .card .ptag,.watchdesk .card .tag{font-size:11px;line-height:1.5;border-radius:5px;padding:2px 6px}
+.watchdesk .card .ptag:empty{display:none}
+.watchdesk .levels{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;margin:7px 0 10px;padding:8px;background:var(--bg);font-size:11px;color:var(--sub);border-radius:8px}
+.levels b{display:block;color:var(--text);font-size:12px;margin-top:3px}
+.levels span:first-child b{color:var(--s3)}
+.watchdesk .card .row2{flex-wrap:wrap;gap:5px}
+.watchdesk .card .cond div{min-width:0}
+.watchdesk .hold .card{padding:11px}
+.watchdesk .hold .nm{font-size:15px}
+.watchdesk .hold .px b{font-size:16px}
+#compare{width:min(590px,96%);max-width:96%;max-height:85dvh;padding:18px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px}
+#compare::backdrop{background:#0b162a99}
+#compare h2{margin:6px 0 12px;color:var(--text);font-size:19px}
+#compare #dismiss{float:right}
+#compare p{font-size:13px;line-height:1.65;color:var(--sub)}
+#compare .bt-row{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;font-size:13px;text-align:right;cursor:pointer}
+#compare .bt-row span:first-child{text-align:left}
+#compare .bt-row small{display:block;font-size:11px;margin-top:4px}
+#compare .bt-head{font-size:11px;color:var(--sub)}
+@media(max-width:920px){
+  .watchdesk #deskTools,.watchdesk .deskHead{padding-inline:12px}
+  .watchdesk #deskTools{top:48px}
+  #serobar{height:48px;padding:0 14px}
+  #serobar .logo{font-size:18px}
+  #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;justify-content:space-around;gap:0;width:100%;border-top:1px solid #304464}
+  #serobar nav a,#serobar nav button{font-size:11px;flex-direction:column;gap:5px;padding:5px 0;min-height:50px;width:16%;border-radius:9px}
+  #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));max-width:none;z-index:111}
+  .serosite{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  .serosite:not(.watchdesk) .reload{bottom:85px}
+  .watchdesk header,.watchdesk #list{padding-inline:12px}
+  .watchdesk header{padding-top:12px}
+}
+@media(max-width:640px){
+  .watchdesk #title{font-size:20px;margin-bottom:0}
+  .watchdesk #when{font-size:11px}
+  .watchdesk #deskTools{gap:6px}
+  .watchdesk #deskTools #mk{flex:1 1 78%}
+  .watchdesk #deskTools #theme-tools{order:3;flex:1 0 100%}
+  .watchdesk #theme-tools input{font-size:16px}
+  .watchdesk #theme-count{font-size:11px}
+  .watchdesk #theme-priority{padding-inline:5px}
+  .watchdesk #pulse{padding:10px 0;margin-top:8px}
+  #pulse>span{padding:0 3%;font-size:13px}
+  #pulse strong{display:block;margin-top:3px}
+  #pulse small{font-size:10px}
+  .watchdesk .quick button{font-size:11px}
+  .watchdesk #strategy-tabs button{font-size:12px;flex:auto;padding:5px 7px}
+  .watchdesk #strategy-tabs button span{display:none}
+  .watchdesk #strategy-tabs button{padding:4px 6px}
+  .watchdesk #strategy-tabs{gap:4px}
+  .watchdesk #strategy-tabs button:first-child{font-size:0}
+  .watchdesk #strategy-tabs button:first-child:after{content:"전체";font-size:12px}
+  .watchdesk .moreStrats{font-size:12px;margin:0;min-height:30px}
+  .watchdesk #list h2{margin-top:9px}
+  .watchdesk #boxes button{flex:1 1 27%;min-height:48px;font-size:11px;padding:5px 2px}
+  .watchdesk #boxes button b{font-size:17px}
+  .watchdesk .drawers{gap:4px;justify-content:space-between}
+  .watchdesk .drawer summary,.watchdesk .guide summary{padding:9px 2px;font-size:11px}
+  #compare{padding:12px}
+  #compare .bt-row{font-size:12px}
+  .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

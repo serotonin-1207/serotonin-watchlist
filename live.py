@@ -189,6 +189,9 @@ def push_live(body, repo, token, minute=None):
         run = lambda *a: subprocess.run(["git", *a], cwd=tmp, check=True, capture_output=True)  # noqa: E731
         run("init", "-q")
         run("add", "live.json", *(["minute.json"] if minute else []))
+        if minute and minute.get("opening"):
+            (tmp / "opening.json").write_text(json.dumps(minute["opening"], separators=(",", ":")), encoding="utf-8")
+            run("add", "opening.json")
         run("-c", "user.name=live", "-c", "user.email=live@users.noreply.github.com", "commit", "-q", "-m", "live")
         run("push", "-q", "-f", f"https://x-access-token:{token}@github.com/{repo}.git", "HEAD:live")
     finally:
@@ -261,10 +264,15 @@ def main(argv=None):
             mins.update(fresh)
             if q or fresh or night:
                 body = body or last_live(repo) or dict(at=now.isoformat(timespec="seconds"), q={})
+                if is_open("US", now):
+                    import opening
+                    opening_data = opening.collect()
+                else:
+                    opening_data = {}
                 if nf:
                     body["nf"] = nf
                 try:
-                    push_live(body, repo, token, dict(at=now.isoformat(timespec="seconds"), m=mins))
+                    push_live(body, repo, token, dict(at=now.isoformat(timespec="seconds"), m=mins, opening=opening_data))
                 except subprocess.CalledProcessError as exc:
                     print("push failed:", exc.returncode)
             if time.time() - last_rebuild >= REBUILD_EVERY:

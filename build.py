@@ -58,11 +58,11 @@ def kr_days(code):
         if len(parts) != 6 or "null" in parts:
             continue
         try:
-            high, close, volume = float(parts[2]), float(parts[4]), float(parts[5])
+            high, low, close, volume = map(float, parts[2:6])
         except ValueError:
             continue
         if close > 0:
-            out.append(dict(time=f"{parts[0][:4]}-{parts[0][4:6]}-{parts[0][6:8]}", high=high, close=close, volume=volume))
+            out.append(dict(time=f"{parts[0][:4]}-{parts[0][4:6]}-{parts[0][6:8]}", high=high, low=low, close=close, volume=volume))
     return out
 
 
@@ -117,10 +117,11 @@ def us_days(code):
     out = []
     timestamps = res.get("timestamp") or []
     highs = q.get("high") or [None] * len(timestamps)
-    for t, c, v, h in zip(timestamps, q.get("close") or [], q.get("volume") or [], highs):
+    lows = q.get("low") or [None] * len(timestamps)
+    for t, c, v, h, low in zip(timestamps, q.get("close") or [], q.get("volume") or [], highs, lows):
         if c:
             out.append(dict(time=datetime.fromtimestamp(t, tz).date().isoformat(), close=float(c), volume=float(v or 0),
-                            high=float(h or 0)))
+                            high=float(h or 0), low=float(low or 0)))
     meta = res["meta"]
     if out and meta.get("regularMarketPrice"):  # the last bar at the latest price
         out[-1]["close"] = float(meta["regularMarketPrice"])
@@ -178,6 +179,45 @@ def pullback(days, region, now=None):
     return dict(hi60=max(c[-60:]), ma50=round(avg(c[-50:]), 4) if n >= 50 else None,
                 ma150=round(avg(c[-150:]), 4) if n >= 150 else None, vol=vol, leader=leader,
                 times=round(c[-1] / min(c[-250:]), 1), buy=buy, now=live)
+
+
+def stage_window(days, market, stamp):
+    """Per local session, last completed weekly stage known at that point."""
+    weeks = weinstein.completed(weinstein.weeks_of(days, market), market, stamp)
+    cache, history = {}, {}
+    for day in days[-8:]:
+        date = day["time"][:10]
+        n = sum(w["time"][:10] <= date for w in weeks)
+        if n not in cache:
+            cache[n] = (weinstein.classify(weeks[:n]) or {}).get("stage")
+        history[date] = cache[n]
+    return history
+
+
+def sector_breadth(rows, held, sectors):
+    """Use the same eligible constituents at both ends of each comparison."""
+    by = {(r["market"], r["code"]): r for r in rows}
+    for group in held["extra"].values():
+        by.update({(r["market"], r["code"]): r for r in group})
+    for m, funds in sectors.items():
+        for fund in funds:
+            members = held["tops"].get(m, {}).get(fund["code"], [])
+            days = [d[0][:10] for d in fund["days"]]
+            if not days or not members:
+                continue
+            hist = [by.get((h["mk"], h["code"]), {}).get("_history", {}) for h in members]
+            cur = [h.get(days[-1]) for h in hist if h.get(days[-1])]
+            result = dict(date=days[-1], total=len(hist), valid=len(cur), two=cur.count(2))
+            for lag in (1, 5):
+                if len(days) <= lag:
+                    continue
+                date = days[-lag-1]
+                paired = [(h[date], h[days[-1]]) for h in hist if h.get(date) and h.get(days[-1])]
+                result[str(lag)] = dict(date=date, n=len(paired), before=sum(a == 2 for a, _ in paired),
+                                        after=sum(b == 2 for _, b in paired))
+            fund["breadth"] = result
+    for row in by.values():
+        row.pop("_history", None)
 
 
 def figures(item, days, now=None):
@@ -277,6 +317,8 @@ def one(item, live):
                 days[-1]["close"] = q[0]
                 item = dict(item, day_change=q[2])
         row = figures(item, days)
+        if days and not BARS:
+            row["_history"] = stage_window(days, item["market"], time.time())
         if BARS and days:
             row["_days"] = [[d["time"][:10], d["close"]] for d in days[-600:]]
             try:
@@ -382,7 +424,15 @@ def indices(kr=None, us=None):
         except Exception:
             continue
         if days:
-            out.append(dict(code=code, name=name, long=long_days,
+            market = "US" if code.startswith("^") else "KR"
+            now = datetime.now(US_EASTERN if market == "US" else KST)
+            final = [d for d in days if d["time"][:10] < str(now.date()) or
+                     (d["time"][:10] == str(now.date()) and (now.hour, now.minute) >= weinstein.CLOSE[market])]
+            stage = weinstein.of_days(days, market)
+            out.append(dict(code=code, name=name, long=long_days, stage=stage,
+                            last_close=final[-1]["close"] if final else None,
+                            ma50=sum(d["close"] for d in final[-50:])/50 if len(final)>=50 else None,
+                            lows=[[d["time"][:10], d["low"]] for d in days[-45:] if d.get("low", 0)>0],
                             days=[[d["time"], round(d["close"], 2)] for d in days[-(long_days + 5):]]))
     return out
 
@@ -480,6 +530,8 @@ def theme_page(template, route):
     page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
+    for asset in ("desk.css", "shell.js", "desk.js"):
+        page = page.replace('="' + asset + '"', '="../' + asset + '"')
     return page.replace('href="valuation.css"', 'href="../valuation.css"', 1).replace(
         'src="valuation.js"', 'src="../valuation.js"', 1
     )
@@ -509,6 +561,7 @@ def main(argv=None):
         data["sectors"] = sector_indices()
         held = sector_tops(data["rows"])
         data["sector_tops"] = held["tops"]
+        sector_breadth(data["rows"], held, data["sectors"])
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:

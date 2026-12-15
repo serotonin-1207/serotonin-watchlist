@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
+      - run: python opening.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
       - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
       - run: python build.py scalp/watchlist.json scalp/data.json --bars
@@ -41,6 +42,7 @@ jobs:
       - run: |
           mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
           cp index.html data.json valuation.json valuation.js valuation.css _site/
+          cp -r opening opening.json desk.css desk.js shell.js _site/
           cp sector/*.json _site/sector/  # 섹터 온도계: 섹터 카드를 눌렀을 때 받는 구성 종목 카드 자료 (build.py)
           cp rules/index.html _site/rules/
           cp cycle/index.html _site/cycle/
@@ -53,6 +55,9 @@ jobs:
           for route in robot chip-ip chip-security; do
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"
+          done
+          for route in rules cycle find lead scalp app semi; do
+            sed -i 's|</head>|<link rel="stylesheet" href="../desk.css"><script defer src="../shell.js"></script></head>|' "_site/$route/index.html"
           done
       - uses: actions/upload-pages-artifact@v3
         with:
