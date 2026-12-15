@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>장 초반 판단 · Serotonin</title>
+<title>SOXL 장 초반 신호 · Serotonin</title>
 <link rel="stylesheet" href="../desk.css"><script defer src="../shell.js"></script>
 <style>
 main{width:min(1080px,100%);margin:auto;padding:26px 18px}h1{margin:0;font-size:26px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 14px}
@@ -20,22 +20,23 @@ main{width:min(1080px,100%);margin:auto;padding:26px 18px}h1{margin:0;font-size:
 .pair{align-items:stretch;margin-top:14px}.pair>div{flex:1;min-width:min(100%,260px)}.pair b{display:block;margin:8px 0}
 a{color:var(--accent)}details{margin-top:12px}summary{cursor:pointer;font-weight:700}
 @media(max-width:760px){.panes{grid-template-columns:100%}main{padding:16px 12px}h1{font-size:22px}.hero,.panel{padding:14px}.line{font-size:12px}.hero b{font-size:18px}.hero p{font-size:13px}}
+.hero,.panel,#time{word-break:keep-all;overflow-wrap:anywhere}.hero b{text-wrap:balance}#time{white-space:pre-line}
 </style></head>
 <body class="session"><main>
-<div class="head"><h1>미국 장 초반 판단</h1><button id="reloadNow">다시 확인</button></div>
+<div class="head"><h1>SOXL 장 초반 신호</h1><button id="reloadNow">새로고침</button></div>
 <div id="time">정규장 분봉을 확인하고 있습니다.</div>
 <div id="decision" class="hero" aria-live="polite">판정 대기</div>
 <div class="panes"><section class="panel">
-<div class="head"><h2>SOXX · 개장 범위</h2><div class="picker" id="pick"><button>5분</button><button>15분</button><button aria-pressed="true">30분</button></div></div>
+<div class="head"><h2>SOXX 개장 후 고가·저가</h2><div class="picker" id="pick"><button>5분</button><button>15분</button><button aria-pressed="true">30분</button></div></div>
 <div id="chart"></div><div id="ranges"></div><p class="muted" id="note"></p>
-</section><section class="panel"><h2>반도체와 나스닥 동행 여부</h2><div id="stocks"></div>
+</section><section class="panel"><h2>반도체와 나스닥 동반 상승 여부</h2><div id="stocks"></div>
 <p class="muted">등락은 정규장 시가 대비입니다. 거래량은 직전 최대 4개 거래일 같은 시간까지의 누적 평균과 비교합니다.</p></section></div>
 <div class="pair"><div class="panel" id="yield"></div><div class="panel" id="macro"></div></div>
-<details><summary>판정 기준과 데이터 시점</summary>
+<details><summary>신호 판단 기준과 시세 시점</summary>
 <p>뉴욕 09:30부터 마감된 1분봉을 사용합니다. 첫 30분은 관찰합니다. 선택한 구간 고가를 종가로 넘은 뒤, 저가가 고가선의 +0.3% 이내까지 눌리고 종가가 지지된 봉의 고점을 재돌파해야 합니다. 종가가 고가선 아래로 돌아가면 돌파 실패로 봅니다. [프로그램 기본값]</p>
-<p>SOXX가 VWAP 위이고 누적 거래량 1.3배 이상, SOX·나스닥·SOXX와 대형주 3개 중 2개 이상이 시가보다 높을 때 동반 강세로 봅니다. VWAP은 분봉 고가·저가·종가 평균을 거래량으로 가중합니다. 비교일 2개 미만이면 거래량 배수는 보류합니다. [프로그램 기본값]</p>
+<p>SOXX가 거래량 가중평균가(VWAP) 위이고 누적 거래량 1.3배 이상, SOX·나스닥·SOXX와 대형주 3개 중 2개 이상이 시가보다 높을 때 동반 강세로 봅니다. VWAP은 분봉 고가·저가·종가 평균을 거래량으로 가중합니다. 비교일 2개 미만이면 거래량 배수는 보류합니다. [프로그램 기본값]</p>
 <p>레버리지에는 SOX 2단계, FTD, 직전 종가의 50일선·30주선 회복, 30주선 상승과 분산일을 따로 확인합니다. [와인스타인·클로드·프로그램 FTD] 계좌별 한도와 손절은 별도 확인이 필요합니다. 주문은 전송하지 않습니다.</p>
-<p>Yahoo Finance 분봉과 TradingView 미국 2년물, 사전지표 대시보드 일정을 사용합니다. 시세와 지표는 지연될 수 있습니다. 개장 후 분봉이 누락되거나 2분을 초과해 늦으면 판정을 보류합니다.</p></details>
+<p>Yahoo Finance 분봉과 TradingView 미국 2년물 국채 금리, 사전지표 대시보드 일정을 사용합니다. 시세와 지표는 지연될 수 있습니다. 개장 후 분봉이 누락되거나 2분을 초과해 늦으면 판정을 보류합니다.</p></details>
 </main><script src="session.js"></script><script>
 const $=id=>document.getElementById(id), codes=["SOXX","SOXL","^SOX","^IXIC","NVDA","MU","AVGO"];
 const labels={"^SOX":"SOX","^IXIC":"나스닥"}, num=n=>n==null?"—":n.toFixed(2), signed=n=>(n>0?"+":"")+num(n);
@@ -59,22 +60,22 @@ function chart(m){
 function row(a,b,c,d,cl=""){return `<div class="line ${cl}"><b>${a}</b><span>${b}</span><span>${c}</span><span>${d}</span></div>`}
 function paint(){
   const t=Date.now(),s=Session.judge(codes,feed,t,n,ix),m=s.m;
-  const state={wait:"범위 형성 중",range:"돌파 대기",break:"돌파 · 첫 눌림 대기",test:"지지 후 재상승 대기",held:"눌림 지지 후 재돌파",fail:"고가선 재이탈",incomplete:"자료 대기"}[s.state];
-  $("time").textContent=s.today?`개장 ${s.now.minute}분 경과 · ${s.day} · SOXX ${m?ny(m.minute+1)+" ET까지":"대기"}`:`정규장 외 · 최근 거래일 ${s.day||"미확인"} (뉴욕)`;
-  $("decision").innerHTML=`<span>SOXL  /  SOXX 기준</span><b class="${s.tone}">${s.label}</b>
+  const state={wait:"고가·저가 집계 중",range:"돌파 대기",break:"돌파 · 첫 눌림 대기",test:"지지 후 재상승 대기",held:"눌림 지지 후 재돌파",fail:"돌파 후 고가선 이탈",incomplete:"자료 대기"}[s.state];
+  $("time").textContent=s.today?`${s.day} · 개장 ${s.now.minute}분 경과\nSOXX 분봉 ${m?ny(m.minute+1)+" ET까지":"대기"}`:`정규장 외 · 최근 거래일 ${s.day||"미확인"} (뉴욕)`;
+  $("decision").innerHTML=`<span>SOXL 진입 판단 · SOXX 기준</span><b class="${s.tone}">${s.label}</b>
   <p>${n}분 고가 · ${state}${s.blockers.length?"<br>레버리지 제한 · "+s.blockers.join(" · "):""}</p>
-  <small>${s.reasons.join(" · ")||"시가 대비 동반 상승 · 거래량 충족 · VWAP 상회"}<br>SOX 추세 · ${ix?.stage?.stage||"—"}단계 · FTD 기준 ${ix?.ftd?.date||"미확인"}</small>`;
+  <small>${s.reasons.join(" · ")||"시가 대비 동반 상승 · 거래량 충족 · VWAP 상회"}<br>SOX 추세 · ${ix?.stage?.stage||"—"}단계 · 반등 신호(FTD) 기준일 ${ix?.ftd?.date||"미확인"}</small>`;
   $("chart").innerHTML=chart(m);
   $("ranges").innerHTML=row("개장 후","고가","저가","고가 대비","label")+[5,15,30].map(k=>{
     const b=m&&Session.band(m.bars,k);
     return row(k+"분",num(b?.high),num(b?.low),b?signed(100*(m.price/b.high-1))+"%":"—",k===n?"down":"")
   }).join("");
   $("note").textContent="SOXX 동시간대 거래량 비교 "+(m?.samples||0)+"일 · 1.3배 기준";
-  $("stocks").innerHTML=row("종목 / ET","가격","시가 대비","거래량","label")+codes.map(k=>{
+  $("stocks").innerHTML=row("종목 / ET","가격","시가 대비","거래량 배수","label")+codes.map(k=>{
     const r=s.rows[k];return row((labels[k]||k)+"<small>"+(r?ny(r.minute+1):"대기")+"</small>",num(r?.price),r?`<b class="${r.change>0?"up":"down"}">${signed(r.change)}%</b>`:"—",r?.pace?num(r.pace)+"배":"—")
   }).join("");
   const y=feed.rate,ev=feed.events?.find(e=>Date.parse(e.at)>t);
-  $("yield").innerHTML="미국 2년물"+(y?`<b>${y.value.toFixed(3)}% · 전일 대비 ${signed(y.bp)}bp</b><small>${kst(y.at*1000)} KST ${t-y.at*1000>900000?"· 지연":""}</small>`:"<b>갱신 대기</b>");
+  $("yield").innerHTML="미국 2년물 국채 금리"+(y?`<b>${y.value.toFixed(3)}% · 전일 대비 ${signed(y.bp)}bp</b><small>${kst(y.at*1000)} KST ${t-y.at*1000>900000?"· 지연":""}</small>`:"<b>갱신 대기</b>");
   $("macro").innerHTML='<a href="https://serotonin-macro-dashboard.vercel.app/schedule/">다음 주요 발표 ↗</a>'+(ev?`<b>${safe(ev.title)}</b><small>${kst(ev.at)} KST · ${Math.ceil((Date.parse(ev.at)-t)/60000).toLocaleString()}분 후</small>`:"<b>일정 확인 대기</b>");
 }
 async function get(url){const r=await fetch(url+"?v="+Math.floor(Date.now()/60000),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.json()}

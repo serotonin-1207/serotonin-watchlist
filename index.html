@@ -38,7 +38,7 @@
   .ix-row .f .s1 { color:var(--s1); } .ix-row .f .s2 { color:var(--s2); } .ix-row .f .s3 { color:var(--s3); } .ix-row .f .s4 { color:var(--s4); }
   .ix-note { font-size:11px; color:var(--sub); margin-top:4px; }
   .ix-sum { font-size:13px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:10px; font-variant-numeric:tabular-nums; }
-  /* 🌡️ 섹터 온도계: 넓은 화면에서는 왼쪽에 늘 떠 있는 사이드바(한국·미국 골라 봄), 좁은 화면에서는 지수 줄 위의 탭 (user 2026-12-15) */
+  /* 🌡️ 섹터 등락 순위: 넓은 화면에서는 왼쪽에 늘 떠 있는 사이드바(한국·미국 골라 봄), 좁은 화면에서는 지수 줄 위의 탭 (user 2026-12-15) */
   .side { display:none; }
   @media (min-width:1200px) {
     body.has-side { padding-left:370px; }
@@ -140,7 +140,7 @@
   .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
   .steps .kbuy { border:3px solid var(--s2); }
   .steps .krt { border:3px solid #e8468c; }
-  /* ⚡ 실시간 판정: 분홍. 종가 매수 조건(초록) 다음으로 앞선다. */
+  /* ⚡ 실시간 판정: 분홍. 종가 조건 충족(초록) 다음으로 앞선다. */
   .grid .card.rt { border:3px solid #e8468c; box-shadow:0 0 0 4px rgba(232,70,140,.30); }
   .grid .card.buy.rt { border-color:var(--s2); }
   .boxes .brt { border-color:#e8468c; background:rgba(232,70,140,.15); } .boxes .brt.on { background:#e8468c; }
@@ -181,7 +181,7 @@
   .tag { display:inline-block; background:var(--s3); color:#fff; border-radius:6px; padding:1px 6px; font-size:11px; font-weight:700; margin-bottom:4px; }
   .card.flash { animation: fl 1.6s ease-out; }
   @keyframes fl { from { box-shadow:0 0 0 6px rgba(201,138,22,.6); } to { box-shadow:0 0 0 3px rgba(201,138,22,.12); } }
-  /* 🔒 내 수급: 맨 위, 비밀번호를 넣은 기기에서만 보인다 */
+  /* 🔒 국내 투자자별 수급: 맨 위, 비밀번호를 넣은 기기에서만 보인다 */
   .flows { margin-top:12px; max-width:760px; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:10px 12px; }
   .flows:empty { display:none; }
   .flows h2 { margin:0; font-size:15px; color:var(--text); }
@@ -271,11 +271,11 @@
   <div class="sub" id="when"></div>
   <div class="tabs ixtabs" id="ixtabs" aria-label="지수 · 섹터"></div>
   <div class="ix-strip" id="ix" aria-label="지수 20일선 · 60일선"></div>
-  <section class="flows" id="flows" aria-label="내 수급"></section>
+  <section class="flows" id="flows" aria-label="국내 투자자별 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs strats" id="strategy-tabs" aria-label="전략별 감시 종목"></div>
   <details class="guide" id="guide" open>
-    <summary>ℹ️ 보는 법 · 4단계와 테두리 색 (누르면 접힘)</summary>
+    <summary>ℹ️ 신호 읽는 법</summary>
     <h4>주가의 4단계 (와인스타인)</h4>
     <svg class="cycle" viewBox="0 0 400 168" role="img" aria-label="주가는 1단계 바닥, 2단계 상승, 3단계 천장, 4단계 하락 순서로 돕니다">
       <g opacity=".16"><rect x="0" y="0" width="99" height="168" rx="6" style="fill:var(--s1)"/><rect x="101" y="0" width="99" height="168" rx="6" style="fill:var(--s2)"/><rect x="201" y="0" width="99" height="168" rx="6" style="fill:var(--s3)"/><rect x="301" y="0" width="99" height="168" rx="6" style="fill:var(--s4)"/></g>
@@ -292,37 +292,37 @@
       <div><b class="st st3">3단계 천장</b><strong>많이 오른 뒤 힘이 빠짐</strong>평균선이 다시 평평해집니다. 가진 종목은 이탈을 조심합니다.</div>
       <div><b class="st st4">4단계 하락</b><strong>평균선 아래로 내려가는 중</strong>평균선도 아래를 향합니다. 싸 보여도 사지 않습니다.</div>
     </div>
-    <h4>카드 테두리</h4>
+    <h4>종목 카드의 신호</h4>
     <div class="steps">
-      <div class="kbuy"><em style="background:var(--s2)">✅ 종가 매수 조건</em><strong>초록 굵은 테두리</strong>마지막 종가에 아래 매수 조건이 <b>실제로 걸린</b> 종목. 확정된 판정</div>
-      <div class="krt"><em style="background:#e8468c">⚡ 지금 실시간</em><strong>분홍색 굵은 테두리</strong><b>지금 가격·거래량</b>으로 보면 새로 조건에 걸리는 종목. 마감 때 달라질 수 있음</div>
-      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>보라색 굵은 테두리</strong>주도주가 60일 고점에서 <b>15~25%</b> 내려온 상태 <i class="src">클로드</i></div>
-      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 가는 중</em><strong>하늘색 점선 테두리</strong>주도주가 고점에서 <b>8~15%</b> 내려온 상태 <i class="src">클로드</i></div>
-      <div class="kstar"><em style="background:var(--s3)">★ 지켜볼 주도주</em><strong>금색 테두리</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>지켜볼 가격</b>에 오는지 봅니다</div>
+      <div class="kbuy"><em style="background:var(--s2)">✅ 종가 신호</em><strong>종가 조건 충족</strong>하루 거래량과 종가로 매수 조건을 충족했습니다.</div>
+      <div class="krt"><em style="background:#e8468c">⚡ 현재가 신호</em><strong>현재가 조건 충족 · 잠정</strong>돌파 또는 눌림 조건을 새로 충족했습니다. 마감 때 달라질 수 있습니다.</div>
+      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>고점 대비 15~25% 하락</strong>60일 고점 기준입니다. 매수 조건은 별도로 확인합니다. <i class="src">클로드</i></div>
+      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 구간 근접</em><strong>고점 대비 8~15% 하락</strong>60일 고점 기준으로 눌림 구간에 가까워졌습니다. <i class="src">클로드</i></div>
+      <div class="kstar"><em style="background:var(--s3)">★ 주도주 후보</em><strong>관찰 대상</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>관찰 가격</b>에 오는지 봅니다</div>
     </div>
-    <details class="more2"><summary>⚡ 실시간 판정은 종가 판정과 뭐가 다른가요? (누르면 펼침)</summary>
+    <details class="more2"><summary>종가와 현재가 신호는 어떻게 다른가요?</summary>
     <div class="rule"><b>✅ 종가</b>: 장이 끝난 가격과 하루 거래량으로 판단. 바뀌지 않습니다.<br>
-      <b>⚡ 실시간</b>: 장중에 지금 가격으로 미리 봅니다. 장 끝에 도로 내려오면 사라집니다.<br>
+      <b>⚡ 현재가</b>로 미리 판단합니다. 장외 가격으로 눌림 조건이 충족되면 따로 표시합니다.<br>
       · 돌파: 저항선을 넘고 <i class="src">깡토</i>, 지금까지 거래량이 <b>이 시간 평소의 1.3배 이상</b> <i class="src">클로드</i>, 저항선 위 15% 안 <i class="src">클로드</i><br>
       · 눌림: 주도주가 지금 가격으로 15~25% 구간에 <b>새로</b> 들어옴 <i class="src">클로드</i><br>
-      · 거래량 판단은 정규장에서만 합니다(국내 09:00~15:30, 미국 밤 11:30~아침 6시)</div></details>
-    <details class="more2"><summary>✅ 매수 조건은 무엇인가요? (누르면 펼침)</summary>
+      · 거래량 판단은 정규장에서만 합니다(국내 09:00~15:30, 미국 뉴욕 시간 09:30~16:00)</div></details>
+    <details class="more2"><summary>✅ 매수 조건은 무엇인가요?</summary>
     <div class="rule"><b>눌림 매수</b>: 주도주가 60일 <i class="src">클로드</i> 고점에서 15~25% <i class="src">클로드</i> 구간에 <b>처음 들어온 날</b><br>
       <b>돌파 매수</b>: 아래가 모두 맞을 때<br>
       · 오른 폭의 절반 이하만 되돌리며 쉬었고 <i class="src">깡토</i>, 20일 이상 쉼 <i class="src">클로드</i><br>
       · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.3배 이상 <i class="src">클로드</i><br>
       · 30주선 2단계 <i class="src">와인스타인</i> · 지수보다 강함 <i class="src">깡토</i> · 지수가 60일선 위 <i class="src">깡토</i></div></details>
-    <details class="more2"><summary>★ 금색 종목은 어떻게 뽑나요? (누르면 펼침)</summary>
+    <details class="more2"><summary>★ 주도주 후보는 어떻게 뽑나요?</summary>
     <div class="rule"><b>① 먼저 주도주만</b><br>
       · 1년 저점보다 30% 이상(1.3배) 위 <i class="src">미너비니</i><br>
       · 50일선이 200일선 위, 200일선 상승 <i class="src">미너비니</i><br>
       · 최근 60일 안에 1년 신고가 <i class="src">클로드</i><br>
       · 하루 거래대금 10억원·$5M 이상 <i class="src">클로드</i><br>
       <b>② 그중 셋 중 하나</b> (카드의 작은 글씨) <i class="src">클로드</i><br>
-      · <b>눌림 새로 진입</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
+      · <b>눌림 구간 첫 진입</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
       · <b>주도 업종 눌림</b>: 주도주가 많은 업종이고 고점에서 12~25% 내려옴<br>
       · <b>고점 근처</b>: 고점에서 3% 안인데 20일 동안 30% 미만 올라 덜 달아오름</div></details>
-    <details class="more2"><summary>카드 아래 O △ X 는 무슨 뜻? (누르면 펼침)</summary>
+    <details class="more2"><summary>카드 아래 O △ X 는 무슨 뜻?</summary>
     <div class="rule"><b>눌림 폭</b> O 15~25% · △ 8~15%, 25~30% <i class="src">클로드</i><br>
       <b>거래량</b> (최근 3일 ÷ 20일 평균) O 0.8배 이하 · △ 1.2배 이하. 눌릴 때는 거래가 줄수록 좋게 봅니다 <i class="src">클로드</i><br>
       <b>추세선</b> O 50일선 위 · △ 150일선 위 <i class="src">클로드</i><br>
@@ -331,7 +331,7 @@
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
   <div class="bar" id="theme-tools" hidden>
-    <input id="theme-search" type="search" aria-label="종목 검색" placeholder="종목명 또는 코드" autocomplete="off">
+    <input id="theme-search" type="search" aria-label="감시목록에서 종목 검색" placeholder="종목명·코드 검색" autocomplete="off">
     <button id="theme-priority" class="chip" type="button" aria-pressed="false">우선 감시</button>
     <span id="theme-count" class="sub" aria-live="polite"></span>
   </div>
@@ -341,8 +341,8 @@
   <div class="bar" id="grp"></div>
   <div class="bar">
     <select id="sort">
-      <option value="">묶어서 보기</option>
-      <option value="day">오늘 등락 순</option>
+      <option value="">그룹별 보기</option>
+      <option value="day">오늘 등락률 순</option>
       <option value="m1">1개월 수익률 순</option>
       <option value="stage">단계 순 (2→1→3→4)</option>
       <option value="hi">52주 고점에 가까운 순</option>
@@ -350,7 +350,7 @@
   </div>
 </header>
 <main id="list"></main>
-<aside class="side" id="side" aria-label="섹터 온도계"></aside>
+<aside class="side" id="side" aria-label="섹터 등락 순위"></aside>
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="valuation.js"></script>
@@ -373,7 +373,7 @@ guideBox.open = localStorage.getItem(guideKey) === "open";
 guideBox.ontoggle = () => localStorage.setItem(guideKey, guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
-const FOCUS_TAG = { entry: "눌림 새로 진입", dip: "주도 업종 눌림", near: "고점 근처" };
+const FOCUS_TAG = { entry: "종가 기준 첫 눌림", dip: "주도 업종 눌림", near: "고점 근처" };
 // 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
 const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
 let mk = fixedMarket || sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
@@ -438,7 +438,7 @@ const MARK_CLASS = { O: "mO", "△": "mT" };
 const condInner = (v) => v.marks.map(([name, m, note]) => `<div>${name}<b class="${MARK_CLASS[m] || "mX"}">${m}</b><i>${note}</i></div>`).join("");
 // 시총(원): 1조 아래는 억, 10조 아래는 소수 한 자리 조.
 const capText = (v) => v >= 1e13 ? Math.round(v / 1e12).toLocaleString() + "조" : v >= 1e12 ? (v / 1e12).toFixed(1) + "조" : Math.round(v / 1e8).toLocaleString() + "억";
-const pullTag = (v) => (v && v.state === "in" ? "▼ 눌림 구간" : v && v.state === "near" ? "▼ 눌림 가는 중" : "");
+const pullTag = (v) => (v && v.state === "in" ? "▼ 눌림 구간" : v && v.state === "near" ? "▼ 눌림 구간 근접" : "");
 // 마지막 종가에 걸린 매수 조건. 눌림은 build.py 가, 돌파(깡토+와인스타인)는 목록을 올리는 PC 가 계산한다.
 function buys(r) {
   const out = [];
@@ -478,20 +478,20 @@ function live(r, at) {
       else if (pace == null) say(false, `저항선 ${over} 넘음 · 거래량 확인 중`);
       else if (pace < VOLUME_X) say(false, `저항선 ${over} 넘음 · 거래량 ${pace.toFixed(1)}배 (${VOLUME_X}배 필요)`);
       else if (!(r.day > 0)) say(false, `저항선 위지만 어제보다 낮음`);
-      else say(true, `⚡ 지금 돌파 중 ${over} · 거래량 ${pace.toFixed(1)}배`);
+      else say(true, `⚡ 장중 돌파 ${over} · 거래량 ${pace.toFixed(1)}배`);
     } else if (k.state === "wait" && gap > -3) say(false, `⏳ 저항선까지 ${(-gap).toFixed(1)}% 남음`);
   }
   if (p && n) {
     const drop = (r.price / Math.max(n.hi, r.price) - 1) * 100, inBand = drop <= -15 && drop > -25;
     if (p.leader && n.fresh && n.liquid && inBand && r.price >= (r.market === "US" ? 5 : 1000))
-      say(true, `⚡ 지금 눌림 구간에 새로 들어옴 ${drop.toFixed(1)}%${r.reg ? "" : " (정규장 밖 가격)"}`);
+      say(true, `⚡ 눌림 구간 첫 진입 ${drop.toFixed(1)}%${r.reg ? "" : " (정규장 밖 가격)"}`);
     else if (p.buy && !inBand) say(false, `⚠️ 종가엔 눌림 조건이었지만 지금은 구간 밖 (${drop.toFixed(1)}%)`);
   }
   return out;
 }
 const isLive = (r, at) => live(r, at).some((x) => x.ok);
 const liveInner = (r) => live(r).map((x) => `<div class="${x.ok ? "ok" : ""}">${x.ok ? "" : "지금: "}${x.text}</div>`).join("");
-// 지켜볼 가격: 어디까지 오면 살 자리가 되는지. 금색 종목과 돌파를 기다리는 종목에만.
+// 관찰 가격: 어디까지 오면 살 자리가 되는지. 금색 종목과 돌파를 기다리는 종목에만.
 function watchInner(r) {
   const p = r.pull, k = r.kk;
   if (!p || !r.price || (r.group !== FOCUS_GROUP && !k)) return "";
@@ -505,7 +505,7 @@ function watchInner(r) {
     else if (r.price >= lo) lines.push(`▼ 지금 눌림 구간 <b>${at(lo)}~${at(hi)}</b> <i class="src">클로드</i>`);
     else lines.push(`✕ <b>${at(lo)}</b> 아래로 깊이 밀림. 눌림으로 보지 않음 <i class="src">클로드</i>`);
   }
-  return lines.length ? "<b>지켜볼 가격</b><br>" + lines.join("<br>") : "";
+  return lines.length ? "<b>관찰 가격</b><br>" + lines.join("<br>") : "";
 }
 function themeLevel(r) {
   if (!r.high20) return "20일 고가 자료 부족";
@@ -525,7 +525,7 @@ function card(r) {
   const v = setup ? null : pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
   const b = setup ? [] : buys(r);
   return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
-    ${b.length ? `<span class="btag">✅ 종가 매수 조건 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
+    ${b.length ? `<span class="btag">✅ 종가 조건 충족 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
     ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
@@ -560,8 +560,8 @@ function sectorList(rows) {
     .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.n < 3) - (b.n < 3) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
 }
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
-const BOXES = [["buy", "bbuy", "✅ 종가 매수 조건"], ["rt", "brt", "⚡ 지금 실시간"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 가는 중"]];
-if (!THEME_PAGE) BOXES.push(["star", "bstar", "★ 지켜볼 주도주"]);
+const BOXES = [["buy", "bbuy", "✅ 종가 신호"], ["rt", "brt", "⚡ 현재가 신호"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 구간 근접"]];
+if (!THEME_PAGE) BOXES.push(["star", "bstar", "★ 주도주 후보"]);
 // 시간외 거래(사용자 2026-12-15): 국내만. 넥스트레이드 종목은 08:00 프리부터 거래, 아닌 종목은 KRX 애프터(16~20시)뿐. 자료가 없는 페이지에는 칸을 두지 않는다.
 BOXES.push(["ext", "bext", "🌅 08시부터 거래"]);
 const extLeft = (r) => r.market === "KR" && r.ext === "nxt";
@@ -651,7 +651,7 @@ function tabs() {
   const stratBox = $("strategy-tabs");
   const names = (D.strategies && D.strategies.length ? D.strategies : STRATEGIES_DEFAULT);
   const count = (s) => D.rows.filter((r) => r.market === mk && inStrat(r, s)).length;
-  stratBox.innerHTML = `<button class="${strat ? "" : "on"}" data-strategy="">전체 감시종목<span>${D.rows.filter((r) => r.market === mk).length}종목</span></button>` +
+  stratBox.innerHTML = `<button class="${strat ? "" : "on"}" data-strategy="">전체 종목<span>${D.rows.filter((r) => r.market === mk).length}종목</span></button>` +
     names.map((s) => `<button class="${strat === s ? "on" : count(s) ? "" : "none"}" data-strategy="${esc(s)}">${esc(s)}<span>${count(s)}종목</span></button>`).join("");
   stratBox.querySelectorAll("button").forEach((b) => b.onclick = () => {
     strat = b.dataset.strategy; grp = "all"; box = "";
@@ -738,7 +738,7 @@ async function boot() {
 }
 // 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
 const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
-// GitHub 은 한 기기에서 시간당 60번만 읽게 해 준다(304 도 센다). 국내 수급 시간(평일 08:00~20:05)에는 수급을
+// GitHub 은 한 기기에서 시간당 60번만 읽게 해 준다(304 도 센다). 국국내 투자자별 수급 시간(평일 08:00~20:05)에는 수급을
 // 70초마다 읽고, 국내 가격은 네이버에서 바로 받으니 live.json 은 15분마다만 읽는다: 51 + 4 = 시간당 55번.
 const LIVE_EVERY = 140 * 1000, LIVE_FLOW_HOURS = 15 * 60 * 1000;
 let liveAt = "", liveBusy = false, liveLast = 0, ghWait = 0;
@@ -776,7 +776,7 @@ async function pollLive() {
     whenText();
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
 }
-// 🔒 내 수급 (토스 합산): PC(scripts/flows_web.py)가 비밀번호로 잠가 lock 브랜치에 올린 파일. 여기서 비밀번호를
+// 🔒 국내 투자자별 수급 (토스 합산): PC(scripts/flows_web.py)가 비밀번호로 잠가 lock 브랜치에 올린 파일. 여기서 비밀번호를
 // 넣어야 풀리고, 푼 열쇠는 이 기기에만 남는다. 토스 자료는 본인만 볼 수 있어서 잠가 둔다.
 const LOCK_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/flows.json?ref=lock";
 const LOCK_EVERY = 70 * 1000, LOCK_IDLE = 10 * 60 * 1000;  // 수급 시간 밖에는 자료가 바뀌지 않는다
@@ -1127,7 +1127,7 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
   const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
     : long ? "날마다의 순매수를 더한 값" : "순매수";
   const dotted = !cap && !long && !period && have.some(([k]) => (F[k].series || []).some((p) => p[4]));
-  return `<h2>💰 내 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
+  return `<h2>💰 국내 투자자별 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     <div id="capstrip">${capStrip(F, quotes)}</div>
     ${tabs}${ret ? retIntro() : ""}<div class="fgrid${cap ? " capgrid" : ""}">${boxes}</div>
@@ -1164,7 +1164,7 @@ async function loadPast() {
   drawFlows();
 }
 function askFlows(message = "") {
-  $("flows").innerHTML = `<h2>🔒 내 수급<small>${message || "비밀번호를 넣으면 이 기기에서 보입니다"}</small></h2>
+  $("flows").innerHTML = `<h2>🔒 국내 투자자별 수급<small>${message || "비밀번호를 넣으면 이 기기에서 보입니다"}</small></h2>
     <form id="fform"><input id="fpass" type="password" autocomplete="current-password" placeholder="비밀번호"><button>열기</button></form>`;
   $("fform").onsubmit = async (e) => {
     e.preventDefault();
@@ -1458,7 +1458,7 @@ function sectorHtml(market) {
   }).join("");
   return `${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF · ${market === "KR" ? "네이버 1분마다" : "Yahoo 정규장 실시간"} · 단계는 30주선 <i class="src">와인스타인</i></div>`;
 }
-// 🌡️ 섹터 온도계 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
+// 🌡️ 섹터 등락 순위 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
 const secQuote = {};  // code -> {price, change, date, time, open, seen} (ixQuote 와 같은 모양)
 const SIDE_MQ = window.matchMedia("(min-width:1200px)");
 const sideOn = () => SIDE_MQ.matches && !!(D && D.sectors && (D.sectors.KR || []).length);
@@ -1496,8 +1496,8 @@ function drawSide() {
   const m = sideTab === "US" ? "US" : "KR";
   const tabs = `<div class="tabs">${[["KR", "한국"], ["US", "미국"]].map(([v, label]) =>
     `<button type="button" data-side="${v}" class="${m === v ? "on" : ""}">${label}</button>`).join("")}</div>`;
-  // 지수·FTD 카드는 맨 위 지수 줄(주요 지수 탭)에 있어 사이드바에서는 뺀다 (user 2026-12-16): 사이드바는 섹터 온도계만
-  const html = `<h3>🌡️ 섹터 온도계</h3>${tabs}<h4>섹터 · 와인스타인 단계</h4>${sectorHtml(m)}`;
+  // 지수·FTD 카드는 맨 위 지수 줄(주요 지수 탭)에 있어 사이드바에서는 뺀다 (user 2026-12-16): 사이드바는 섹터 등락 순위만
+  const html = `<h3>🌡️ 섹터 등락 순위</h3>${tabs}<h4>섹터 · 와인스타인 단계</h4>${sectorHtml(m)}`;
   if (html !== sideHtml) { const top = $("side").scrollTop; $("side").innerHTML = sideHtml = html; $("side").scrollTop = top; }
 }
 let secTimer = null, secSeq = 0;

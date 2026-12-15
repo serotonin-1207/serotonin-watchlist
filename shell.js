@@ -3,18 +3,18 @@
   const route=location.pathname.slice(base.pathname.length).split("/")[0];
   const groups=[
     ["감시종목","", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
-    ["장 초반","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]],
-    ["시장","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["지수·FTD","#market"],["FTD 기록","app/#ftd"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["상승 주기","cycle/"]]],
-    ["섹터","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 온도계","#sector"],["2단계 비율","#breadth"],["주도주","lead/"],["반도체","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇","robot/"]]],
-    ["운용","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의운용","app/#accounts"],["내 수급","#flows"],["스캘핑","scalp/"]]],
-    ["분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 판단","find/"],["매매 기준","rules/"]]]
+    ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]],
+    ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["주요 지수와 반등 신호","#market"],["반등 확인일(FTD) 기록","app/#ftd"],["국내 투자자별 수급","#flows"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
+    ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"]]],
+    ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
+    ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]]
   ];
   const icon=path=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
   const url=p=>new URL(p,base).href;
   const nav=document.createElement("div");nav.id="serobar";
   nav.innerHTML=`<a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}Serotonin</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
     const current=links.length?links.some(([,p])=>p.startsWith(route+"/") && (route!=="app"||p==="app/"+(location.hash||"#accounts"))):route===path.split("/")[0];
-    const a=icon(d)+label;
+    const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':label);
     return links.length?`<button data-menu="${i}" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}">${a}</a>`
   }).join("")}</nav><button id="scheme" aria-label="화면 테마 변경"></button><div id="subnav" hidden></div>`;
   document.body.prepend(nav);document.body.classList.add("serosite");

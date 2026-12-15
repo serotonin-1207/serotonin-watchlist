@@ -125,7 +125,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk #title{font-size:20px;margin-bottom:0}
   .watchdesk #when{font-size:11px}
   .watchdesk #deskTools{gap:6px}
-  .watchdesk #deskTools #mk{flex:1 1 78%}
+  .watchdesk #deskTools #mk{flex:1 1 calc(100% - 92px);min-width:0}
   .watchdesk #deskTools #theme-tools{order:3;flex:1 0 100%}
   .watchdesk #theme-tools input{font-size:16px}
   .watchdesk #theme-count{font-size:11px}
@@ -152,4 +152,18 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #compare{padding:12px}
   #compare .bt-row{font-size:12px}
   .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:1100px){
+  #serobar .wideLabel{display:none}
+}
+@media(min-width:921px) and (max-width:1100px){
+  #serobar{gap:8px;padding-inline:12px}
+  #serobar nav a,#serobar nav button{padding-inline:5px;gap:4px;font-size:13px}
+}
+@media(max-width:380px){
+  .watchdesk .quick{display:grid;grid-template-columns:1fr 1fr}
+  #compare .bt-row{grid-template-columns:1.2fr .88fr 1fr 1fr}
+  #compare .bt-head{font-size:10px}
+  #serobar nav button,#serobar nav a{letter-spacing:-.45px}
 }
