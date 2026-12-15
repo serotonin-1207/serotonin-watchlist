@@ -387,6 +387,46 @@ def indices(kr=None, us=None):
     return out
 
 
+HOLDINGS_FILE = HERE / "sector_holdings.json"
+EXTRA_SPARK = 65  # 섹터 구성 종목 카드의 작은 차트는 3개월이면 된다 (자료 크기)
+
+
+def sector_tops(rows, path=None, make=None):
+    """섹터 ETF마다 비중 큰 구성 종목 (user 2026-12-15 "구성 종목 보이게 · FTD 등 판정 정보가 우리 기업들 차트처럼").
+
+    -> {"tops": {"KR": {ETF 코드: [{code, name, weight}]}, "US": ...}, "extra": [행...]}
+    행은 감시 목록 종목과 같은 판정(단계·눌림·차트 선)이다. 감시 목록에 이미 있는 종목은 그 행을 쓰도록 tops 에만 올리고,
+    없는 종목만 extra 에 새로 계산해 담는다. 구성 종목 자료(sector_holdings.py)가 없으면 둘 다 비어 있다."""
+    try:
+        held = json.loads((path or HOLDINGS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return dict(tops={}, extra=[])
+    have = {(r["market"], r["code"]) for r in rows}
+    tops, need = {}, {}
+    for market in ("KR", "US"):
+        valid = {code for _, code, _ in SECTORS[market]}
+        tops[market] = {etf: lst for etf, lst in (held.get(market) or {}).items() if etf in valid and lst}
+        for lst in tops[market].values():
+            for h in lst:
+                if (market, h["code"]) not in have:
+                    need.setdefault((market, h["code"]), h["name"])
+    items = [dict(market=m, code=c, name=n, group="섹터 구성 종목") for (m, c), n in need.items()]
+    try:
+        live = kr_live([i["code"] for i in items if i["market"] == "KR"])
+    except Exception:
+        live = {}
+    make = make or (lambda it: one(it, live))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        extra = list(pool.map(make, items))
+    for r in extra:  # 자료 크기: 작은 차트는 3개월·소수 둘째 자리까지만, 눌림 계산 값은 이 카드에서 쓰지 않는다
+        for key in ("spark", "ma"):
+            if r.get(key):
+                r[key] = [None if v is None else round(v, 2) for v in r[key][-EXTRA_SPARK:]]
+        for key in ("pull", "group"):
+            r.pop(key, None)
+    return dict(tops=tops, extra=extra)
+
+
 def build(items, now=None):
     now = now or datetime.now(KST)
     try:
@@ -440,6 +480,8 @@ def main(argv=None):
     if src.resolve() == (HERE / "watchlist.json").resolve():
         data["indices"] = indices()
         data["sectors"] = sector_indices()
+        held = sector_tops(data["rows"])
+        data["sector_tops"], data["sector_extra"] = held["tops"], held["extra"]
         notes = ftd_notes()
         for x in data["indices"]:
             if x["code"] in notes:

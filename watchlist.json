@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T18:00:00+09:00",
+ "at": "2026-12-15T23:39:11+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -736,42 +736,6 @@
   },
   {
    "market": "US",
-   "code": "ELOG",
-   "name": "Eastern International",
-   "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Integrated Freight & Logistics",
-   "shares": 25331993,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 2.61,
-    "state": "market",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MICC",
-   "name": "The Magnum Ice Cream",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 612259739,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 20.685,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "VRDN",
    "name": "Viridian Therapeutics",
    "group": "하락장 축소",
@@ -789,42 +753,6 @@
     "다바스 니콜라스",
     "다바스 V3",
     "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FWONK",
-   "name": "Liberty Media",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 250799756,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 111.66,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "AMC",
-   "name": "AMC Entertainment",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 892604638,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 3.77,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
    ]
   },
   {
@@ -847,7 +775,37 @@
   },
   {
    "market": "US",
+   "code": "UPBD",
+   "name": "Upbound Group",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "상업 서비스",
+   "shares": 58302380,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 30.7,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "FOX",
+   "name": "Fox",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 566301414,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FOXA",
    "name": "Fox",
    "group": "하락장 축소",
    "sector": "미디어·콘텐츠",
@@ -895,24 +853,6 @@
   },
   {
    "market": "US",
-   "code": "UPBD",
-   "name": "Upbound Group",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "상업 서비스",
-   "shares": 58302380,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 30.7,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "COR",
    "name": "Cencora",
    "group": "하락장 축소",
@@ -927,38 +867,6 @@
    },
    "tabs": [
     "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FOXA",
-   "name": "Fox",
-   "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "Broadcasting",
-   "shares": 566301414,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TLS",
-   "name": "Telos",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
-   "industry": "IT 서비스",
-   "shares": 73532971,
-   "kk": {
-    "date": "2026-12-14",
-    "pivot": 10.109,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 니콜라스",
-    "다바스 V3"
    ]
   },
   {
@@ -1026,6 +934,98 @@
    "kk": {
     "date": "2026-12-14",
     "pivot": 15.26,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ELOG",
+   "name": "Eastern International",
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 25331993,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 2.61,
+    "state": "market",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MICC",
+   "name": "The Magnum Ice Cream",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "Specialty Foods",
+   "shares": 612259739,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 20.685,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TLS",
+   "name": "Telos",
+   "group": "하락장 축소",
+   "sector": "사이버 보안",
+   "industry": "IT 서비스",
+   "shares": 73532971,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 10.109,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "다바스 니콜라스",
+    "다바스 V3"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FWONK",
+   "name": "Liberty Media",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "Broadcasting",
+   "shares": 250799756,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 111.66,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "AMC",
+   "name": "AMC Entertainment",
+   "group": "하락장 축소",
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 892604638,
+   "kk": {
+    "date": "2026-12-14",
+    "pivot": 3.77,
     "state": "wait",
     "market": false
    },
@@ -1151,6 +1151,18 @@
    "shares": 515800000,
    "tabs": [
     "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "BNL",
+   "name": "Broadstone Net Lease",
+   "group": "다바스 V4",
+   "sector": "리츠·부동산",
+   "industry": "리츠",
+   "shares": 191984139,
+   "tabs": [
+    "다바스 V4"
    ]
   },
   {
@@ -1384,18 +1396,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 31075424,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "BNL",
-   "name": "Broadstone Net Lease",
-   "group": "다바스 V4",
-   "sector": "리츠·부동산",
-   "industry": "리츠",
-   "shares": 191984139,
    "tabs": [
     "다바스 V4"
    ]
@@ -2536,7 +2536,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-15 23:15",
+   "at": "2026-12-15 23:40",
    "date": "2026-12-15",
    "leaders": 78,
    "uptrend": true,
@@ -2914,7 +2914,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-15 23:15",
+   "at": "2026-12-15 23:40",
    "date": "2026-12-14",
    "leaders": 523,
    "uptrend": false,

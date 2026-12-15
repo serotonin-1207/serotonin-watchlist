@@ -50,6 +50,12 @@
   .side .tabs { margin:0 0 8px; max-width:none; } .side .tabs button { padding:7px 6px; font-size:14px; }
   .side .ix-line { grid-template-columns:1fr; }
   .side h4 { margin:10px 0 4px; font-size:13px; color:var(--sub); }
+  .sec > .ix-row { cursor:pointer; } .sec.open > .ix-row { border-color:var(--s2); }
+  .ix-row .f.hint { color:var(--sub); font-size:10.5px; }
+  .hold { display:grid; gap:8px; margin:6px 0 12px; padding-left:8px; border-left:2px solid var(--s2); }
+  .hold .hs { font-size:11.5px; color:var(--sub); line-height:1.5; } .hold .hs b { color:var(--text); }
+  .hold .hw { font-size:11.5px; color:var(--sub); margin:0 0 3px; } .hold .hw b { color:var(--text); } .hold .hw .wl { color:var(--s2); font-weight:700; }
+  .hold .card { margin:0; }
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
@@ -1364,6 +1370,30 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   ixTab = b.dataset.ix; localStorage.setItem("ixTab", ixTab); drawIndices();
 });
+// 섹터 ETF 의 구성 종목: 감시 목록 종목과 같은 카드(단계·차트·눌림)로 (user 2026-12-15). 비중 큰 순서 10종목.
+// 감시 목록에 있는 종목은 그 행을 그대로 쓰고(실시간으로 바뀜), 없는 종목은 build.py 가 계산한 sector_extra 를 쓴다.
+let openSec = "";
+function holdRow(market, code) {
+  return D.rows.find((r) => r.market === market && r.code === code) || (D.sector_extra || []).find((r) => r.market === market && r.code === code);
+}
+function holdHtml(market, sec) {
+  const list = (D.sector_tops && D.sector_tops[market] && D.sector_tops[market][sec.code]) || [];
+  const have = list.map((h) => ({ h, r: holdRow(market, h.code) })).filter((o) => o.r);
+  if (!have.length) return '<div class="hold"><div class="hs">구성 종목 자료가 없습니다.</div></div>';
+  const ok = have.filter((o) => o.r.ok && o.r.stage), by = (n) => ok.filter((o) => o.r.stage.stage === n).length;
+  const strong = ok.filter((o) => o.r.stage.stage === 2 && o.r.m1 != null).sort((a, b) => b.r.m1 - a.r.m1)[0];
+  const up = have.filter((o) => (o.r.day ?? 0) > 0).length, down = have.filter((o) => (o.r.day ?? 0) < 0).length;
+  const sum = `<div class="hs">비중 상위 ${have.length}종목 · 오늘 오름 <b class="up">${up}</b> 내림 <b class="down">${down}</b><br>`
+    + `단계 <b>2단계 ${by(2)}</b> · 3단계 ${by(3)} · 4단계 ${by(4)} · 1단계 ${by(1)}`
+    + (strong ? `<br>2단계 중 1개월 1위 <b>${esc(strong.r.name || strong.r.code)}</b> ${pct(strong.r.m1)}` : "<br>2단계 종목이 없습니다")
+    + ` <i class="src">클로드</i></div>`;
+  const cards = have.map(({ h, r }, i) => {
+    const mine = D.rows.includes(r);
+    return `<div><div class="hw"><b>${i + 1}위</b> · ETF 비중 <b>${h.weight}%</b>${mine ? ' · <span class="wl">감시 목록 종목</span>' : ""}</div>`
+      + card(r).replace(' id="c-', ' data-c="c-') + "</div>";
+  }).join("");
+  return `<div class="hold">${sum}${cards}</div>`;
+}
 function sectorHtml(market) {
   const rows = (D.sectors && D.sectors[market]) || [];
   // 감시 목록의 섹터가 이 카드 하나에만 맞을 때만 종목 수를 붙인다 (에너지·소재처럼 여러 카드가 나눠 쓰면 헷갈림)
@@ -1382,7 +1412,10 @@ function sectorHtml(market) {
     c.when = `${x.code} · ${c.when}`;
     if (market === "KR") c.digits = 0;
     const word = st ? `<em class="s${st.stage}">${st.stage}단계</em> · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}% · ${st.weeks}주째` : "단계 계산 전";
-    return ixRow(c).replace(/<\/div>$/, `<span class="f">${word}${n ? ` · 감시 ${n}종목` : ""}</span></div>`);
+    const key = `${market}:${x.code}`, open = openSec === key, has = !!(D.sector_tops && D.sector_tops[market] && D.sector_tops[market][x.code]);
+    const row = ixRow(c).replace(/<\/div>$/, `<span class="f">${word}${n ? ` · 감시 ${n}종목` : ""}</span>`
+      + (has ? `<span class="f hint">${open ? "▾ 구성 종목 접기" : "▸ 눌러서 구성 종목 보기"}</span>` : "") + "</div>");
+    return `<div class="sec${open ? " open" : ""}" data-sec="${key}">${row}${open ? holdHtml(market, x) : ""}</div>`;
   }).join("");
   return `${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF · ${market === "KR" ? "네이버 1분마다" : "Yahoo 정규장 실시간"} · 단계는 30주선 <i class="src">와인스타인</i></div>`;
 }
@@ -1394,6 +1427,13 @@ SIDE_MQ.addEventListener("change", () => drawIndices());
 // 사이드바: 위에서 한국·미국을 고르고, 그 나라 지수 카드(FTD 한 줄)와 섹터 카드(와인스타인 단계)를 오늘 등락순으로
 const sideHour = () => new Date(Date.now() + 9 * 3600000).getUTCHours();
 let sideTab = localStorage.getItem("sideTab") || (sideHour() >= 7 && sideHour() < 18 ? "KR" : "US");
+document.addEventListener("click", (e) => {
+  const row = e.target.closest(".sec > .ix-row");
+  if (!row) return;
+  const key = row.parentElement.dataset.sec;
+  if (!(D.sector_tops && D.sector_tops[key.split(":")[0]] && D.sector_tops[key.split(":")[0]][key.split(":")[1]])) return;
+  openSec = openSec === key ? "" : key; sideHtml = ""; drawIndices();
+});
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#side .tabs button");
   if (!b) return;
