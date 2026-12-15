@@ -563,7 +563,7 @@ function sectorList(rows) {
 const BOXES = [["buy", "bbuy", "✅ 종가 신호"], ["rt", "brt", "⚡ 현재가 신호"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 구간 근접"]];
 if (!THEME_PAGE) BOXES.push(["star", "bstar", "★ 주도주 후보"]);
 // 시간외 거래(사용자 2026-12-15): 국내만. 넥스트레이드 종목은 08:00 프리부터 거래, 아닌 종목은 KRX 애프터(16~20시)뿐. 자료가 없는 페이지에는 칸을 두지 않는다.
-BOXES.push(["ext", "bext", "🌅 08시부터 거래"]);
+BOXES.push(["ext", "bext", "🌅 오전 8시 거래"]);
 const extLeft = (r) => r.market === "KR" && r.ext === "nxt";
 let box = "";
 function inBox(r, k) {
