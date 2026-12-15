@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15 21:32",
+ "at": "2026-12-15 22:01",
  "markets": {
   "KR": {
    "date": "2026-12-15",
@@ -47,6 +47,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "작년 1257억서 올해 5166억으로 폭등…안철수, 안랩 주가 뛰자 재산도...",
+         "url": "https://n.news.naver.com/mnews/article/009/0005778381",
+         "source": "매일경제",
+         "date": "12-15"
+        },
+        {
          "title": "안랩 이명수 팀장, AI 위협 분석 공로 KISA 원장상 수상",
          "url": "https://n.news.naver.com/mnews/article/092/0002449549",
          "source": "지디넷코리아",
@@ -57,12 +63,6 @@
          "url": "https://n.news.naver.com/mnews/article/665/0000008759",
          "source": "더스쿠프",
          "date": "12-12"
-        },
-        {
-         "title": "안랩, AX 트러스트상 수상",
-         "url": "https://n.news.naver.com/mnews/article/421/0009338535",
-         "source": "뉴스1",
-         "date": "12-10"
         }
        ],
        "note": {
