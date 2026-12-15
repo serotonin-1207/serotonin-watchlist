@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15 21:24",
+ "at": "2026-12-15 21:32",
  "markets": {
   "KR": {
    "date": "2026-12-15",
@@ -53,16 +53,16 @@
          "date": "12-14"
         },
         {
-         "title": "\"국가배후 해킹부터 AI 자율 침투까지\"…안랩, 사이버 위협 대응 공로...",
-         "url": "https://n.news.naver.com/mnews/article/003/0014381840",
-         "source": "뉴시스",
-         "date": "12-14"
-        },
-        {
          "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
          "url": "https://n.news.naver.com/mnews/article/665/0000008759",
          "source": "더스쿠프",
          "date": "12-12"
+        },
+        {
+         "title": "안랩, AX 트러스트상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338535",
+         "source": "뉴스1",
+         "date": "12-10"
         }
        ],
        "note": {
@@ -106,10 +106,10 @@
          "date": "12-14"
         },
         {
-         "title": "지니언스, 정기 임원인사…\"부문별 책임경영 강화\"",
-         "url": "https://n.news.naver.com/mnews/article/018/0006425105",
+         "title": "지니언스 \"공공 EDR 조달시장 점유율 1위 49.6% \"",
+         "url": "https://n.news.naver.com/mnews/article/018/0006423404",
          "source": "이데일리",
-         "date": "12-14"
+         "date": "12-10"
         }
        ],
        "note": {
@@ -185,10 +185,10 @@
          "date": "12-14"
         },
         {
-         "title": "창립 20주년…쿠콘, 금융 데이터 넘어 AI·글로벌 결제로 ‘제2도약’",
-         "url": "https://n.news.naver.com/mnews/article/016/0002736712",
-         "source": "헤럴드경제",
-         "date": "12-14"
+         "title": "DB증권 \"쿠콘, AI·글로벌 결제 중심으로 사업 재편\"…3분기 매출 17%↑",
+         "url": "https://n.news.naver.com/mnews/article/138/0002251475",
+         "source": "디지털데일리",
+         "date": "12-09"
         }
        ]
       },
@@ -269,16 +269,16 @@
          "date": "12-14"
         },
         {
-         "title": "대성하이텍, AI 데이터센터 냉각부품 제조장비 77억원 추가 수주",
-         "url": "https://n.news.naver.com/mnews/article/014/0005618872",
-         "source": "파이낸셜뉴스",
-         "date": "12-14"
-        },
-        {
          "title": "'국산화 성과'...대성하이텍, 반도체 테스트 부품 가공장비 공급",
          "url": "https://n.news.naver.com/mnews/article/014/0005614405",
          "source": "파이낸셜뉴스",
          "date": "12-04"
+        },
+        {
+         "title": "대성하이텍, 'K-DEX' 참가…군용 드론 국산화 협력 논의",
+         "url": "https://n.news.naver.com/mnews/article/018/0006424219",
+         "source": "이데일리",
+         "date": "12-11"
         }
        ],
        "note": {

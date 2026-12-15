@@ -38,28 +38,18 @@
   .ix-row .f .s1 { color:var(--s1); } .ix-row .f .s2 { color:var(--s2); } .ix-row .f .s3 { color:var(--s3); } .ix-row .f .s4 { color:var(--s4); }
   .ix-note { font-size:11px; color:var(--sub); margin-top:4px; }
   .ix-sum { font-size:13px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:10px; font-variant-numeric:tabular-nums; }
-  /* 🌡️ 섹터 온도계: 넓은 화면에서는 오른쪽에 늘 떠 있는 사이드바, 좁은 화면에서는 지수 줄 위의 탭 (user 2026-12-15) */
+  /* 🌡️ 섹터 온도계: 넓은 화면에서는 왼쪽에 늘 떠 있는 사이드바(한국·미국 골라 봄), 좁은 화면에서는 지수 줄 위의 탭 (user 2026-12-15) */
   .side { display:none; }
   @media (min-width:1200px) {
-    body.has-side { padding-right:290px; }
+    body.has-side { padding-left:370px; }
     body.has-side .tabs.ixtabs { display:none; }
-    body.has-side .reload { right:304px; }
-    .side { display:block; position:fixed; top:0; right:0; bottom:0; width:280px; overflow-y:auto; z-index:25;
-            background:var(--bg); border-left:1px solid var(--line); padding:12px 12px 40px; font-size:12px; font-variant-numeric:tabular-nums; }
+    .side { display:block; position:fixed; top:0; left:0; bottom:0; width:360px; overflow-y:auto; z-index:25;
+            background:var(--bg); border-right:1px solid var(--line); padding:12px 10px 40px; }
   }
-  .side h3 { margin:0 0 2px; font-size:16px; } .side .sub2 { color:var(--sub); font-size:11px; margin-bottom:8px; }
-  .side h4 { margin:12px 0 4px; font-size:13px; display:flex; justify-content:space-between; align-items:baseline; }
-  .side h4 small { color:var(--sub); font-weight:400; font-size:11px; }
-  .side .ss { margin-bottom:4px; color:var(--sub); } .side .ss b.up { color:var(--up); } .side .ss b.down { color:var(--down); }
-  .side .sr { display:grid; grid-template-columns:96px 1fr 52px 20px; align-items:center; gap:5px; padding:3px 0; border-bottom:1px solid var(--line); }
-  .side .sr .nm { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-  .side .sr .bar { position:relative; height:8px; background:var(--card); border-radius:4px; }
-  .side .sr .bar i { position:absolute; top:0; bottom:0; border-radius:4px; }
-  .side .sr .bar i.up { left:50%; background:var(--up); } .side .sr .bar i.down { right:50%; background:var(--down); }
-  .side .sr .ch { text-align:right; font-weight:700; }
-  .side .sr .sg { text-align:center; font-size:11px; font-weight:700; border:1px solid currentColor; border-radius:5px; }
-  .side .s1 { color:var(--s1); } .side .s2 { color:var(--s2); } .side .s3 { color:var(--s3); } .side .s4 { color:var(--s4); }
-  .side .live { color:#e8468c; }
+  .side h3 { margin:0 0 6px; font-size:16px; }
+  .side .tabs { margin:0 0 8px; max-width:none; } .side .tabs button { padding:7px 6px; font-size:14px; }
+  .side .ix-line { grid-template-columns:1fr; }
+  .side h4 { margin:10px 0 4px; font-size:13px; color:var(--sub); }
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
@@ -1371,41 +1361,34 @@ function sectorHtml(market) {
     const word = st ? `<em class="s${st.stage}">${st.stage}단계</em> · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}% · ${st.weeks}주째` : "단계 계산 전";
     return ixRow(c).replace(/<\/div>$/, `<span class="f">${word}${n ? ` · 감시 ${n}종목` : ""}</span></div>`);
   }).join("");
-  return `${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF (${market === "KR" ? "네이버" : "Yahoo"}) · 15~30분마다 · 단계는 30주선 <i class="src">와인스타인</i></div>`;
+  return `${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF · ${market === "KR" ? "네이버 1분마다" : "Yahoo 정규장 실시간"} · 단계는 30주선 <i class="src">와인스타인</i></div>`;
 }
 // 🌡️ 섹터 온도계 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
 const secQuote = {};  // code -> {price, change, date, time, open, seen} (ixQuote 와 같은 모양)
 const SIDE_MQ = window.matchMedia("(min-width:1200px)");
 const sideOn = () => SIDE_MQ.matches && !!(D && D.sectors && (D.sectors.KR || []).length);
 SIDE_MQ.addEventListener("change", () => drawIndices());
-function sideList(market) {
-  const rows = (D.sectors && D.sectors[market]) || [];
-  const list = rows.map((x) => ({ x, c: ixCard(x, secQuote[x.code]) })).sort((a, b) => (b.c.change ?? -999) - (a.c.change ?? -999));
-  if (!list.length) return "";
-  const ch = list.filter((o) => o.c.change != null), up = ch.filter((o) => o.c.change > 0).length, down = ch.filter((o) => o.c.change < 0).length;
-  const big = Math.max(1, ...ch.map((o) => Math.abs(o.c.change)));
-  const live = list.some((o) => o.c.when.includes("장중"));
-  const rowsHtml = list.map(({ x, c }) => {
-    const v = c.change ?? 0, w = Math.min(50, Math.abs(v) / big * 50), st = x.stage;
-    const tip = `${x.code} · ${c.price.toLocaleString()}` + (st ? ` · ${st.stage}단계 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}% · ${st.weeks}주째` : "")
-      + ` · 20일선 ${c.short.ok ? "위" : "아래"} · ${c.long.period}일선 ${c.long.ok ? "위" : "아래"}`;
-    return `<div class="sr" title="${esc(tip)}"><span class="nm">${esc(x.name)}</span>`
-      + `<span class="bar"><i class="${v >= 0 ? "up" : "down"}" style="width:${w.toFixed(1)}%"></i></span>`
-      + `<span class="ch ${tone(c.change)}">${pct(c.change)}</span>`
-      + `<span class="sg ${st ? "s" + st.stage : ""}">${st ? st.stage : "?"}</span></div>`;
-  }).join("");
-  return `<h4>${market === "KR" ? "🇰🇷 한국" : "🇺🇸 미국"} <small class="${live ? "live" : ""}">${esc(list[0].c.when)}</small></h4>`
-    + `<div class="ss">오름 <b class="up">${up}</b> · 내림 <b class="down">${down}</b> · 오늘 등락순</div>` + rowsHtml;
-}
+// 사이드바: 위에서 한국·미국을 고르고, 그 나라 지수 카드(FTD 한 줄)와 섹터 카드(와인스타인 단계)를 오늘 등락순으로
+const sideHour = () => new Date(Date.now() + 9 * 3600000).getUTCHours();
+let sideTab = localStorage.getItem("sideTab") || (sideHour() >= 7 && sideHour() < 18 ? "KR" : "US");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#side .tabs button");
+  if (!b) return;
+  sideTab = b.dataset.side; localStorage.setItem("sideTab", sideTab); sideHtml = ""; drawSide();
+});
 let sideHtml = "";
 function drawSide() {
   const on = sideOn();
   document.body.classList.toggle("has-side", on);
   if (!on) { if (sideHtml) { $("side").innerHTML = sideHtml = ""; } return; }
-  const html = `<h3>🌡️ 섹터 온도계</h3><div class="sub2">섹터 ETF로 본 오늘 등락 · 숫자 칸은 와인스타인 단계</div>`
-    + sideList("KR") + sideList("US")
-    + `<div class="sub2" style="margin-top:10px">한국 1분마다 (네이버) · 미국 정규장 실시간 (Yahoo) · 줄에 마우스를 올리면 30주선·20일선</div>`;
-  if (html !== sideHtml) $("side").innerHTML = sideHtml = html;
+  const m = sideTab === "US" ? "US" : "KR";
+  const tabs = `<div class="tabs">${[["KR", "한국"], ["US", "미국"]].map(([v, label]) =>
+    `<button type="button" data-side="${v}" class="${m === v ? "on" : ""}">${label}</button>`).join("")}</div>`;
+  const idx = D.indices.filter((x) => (x.code[0] === "^") === (m === "US")).map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
+  const night = m === "KR" && nightShown() ? nightRow() : "";
+  const html = `<h3>🌡️ 섹터 온도계</h3>${tabs}<h4>지수 · FTD</h4><div class="ix-line">${night}${idx}</div>`
+    + `<h4>섹터 · 와인스타인 단계</h4>${sectorHtml(m)}`;
+  if (html !== sideHtml) { const top = $("side").scrollTop; $("side").innerHTML = sideHtml = html; $("side").scrollTop = top; }
 }
 let secTimer = null, secSeq = 0;
 function secTick() {  // 한국 섹터 ETF: 네이버 (JSONP), 장중 1분마다
