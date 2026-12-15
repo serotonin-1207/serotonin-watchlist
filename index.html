@@ -662,14 +662,27 @@ async function boot() {
 }
 // 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
 const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
-const LIVE_EVERY = 140 * 1000;  // 아래 내 수급과 합쳐 GitHub 의 시간당 60번을 넘지 않게
-let liveAt = "", liveBusy = false, liveLast = 0;
+// GitHub 은 한 기기에서 시간당 60번만 읽게 해 준다(304 도 센다). 국내 수급 시간(평일 08:00~20:05)에는 수급을
+// 70초마다 읽고, 국내 가격은 네이버에서 바로 받으니 live.json 은 15분마다만 읽는다: 51 + 4 = 시간당 55번.
+const LIVE_EVERY = 140 * 1000, LIVE_FLOW_HOURS = 15 * 60 * 1000;
+let liveAt = "", liveBusy = false, liveLast = 0, ghWait = 0;
+function flowHours() {
+  const k = new Date(Date.now() + 9 * 3600 * 1000), m = k.getUTCHours() * 60 + k.getUTCMinutes(), d = k.getUTCDay();
+  return d >= 1 && d <= 5 && m >= 8 * 60 && m <= 20 * 60 + 5;
+}
+function ghLimited(r) {  // 다 쓰면 GitHub 이 알려 주는 시각까지 쉰다
+  if (r.status !== 403 && r.status !== 429) return false;
+  const reset = Number(r.headers.get("X-RateLimit-Reset")) * 1000;
+  ghWait = reset > Date.now() ? reset : Date.now() + 5 * 60 * 1000;
+  return true;
+}
 async function pollLive() {
-  if (liveBusy || document.hidden || Date.now() - liveLast < 30000) return;
+  const gap = flowHours() && !THEME_PAGE && liveLast ? LIVE_FLOW_HOURS : 30000;
+  if (liveBusy || document.hidden || Date.now() < ghWait || Date.now() - liveLast < gap) return;
   liveBusy = true; liveLast = Date.now();
   try {
     const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (!r.ok) return;
+    if (ghLimited(r) || !r.ok) return;
     const L = await r.json();
     if (!L || !L.q || L.at === liveAt) return;
     liveAt = L.at;
@@ -689,7 +702,8 @@ async function pollLive() {
 // 🔒 내 수급 (토스 합산): PC(scripts/flows_web.py)가 비밀번호로 잠가 lock 브랜치에 올린 파일. 여기서 비밀번호를
 // 넣어야 풀리고, 푼 열쇠는 이 기기에만 남는다. 토스 자료는 본인만 볼 수 있어서 잠가 둔다.
 const LOCK_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/flows.json?ref=lock";
-const LOCK_EVERY = 150 * 1000;
+const LOCK_EVERY = 70 * 1000, LOCK_IDLE = 10 * 60 * 1000;  // 수급 시간 밖에는 자료가 바뀌지 않는다
+let flowsLast = 0;
 const WHO = [["개인", "#8a8276"], ["외국인", "#9b6dff"], ["기관", "#e09a1a"]];
 let locked = null;  // the file as last read
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -986,10 +1000,11 @@ async function showFlows(key) {
   } catch (e) { askFlows("비밀번호를 다시 넣어 주세요"); }
 }
 async function pollFlows() {
-  if (document.hidden) return;
+  if (document.hidden || Date.now() < ghWait || Date.now() - flowsLast < 50000) return;
+  flowsLast = Date.now();
   try {
     const r = await fetch(LOCK_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (!r.ok) return;  // not set up yet: the section stays hidden
+    if (ghLimited(r) || !r.ok) return;  // not set up yet: the section stays hidden
     locked = await r.json();
     const k = saved();
     if (k && k.salt === locked.salt) await showFlows(k.key);
@@ -997,8 +1012,8 @@ async function pollFlows() {
   } catch (e) { /* the page keeps what it has */ }
 }
 if (!THEME_PAGE) {
-  pollFlows();
-  setInterval(pollFlows, LOCK_EVERY);
+  const flowsTick = () => { pollFlows(); setTimeout(flowsTick, flowHours() ? LOCK_EVERY : LOCK_IDLE); };
+  flowsTick();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
 }
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
