@@ -33,11 +33,19 @@
   popup.addEventListener("click",e=>{
     const a=e.target.closest("a");
     if(route==="app" && a?.pathname===location.pathname && a.hash)window.showTabWeb?.(a.hash.slice(1));
-    if(route||!a?.hash)return;
+    if(route||!a?.hash||a.pathname!==base.pathname)return;
     e.preventDefault();
     const id={"#sector":"showSector","#breadth":"showBreadth","#market":"showIndex","#flows":"showFlows"}[a.hash];
     if(id){window.scrollTo(0,0);document.getElementById(id)?.click()}
   });
+  if(route==="app"){
+    const markTab=()=>nav.querySelectorAll("[data-menu]").forEach(button=>{
+      const links=groups[button.dataset.menu][3];
+      button.classList.toggle("here",links.some(([,p])=>p==="app/"+(location.hash||"#accounts")));
+    });
+    window.addEventListener("hashchange",markTab);
+    document.addEventListener("click",e=>{if(e.target.closest(".tab[data-tab]"))markTab()});
+  }
   const scheme=nav.querySelector("#scheme");
   const refresh=document.querySelector(".reload");
   if(route==="semi"&&refresh){refresh.textContent="새로고침";scheme.before(refresh)}
