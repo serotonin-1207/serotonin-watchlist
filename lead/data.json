@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15 07:00",
+ "at": "2026-12-15 09:23",
  "markets": {
   "KR": {
    "date": "2026-12-14",
@@ -153,16 +153,16 @@
          "date": "12-14"
         },
         {
+         "title": "대성하이텍, AI 데이터센터 냉각부품 제조장비 77억원 추가 수주",
+         "url": "https://n.news.naver.com/mnews/article/014/0005618872",
+         "source": "파이낸셜뉴스",
+         "date": "12-14"
+        },
+        {
          "title": "'국산화 성과'...대성하이텍, 반도체 테스트 부품 가공장비 공급",
          "url": "https://n.news.naver.com/mnews/article/014/0005614405",
          "source": "파이낸셜뉴스",
          "date": "12-04"
-        },
-        {
-         "title": "대성하이텍, 'K-DEX' 참가…군용 드론 국산화 협력 논의",
-         "url": "https://n.news.naver.com/mnews/article/018/0006424219",
-         "source": "이데일리",
-         "date": "12-11"
         }
        ],
        "note": {
@@ -303,6 +303,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "네오오토, 휴머노이드 부품 공급망에서 주목할 부품사…목표가 1.9만원...",
+         "url": "https://n.news.naver.com/mnews/article/008/0005455323",
+         "source": "머니투데이",
+         "date": "12-15"
+        },
+        {
          "title": "네오오토, 휴머노이드 기어 사업 진출…내년 실적 급증 기대-KB",
          "url": "https://n.news.naver.com/mnews/article/018/0006423127",
          "source": "이데일리",
@@ -313,12 +319,6 @@
          "url": "https://n.news.naver.com/mnews/article/015/0005363786",
          "source": "한국경제",
          "date": "12-09"
-        },
-        {
-         "title": "로봇 사업 키우는 네오오토… 지배구조 개편 기대 속 오버행 부담",
-         "url": "https://n.news.naver.com/mnews/article/366/0001210936",
-         "source": "조선비즈",
-         "date": "12-11"
         }
        ]
       },
@@ -337,21 +337,21 @@
    ]
   },
   "US": {
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 12일째 · S&P 500 반등 시도 13일째",
+   "timing": "나스닥 종합 반등 시도 13일째 · S&P 500 반등 시도 13일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "correction",
-     "label": "반등 시도 12일째",
-     "text": "반등 시도 12일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 13일째",
+     "text": "반등 시도 13일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 22632.400390625,
-     "rally_day": 12,
+     "rally_day": 13,
      "dist": 0,
-     "close": 23587.9609375
+     "close": 23308.75
     },
     {
      "index": "S&P 500",
@@ -369,16 +369,26 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 33,
-     "excess": 47.8,
+     "count": 35,
+     "excess": 49.0,
      "stocks": [
       {
        "code": "SGHT",
        "name": "사이트 사이언시스",
        "what": "의료 기기",
-       "close": 13.09,
-       "high": 13.13,
-       "month": 19,
+       "close": 13.48,
+       "high": 13.54,
+       "month": 24,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "VRDN",
+       "name": "비리디안 테라퓨틱스",
+       "what": "바이오·제약",
+       "close": 39.77,
+       "high": 40.22,
+       "month": 29,
        "stage": 2,
        "news": []
       },
@@ -386,48 +396,11 @@
        "code": "FENC",
        "name": "페넥 파머수티컬스",
        "what": "바이오 신약",
-       "close": 15.14,
-       "high": 15.4,
-       "month": 39,
+       "close": 15.58,
+       "high": 15.9,
+       "month": 34,
        "stage": 2,
        "news": []
-      },
-      {
-       "code": "BIIB",
-       "name": "바이오젠",
-       "what": "바이오 신약",
-       "close": 301.84,
-       "high": 310.84,
-       "month": 20,
-       "stage": 2,
-       "news": [
-        {
-         "title": "바이오젠, 루푸스 치료제 후기 임상 결과 호불호 엇갈려…주가는 상승",
-         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
-         "source": "로이터",
-         "date": "12-03"
-        },
-        {
-         "title": "바이오젠, 루푸스 후기 임상시험에서 엇갈린 결과 발표",
-         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
-         "source": "로이터",
-         "date": "12-03"
-        },
-        {
-         "title": "[속보] 바이오젠, 독일 공적 건강보험 내 ‘LEQEMBI’ 급여 조건에 합의",
-         "url": "https://m.stock.naver.com/worldstock/stock/BIIB.O/localNews",
-         "source": "로이터",
-         "date": "12-08"
-        }
-       ],
-       "note": {
-        "what": "신경·면역질환 대형 제약",
-        "why": "12-03 피부 루푸스 신약 3상 성공 (전신 루푸스 시험 2건은 실패).",
-        "warn": "",
-        "source": "IBTimes",
-        "url": "https://www.ibtimes.com.au/biogen-shares-lupus-drug-skin-trial-1879755",
-        "date": "12-10"
-       }
       }
      ],
      "note": {
@@ -451,15 +424,25 @@
     {
      "name": "사이버 보안",
      "count": 12,
-     "excess": 38.7,
+     "excess": 40.0,
      "stocks": [
       {
        "code": "TLS",
        "name": "텔로스",
        "what": "IT 서비스",
-       "close": 10.02,
-       "high": 10.32,
-       "month": 30,
+       "close": 9.87,
+       "high": 10.75,
+       "month": 34,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "RPD",
+       "name": "래피드7",
+       "what": "소프트웨어",
+       "close": 18.62,
+       "high": 20.33,
+       "month": 29,
        "stage": 2,
        "news": []
       },
@@ -467,7 +450,7 @@
        "code": "ATEN",
        "name": "A10 네트웍스",
        "what": "통신 장비",
-       "close": 37.98,
+       "close": 37.3,
        "high": 40.85,
        "month": 30,
        "stage": 2,
@@ -489,29 +472,6 @@
          "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
          "source": "로이터",
          "date": "12-10"
-        }
-       ]
-      },
-      {
-       "code": "PANW",
-       "name": "팔로 알토 네트웍스",
-       "what": "Computer peripheral equipment",
-       "close": 439.82,
-       "high": 481.24,
-       "month": 36,
-       "stage": 2,
-       "news": [
-        {
-         "title": "미국 증시 동향-팔로알토, 크라우드스트라이크, 펩시코",
-         "url": "https://m.stock.naver.com/worldstock/stock/PANW.O/localNews",
-         "source": "로이터",
-         "date": "12-15"
-        },
-        {
-         "title": "시장 분석: 팔로알토 주가, 조정 국면 진입 전망",
-         "url": "https://m.stock.naver.com/worldstock/stock/PANW.O/localNews",
-         "source": "로이터",
-         "date": "12-11"
         }
        ]
       }
@@ -544,26 +504,16 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 10,
-     "excess": 57.2,
+     "count": 9,
+     "excess": 64.4,
      "stocks": [
       {
        "code": "ZIP",
        "name": "집리크루터",
        "what": "데이터 처리",
-       "close": 6.81,
+       "close": 6.53,
        "high": 6.99,
-       "month": 21,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "PUBM",
-       "name": "퍼브매틱",
-       "what": "데이터 처리",
-       "close": 22.76,
-       "high": 23.49,
-       "month": 20,
+       "month": 19,
        "stage": 2,
        "news": []
       },
@@ -571,9 +521,9 @@
        "code": "NAVN",
        "name": "나반",
        "what": "소프트웨어",
-       "close": 32.21,
+       "close": 31.1,
        "high": 34.93,
-       "month": 23,
+       "month": 22,
        "stage": 2,
        "news": [
         {
@@ -595,6 +545,16 @@
          "date": "12-09"
         }
        ]
+      },
+      {
+       "code": "OOMA",
+       "name": "우마",
+       "what": "IT 서비스",
+       "close": 22.8,
+       "high": 26.19,
+       "month": 26,
+       "stage": 3,
+       "news": []
       }
      ]
     }
