@@ -56,11 +56,12 @@
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
   .ix-strip:empty { display:none; }
-  .ix-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
+  .ix-row { display:grid; grid-template-columns:1fr auto repeat(var(--nl, 2), auto); align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
   .ix-row .n { font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .ix-row small { display:block; font-size:11px; font-weight:500; }
   .ix-row .n small { color:var(--sub); }
   .ix-row .p { text-align:right; }
+  .ix-row[style*="--nl:3"] { gap:2px 6px; } .ix-row[style*="--nl:3"] > b { min-width:46px; padding:3px 2px; }
   .ix-row b { font-size:12px; min-width:52px; text-align:center; padding:3px 4px; border-radius:7px; border:1px solid currentColor; color:var(--sub); }
   .ix-row b.y { color:var(--s2); } .ix-row b.x { color:var(--s4); }
   .ix-row.night { border-color:#6a5acd; } .ix-row.night b { min-width:64px; } .ix-row.night .n small { white-space:normal; }
@@ -614,7 +615,7 @@ function whenText() {
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.usText) parts.push(`미국 ${D.usText}`);
   if (D.liveText && (fixedMarket === "KR" ? !D.krText : !D.usText)) parts.push(`${fixedMarket === "KR" ? "국내" : "미국"} ${D.liveText}`);
-  $("when").textContent = parts.concat([`단계·차트 계산 ${D.built}`]).join(" · ");
+  $("when").textContent = parts.concat([`단계·차트 갱신 ${D.built}`]).join(" · ");
 }
 function sumHtml() {
   const rows = mine();
@@ -1310,14 +1311,14 @@ function ixCard(x, q) {
   };
   const live = used && q.open && Date.now() - q.seen < 3 * 60000, day = n ? days[n - 1][0].slice(5) : "";
   return { name: x.name, ftd: x.ftd, price: c[n - 1], change: used ? q.change : n > 1 ? (c[n - 1] / c[n - 2] - 1) * 100 : null,
-    when: live ? `${day} ${q.time} 장중` : `${day} 마감`, short: line(20), long: line(x.long) };
+    when: live ? `${day} ${q.time} 장중` : `${day} 마감`, short: line(20), mid: x.long > 60 ? line(60) : null, long: line(x.long) };
 }
 function ixRow(c) {
   const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
-  return `<div class="ix-row"><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
+  return `<div class="ix-row"${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + mark(c.long) + ftdLine(c.ftd) + "</div>";
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd) + "</div>";
 }
 // 📊 FTD 탭의 판정을 줄마다 하나씩 (user 2026-12-15): ① FTD 미완성/완성 · 핑크 데이 · 반등 시도 N일째(또는 완성일·완성 후 며칠째)
 // ② 실패 저점 ③ 분산일 (다음 줄) ④ 폭락 경고. 모두 trading/ftd.py 의 판정이다 (app/data.json → build.py ftd_notes).
@@ -1408,7 +1409,7 @@ function drawSide() {
     `<button type="button" data-side="${v}" class="${m === v ? "on" : ""}">${label}</button>`).join("")}</div>`;
   const idx = D.indices.filter((x) => (x.code[0] === "^") === (m === "US")).map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
   const night = m === "KR" && nightShown() ? nightRow() : "";
-  const html = `<h3>🌡️ 섹터 온도계</h3>${tabs}<h4>지수 · FTD</h4><div class="ix-line">${night}${idx}</div>`
+  const html = `<h3>🌡️ 섹터 온도계</h3>${tabs}<h4>지수 · FTD</h4><div class="ix-line">${idx}${night}</div>`
     + `<h4>섹터 · 와인스타인 단계</h4>${sectorHtml(m)}`;
   if (html !== sideHtml) { const top = $("side").scrollTop; $("side").innerHTML = sideHtml = html; $("side").scrollTop = top; }
 }
@@ -1465,7 +1466,7 @@ function drawIndices() {
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => ixRow(ixCard(x, ixQuote[x.code]));
   const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");
-  const html = `<div class="ix-line">${nightShown() ? nightRow() : ""}${kr}</div>` + (us ? `<div class="ix-line">${us}</div>` : "");
+  const html = `<div class="ix-line">${kr}${nightShown() ? nightRow() : ""}</div>` + (us ? `<div class="ix-line">${us}</div>` : "");
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
   if (shown && Date.now() - capAt > 5000) {  // 항복 점과 알림 띠도 지금 지수로
     capAt = Date.now();

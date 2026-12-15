@@ -273,7 +273,7 @@ function whenText() {
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.liveText) parts.push(`미국 ${D.liveText}`);
-  $("when").textContent = parts.concat([`단계·차트 계산 ${D.built}`]).join(" · ");
+  $("when").textContent = parts.concat([`단계·차트 갱신 ${D.built}`]).join(" · ");
 }
 function sumHtml() {
   const rows = mine();
