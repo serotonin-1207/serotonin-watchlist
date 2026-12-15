@@ -32,7 +32,11 @@
   .px { text-align:right; white-space:nowrap; }
   .px b { font-size:16px; }
   .up { color:var(--up); } .down { color:var(--down); }
-  .ix-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:6px; margin-top:10px; }
+  .ix-strip { display:grid; gap:6px; margin-top:10px; }
+  .ix-line { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:6px; }
+  .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
+  .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
+  .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f .td { color:var(--text); }
   .ix-strip:empty { display:none; }
   .ix-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
   .ix-row .n { font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -1285,7 +1289,7 @@ function ixCard(x, q) {
     return { period: p, ok: c[n - 1] > average, gap: (c[n - 1] / average - 1) * 100 };
   };
   const live = used && q.open && Date.now() - q.seen < 3 * 60000, day = n ? days[n - 1][0].slice(5) : "";
-  return { name: x.name, price: c[n - 1], change: used ? q.change : n > 1 ? (c[n - 1] / c[n - 2] - 1) * 100 : null,
+  return { name: x.name, ftd: x.ftd, price: c[n - 1], change: used ? q.change : n > 1 ? (c[n - 1] / c[n - 2] - 1) * 100 : null,
     when: live ? `${day} ${q.time} 장중` : `${day} 마감`, short: line(20), long: line(x.long) };
 }
 function ixRow(c) {
@@ -1293,7 +1297,16 @@ function ixRow(c) {
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + mark(c.long) + "</div>";
+    + mark(c.short) + mark(c.long) + ftdLine(c.ftd) + "</div>";
+}
+// 📊 FTD 탭의 판정 한 줄: 상승 확인(FTD 날짜·분산일) / 반등 시도 n일째(1일째·핑크 데이) / 조정
+function ftdLine(f) {
+  if (!f || !f.label) return "";
+  const cls = f.state === "uptrend" ? "up2" : /반등/.test(f.label) ? "try" : "cor";
+  const short = esc(f.short || "").replace("핑크 데이", '<span class="pk">핑크 데이</span>');
+  const today = (f.today || "").split(" · ")[0];
+  return `<span class="f"><em class="${cls}">${esc(f.label)}</em> · ${short}`
+    + (today ? ` · <span class="td">${f.date.slice(5)} ${esc(today)}</span>` : "") + "</span>";
 }
 // 코스피200 야간 선물 (live.py: TradingView 공개 시세, 20분 지연). 저녁 18시부터 다음 날 아침 9시까지만 보인다.
 let NF = null;
@@ -1314,7 +1327,10 @@ function nightRow() {
 }
 function drawIndices() {
   if (!D || !D.indices) return;
-  const html = (nightShown() ? nightRow() : "") + D.indices.map((x) => ixRow(ixCard(x, ixQuote[x.code]))).join("");
+  // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
+  const row = (x) => ixRow(ixCard(x, ixQuote[x.code]));
+  const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");
+  const html = `<div class="ix-line">${nightShown() ? nightRow() : ""}${kr}</div>` + (us ? `<div class="ix-line">${us}</div>` : "");
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
   if (shown && Date.now() - capAt > 5000) {  // 항복 점과 알림 띠도 지금 지수로
     capAt = Date.now();

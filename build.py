@@ -296,6 +296,23 @@ INDEXES = (("KOSPI", "KOSPI", 60), ("KOSDAQ", "KOSDAQ", 120), ("^GSPC", "S&P 500
            ("^SOX", "필라델피아 반도체", 60))
 
 
+# 지수마다 FTD 상태 한 줄 (user 2026-12-15 "각 지수에 핑크데이 FTD 등 정보를 작은 글씨로"): 모의운용 웹의 📊 FTD 탭이
+# 쓰는 판정(trading/ftd.py, PC·휴대폰이 app/data.json 으로 올림)을 그대로 가져온다.
+FTD_SYMBOLS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "^GSPC": "^GSPC", "^IXIC": "^IXIC", "^SOX": "^SOX"}
+
+
+def ftd_notes(path=None):
+    """{index code: {state, label, short, today, date}} from app/data.json; {} when it is missing."""
+    try:
+        rows = json.loads((path or HERE / "app" / "data.json").read_text(encoding="utf-8"))["ftd"]["indices"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    by = {r.get("symbol"): r for r in rows if isinstance(r, dict) and not r.get("error")}
+    return {code: dict(state=r.get("state", ""), label=r.get("label", ""), short=r.get("short", ""),
+                       today=r.get("today", ""), date=r.get("date", ""))
+            for code, sym in FTD_SYMBOLS.items() if (r := by.get(sym))}
+
+
 def indices(kr=None, us=None):
     """Recent closes of each index; the page puts the live price on top and compares it with the 20 and 60(120) day lines.
     An index that cannot be read is left out."""
@@ -364,6 +381,10 @@ def main(argv=None):
     data["strategies"] = body.get("strategies") or []
     if src.resolve() == (HERE / "watchlist.json").resolve():
         data["indices"] = indices()
+        notes = ftd_notes()
+        for x in data["indices"]:
+            if x["code"] in notes:
+                x["ftd"] = notes[x["code"]]
     if BARS:
         chart = {f"{r['market']}:{r['code']}": r.pop("_days") for r in data["rows"] if r.get("_days")}
         dst.with_name("chart.json").write_text(json.dumps(chart, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
