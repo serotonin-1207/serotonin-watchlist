@@ -438,7 +438,7 @@ function live(r, at) {
     } else if (k.state === "wait" && r.price > k.pivot) {
       const pace = volumePace(r, at);
       if (r.price > k.pivot * CHASE) say(false, `저항선 ${over} · 너무 올라 추격 안 함`);
-      else if (k.market === false) say(false, `저항선 ${over} 넘음 · 지수가 60일선 아래라 보류`);
+      else if (k.market === false) say(false, `저항선 ${over} 넘음 · 시장 조건 미충족으로 보류`);
       else if (!r.reg) say(false, `저항선 ${over} · 정규장이 아니라 거래량은 아직 판단 안 함`);
       else if (pace == null) say(false, `저항선 ${over} 넘음 · 거래량 확인 중`);
       else if (pace < VOLUME_X) say(false, `저항선 ${over} 넘음 · 거래량 ${pace.toFixed(1)}배 (${VOLUME_X}배 필요)`);
@@ -463,7 +463,7 @@ function watchInner(r) {
   const at = (v) => money({ market: r.market, price: r.market === "US" ? v : Math.round(v) });
   const lines = [];
   if (k && k.state === "wait") lines.push(`▲ <b>${at(k.pivot)}</b> 위로 거래가 늘며 넘으면 돌파 <i class="src">깡토</i>`);
-  if (k && k.state === "market") lines.push(`⏸ <b>${at(k.pivot)}</b> 돌파했지만 지수가 60일선 아래라 보류 <i class="src">깡토</i>`);
+  if (k && k.state === "market") lines.push(`⏸ <b>${at(k.pivot)}</b> 돌파 · 시장 조건 미충족으로 보류 <i class="src">깡토</i>`);
   if (p.leader) {
     const top = Math.max(p.hi60, r.price), hi = top * 0.85, lo = top * 0.75;
     if (r.price > hi) lines.push(`▼ <b>${at(hi)}</b> 아래로 내려오면 눌림 구간 <i class="src">클로드</i>`);
