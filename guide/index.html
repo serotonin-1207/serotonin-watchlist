@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용 가이드 · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css">
+<script defer src="../shell.js"></script>
+<style>
+  :root { --bg:#f2f5fa; --card:#fff; --text:#182841; --sub:#566781; --line:#dae2ef; --accent:#2058c0; --s1:#67758a; --s2:#07815e; --s3:#a56912; --s4:#cb3549; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 "Malgun Gothic", sans-serif; }
+  main { max-width:960px; margin:auto; padding:24px clamp(12px,4vw,32px) 32px; }
+  h1 { margin:0; font-size:clamp(24px,4vw,30px); }
+  h2 { margin:0 0 8px; font-size:19px; }
+  p { margin:6px 0; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .sub { color:var(--sub); font-size:13px; }
+  .guideContents { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 18px; }
+  .guideContents a { padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); font-size:13px; }
+  .guideSection { scroll-margin-top:74px; margin:12px 0; padding:clamp(12px,3vw,20px); border:1px solid var(--line); border-radius:14px; background:var(--card); }
+  .cycle { display:block; width:100%; max-width:520px; height:auto; margin-bottom:6px; }
+  .st { display:inline-block; border-radius:6px; padding:2px 7px; font-size:12px; font-weight:700; border:1px solid currentColor; }
+  .st1 { color:var(--s1); } .st2 { color:var(--s2); } .st3 { color:var(--s3); } .st4 { color:var(--s4); }
+  .guideSection details { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .guideSection summary { cursor:pointer; font-weight:700; }
+  .sectorRules { margin:8px 0 0; }
+  .sectorRules dt { font-weight:700; }
+  .sectorRules dd { margin:0 0 8px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap:8px; margin-top:8px; }
+  .steps div { border-radius:10px; border:1px solid var(--line); padding:8px 10px; font-size:12px; line-height:1.55; }
+  .steps b.st { margin-bottom:4px; }
+  .steps strong { display:block; font-size:13px; margin-top:3px; }
+  .steps em { font-style:normal; display:inline-block; border-radius:5px; padding:0 6px; color:#fff; font-weight:700; }
+  .steps .kpin { border:3px solid #9b6dff; } .steps .knear { border:3px dashed #3fb6f0; } .steps .kstar { border:2px solid var(--s3); }
+  .rule { font-size:12px; line-height:1.75; margin-top:6px; }
+  .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
+  .steps .kbuy { border:3px solid var(--s2); }
+  .steps .krt { border:3px solid #e8468c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>이용 가이드</h1>
+  <p class="sub">감시종목의 단계와 신호, 섹터 판정 기준을 확인할 수 있습니다.</p>
+  <nav class="guideContents" aria-label="가이드 목차">
+    <a href="#stages">와인스타인 4단계</a>
+    <a href="#signals">종목 카드와 매수 조건</a>
+    <a href="#sectors">관심 섹터</a>
+    <a href="#market">시장 신호</a>
+  </nav>
+  <section class="guideSection" id="stages">
+    <h2>와인스타인 4단계</h2>
+    <p><b>와</b>는 와인스타인 주봉 단계를 뜻합니다. 마감한 주봉과 30주 이동평균선으로 추세를 판단합니다.</p>
+    <svg class="cycle" viewBox="0 0 400 168" role="img" aria-label="주가는 1단계 바닥, 2단계 상승, 3단계 천장, 4단계 하락 순서로 돕니다">
+      <g opacity=".16"><rect x="0" y="0" width="99" height="168" rx="6" style="fill:var(--s1)"/><rect x="101" y="0" width="99" height="168" rx="6" style="fill:var(--s2)"/><rect x="201" y="0" width="99" height="168" rx="6" style="fill:var(--s3)"/><rect x="301" y="0" width="99" height="168" rx="6" style="fill:var(--s4)"/></g>
+      <g font-size="15" font-weight="700" text-anchor="middle"><text x="50" y="20" style="fill:var(--s1)">1 바닥</text><text x="150" y="20" style="fill:var(--s2)">2 상승</text><text x="250" y="20" style="fill:var(--s3)">3 천장</text><text x="350" y="20" style="fill:var(--s4)">4 하락</text></g>
+      <path d="M4,118 C30,117 60,119 100,113 S165,92 200,66 S245,48 270,48 S305,54 330,70 S375,108 396,124" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--sub)"/>
+      <polyline points="4,118 15,108 26,126 38,110 50,124 62,109 74,122 86,108 100,110 112,86 122,96 138,70 148,80 164,52 174,62 190,40 200,46 212,34 224,52 236,36 250,54 262,38 276,56 288,40 300,58 312,82 322,72 338,102 348,92 366,122 376,112 396,138" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--text)"/>
+      <circle cx="104" cy="104" r="6" style="fill:var(--s2)"/>
+      <g font-size="13" font-weight="700" text-anchor="middle"><text x="50" y="158" style="fill:var(--s1)">기다림</text><text x="150" y="158" style="fill:var(--s2)">사는 구간</text><text x="250" y="158" style="fill:var(--s3)">조심</text><text x="350" y="158" style="fill:var(--s4)">안 삼</text></g>
+    </svg>
+    <div class="sub">굵은 선 = 주가 · 점선 = 30주(약 7개월) 평균선 · ● = 바닥을 뚫고 올라오는 자리</div>
+    <div class="steps">
+      <div><b class="st st1">1단계 바닥</b><strong>다 내리고 옆으로 기는 중</strong>평균선이 평평합니다. 언제 오를지 몰라 지켜봅니다.</div>
+      <div><b class="st st2">2단계 상승</b><strong>평균선 위에서 오르는 중</strong>평균선도 위를 향합니다. 매수는 이 구간에서만 봅니다.</div>
+      <div><b class="st st3">3단계 천장</b><strong>많이 오른 뒤 힘이 빠짐</strong>평균선이 다시 평평해집니다. 가진 종목은 이탈을 조심합니다.</div>
+      <div><b class="st st4">4단계 하락</b><strong>평균선 아래로 내려가는 중</strong>평균선도 아래를 향합니다. 싸 보여도 사지 않습니다.</div>
+    </div>
+  </section>
+  <section class="guideSection" id="signals">
+    <h2>종목 카드와 매수 조건</h2>
+    <p>점선은 이동평균, 금색 선은 돌파 기준, 보라 띠는 60일 고점 대비 −15~25% 관찰 범위입니다. 기준가 −8%는 왼쪽 가격에 매수했다고 가정한 참고값입니다. 실제 손절은 체결가 기준으로 따로 관리합니다. [미너비니·프로그램 기본값]</p>
+    <div class="steps">
+      <div class="kbuy"><em style="background:var(--s2)">✅ 종가 신호</em><strong>종가 조건 충족</strong>하루 거래량과 종가로 매수 조건을 충족했습니다.</div>
+      <div class="krt"><em style="background:#e8468c">⚡ 현재가 신호</em><strong>현재가 조건 충족 · 잠정</strong>돌파 또는 눌림 조건을 새로 충족했습니다. 마감 때 달라질 수 있습니다.</div>
+      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>고점 대비 15~25% 하락</strong>60일 고점 기준입니다. 매수 조건은 별도로 확인합니다. <i class="src">클로드</i></div>
+      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 구간 근접</em><strong>고점 대비 8~15% 하락</strong>60일 고점 기준으로 눌림 구간에 가까워졌습니다. <i class="src">클로드</i></div>
+      <div class="kstar"><em style="background:var(--s3)">★ 주도주 후보</em><strong>관찰 대상</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>관찰 가격</b>에 오는지 봅니다</div>
+    </div>
+    <details class="more2"><summary>종가와 현재가 신호는 어떻게 다른가요?</summary>
+    <div class="rule"><b>✅ 종가</b>: 장이 끝난 가격과 하루 거래량으로 판단. 바뀌지 않습니다.<br>
+      <b>⚡ 현재가</b>로 미리 판단합니다. 장외 가격으로 눌림 조건이 충족되면 따로 표시합니다.<br>
+      · 돌파: 저항선을 넘고 <i class="src">깡토</i>, 지금까지 거래량이 <b>이 시간 평소의 1.3배 이상</b> <i class="src">클로드</i>, 저항선 위 15% 안 <i class="src">클로드</i><br>
+      · 눌림: 주도주가 지금 가격으로 15~25% 구간에 <b>새로</b> 들어옴 <i class="src">클로드</i><br>
+      · 거래량 판단은 정규장에서만 합니다(국내 09:00~15:30, 미국 뉴욕 시간 09:30~16:00)</div></details>
+    <details class="more2"><summary>✅ 매수 조건은 무엇인가요?</summary>
+    <div class="rule"><b>눌림 매수</b>: 주도주가 60일 <i class="src">클로드</i> 고점에서 15~25% <i class="src">클로드</i> 구간에 <b>처음 들어온 날</b><br>
+      <b>돌파 매수</b>: 아래가 모두 맞을 때<br>
+      · 오른 폭의 절반 이하만 되돌리며 쉬었고 <i class="src">깡토</i>, 20일 이상 쉼 <i class="src">클로드</i><br>
+      · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.3배 이상 <i class="src">클로드</i><br>
+      · 30주선 2단계 <i class="src">와인스타인</i> · 지수보다 강함 <i class="src">깡토</i> · 지수가 60일선 위 <i class="src">깡토</i></div></details>
+    <details class="more2"><summary>★ 주도주 후보는 어떻게 뽑나요?</summary>
+    <div class="rule"><b>① 먼저 주도주만</b><br>
+      · 1년 저점보다 30% 이상(1.3배) 위 <i class="src">미너비니</i><br>
+      · 50일선이 200일선 위, 200일선 상승 <i class="src">미너비니</i><br>
+      · 최근 60일 안에 1년 신고가 <i class="src">클로드</i><br>
+      · 하루 거래대금 10억원·$5M 이상 <i class="src">클로드</i><br>
+      <b>② 그중 셋 중 하나</b> (카드의 작은 글씨) <i class="src">클로드</i><br>
+      · <b>눌림 구간 첫 진입</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
+      · <b>주도 업종 눌림</b>: 주도주가 많은 업종이고 고점에서 12~25% 내려옴<br>
+      · <b>고점 근처</b>: 고점에서 3% 안인데 20일 동안 30% 미만 올라 덜 달아오름</div></details>
+    <details class="more2"><summary>카드 아래 O △ X 는 무슨 뜻?</summary>
+    <div class="rule"><b>눌림 폭</b> O 15~25% · △ 8~15%, 25~30% <i class="src">클로드</i><br>
+      <b>거래량</b> (최근 3일 ÷ 20일 평균) O 0.8배 이하 · △ 1.2배 이하. 눌릴 때는 거래가 줄수록 좋게 봅니다 <i class="src">클로드</i><br>
+      <b>추세선</b> O 50일선 위 · △ 150일선 위 <i class="src">클로드</i><br>
+      <b>주도주</b> O 위 ①의 가격 조건. 아래 숫자는 1년 저점의 몇 배인지 (5배 넘으면 ⚠️ <i class="src">클로드</i>) · 미국 시총은 원화로 환산</div></details>
+    <p><a href="../rules/">전략별 매매 기준 보기</a></p>
+  </section>
+  <section class="guideSection" id="sectors">
+    <h2>관심 섹터 판정</h2>
+    <p>장중 ETF 등락 순위 옆에는 시세 갱신 시각이 표시됩니다. 관심 섹터의 판정 시각은 전체 집계 자료가 기준입니다.</p>
+    <p><b>와 2단계 10/19</b>는 집계한 19종목 중 10종목이 상승 추세라는 뜻입니다. 숫자 아래의 <b>감시종목</b> 또는 <b>ETF 구성종목</b>으로 집계 범위를 확인하세요.</p>
+    <p>전체 감시목록의 최신 일봉 기준입니다. 섹터당 5종목 이상, 국내 1천 원·미국 5달러 이상만 집계합니다. 수익률은 중앙값, 상승은 전일 대비 오른 종목 수입니다. 새 집계가 게시되면 열린 화면에서 약 5분마다 확인해 다시 계산합니다. 핀테크·결제는 지정한 종목 중 감시목록에 있는 종목을 집계합니다. 웹 시세는 앱 정규장 종가와 다를 수 있습니다.</p>
+    <dl class="sectorRules">
+      <dt>주도</dt>
+      <dd>1개월 수익률 중앙값 +10% 이상, 2단계 40% 이상, 52주 종가 고점과 10% 이내인 종목 ⅓ 이상입니다. 하루 수익률이 음수면 조정, 5일 하락 중 하루 수익률이 양수면 반등으로 표시합니다.</dd>
+      <dt>부상</dt>
+      <dd>주도 단계에 들기 전이며, 5거래일 수익률 중앙값 +5% 이상에 하루와 5거래일 각각 상승 종목 비율이 60% 이상입니다. 2단계 종목이 적으면 단기 반등에 그칠 수 있습니다.</dd>
+      <dt>2단계 확산</dt>
+      <dd>비교 가능한 ETF 구성종목이 10개 이상이고, 5거래일 전보다 2단계 종목이 2개 이상 늘면서 비율도 5%p 이상 오른 경우입니다. ETF 자체의 주봉 단계는 ETF 상세 카드에 표시합니다.</dd>
+    </dl>
+    <p class="sub">주도는 2단계 우선·1개월 수익률순, 부상은 5거래일 수익률순으로 대표 종목을 표시합니다. 섹터는 최대 3개이며 두 유형이 모두 있으면 각각 한 자리를 확보합니다. 감시목록 섹터에 대응하는 ETF가 하나면 해당 ETF 카드에도 같은 표시를 붙입니다. [프로그램 표시 기준]</p>
+  </section>
+  <section class="guideSection" id="market">
+    <h2>시장 신호와 반등 확인일</h2>
+    <p>FTD는 지수 상승과 거래량 증가로 반등을 확인한 날입니다. 종목의 매수 조건 충족과 모의 체결은 카드와 모의 매매 기록에서 각각 확인할 수 있습니다.</p>
+    <p><a href="../app/#ftd">반등 확인일 기록과 판정 기준 보기</a></p>
+  </section>
+</main>
+</body>
+</html>

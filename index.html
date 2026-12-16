@@ -125,21 +125,7 @@
   .cond b { display:block; font-size:17px; line-height:1.25; }
   .cond i { display:block; font-style:normal; font-size:11px; }
   .mO { color:var(--s2); } .mT { color:var(--s3); } .mX { color:var(--sub); opacity:.7; }
-  /* 보는 법: 와인스타인 4단계 그림과 테두리 설명 */
-  .guide { margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; max-width:760px; }
-  .guide summary { cursor:pointer; font-weight:700; font-size:15px; }
-  .guide svg.cycle { height:auto; margin-top:8px; max-width:560px; }
-  .guide h4 { margin:14px 0 6px; font-size:14px; }
-  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-top:8px; }
-  .steps div { border-radius:10px; border:1px solid var(--line); padding:8px 10px; font-size:12px; line-height:1.55; }
-  .steps b.st { margin-bottom:4px; }
-  .steps strong { display:block; font-size:13px; margin-top:3px; }
-  .guide em { font-style:normal; display:inline-block; border-radius:5px; padding:0 6px; color:#fff; font-weight:700; }
-  .steps .kpin { border:3px solid #9b6dff; } .steps .knear { border:3px dashed #3fb6f0; } .steps .kstar { border:2px solid var(--s3); }
-  .rule { font-size:12px; line-height:1.75; margin-top:6px; }
   .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
-  .steps .kbuy { border:3px solid var(--s2); }
-  .steps .krt { border:3px solid #e8468c; }
   /* ⚡ 실시간 판정: 분홍. 종가 조건 충족(초록) 다음으로 앞선다. */
   .grid .card.rt { border:3px solid #e8468c; box-shadow:0 0 0 4px rgba(232,70,140,.30); }
   .grid .card.buy.rt { border-color:var(--s2); }
@@ -151,7 +137,6 @@
   .btag { display:inline-block; background:var(--s2); color:#fff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; margin:0 4px 6px 0; }
   .watch { margin-top:8px; padding:6px 8px; border-radius:8px; background:rgba(127,127,127,.12); font-size:12px; line-height:1.75; }
   .watch:empty { display:none; }
-  .guide .more2 { margin-top:10px; } .guide .more2 summary { font-size:13px; }
   h2 small b { font-weight:700; }
   .focus { margin-top:12px; }
   .fbox { background:linear-gradient(135deg, rgba(201,138,22,.16), rgba(214,69,69,.08)); border:2px solid var(--s3); border-radius:16px; padding:14px 16px; }
@@ -274,60 +259,6 @@
   <section class="flows" id="flows" aria-label="국내 투자자별 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs strats" id="strategy-tabs" aria-label="전략별 감시 종목"></div>
-  <details class="guide" id="guide" open>
-    <summary>ℹ️ 신호 읽는 법</summary>
-    <h4>주가의 4단계 (와인스타인)</h4>
-    <svg class="cycle" viewBox="0 0 400 168" role="img" aria-label="주가는 1단계 바닥, 2단계 상승, 3단계 천장, 4단계 하락 순서로 돕니다">
-      <g opacity=".16"><rect x="0" y="0" width="99" height="168" rx="6" style="fill:var(--s1)"/><rect x="101" y="0" width="99" height="168" rx="6" style="fill:var(--s2)"/><rect x="201" y="0" width="99" height="168" rx="6" style="fill:var(--s3)"/><rect x="301" y="0" width="99" height="168" rx="6" style="fill:var(--s4)"/></g>
-      <g font-size="15" font-weight="700" text-anchor="middle"><text x="50" y="20" style="fill:var(--s1)">1 바닥</text><text x="150" y="20" style="fill:var(--s2)">2 상승</text><text x="250" y="20" style="fill:var(--s3)">3 천장</text><text x="350" y="20" style="fill:var(--s4)">4 하락</text></g>
-      <path d="M4,118 C30,117 60,119 100,113 S165,92 200,66 S245,48 270,48 S305,54 330,70 S375,108 396,124" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--sub)"/>
-      <polyline points="4,118 15,108 26,126 38,110 50,124 62,109 74,122 86,108 100,110 112,86 122,96 138,70 148,80 164,52 174,62 190,40 200,46 212,34 224,52 236,36 250,54 262,38 276,56 288,40 300,58 312,82 322,72 338,102 348,92 366,122 376,112 396,138" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--text)"/>
-      <circle cx="104" cy="104" r="6" style="fill:var(--s2)"/>
-      <g font-size="13" font-weight="700" text-anchor="middle"><text x="50" y="158" style="fill:var(--s1)">기다림</text><text x="150" y="158" style="fill:var(--s2)">사는 구간</text><text x="250" y="158" style="fill:var(--s3)">조심</text><text x="350" y="158" style="fill:var(--s4)">안 삼</text></g>
-    </svg>
-    <div class="sub">굵은 선 = 주가 · 점선 = 30주(약 7개월) 평균선 · ● = 바닥을 뚫고 올라오는 자리</div>
-    <div class="steps">
-      <div><b class="st st1">1단계 바닥</b><strong>다 내리고 옆으로 기는 중</strong>평균선이 평평합니다. 언제 오를지 몰라 지켜봅니다.</div>
-      <div><b class="st st2">2단계 상승</b><strong>평균선 위에서 오르는 중</strong>평균선도 위를 향합니다. 매수는 이 구간에서만 봅니다.</div>
-      <div><b class="st st3">3단계 천장</b><strong>많이 오른 뒤 힘이 빠짐</strong>평균선이 다시 평평해집니다. 가진 종목은 이탈을 조심합니다.</div>
-      <div><b class="st st4">4단계 하락</b><strong>평균선 아래로 내려가는 중</strong>평균선도 아래를 향합니다. 싸 보여도 사지 않습니다.</div>
-    </div>
-    <h4>종목 카드의 신호</h4>
-    <div class="steps">
-      <div class="kbuy"><em style="background:var(--s2)">✅ 종가 신호</em><strong>종가 조건 충족</strong>하루 거래량과 종가로 매수 조건을 충족했습니다.</div>
-      <div class="krt"><em style="background:#e8468c">⚡ 현재가 신호</em><strong>현재가 조건 충족 · 잠정</strong>돌파 또는 눌림 조건을 새로 충족했습니다. 마감 때 달라질 수 있습니다.</div>
-      <div class="kpin"><em style="background:#7c4ddb">▼ 눌림 구간</em><strong>고점 대비 15~25% 하락</strong>60일 고점 기준입니다. 매수 조건은 별도로 확인합니다. <i class="src">클로드</i></div>
-      <div class="knear"><em style="background:#1d8fc7">▼ 눌림 구간 근접</em><strong>고점 대비 8~15% 하락</strong>60일 고점 기준으로 눌림 구간에 가까워졌습니다. <i class="src">클로드</i></div>
-      <div class="kstar"><em style="background:var(--s3)">★ 주도주 후보</em><strong>관찰 대상</strong>강한 종목이지만 아직 사는 자리가 아닐 수 있음. 카드의 <b>관찰 가격</b>에 오는지 봅니다</div>
-    </div>
-    <details class="more2"><summary>종가와 현재가 신호는 어떻게 다른가요?</summary>
-    <div class="rule"><b>✅ 종가</b>: 장이 끝난 가격과 하루 거래량으로 판단. 바뀌지 않습니다.<br>
-      <b>⚡ 현재가</b>로 미리 판단합니다. 장외 가격으로 눌림 조건이 충족되면 따로 표시합니다.<br>
-      · 돌파: 저항선을 넘고 <i class="src">깡토</i>, 지금까지 거래량이 <b>이 시간 평소의 1.3배 이상</b> <i class="src">클로드</i>, 저항선 위 15% 안 <i class="src">클로드</i><br>
-      · 눌림: 주도주가 지금 가격으로 15~25% 구간에 <b>새로</b> 들어옴 <i class="src">클로드</i><br>
-      · 거래량 판단은 정규장에서만 합니다(국내 09:00~15:30, 미국 뉴욕 시간 09:30~16:00)</div></details>
-    <details class="more2"><summary>✅ 매수 조건은 무엇인가요?</summary>
-    <div class="rule"><b>눌림 매수</b>: 주도주가 60일 <i class="src">클로드</i> 고점에서 15~25% <i class="src">클로드</i> 구간에 <b>처음 들어온 날</b><br>
-      <b>돌파 매수</b>: 아래가 모두 맞을 때<br>
-      · 오른 폭의 절반 이하만 되돌리며 쉬었고 <i class="src">깡토</i>, 20일 이상 쉼 <i class="src">클로드</i><br>
-      · 그 저항선을 넘었고 <i class="src">깡토</i>, 거래량이 평소의 1.3배 이상 <i class="src">클로드</i><br>
-      · 30주선 2단계 <i class="src">와인스타인</i> · 지수보다 강함 <i class="src">깡토</i> · 지수가 60일선 위 <i class="src">깡토</i></div></details>
-    <details class="more2"><summary>★ 주도주 후보는 어떻게 뽑나요?</summary>
-    <div class="rule"><b>① 먼저 주도주만</b><br>
-      · 1년 저점보다 30% 이상(1.3배) 위 <i class="src">미너비니</i><br>
-      · 50일선이 200일선 위, 200일선 상승 <i class="src">미너비니</i><br>
-      · 최근 60일 안에 1년 신고가 <i class="src">클로드</i><br>
-      · 하루 거래대금 10억원·$5M 이상 <i class="src">클로드</i><br>
-      <b>② 그중 셋 중 하나</b> (카드의 작은 글씨) <i class="src">클로드</i><br>
-      · <b>눌림 구간 첫 진입</b>: 고점에서 15~25% 구간에 이번에 처음 들어옴<br>
-      · <b>주도 업종 눌림</b>: 주도주가 많은 업종이고 고점에서 12~25% 내려옴<br>
-      · <b>고점 근처</b>: 고점에서 3% 안인데 20일 동안 30% 미만 올라 덜 달아오름</div></details>
-    <details class="more2"><summary>카드 아래 O △ X 는 무슨 뜻?</summary>
-    <div class="rule"><b>눌림 폭</b> O 15~25% · △ 8~15%, 25~30% <i class="src">클로드</i><br>
-      <b>거래량</b> (최근 3일 ÷ 20일 평균) O 0.8배 이하 · △ 1.2배 이하. 눌릴 때는 거래가 줄수록 좋게 봅니다 <i class="src">클로드</i><br>
-      <b>추세선</b> O 50일선 위 · △ 150일선 위 <i class="src">클로드</i><br>
-      <b>주도주</b> O 위 ①의 가격 조건. 아래 숫자는 1년 저점의 몇 배인지 (5배 넘으면 ⚠️ <i class="src">클로드</i>) · 미국 시총은 원화로 환산</div></details>
-  </details>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
   <div class="bar" id="theme-tools" hidden>
@@ -366,11 +297,6 @@ const fixedMarket = document.body.dataset.market;
 const THEME_PAGE = Boolean(fixedMarket);
 let priorityOnly = false;
 const foldName = (name) => String(name || "").replace(/\s+/g, "").toLowerCase();
-// 보는 법은 접어 두면 다음에도 접힌 채로.
-const guideBox = document.getElementById("guide");
-const guideKey = fixedMarket === "KR" ? "robot-guide" : THEME_PAGE ? "theme-guide" : "guide";
-guideBox.open = localStorage.getItem(guideKey) === "open";
-guideBox.ontoggle = () => localStorage.setItem(guideKey, guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
 const FOCUS_TAG = { entry: "종가 기준 첫 눌림", dip: "주도 업종 눌림", near: "고점 근처" };

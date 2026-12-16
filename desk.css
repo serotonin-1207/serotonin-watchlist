@@ -1,8 +1,8 @@
 #sectorWave{margin:14px 0 8px;color:var(--text);text-align:left}
 .waveHead,.waveName,.waveBreadth{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .waveHead{font-size:15px;margin:0 0 8px}
-.waveHead small,#sectorWave details{font-size:12px;color:var(--sub);line-height:1.6}
-#sectorWave summary{cursor:pointer;padding:5px 0;width:fit-content;font-weight:500;font-size:12px}
+.waveHead small,.waveGuide{font-size:12px;color:var(--sub);line-height:1.6}
+.waveGuide{display:inline-block;margin-top:5px;text-underline-offset:3px}
 #waveList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:8px}
 #waveList button{--key:var(--accent);background:var(--card);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--key);border-radius:12px;display:grid;text-align:left;padding:11px 13px;font:inherit;gap:6px;cursor:pointer;min-width:0;white-space:normal;overflow-wrap:anywhere}
 #waveList .rising{--key:var(--s2)}
@@ -26,6 +26,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 #serobar .logo svg{width:28px;height:28px;color:#6ce5c5}
 #serobar nav{display:flex;gap:3px;color:#c7d4e9;background:#101e37;align-items:center;position:static;width:auto;margin:0;padding:0;border:0}
 #serobar .here,#serobar button:hover,#serobar a:hover,#serobar button[aria-expanded=true]{color:#fff;background:#284468}
+#serobar .mobileGuide{display:none}
 #serobar #scheme{margin-left:auto}
 #subnav{position:absolute;top:54px;right:5%;max-width:90%;padding:10px;background:#182d4d;border-radius:12px;box-shadow:0 12px 32px #030c2133}
 #subnav:not([hidden]){display:flex;flex-wrap:wrap}
@@ -106,9 +107,9 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk #boxes button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 .watchdesk #boxes button[data-v=rt] b{color:var(--s2)}
 .watchdesk .drawers{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;margin-top:9px}
-.watchdesk .drawer,.watchdesk .guide{border:0;max-width:none;margin:0;background:transparent;padding:0;font-size:13px;min-width:0}
-.watchdesk .drawer summary,.watchdesk .guide summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
-.watchdesk .drawer[open],.watchdesk .guide[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.watchdesk .drawer{border:0;max-width:none;margin:0;background:transparent;padding:0;font-size:13px;min-width:0}
+.watchdesk .drawer summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
+.watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
 #marketDesk .ix-line{gap:8px}
@@ -167,7 +168,11 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 @media(max-width:920px){
   .watchdesk #deskTools,.watchdesk .deskHead{padding-inline:12px}
   .watchdesk #deskTools{top:48px}
-  #serobar{height:48px;padding:0 14px}
+  #serobar{height:48px;padding:0 12px;gap:6px}
+  #serobar nav .guideTab{display:none}
+  #serobar .mobileGuide{display:inline-flex;margin-left:auto;padding:0 7px;font-size:12px;gap:4px}
+  #serobar .mobileGuide svg{width:16px;height:16px}
+  #serobar #scheme{margin-left:0}
   #serobar .logo{font-size:18px}
   #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;justify-content:space-around;gap:0;width:100%;border-top:1px solid #304464}
   #serobar nav a,#serobar nav button{font-size:11px;flex-direction:column;gap:5px;padding:5px 0;min-height:50px;width:16%;border-radius:9px}
@@ -200,7 +205,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk #boxes button{flex:1 1 27%;min-height:48px;font-size:11px;padding:5px 2px}
   .watchdesk #boxes button b{font-size:17px}
   .watchdesk .drawers{gap:4px;justify-content:space-between}
-  .watchdesk .drawer summary,.watchdesk .guide summary{padding:9px 2px;font-size:11px}
+  .watchdesk .drawer summary{padding:9px 2px;font-size:11px}
   #compare{padding:12px}
   #compare .bt-row{font-size:12px}
   .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}

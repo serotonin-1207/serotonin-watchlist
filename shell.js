@@ -9,6 +9,7 @@
     lead:["주도주","c6434d","M5 24V18M16 24V6M27 24V12"],
     cycle:["상승 주기","6748cc","M25 12A10 10 0 1 0 25 21M26 5V13H18"],
     app:["모의운용","8745cb","M5 11H27V25H5ZM11 10V6H21V10M5 17H27M16 17V20"],
+    guide:["이용 가이드","826133","M5 6H14Q16 6 16 9Q16 6 18 6H27V24H18Q16 24 16 27Q16 24 14 24H5ZM16 9V26"],
     rules:["매매 기준","42617e","M5 15L13 23L27 8"],
     scalp:["SOXL 초단타","c52464","M19 4L7 18H16L13 28L26 13H16Z"],
     semi:["반도체","0a819e","M8 8H24V24H8ZM16 4V8M16 24V28M4 16H8M24 16H28M16 16h.1"],
@@ -34,16 +35,19 @@
     ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"]]],
     ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
     ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]],
+    ["이용 가이드","guide/","M3 4h6q3 0 3 3q0-3 3-3h6v15h-6q-3 0-3 2q0-2-3-2H3z M12 7v14",[]],
     ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]]
   ];
   const icon=path=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
   const url=p=>new URL(p,base).href;
+  const guideIcon=groups.find(([,path])=>path==="guide/")[2];
+  const guideActive=route==="guide"?' aria-current="page"':"";
   const nav=document.createElement("div");nav.id="serobar";
   nav.innerHTML=`<a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
     const current=links.length?links.some(([,p])=>p.startsWith(route+"/") && (route!=="app"||p==="app/"+(location.hash||"#accounts"))):route===path.split("/")[0];
     const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':label);
-    return links.length?`<button data-menu="${i}" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}">${a}</a>`
-  }).join("")}</nav><button id="scheme" aria-label="화면 테마 변경"></button><div id="subnav" hidden></div>`;
+    return links.length?`<button data-menu="${i}" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
+  }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" aria-label="화면 테마 변경"></button><div id="subnav" hidden></div>`;
   document.body.prepend(nav);document.body.classList.add("serosite");
   const popup=nav.querySelector("#subnav");
   function close(){popup.hidden=true;nav.querySelectorAll("[data-menu]").forEach(b=>b.setAttribute("aria-expanded","false"))}

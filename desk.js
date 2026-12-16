@@ -145,7 +145,6 @@ window.Desk = (() => {
     });
     $("extraHead").textContent=grp!=="all"?grp+" · 필터 변경":"필터·정렬";
     $("shortlist").hidden=!$("focus").innerHTML;
-    $("guide").querySelector("summary").textContent="신호 읽는 법";
   }
   function mount(){
     document.body.classList.add("watchdesk");
@@ -162,19 +161,11 @@ window.Desk = (() => {
     $("theme-search").oninput=()=>{if(D)draw()};
     $("reload").textContent="새로고침";$("reload").title="시세와 차트 다시 불러오기";
     $("sort").setAttribute("aria-label","정렬 방식");
-    $("guide").querySelector("summary").insertAdjacentHTML("afterend",'<p>FTD는 지수 상승과 거래량 증가로 반등을 확인한 날입니다. 매수 조건 충족은 모의 체결과 별개입니다.</p><p>점선은 이동평균, 금색 선은 돌파 기준, 보라 띠는 60일 고점 대비 −15~25% 관찰 범위입니다. 기준가 −8%는 왼쪽 가격에 매수했다고 가정한 참고값입니다. 실제 손절은 체결가 기준으로 따로 관리합니다. [미너비니·프로그램 기본값]</p>');
-    $("guide").removeAttribute("style");
     if(!THEME_PAGE){
       $("when").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
         <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
         <div id="waveList"></div>
-        <details><summary>판정 기준 · 매수 신호와 별개</summary>
-          전체 감시목록의 최신 일봉 기준입니다. 섹터당 5종목 이상, 국내 1천 원·미국 5달러 이상만 집계합니다. 수익률은 중앙값, 상승은 전일 대비 오른 종목 수입니다. 새 데이터로 페이지를 열 때 다시 계산합니다. 핀테크·결제는 지정한 종목 중 감시목록에 있는 종목을 집계합니다. 웹 시세는 앱 정규장 종가와 다를 수 있습니다.<br>
-          <b>주도</b> 1개월 +10% 이상, 2단계 40% 이상, 52주 종가 고점과 10% 이내인 종목 ⅓ 이상. 하루 수익률이 음수면 조정, 5일 하락 중 하루 수익률이 양수면 반등입니다.<br>
-          <b>부상</b> 주도에 들기 전 5거래일 +5% 이상이며 하루와 5거래일 각각 상승 종목 60% 이상. 2단계가 적으면 반등에 그칠 수 있습니다.<br>
-          주도는 2단계 우선 1개월순, 부상은 5일순으로 대표 종목을 표시합니다. 상위 3개까지 표시하며 두 유형 모두 있으면 각 한 자리를 확보합니다.<br>
-          <b>섹터 순위의 테두리</b> 주도·부상은 감시목록 기준입니다. 대응하는 ETF가 하나일 때 해당 카드에도 표시합니다. 보라색 ‘2단계 확산’은 ETF 공통 구성종목 10개 이상 중 5거래일간 2단계가 2개 이상, 비율이 5%p 이상 늘어난 경우입니다. ETF 자체는 하락 중일 수 있습니다. [프로그램 표시 기준]
-        </details></section>`);
+        <a class="waveGuide" href="${location.protocol==="file:" ? "https://serotonin-1207.github.io/serotonin-watchlist/" : ""}guide/#sectors">섹터 판정 기준 보기</a></section>`);
       $("waveList").onclick=e=>{
         const button=e.target.closest("[data-wave]");
         if(!button)return;
@@ -223,7 +214,7 @@ window.Desk = (() => {
     const more=fold("extra","필터·정렬",[$("view"),$("grp"),sort,$("sum"),$("xnote")]);
     const shortlist=fold("shortlist","주도주 요약",[$("focus")]);
     const line=document.createElement("div");line.className="drawers";
-    head.append(line);line.append(more,shortlist,$("guide"));
+    head.append(line);line.append(more,shortlist);
     const top=document.createElement("div"), lower=document.createElement("div");
     top.className=lower.className="deskHead";
     top.append($("title"));
