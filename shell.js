@@ -62,7 +62,12 @@
     if(route==="app" && a?.pathname===location.pathname && a.hash)window.showTabWeb?.(a.hash.slice(1));
     if(route||!a?.hash||a.pathname!==base.pathname)return;
     e.preventDefault();
-    const id={"#sector":"showSector","#breadth":"showBreadth","#market":"showIndex","#flows":"showFlows"}[a.hash];
+    const anchor={"#market":"marketDesk","#flows":"flowsDesk"}[a.hash];
+    if(anchor){document.getElementById(anchor)?.scrollIntoView({block:"start"});return}
+    const id={"#sector":"showSector","#breadth":"showBreadth"}[a.hash];
+    if(id==="showSector" && document.getElementById(id)?.getAttribute("aria-expanded")==="true"){
+      document.getElementById("sectorPanel")?.scrollIntoView();return;
+    }
     if(id){window.scrollTo(0,0);document.getElementById(id)?.click()}
   });
   if(route==="app"){

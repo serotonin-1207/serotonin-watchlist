@@ -733,6 +733,10 @@ async function boot() {
   if (!THEME_PAGE) window.Desk?.prepare?.(D);
   init();
   if (!THEME_PAGE && location.hash==="#breadth") $("showBreadth")?.click();
+  if (!THEME_PAGE && location.hash==="#sector") requestAnimationFrame(()=>$("showSector")?.click());
+  if (!THEME_PAGE && ["#market","#flows"].includes(location.hash)) {
+    requestAnimationFrame(()=>$(location.hash==="#market"?"marketDesk":"flowsDesk")?.scrollIntoView());
+  }
   pollLive();
   setInterval(pollLive, LIVE_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
@@ -1341,7 +1345,8 @@ function ixRow(c) {
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd) + "</div>";
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd)
+    + (c.warning ? `<span class="f"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + "</div>";
 }
 // 📊 FTD 탭의 판정을 줄마다 하나씩 (user 2026-12-15): ① FTD 미완성/완성 · 핑크 데이 · 반등 시도 N일째(또는 완성일·완성 후 며칠째)
 // ② 실패 저점 ③ 분산일 (다음 줄) ④ 폭락 경고. 모두 trading/ftd.py 의 판정이다 (app/data.json → build.py ftd_notes).
@@ -1375,18 +1380,18 @@ function ftdLine(f) {
   return rows.map((r) => `<span class="f">${r}</span>`).join("");
 }
 // 지수 줄 위의 탭: 주요 지수 / 한국 섹터 / 미국 섹터 (user 2026-12-15). 섹터는 섹터 ETF로 대신 (build.py SECTORS)
-let ixTab = localStorage.getItem("ixTab") || "main";
+let ixTab = "main";
 function ixTabs() {
   const has = D && D.sectors && (D.sectors.KR || []).length + (D.sectors.US || []).length;
   if (!has) { ixTab = "main"; $("ixtabs").innerHTML = ""; return; }
-  const html = [["main", "주요 지수"], ["KR", "한국 섹터"], ["US", "미국 섹터"]].map(([v, label]) =>
+  const html = [["KR", "한국 섹터"], ["US", "미국 섹터"]].map(([v, label]) =>
     `<button type="button" data-ix="${v}" class="${ixTab === v ? "on" : ""}">${label}</button>`).join("");
   if ($("ixtabs").innerHTML !== html) $("ixtabs").innerHTML = html;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#ixtabs button");
   if (!b) return;
-  ixTab = b.dataset.ix; localStorage.setItem("ixTab", ixTab); drawIndices();
+  ixTab = b.dataset.ix; drawIndices();
 });
 // 섹터 ETF 의 구성 종목 전체: 감시 목록 종목과 같은 카드(단계·차트·눌림)로 (user 2026-12-15 → 12-16 "ETF 전체 종목이 다 보이게"). 비중 큰 순서.
 // 감시 목록에 있는 종목은 그 행을 그대로 쓰고(실시간으로 바뀜), 없는 종목은 섹터를 눌렀을 때 받는 sector/<시장>_<ETF>.json 의 행을 쓴다.
@@ -1549,11 +1554,21 @@ function nightRow() {
 function drawIndices() {
   if (!D || !D.indices) return;
   ixTabs();
-  window.Desk?.summary();
   drawSide();
-  if (ixTab !== "main" && !sideOn()) { const h = sectorHtml(ixTab); if ($("ix").innerHTML !== h) $("ix").innerHTML = h; return; }
+  if ($("sectorPanel")) {
+    const open = ixTab !== "main" && !sideOn();
+    $("sectorPanel").hidden = !open;
+    $("showSector").setAttribute("aria-expanded", String(open));
+    const h = open ? sectorHtml(ixTab) : "";
+    if ($("sectorRows").innerHTML !== h) $("sectorRows").innerHTML = h;
+  }
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
-  const row = (x) => ixRow(ixCard(x, ixQuote[x.code]));
+  const row = (x) => {
+    const c = ixCard(x, ixQuote[x.code]);
+    c.warning = c.ftd?.broken ? "반등 저점 이탈" : x.ma50 && x.last_close < x.ma50 ? "종가 50일선 아래" :
+      c.ftd?.dist?.length >= 4 ? "분산일 4회 이상" : "";
+    return ixRow(c);
+  };
   const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");
   const html = `<div class="ix-line">${kr}${nightShown() ? nightRow() : ""}</div>` + (us ? `<div class="ix-line">${us}</div>` : "");
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;

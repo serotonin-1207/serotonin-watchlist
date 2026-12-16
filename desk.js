@@ -48,17 +48,6 @@ window.Desk = (() => {
     const val=x=>x?money({...r,price:r.market==="KR"?Math.round(x):x}):"—";
     return `<div class="levels"><span>${r.high20&&!r.kk?"20일 고가":"돌파 기준가"}<b>${val(pivot)}</b></span><span>눌림 가격대<b>${peak?val(peak*.75)+"~"+val(peak*.85):"—"}</b></span><span>기준가 −8%<b>${val(pivot*.92)}</b></span></div>`;
   }
-  function summary(){
-    if(!$("pulse")||!D?.indices)return;
-    const items=D.indices.filter(x=>x.code.startsWith("^")===(mk==="US"));
-    const text=items.map(x=>{
-      const c=ixCard(x,ixQuote[x.code]),f=c.ftd;
-      const name=({"^SOX":"SOX","^IXIC":"나스닥","^GSPC":"S&P 500"})[x.code]||x.name;
-      const warn=f?.broken || (x.ma50 && x.last_close<x.ma50) || f?.dist?.length>=4;
-      return `<span><b>${name}</b> <strong class="${tone(c.change)}">${pct(c.change)}</strong><small>${f?.broken?"반등 저점 이탈":warn?"신규 매수 주의":f?.state==="uptrend"?"반등 확인(FTD)":f?.label||"판정 대기"}<i>${c.when}</i></small></span>`
-    }).join("");
-    if($("pulse").innerHTML!==text)$("pulse").innerHTML=text;
-  }
   // Keep a single dated snapshot. Streaming prices can overwrite the last daily bar.
   const waves={};
   function prepare(data) {
@@ -121,7 +110,6 @@ window.Desk = (() => {
     $("extraHead").textContent=grp!=="all"?grp+" · 필터 변경":"필터·정렬";
     $("shortlist").hidden=!$("focus").innerHTML;
     $("guide").querySelector("summary").textContent="신호 읽는 법";
-    summary();
   }
   function mount(){
     document.body.classList.add("watchdesk");
@@ -141,9 +129,7 @@ window.Desk = (() => {
     $("guide").querySelector("summary").insertAdjacentHTML("afterend",'<p>FTD는 지수 상승과 거래량 증가로 반등을 확인한 날입니다. 매수 조건 충족은 모의 체결과 별개입니다.</p><p>점선은 이동평균, 금색 선은 돌파 기준, 보라 띠는 60일 고점 대비 −15~25% 관찰 범위입니다. 기준가 −8%는 왼쪽 가격에 매수했다고 가정한 참고값입니다. 실제 손절은 체결가 기준으로 따로 관리합니다. [미너비니·프로그램 기본값]</p>');
     $("guide").removeAttribute("style");
     if(!THEME_PAGE){
-      $("when").insertAdjacentHTML("afterend",`<button id="pulse" aria-label="주요 지수와 반등 신호 보기"></button>
-        <div class="quick"><button id="showIndex">지수·반등</button><button id="showSector">섹터 순위</button><button id="showBreadth">상승 추세 비율</button><button id="showFlows">국내 수급</button></div>`);
-      $("pulse").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
+      $("when").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
         <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
         <div id="waveList"></div>
         <details><summary>판정 기준 · 매수 신호와 별개</summary>
@@ -161,30 +147,32 @@ window.Desk = (() => {
         init();
         $("list").scrollIntoView({block:"start"});
       };
-      const market=fold("marketDesk","주요 지수와 섹터",[$("ixtabs"),$("ix")]);
-      const flows=fold("flowsDesk","국내 투자자별 수급",[$("flows")]);
-      $("flows").insertAdjacentHTML("afterend",'<p class="flowEmpty">수급 자료 대기 중입니다. 요청 한도에 도달하면 잠시 후 자동으로 다시 확인합니다.</p>');
-      $("showIndex").parentNode.after(market,flows);
-      const reveal=(showSector)=>{
-        if(showSector&&sideOn()){
+      const market=document.createElement("section"), flows=document.createElement("div");
+      market.id="marketDesk";market.setAttribute("aria-labelledby","marketHeading");
+      market.innerHTML='<h2 id="marketHeading">주요 지수와 섹터</h2>';
+      market.append($("ix"));
+      flows.id="flowsDesk";
+      flows.append($("flows"));
+      flows.insertAdjacentHTML("beforeend",'<div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div>');
+      $("when").after(market,flows);
+      $("sectorWave").insertAdjacentHTML("afterend",`<div class="quick"><button id="showSector" aria-controls="sectorPanel">섹터 순위</button><button id="showBreadth">상승 추세 비율</button></div>
+        <section id="sectorPanel" aria-label="섹터 순위" hidden><div id="sectorRows" class="ix-strip"></div></section>`);
+      $("sectorPanel").prepend($("ixtabs"));
+      $("showSector").onclick=()=>{
+        if(sideOn()){
           $("side").querySelector('[data-side="'+mk+'"]')?.click();$("side").scrollTop=0;
           $("side").animate([{opacity:.45},{opacity:1}],{duration:420});return;
         }
-        const k=showSector?mk:"main";
-        market.open=!market.open||ixTab!==k;ixTab=k;drawIndices();
+        ixTab=ixTab==="main"?mk:"main";
+        drawIndices();
+        if(ixTab!=="main") $("sectorPanel").scrollIntoView({block:"start"});
       };
-      $("showIndex").onclick=$("pulse").onclick=()=>reveal(false);
-      $("showSector").onclick=()=>reveal(true);
-      $("showFlows").onclick=()=>{flows.open=!flows.open};
       document.body.insertAdjacentHTML("beforeend",`<dialog id="compare" aria-labelledby="compareTitle"><button id="dismiss">닫기</button><h2 id="compareTitle">상승 추세 종목 비율</h2><p>섹터 ETF 구성종목 중 상승 추세(와인스타인 2단계)에 있는 종목의 비율입니다. 마감된 주봉으로 계산해 주중에는 값이 같을 수 있습니다.</p><button data-fund="KR">국내</button> <button data-fund="US">미국</button><div id="breadthTable"></div><p>현재 구성종목 중 단계를 확인할 수 있는 종목만 집계합니다. 변화폭(%p)은 두 날짜에 모두 집계된 종목 기준입니다. 섹터를 누르면 비교 날짜와 종목 수가 보입니다.</p></dialog>`);
       $("showBreadth").onclick=()=>{if(D){table(mk);$("compare").showModal()}};
       $("dismiss").onclick=()=>$("compare").close();
       document.querySelectorAll("[data-fund]").forEach(b=>b.onclick=()=>table(b.dataset.fund));
       $("strategy-tabs").insertAdjacentHTML("afterend",'<label class="moreStrats"><input type="checkbox" id="moreStrats"> 전체 전략 보기</label>');
       $("moreStrats").onchange=sync;
-      const h=location.hash;
-      if(h==="#market"||h==="#sector") {market.open=true;ixTab=h==="#market"?"main":mk}
-      if(h==="#flows")flows.open=true;
     }
     const sort=$("sort").parentNode;
     const more=fold("extra","필터·정렬",[$("view"),$("grp"),sort,$("sum"),$("xnote")]);
@@ -194,6 +182,7 @@ window.Desk = (() => {
     const top=document.createElement("div"), lower=document.createElement("div");
     top.className=lower.className="deskHead";
     top.append($("title"));
+    if(!THEME_PAGE)top.append($("when"),$("marketDesk"),$("flowsDesk"));
     lower.append(...Array.from(head.children).filter(el=>el!==tools&&!el.matches("nav")));
     head.append(top,tools,lower);
     document.addEventListener("click",e=>{
@@ -205,5 +194,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,sync,summary,breadth,levels,status,ftd};
+  return {mount,prepare,sync,breadth,levels,status,ftd};
 })();
