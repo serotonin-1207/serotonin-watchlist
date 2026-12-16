@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T23:45:52+09:00",
+ "at": "2026-12-17T08:00:00+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -16,9 +16,7 @@
     "market": false
    },
    "tabs": [
-    "하락장 축소",
-    "다바스 니콜라스",
-    "다바스 V3"
+    "주도주 눌림"
    ],
    "ext": "krx"
   },
@@ -29,6 +27,9 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
    "industry": "소프트웨어",
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -38,6 +39,9 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
    "industry": "통신장비",
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -53,6 +57,9 @@
     "state": "wait",
     "market": false
    },
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -68,6 +75,9 @@
     "state": "wait",
     "market": false
    },
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -83,6 +93,9 @@
     "state": "wait",
     "market": false
    },
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -98,6 +111,9 @@
     "state": "wait",
     "market": false
    },
+   "tabs": [
+    "주도주 눌림"
+   ],
    "ext": "krx"
   },
   {
@@ -107,9 +123,6 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
    "industry": "IT서비스",
-   "tabs": [
-    "주도주 눌림"
-   ],
    "ext": "krx"
   },
   {
@@ -236,364 +249,7 @@
     "state": "wait",
     "market": false
    },
-   "tabs": [
-    "하락장 축소"
-   ],
    "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "044820",
-   "name": "코스맥스비티아이",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "kk": {
-    "date": "2026-12-16",
-    "pivot": 29150.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "039420",
-   "name": "케이엘넷",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "IT서비스",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "041960",
-   "name": "코미팜",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "0008Z0",
-   "name": "에스엔시스",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "조선",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "010060",
-   "name": "OCI홀딩스",
-   "group": "다바스 V4",
-   "sector": "에너지·소재",
-   "industry": "화학",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "011780",
-   "name": "금호석유화학",
-   "group": "다바스 V4",
-   "sector": "에너지·소재",
-   "industry": "화학",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "012200",
-   "name": "계양전기",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "235980",
-   "name": "메드팩토",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "011210",
-   "name": "현대위아",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "068270",
-   "name": "셀트리온",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "069620",
-   "name": "대웅제약",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "397030",
-   "name": "에이프릴바이오",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "005250",
-   "name": "녹십자홀딩스",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "005500",
-   "name": "삼진제약",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "073240",
-   "name": "금호타이어",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "176750",
-   "name": "듀켐바이오",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "077970",
-   "name": "STX엔진",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "조선",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "064400",
-   "name": "LG씨엔에스",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "IT서비스",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "003000",
-   "name": "부광약품",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "009540",
-   "name": "HD한국조선해양",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "조선",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "161390",
-   "name": "한국타이어앤테크놀로지",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "389500",
-   "name": "에스비비테크",
-   "group": "다바스 V4",
-   "sector": "로봇",
-   "industry": "기계",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "000250",
-   "name": "삼천당제약",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "제약",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "439260",
-   "name": "대한조선",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "조선",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "015750",
-   "name": "성우하이텍",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "030000",
-   "name": "제일기획",
-   "group": "다바스 V4",
-   "sector": "미디어·콘텐츠",
-   "industry": "광고",
-   "tabs": [
-    "다바스 V4"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "453340",
-   "name": "현대그린푸드",
-   "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "식품",
-   "tabs": [
-    "VCP"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "180640",
-   "name": "한진칼",
-   "group": "바닥 줍기",
-   "sector": "운송",
-   "industry": "항공사",
-   "tabs": [
-    "바닥 줍기"
-   ],
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "010280",
-   "name": "아이티센엔텍",
-   "group": "주도주 눌림",
-   "sector": "소프트웨어·IT",
-   "industry": "IT서비스",
-   "tabs": [
-    "주도주 눌림"
-   ],
-   "ext": "krx"
   },
   {
    "market": "US",
@@ -609,14 +265,16 @@
   },
   {
    "market": "US",
-   "code": "AMC",
-   "name": "AMC Entertainment",
+   "code": "VRDN",
+   "name": "Viridian Therapeutics",
    "group": "하락장 축소",
-   "sector": "미디어·콘텐츠",
-   "industry": "엔터",
-   "shares": 892604638,
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 113558449,
    "tabs": [
-    "하락장 축소"
+    "하락장 축소",
+    "다바스 니콜라스",
+    "다바스 V3"
    ]
   },
   {
@@ -630,24 +288,6 @@
    "kk": {
     "date": "2026-12-15",
     "pivot": 18.43,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "VSTS",
-   "name": "Vestis",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Consumer Specialties",
-   "shares": 132250224,
-   "kk": {
-    "date": "2026-12-15",
-    "pivot": 16.9,
     "state": "wait",
     "market": false
    },
@@ -687,15 +327,15 @@
   },
   {
    "market": "US",
-   "code": "GDYN",
-   "name": "Grid Dynamics",
+   "code": "VSTS",
+   "name": "Vestis",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 80370851,
+   "sector": "소비재·식품",
+   "industry": "Consumer Specialties",
+   "shares": 132250224,
    "kk": {
     "date": "2026-12-15",
-    "pivot": 15.26,
+    "pivot": 16.9,
     "state": "wait",
     "market": false
    },
@@ -735,12 +375,30 @@
   },
   {
    "market": "US",
-   "code": "ELOG",
-   "name": "Eastern International",
+   "code": "AMC",
+   "name": "AMC Entertainment",
    "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Integrated Freight & Logistics",
-   "shares": 25331993,
+   "sector": "미디어·콘텐츠",
+   "industry": "엔터",
+   "shares": 892604638,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "GDYN",
+   "name": "Grid Dynamics",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 80370851,
+   "kk": {
+    "date": "2026-12-15",
+    "pivot": 15.26,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소"
    ]
@@ -779,16 +437,14 @@
   },
   {
    "market": "US",
-   "code": "VRDN",
-   "name": "Viridian Therapeutics",
+   "code": "ELOG",
+   "name": "Eastern International",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 113558449,
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 25331993,
    "tabs": [
-    "하락장 축소",
-    "다바스 니콜라스",
-    "다바스 V3"
+    "하락장 축소"
    ]
   },
   {
@@ -799,18 +455,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 55797845,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TNGX",
-   "name": "Tango Therapeutics",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 169455160,
    "tabs": [
     "다바스 V4"
    ]
@@ -853,30 +497,6 @@
   },
   {
    "market": "US",
-   "code": "SRZN",
-   "name": "Surrozen",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 20956202,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "OPK",
-   "name": "Opko Health",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 742506477,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "ALNY",
    "name": "Alnylam Pharmaceuticals",
    "group": "다바스 V4",
@@ -895,6 +515,90 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 112444835,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "SLDB",
+   "name": "Solid Biosciences",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 111610531,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "OCS",
+   "name": "Oculis Holding AG",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 66993478,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "APMD",
+   "name": "Apnimed",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 41630779,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ANIP",
+   "name": "ANI Pharmaceuticals",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 22718931,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TNGX",
+   "name": "Tango Therapeutics",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 169455160,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "SRZN",
+   "name": "Surrozen",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 20956202,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "OPK",
+   "name": "Opko Health",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 742506477,
    "tabs": [
     "다바스 V4"
    ]
@@ -925,18 +629,6 @@
   },
   {
    "market": "US",
-   "code": "SLDB",
-   "name": "Solid Biosciences",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 111610531,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "ARQT",
    "name": "Arcutis Biotherapeutics",
    "group": "다바스 V4",
@@ -949,36 +641,12 @@
   },
   {
    "market": "US",
-   "code": "OCS",
-   "name": "Oculis Holding AG",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 66993478,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "IBN",
    "name": "ICICI Bank",
    "group": "다바스 V4",
    "sector": "금융·결제",
    "industry": "은행",
    "shares": 3580056285,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "APMD",
-   "name": "Apnimed",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 41630779,
    "tabs": [
     "다바스 V4"
    ]
@@ -1081,14 +749,20 @@
   },
   {
    "market": "US",
-   "code": "ANIP",
-   "name": "ANI Pharmaceuticals",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 22718931,
+   "code": "CART",
+   "name": "Maplebear",
+   "group": "VCP",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 236630090,
+   "kk": {
+    "date": "2026-12-15",
+    "pivot": 62.0,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
-    "다바스 V4"
+    "VCP"
    ]
   },
   {
@@ -1117,24 +791,6 @@
    "sector": "소비재·식품",
    "industry": "Specialty Foods",
    "shares": 18650946,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CART",
-   "name": "Maplebear",
-   "group": "VCP",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 236630090,
-   "kk": {
-    "date": "2026-12-15",
-    "pivot": 62.0,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "VCP"
    ]
@@ -1275,7 +931,7 @@
    "group": "강세주 · IT서비스",
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
-   "ext": "nxt"
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -1567,6 +1223,24 @@
   },
   {
    "market": "KR",
+   "code": "397030",
+   "name": "에이프릴바이오",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "000250",
+   "name": "삼천당제약",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
    "code": "129920",
    "name": "대성하이텍",
    "group": "강세주 · 기계",
@@ -1615,7 +1289,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-16 23:50",
+   "at": "2026-12-17 08:29",
    "date": "2026-12-16",
    "leaders": 77,
    "uptrend": true,
@@ -2034,20 +1708,20 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-16 23:50",
+   "at": "2026-12-17 08:29",
    "date": "",
    "leaders": 0,
    "uptrend": false,
    "timing": [
     {
      "index": "나스닥 종합",
-     "label": "반등 시도 14일째",
-     "text": "반등 시도 14일째: FTD가 나오면 아래 대장주가 먼저 후보"
+     "label": "반등 시도 15일째",
+     "text": "반등 시도 15일째: FTD가 나오면 아래 대장주가 먼저 후보"
     },
     {
      "index": "S&P 500",
-     "label": "조정",
-     "text": "조정: 1일째를 기다리는 중 · 아래 업종이 버티는지 볼 때"
+     "label": "반등 시도 1일째",
+     "text": "반등 시도 1일째: FTD가 나오면 아래 대장주가 먼저 후보"
     }
    ],
    "note": "지수가 아직 상승 확인 전이라 참고만",
