@@ -706,6 +706,8 @@
           <label><input type="checkbox" data-wopt="dip"> 하락장 바닥 줍기</label>
           <label><input type="checkbox" data-wopt="ixz"> 지수이지</label>
           <label><input type="checkbox" data-wopt="pb"> 주도주 눌림</label>
+          <label><input type="checkbox" data-wopt="krRadar"> 한국 전 종목 돌파</label>
+          <label><input type="checkbox" data-wopt="usRadar"> 미국 전 종목 돌파</label>
         </div>
         <div style="font-weight:600;margin-top:6px">강세주 목록 (신고가 근접 · 최근 20일 지수 대비 강세)</div>
         <div class="opts"><label><input type="checkbox" data-wopt="lead"> 보이기</label></div>
@@ -1689,7 +1691,7 @@
   const openRows = new Set();
   // ---- 감시종목 보기 설정 (this device only; changes nothing in the trading rules)
   const WATCH_OPT_DEFAULT = { kr: true, us: true, k: true, km: true, kt: true, kc: true, dn4: true, v: true, dip: true,
-    ixz: true, pb: true, lead: true, weinstein: false, chipIp: true, chipSecurity: true };
+    ixz: true, pb: true, lead: true, krRadar: true, usRadar: true, weinstein: false, chipIp: true, chipSecurity: true };
   // Empty mappings keep the V2 and V3 watches out of the user-facing list.
   const bookKind = (book) => ({ K: "k", KM: "km", KT: "kt", KC: "kc", DN: "", DN3: "", DN4: "dn4", V: "v", D: "dip", IX: "ixz", P: "pb" })[String(book || "").split("_")[1]] ?? "k";
   function watchOpts() {
@@ -1726,9 +1728,9 @@
     chipSecurity: { name: "보안반도체", reason: "양자내성암호, 펌웨어 보호 또는 기기에 내장되는 보안 칩과 관련된 미국 종목입니다." },
   };
   const WATCH_TABS = [["k", "깡토 원문"], ["km", "하락장 축소"], ["kt", "깡토+템플릿"], ["kc", "CAN SLIM 주봉"], ["dn4", "다바스 V4"], ["v", "VCP"],
-    ["dip", "바닥 줍기"], ["ixz", "지수이지"], ["pb", "주도주 눌림"], ["lead", "강세주"]];
+    ["dip", "바닥 줍기"], ["ixz", "지수이지"], ["pb", "주도주 눌림"], ["krRadar", "한국 전 종목 돌파"], ["usRadar", "미국 전 종목 돌파"], ["lead", "강세주"]];
   if (IS_PC) WATCH_TABS.push(["weinstein", "와인스타인"], ...Object.entries(THEME_WATCH).map(([key, theme]) => [key, theme.name]));
-  const visibleWatchTabs = (o) => WATCH_TABS.filter(([key]) => o[key] && (o.us || !THEME_WATCH[key]));
+  const visibleWatchTabs = (o) => WATCH_TABS.filter(([key]) => o[key] && (key === "krRadar" ? o.kr : o.us || (!THEME_WATCH[key] && key !== "usRadar")));
   function watchTab() {
     const on = visibleWatchTabs(watchOpts()).map(([k]) => k);
     let t = "k";
@@ -1741,6 +1743,8 @@
     // Every tab says how many it holds (2026-12-07: "각 탭에 종목이 있으면 숫자로"): the paper accounts' candidates in
     // the markets shown; 지수이지 the ETFs with a signal now (its list always holds the same four); 강세주 the list on screen.
     const count = (k) => {
+      if (k === "krRadar") return `<small>${lastWatch?.kr_radar?.wide?.items?.length || 0}</small>`;
+      if (k === "usRadar") return `<small>${lastWatch?.us_radar?.wide?.items?.length || 0}</small>`;
       if (k === "lead") return window.leadCount != null ? `<small>${window.leadCount}</small>` : "";
       if (k === "weinstein") return "";
       if (!lastWatch) return "";
@@ -1848,10 +1852,46 @@
       }).join("");
   }
 
+  function radarHTML(d, kr) {
+    const r = (kr ? d.kr_radar : d.us_radar) || {}, w = r.wide || {}, items = w.items || [];
+    const zone = kr ? " KST" : " ET";
+    const peer = (kr ? d.us_radar : d.kr_radar)?.wide;
+    const same = groupsHere => groupsHere.filter(([sector])=>peer?.items?.some(x=>x.sector===sector && x.peers>1)).map(([sector])=>sector);
+    const money = x => kr ? Number(x).toLocaleString("ko-KR") + "원" : "$" + Number(x).toFixed(2);
+    const groups = [...new Map(items.filter(x=>x.peers>1).map(x=>[x.sector,x.peers]))].sort((a,b)=>b[1]-a[1]);
+    const card = (x, detail) => `<div class="watch" data-chart='${esc(JSON.stringify({ key: (x.market || "US") + ":" + x.code, name: x.name }))}'>
+      <div class="pos-top"><b>${esc(x.code)} · ${esc(x.name.slice(0, 23))}</b><span>${x.price ? money(x.price) : "대기"}</span></div>
+      ${detail}<div class="muted">${esc([x.market, x.traded && x.traded + zone, x.note].filter(Boolean).join(" · "))}</div></div>`;
+    return (kr ? "" : `<section class="card"><div class="acct-head"><b>집중 감시 · 돌파와 눌림</b>
+      <span class="muted">${d.telegram?.enabled ? "텔레그램 연결" : "알림 설정 확인"}</span></div>
+      <div class="muted">모의 매수와 무관한 알림 전용 · 주문 없음<br>미국 정규장 완료 1분봉 · 거래량 속도 1.3배 이상(추정)</div>
+      <div class="muted">${esc(r.focus_status || "미국 정규장 대기")}</div>
+      ${(r.pins || []).map(x => card(x, `<div>돌파 ${x.levels.map(money).join(" · ")}</div>
+        <div>${x.gated ? "돌파 후 " : ""}눌림 ${x.zone.map(money).join(" ~ ")}</div>
+        ${x.ratio != null ? `<div>${x.stage || "?"}단계 · 속도 ${x.pace.toFixed(2)}배 · 누적 ${x.ratio.toFixed(2)}배</div>` : ""}`)).join("")}
+      <details><summary>눌림 확인 기준</summary>지지 구간을 지킨 뒤 저점에서 1% 이상 반등하고 직전 1분봉 고가와 거래량을 함께 넘어야 합니다. 거래량 속도는 장 경과 시간을 반영한 추정치입니다.</details></section>`) + `
+      <section class="card"><div class="acct-head"><b>${kr ? "한국" : "미국"} 전 종목 돌파 · ${items.length}개</b></div>
+      <div class="muted">완료 주봉 2단계 · ${kr ? "1,000원 이상 상승주 · 20일 평균 거래대금 5억 원" : "5달러 이상 상승주 · 20일 평균 거래대금 500만 달러"} 이상 · 20일 고가 돌파 · 누적 거래량 1.3배 이상</div>
+      <p>${esc(w.timing || "FTD와 무관하게 검색")}<br>${esc([w.date, w.checked, w.status || "정규장 대기"].filter(Boolean).join(" · "))}</p>
+      ${w.total ? `<div class="muted">상장 목록 ${w.total} · 일봉 확인 ${w.ready || 0} · 시세 확인 ${w.seen}/${w.eligible} · 재확인 오류 ${w.missed || 0}</div>` : ""}
+      <div class="muted">${kr ? "코스피·코스닥 정규장 · 모의 매수와 무관한 알림 전용 · 주문 없음" : "미국 동부시간 · 일괄 시세는 15분 이상 지연 가능 · 돌파 시 개별 시세 재확인"}</div>
+      ${groups.length ? `<p><b>동반 돌파</b> · ${groups.map(([sector,n])=>esc(sector)+" "+n+"개").join(" / ")}</p>` : ""}
+      ${groups.length && peer?.date === w.date && peer?.seen && watchOpts().kr && watchOpts().us ? `<div class="muted">같은 날짜 한미 공통 동반 돌파 · ${esc(same(groups).join(" / ") || "없음")}</div>` : ""}
+      ${items.map(x => card(x, `<div>${esc(x.sector)} · ${esc(x.peerLabel || "")}</div>
+        <div>기준 ${money(x.pivot)} · 이격 +${x.gap.toFixed(2)}% · 누적 ${x.ratio.toFixed(2)}배</div>
+        ${Number.isFinite(x.maGap) ? `<div>20일선 대비 ${x.maGap.toFixed(1)}%${x.maGap>20 ? " · 과열 · 추가 매수 금지 [클로드]" : ""}</div>` : ""}
+        <div class="muted">${esc(x.legacy || "")}</div>`)).join("")}
+      </section>`;
+  }
+
   function renderWatch(d) {
     lastWatch = d;
     const o = watchOpts(), cur = watchTab();
     showWatchTabs();
+    if (cur === "usRadar" || cur === "krRadar") {
+      $("watchList").innerHTML = radarHTML(d, cur === "krRadar");
+      return;
+    }
     if (THEME_WATCH[cur]) {
       const theme = THEME_WATCH[cur], rows = themeRows(d, cur);
       $("themeWatch").innerHTML = `<div class="acct-head"><span class="acct-name">${esc(theme.name)}</span><span class="muted">${rows.length}종목</span></div>

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 07:00",
+ "at": "2026-12-16 09:20",
  "markets": {
   "KR": {
    "date": "2026-12-15",
@@ -173,6 +173,12 @@
        "stage": 4,
        "news": [
         {
+         "title": "지역화폐 관련주 일제히 강세…쿠콘 급등 [애프터마켓 리뷰]",
+         "url": "https://n.news.naver.com/mnews/article/374/0000549613",
+         "source": "SBS Biz",
+         "date": "12-16"
+        },
+        {
          "title": "\"지역화폐 예산 두 배↑\"…코나아이·쿠콘 급등 [특징주]",
          "url": "https://n.news.naver.com/mnews/article/119/0003162544",
          "source": "데일리안",
@@ -183,12 +189,6 @@
          "url": "https://n.news.naver.com/mnews/article/092/0002449446",
          "source": "지디넷코리아",
          "date": "12-14"
-        },
-        {
-         "title": "DB증권 \"쿠콘, AI·글로벌 결제 중심으로 사업 재편\"…3분기 매출 17%↑",
-         "url": "https://n.news.naver.com/mnews/article/138/0002251475",
-         "source": "디지털데일리",
-         "date": "12-09"
         }
        ]
       },
@@ -389,21 +389,21 @@
    ]
   },
   "US": {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 13일째 · S&P 500 조정",
+   "timing": "나스닥 종합 반등 시도 14일째 · S&P 500 조정",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "correction",
-     "label": "반등 시도 13일째",
-     "text": "반등 시도 13일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 14일째",
+     "text": "반등 시도 14일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 22632.400390625,
-     "rally_day": 13,
+     "rally_day": 14,
      "dist": 0,
-     "close": 23308.75
+     "close": 23106.427734375
     },
     {
      "index": "S&P 500",
@@ -421,36 +421,36 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 35,
-     "excess": 49.0,
+     "count": 44,
+     "excess": 49.3,
      "stocks": [
-      {
-       "code": "SGHT",
-       "name": "사이트 사이언시스",
-       "what": "의료 기기",
-       "close": 13.48,
-       "high": 13.54,
-       "month": 24,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "VRDN",
-       "name": "비리디안 테라퓨틱스",
-       "what": "바이오·제약",
-       "close": 39.77,
-       "high": 40.22,
-       "month": 29,
-       "stage": 2,
-       "news": []
-      },
       {
        "code": "FENC",
        "name": "페넥 파머수티컬스",
        "what": "바이오 신약",
-       "close": 15.58,
-       "high": 15.9,
-       "month": 34,
+       "close": 16.71,
+       "high": 16.85,
+       "month": 31,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "XERS",
+       "name": "제리스 바이오파마 홀딩스",
+       "what": "바이오·제약",
+       "close": 20.24,
+       "high": 20.5,
+       "month": 21,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "RLAY",
+       "name": "릴레이 테라퓨틱스",
+       "what": "바이오 신약",
+       "close": 22.81,
+       "high": 23.12,
+       "month": 32,
        "stage": 2,
        "news": []
       }
@@ -476,33 +476,52 @@
     {
      "name": "사이버 보안",
      "count": 12,
-     "excess": 40.0,
+     "excess": 42.6,
      "stocks": [
       {
        "code": "TLS",
        "name": "텔로스",
        "what": "IT 서비스",
-       "close": 9.87,
+       "close": 10.44,
        "high": 10.75,
-       "month": 34,
+       "month": 44,
        "stage": 2,
        "news": []
       },
       {
-       "code": "RPD",
-       "name": "래피드7",
+       "code": "S",
+       "name": "센티넬원",
        "what": "소프트웨어",
-       "close": 18.62,
-       "high": 20.33,
-       "month": 29,
+       "close": 31.83,
+       "high": 34.19,
+       "month": 45,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "센티넬원, 연간 실적 전망 상향 조정 후 주가 급등…증권사들, 목표주가 상향",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-05"
+        },
+        {
+         "title": "[속보] 센티넬원, 브라이언 베산세니를 이사회 이사로 선임",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "미국 증시 동향-센티넬원, 일라이 릴리, 젠맙 A/S",
+         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
+         "source": "로이터",
+         "date": "12-05"
+        }
+       ]
       },
       {
        "code": "ATEN",
        "name": "A10 네트웍스",
        "what": "통신 장비",
-       "close": 37.3,
+       "close": 37.94,
        "high": 40.85,
        "month": 30,
        "stage": 2,
@@ -556,16 +575,16 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 9,
-     "excess": 64.4,
+     "count": 10,
+     "excess": 73.6,
      "stocks": [
       {
-       "code": "ZIP",
-       "name": "집리크루터",
+       "code": "GRND",
+       "name": "그라인더",
        "what": "데이터 처리",
-       "close": 6.53,
-       "high": 6.99,
-       "month": 19,
+       "close": 17.5,
+       "high": 18.5,
+       "month": 27,
        "stage": 2,
        "news": []
       },
@@ -573,7 +592,7 @@
        "code": "NAVN",
        "name": "나반",
        "what": "소프트웨어",
-       "close": 31.1,
+       "close": 31.75,
        "high": 34.93,
        "month": 22,
        "stage": 2,
@@ -602,9 +621,9 @@
        "code": "OOMA",
        "name": "우마",
        "what": "IT 서비스",
-       "close": 22.8,
+       "close": 22.48,
        "high": 26.19,
-       "month": 26,
+       "month": 25,
        "stage": 3,
        "news": []
       }
