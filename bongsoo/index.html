@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko" data-sero="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김봉수 전략 · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css">
+<script defer src="../shell.js"></script>
+<style>
+main{max-width:1200px;margin:auto;padding:28px 18px 60px;line-height:1.6;font-size:15px;word-break:keep-all}
+main *{box-sizing:border-box}
+main h1,main h2,main p{margin:0}
+main h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.05em;line-height:1.35}
+main h2{font-size:21px;letter-spacing:-.04em}
+main a{color:var(--accent);text-underline-offset:3px}
+main small,.muted,summary{font-size:13px;color:var(--sub)}
+.top,.ticker,.status,.labels,.tools,.units,.tags{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.top{align-items:flex-end;margin-bottom:14px}
+.eyebrow{color:var(--s2);font-weight:700;font-size:13px;letter-spacing:.04em}
+.status{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);font-size:14px}
+.status strong{color:var(--pivot)}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0}
+details p+ p{margin-top:8px}
+details p{font-size:14px}
+.tools{margin:22px 0 14px}
+.tags{justify-content:flex-start;gap:6px}
+main input,main button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;color:var(--text);min-height:42px}
+main button{cursor:pointer;font-size:14px}
+main button[aria-pressed=true]{background:#1b54b0;color:white;border-color:#1b54b0}
+main input{max-width:100%;font-size:16px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+article.focus{border-top:3px solid var(--s2);padding-top:18px}
+.labels{color:var(--sub);font-size:13px}
+.labels b{color:var(--accent)}
+.focus .labels b{color:var(--s2)}
+.ticker{align-items:flex-start}
+.ticker small{display:block}
+.price{font-size:20px;font-weight:750}
+.up{color:var(--up)}.dn{color:var(--down)}
+.units{font-size:13px;color:var(--sub);margin-top:-3px;justify-content:flex-start}
+.metrics{padding:14px;border-radius:12px;background:var(--bg)}
+.metrics p{display:flex;justify-content:space-between;gap:4px;font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;margin:8px 0}
+.bars div{flex:1;text-align:center;font-size:14px;font-weight:700}
+.bars i{display:block;background:var(--accent);opacity:.45;border-radius:4px 4px 0 0;margin-top:3px}
+.bars div:last-child i{opacity:.98}
+.bars small{font-size:12px;font-weight:500}
+.reason{font-size:14px}
+.reason b{color:var(--sub);margin-right:7px}
+article footer{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:13px;display:flex;gap:8px 14px;flex-wrap:wrap}
+article footer a{padding:4px 0}
+main>footer{margin-top:24px}
+@media(max-width:800px){#cards{grid-template-columns:1fr}main{padding:18px 12px 24px}.tools{margin-top:14px}.tools input{width:100%}article{padding:14px}article.focus{padding-top:12px}.status{display:grid;grid-template-columns:1fr 1fr;gap:6px}.status small{grid-column:1/-1}.status strong{display:block}.tags{gap:5px}main button{padding:8px;font-size:13px}.units{gap:4px 10px}.metrics{padding:10px}.bars{gap:4px}.bars div{font-size:13px}}
+</style>
+</head>
+<body class="serosite">
+<main>
+<div class="top"><div><div class="eyebrow">김봉수 전략 · 국내 기업 연구</div>
+<h1>수주가 이익보다 앞서는 기업</h1></div><small id="asof"></small></div>
+<div class="status" id="status">시장 자료 확인 중</div>
+<details><summary>김봉수 원칙과 후보 선정 방법</summary>
+<p><b>원문에서 확인한 기준</b>　새 주문이 이어지고 아직 이익에 다 반영되지 않은 회사를 먼저 살핍니다. 수요가 생산 능력을 앞서는 이유, 가격 결정력, 주주환원, 현재 가격을 함께 봅니다. #394의 일곱 신호는 예시입니다. 세 개가 맞는다고 자동 매수하지 않습니다. [김봉수 #308·394·424·455·735]</p>
+<p><b>우선 연구</b>　올해 1~3분기 신규 수주와 분기 말 잔고가 각각 연속 증가하고 작년 현금배당을 확인한 기업입니다. 배당은 주주환원의 한 가지 예입니다. 이익 반영 여부와 적정 가격은 별도 검토합니다. [프로그램 기본값]</p>
+<p><b>추가 확인</b>　잔고는 계속 늘었지만 분기 신규 수주, 연결 범위, 수익성이나 주주환원 확인이 더 필요합니다. 신규 증감액에는 변경분이 섞일 수 있습니다. <b>잔고 둔화</b>는 최근 두 분기 중 잔고가 한 번이라도 줄거나 정체된 비교군입니다. 납품이 빨라져도 잔고는 줄어듭니다.</p>
+<p><b>조선업을 다시 볼 때</b>　노후선 교체 수요, 도크 증설, 신조선가와 발주 열기를 봅니다. 탄소 규제나 특정 연도 하나로 매도 시점을 고정하지 않습니다. [김봉수 #754·868·908·928·1045]</p>
+<p><b>매매 원칙</b>　시장 종가가 30주선 아래이거나 종목이 4단계면 신규 매수를 보류합니다. 재진입은 FTD, 50일선 회복, 30주선 상승을 함께 봅니다. [와인스타인·프로그램 기본값]　<a href="../guide/#stages">주봉 단계 읽기</a></p>
+</details>
+<div class="tools"><div id="filters" class="tags" role="group" aria-label="후보 구분"></div>
+<input type="search" id="query" placeholder="종목명 · 코드 · 업종 검색" aria-label="종목명 또는 업종"></div>
+<section id="cards" aria-live="polite">종목 자료를 불러오고 있습니다.</section>
+<footer class="muted">2026년 12월 16일 조사에서 국내 목록 2,701개 중 1~3분기 공시가 있는 1,745개를 대조했습니다. 원화 잔고를 추출한 253개 중 연속 증가 57개를 1차 선별했습니다. 이 화면은 별도 검증한 외화 공시와 비교군까지 포함한 14개사입니다. 종목과 공시 분석은 검토일 기준이며 시세·주봉·투자지표는 웹 빌드 때 다시 계산합니다. F-PER은 네이버의 예상 PER입니다. 미확인 값은 — 로 표시합니다. 각 그래프는 해당 기업의 최댓값 기준입니다. 이 목록은 연구용이며 주문을 내지 않습니다.</footer>
+</main>
+<script src="data.js"></script>
+<script>
+const doc=window.orderStudy, cards=document.querySelector('#cards'), query=document.querySelector('#query');
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('ko-KR',{maximumFractionDigits:d}):'—';
+const ratio=n=>n==='loss'?'적자':n>0?fmt(n,2)+'배':'—';
+const sign=n=>Number.isFinite(n)?(n>0?'+':'')+fmt(n,2)+'%':'—';
+const anchor=(url,t)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
+const dart=id=>'https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+id;
+function card(r){
+ const s=r.stage, b=r.balances, growth=(b[2]/b[0]-1)*100, dec=r.unit==='억원'?0:2;
+ return `<article class="${r.group==='우선 연구'?'focus':''}">
+ <div class="labels"><b>${r.group} · ${r.sector}</b><span style="color:var(--s${s?.stage||1})">${s?'주봉 '+s.stage+'단계 · '+s.name:'주봉 미확인'}</span></div>
+ <div class="ticker"><div><h2>${r.name}</h2><small>${r.code}　${r.date||'시세 대기'}</small></div>
+ <div><span class="price">${fmt(r.price)}원</span> <b class="${r.day>0?'up':r.day<0?'dn':''}">${sign(r.day)}</b><small>30주선 대비 ${sign(s?.live)}</small></div></div>
+ <div class="units"><span>시총 ${r.cap?fmt(r.cap/1e8)+'억':'—'}</span><span>PER ${ratio(r.per)}</span><span>F-PER ${ratio(r.fper)}</span><span>PBR ${ratio(r.pbr)}</span></div>
+ <div class="metrics"><p><b>수주잔고 (${r.unit})</b><span>3월 대비 ${sign(growth)}</span></p>
+ <div class="bars">${b.map((v,i)=>`<div>${fmt(v,dec)}<i style="height:${Math.round(v/Math.max(...b)*38)}px"></i><small>${(i+1)*3}월 말</small></div>`).join('')}</div>
+ <p><span>${r.kind||'분기 신규 수주'}</span><b>${r.orders?r.orders.map(v=>fmt(v,dec)).join(' → '):'별도 확인 필요'}</b></p></div>
+ <p class="reason"><b>근거</b>${r.thesis}${r.div?' 2025년 주당 현금배당 '+fmt(r.div)+'원.':''}</p>
+ <p class="reason"><b>확인할 점</b>${r.risk}</p>
+ <footer>${r.receipts.map((id,i)=>anchor(dart(id),['1분기','반기','3분기'][i]+' 공시')).join('')}${anchor('https://m.stock.naver.com/domestic/stock/'+r.code+'/total','시세')}${r.source?anchor(r.source,r.extra):''}</footer>
+ </article>`
+}
+let selected='전체';
+function render(){
+ const q=query.value.trim().toUpperCase();
+ const rows=doc.rows.filter(r=>(selected==='전체'||(selected==='주봉 2단계'?r.stage?.stage===2:r.group===selected))&&[r.code,r.name,r.sector].join(' ').toUpperCase().includes(q));
+ cards.innerHTML=rows.map(card).join('')||'<p>해당하는 기업이 없습니다.</p>';
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected)));
+}
+if(doc){
+ document.getElementById('asof').textContent='잔고 '+doc.asof+' · 시세 조회 '+doc.at+' KST';
+ document.getElementById('status').innerHTML=['KOSPI','KOSDAQ'].map(m=>`<span>${m}　<strong>${doc.markets[m]||'자료 대기'}</strong></span>`).join('')+'<small>연구 후보 · 자동 주문 없음</small>';
+ for(const k of ['전체','우선 연구','추가 확인','잔고 둔화','주봉 2단계']){
+  const b=document.createElement('button');b.dataset.key=k;
+  b.textContent=k+' '+doc.rows.filter(r=>k==='전체'||(k==='주봉 2단계'?r.stage?.stage===2:r.group===k)).length;
+  b.onclick=()=>{selected=k;render()};document.getElementById('filters').append(b);
+ }
+ query.oninput=render;render()
+}else{cards.textContent='시세 파일을 읽지 못했습니다. 페이지를 새로고침해 주세요.';document.getElementById('status').textContent='시장 판정 대기'}
+</script>
+</body></html>
