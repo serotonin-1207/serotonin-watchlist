@@ -442,8 +442,6 @@ def indices(kr=None, us=None):
             stage = weinstein.of_days(days, market)
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
                             last_close=final[-1]["close"] if final else None,
-                            ma_long=(sum(d["close"] for d in final[-long_days:])/long_days
-                                     if len(final) >= long_days else None),
                             ma50=sum(d["close"] for d in final[-50:])/50 if len(final)>=50 else None,
                             lows=[[d["time"][:10], d["low"]] for d in days[-45:] if d.get("low", 0)>0],
                             days=[[d["time"], round(d["close"], 2)] for d in days[-(long_days + 5):]]))

@@ -1443,12 +1443,12 @@ function ixRow(c) {
   return `<div class="ix-row"${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd)
-    + (c.reference ? `<span class="f">${esc(c.reference)}</span>` : "")
+    + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
     + (c.warning ? `<span class="f"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + "</div>";
 }
 function ixBuyWarning(x, ftd) {
   if (!x.code.startsWith("^")) {
-    return x.last_close > 0 && x.ma_long > x.last_close ? `[깡토] 종가 ${x.long}일선 아래` : "";
+    return x.last_close > 0 && x.ma50 > x.last_close ? "종가 50일선 아래" : "";
   }
   if (!ftd?.label) return "";
   const reasons = [];
@@ -1457,13 +1457,6 @@ function ixBuyWarning(x, ftd) {
   const n = ftd.dist?.length || 0;
   if (n >= 4) reasons.push(`분산일 ${n}회 · 상승 압박`);
   return reasons.length ? `[IBD 방식] ${reasons.join(" / ")}` : "";
-}
-function ixUsReference(x, ftd) {
-  const waiting = ftd?.label ? "" : "IBD 방식 · FTD 판정 자료 대기 · ";
-  if (!(x.last_close > 0 && x.ma50 > 0)) return waiting + "50일선 보조 · 종가 자료 대기";
-  const gap = (x.last_close / x.ma50 - 1) * 100;
-  const distance = gap === 0 ? "같은 수준" : `${Math.abs(gap).toFixed(2)}% ${gap > 0 ? "위" : "아래"}`;
-  return `${waiting}50일선 보조 · 종가 ${distance}`;
 }
 // FTD 상태와 반등 경과를 첫 두 줄에 표시한다. 판정 출처는 trading/ftd.py (app/data.json → build.py ftd_notes).
 function ftdLine(f) {
@@ -1709,7 +1702,7 @@ function drawIndices() {
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
     c.warning = ixBuyWarning(x, c.ftd);
-    if (x.code.startsWith("^")) c.reference = ixUsReference(x, c.ftd);
+    c.ftdPending = x.code.startsWith("^") && !c.ftd?.label;
     return ixRow(c);
   };
   const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");
