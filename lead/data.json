@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16 09:20",
+ "at": "2026-12-16 16:40",
  "markets": {
   "KR": {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 1,
-     "close": 5010.04
+     "close": 5039.69
     },
     {
      "index": "코스닥",
@@ -27,42 +27,62 @@
      "ftd": "2026-11-27",
      "line": 618.74,
      "rally_day": 0,
-     "dist": 2,
-     "close": 740.52
+     "dist": 3,
+     "close": 732.52
     }
    ],
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 21,
-     "excess": 88.8,
+     "count": 18,
+     "excess": 68.8,
      "stocks": [
+      {
+       "code": "041460",
+       "name": "한국전자인증",
+       "what": "IT서비스",
+       "close": 5720.0,
+       "high": 6150.0,
+       "month": 93,
+       "stage": 1,
+       "news": []
+      },
+      {
+       "code": "136540",
+       "name": "윈스테크넷",
+       "what": "소프트웨어",
+       "close": 18720.0,
+       "high": 22500.0,
+       "month": 53,
+       "stage": 2,
+       "news": []
+      },
       {
        "code": "053800",
        "name": "안랩",
        "what": "소프트웨어",
-       "close": 275000.0,
-       "high": 280000.0,
-       "month": 170,
+       "close": 245000.0,
+       "high": 297000.0,
+       "month": 134,
        "stage": 2,
        "news": [
+        {
+         "title": "안랩, 투자경고에도 5거래일째 강세…장중 52주 신고가[종목NOW]",
+         "url": "https://n.news.naver.com/mnews/article/014/0005619941",
+         "source": "파이낸셜뉴스",
+         "date": "12-16"
+        },
+        {
+         "title": "안랩 주가 '5배' 뛰었다…안철수 주식 평가액 5300억원",
+         "url": "https://n.news.naver.com/mnews/article/586/0000144498",
+         "source": "시사저널",
+         "date": "12-16"
+        },
         {
          "title": "작년 1257억서 올해 5166억으로 폭등…안철수, 안랩 주가 뛰자 재산도...",
          "url": "https://n.news.naver.com/mnews/article/009/0005778381",
          "source": "매일경제",
          "date": "12-15"
-        },
-        {
-         "title": "안랩 이명수 팀장, AI 위협 분석 공로 KISA 원장상 수상",
-         "url": "https://n.news.naver.com/mnews/article/092/0002449549",
-         "source": "지디넷코리아",
-         "date": "12-14"
-        },
-        {
-         "title": "'AI 데이터센터'발 폭락장…삼전닉스에서 안랩으로 향한 시선 [주간 증...",
-         "url": "https://n.news.naver.com/mnews/article/665/0000008759",
-         "source": "더스쿠프",
-         "date": "12-12"
         }
        ],
        "note": {
@@ -71,53 +91,6 @@
         "warn": "",
         "source": "파이낸셜뉴스",
         "url": "https://www.fnnews.com/news/202612040924038107",
-        "date": "12-10"
-       }
-      },
-      {
-       "code": "041460",
-       "name": "한국전자인증",
-       "what": "IT서비스",
-       "close": 5820.0,
-       "high": 6150.0,
-       "month": 98,
-       "stage": 1,
-       "news": []
-      },
-      {
-       "code": "263860",
-       "name": "지니언스",
-       "what": "소프트웨어",
-       "close": 72800.0,
-       "high": 77700.0,
-       "month": 99,
-       "stage": 2,
-       "news": [
-        {
-         "title": "해킹 사태에 상한가 찍은 지니언스…자사주 EB 투자자는 ‘잭팟’ [공...",
-         "url": "https://n.news.naver.com/mnews/article/022/0004181677",
-         "source": "세계일보",
-         "date": "12-09"
-        },
-        {
-         "title": "지니언스, 임원 인사...김규석 전무 승진 솔루션사업 총괄",
-         "url": "https://n.news.naver.com/mnews/article/092/0002449530",
-         "source": "지디넷코리아",
-         "date": "12-14"
-        },
-        {
-         "title": "지니언스 \"공공 EDR 조달시장 점유율 1위 49.6% \"",
-         "url": "https://n.news.naver.com/mnews/article/018/0006423404",
-         "source": "이데일리",
-         "date": "12-10"
-        }
-       ],
-       "note": {
-        "what": "회사 전산망 접속 통제 보안",
-        "why": "해킹 사고가 이어지며 12-07 상한가.",
-        "warn": "교환사채가 주식 37만 2천 주(4.1%)로 바뀌어 매물로 나올 수 있음",
-        "source": "세계일보",
-        "url": "https://www.segye.com/newsView/20261209504445",
         "date": "12-10"
        }
       }
@@ -150,16 +123,16 @@
     },
     {
      "name": "IT서비스",
-     "count": 17,
-     "excess": 53.3,
+     "count": 13,
+     "excess": 46.5,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
-       "close": 8730.0,
+       "close": 8920.0,
        "high": 9000.0,
-       "month": 53,
+       "month": 43,
        "stage": 2,
        "news": []
       },
@@ -167,9 +140,9 @@
        "code": "294570",
        "name": "쿠콘",
        "what": "IT서비스",
-       "close": 35350.0,
+       "close": 34950.0,
        "high": 39850.0,
-       "month": 80,
+       "month": 75,
        "stage": 4,
        "news": [
         {
@@ -185,56 +158,131 @@
          "date": "12-03"
         },
         {
-         "title": "창립 20주년 맞은 쿠콘…AI·스테이블코인 사업 확대",
-         "url": "https://n.news.naver.com/mnews/article/092/0002449446",
-         "source": "지디넷코리아",
-         "date": "12-14"
+         "title": "쿠콘·메타리치·한자산홀딩스, 금융 마이데이터 기반 보험 상담 서비...",
+         "url": "https://n.news.naver.com/mnews/article/366/0001212092",
+         "source": "조선비즈",
+         "date": "12-16"
         }
        ]
       },
       {
-       "code": "465480",
-       "name": "인스피언",
+       "code": "038680",
+       "name": "에스넷",
        "what": "IT서비스",
-       "close": 6230.0,
-       "high": 8140.0,
-       "month": 107,
+       "close": 4465.0,
+       "high": 6280.0,
+       "month": 44,
        "stage": 4,
        "news": [
         {
-         "title": "해킹 위협에 보안주 강세…휴네시온·인스피언 ‘上’ [이런국장 저런...",
-         "url": "https://n.news.naver.com/mnews/article/011/0004690085",
-         "source": "서울경제",
-         "date": "12-07"
-        },
-        {
-         "title": "인스피언, 라온시큐리티 인력 2배 확대…AI 모의해킹 시장 공략",
-         "url": "https://n.news.naver.com/mnews/article/030/0003497304",
+         "title": "박효대 에스넷 회장 “GPU·AI 인프라 수주 1600억원 돌파...AI 운영·관...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495211",
          "source": "전자신문",
-         "date": "12-15"
+         "date": "12-09"
         },
         {
-         "title": "인스피언, SAP 암호화 솔루션에 PQC 적용",
-         "url": "https://n.news.naver.com/mnews/article/092/0002448767",
-         "source": "지디넷코리아",
-         "date": "12-08"
+         "title": "스마트 팩토리 초연결 시대, 에스넷시스템 “산업 데이터 신뢰와 OT 보...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495918",
+         "source": "전자신문",
+         "date": "12-11"
+        },
+        {
+         "title": "에스넷시스템, GPU 운영·AI 비용 관리 등 7대 사업 제시(종합)",
+         "url": "https://n.news.naver.com/mnews/article/031/0001082680",
+         "source": "아이뉴스24",
+         "date": "12-09"
         }
        ]
       }
      ]
     },
     {
+     "name": "자동차부품",
+     "count": 10,
+     "excess": 52.4,
+     "stocks": [
+      {
+       "code": "212560",
+       "name": "네오오토",
+       "what": "자동차부품",
+       "close": 14780.0,
+       "high": 16100.0,
+       "month": 61,
+       "stage": 2,
+       "news": [
+        {
+         "title": "네오오토, 휴머노이드 부품 공급망에서 주목할 부품사…목표가 1.9만원...",
+         "url": "https://n.news.naver.com/mnews/article/008/0005455323",
+         "source": "머니투데이",
+         "date": "12-15"
+        },
+        {
+         "title": "네오오토, 휴머노이드 기어 사업 진출…내년 실적 급증 기대-KB",
+         "url": "https://n.news.naver.com/mnews/article/018/0006423127",
+         "source": "이데일리",
+         "date": "12-10"
+        },
+        {
+         "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양...",
+         "url": "https://n.news.naver.com/mnews/article/015/0005363786",
+         "source": "한국경제",
+         "date": "12-09"
+        }
+       ]
+      },
+      {
+       "code": "005850",
+       "name": "에스엘",
+       "what": "자동차부품",
+       "close": 52400.0,
+       "high": 79500.0,
+       "month": 31,
+       "stage": 4,
+       "news": [
+        {
+         "title": "에스엘더블유랩, 2026 오픈데이터포럼 리빙랩 우수과제 선정",
+         "url": "https://n.news.naver.com/mnews/article/008/0005454246",
+         "source": "머니투데이",
+         "date": "12-11"
+        },
+        {
+         "title": "\"직원들 나가라\" 가짜 담화문…에스엘 구조조정설 왜 나왔나 [팩트체...",
+         "url": "https://n.news.naver.com/mnews/article/215/0001275077",
+         "source": "한국경제TV",
+         "date": "12-04"
+        },
+        {
+         "title": "車부품사 에스엘 \"대규모 구조조정설 사실무근…'AI 조작' 담화문에 법...",
+         "url": "https://n.news.naver.com/mnews/article/003/0014362484",
+         "source": "뉴시스",
+         "date": "12-03"
+        }
+       ]
+      },
+      {
+       "code": "125490",
+       "name": "한라캐스트",
+       "what": "자동차부품",
+       "close": 14870.0,
+       "high": 25350.0,
+       "month": 46,
+       "stage": 1,
+       "news": []
+      }
+     ]
+    },
+    {
      "name": "로봇",
-     "count": 13,
-     "excess": 68.6,
+     "count": 7,
+     "excess": 69.7,
      "stocks": [
       {
        "code": "437730",
        "name": "삼현",
        "what": "자동차부품",
-       "close": 85900.0,
-       "high": 87700.0,
-       "month": 79,
+       "close": 80600.0,
+       "high": 91500.0,
+       "month": 52,
        "stage": 2,
        "news": [],
        "note": {
@@ -250,9 +298,9 @@
        "code": "129920",
        "name": "대성하이텍",
        "what": "기계",
-       "close": 12370.0,
+       "close": 12270.0,
        "high": 15350.0,
-       "month": 202,
+       "month": 174,
        "stage": 1,
        "news": [
         {
@@ -287,9 +335,9 @@
        "code": "058610",
        "name": "에스피지",
        "what": "전기 제품",
-       "close": 116100.0,
+       "close": 109700.0,
        "high": 165700.0,
-       "month": 71,
+       "month": 44,
        "stage": 4,
        "news": [
         {
@@ -329,62 +377,6 @@
       "cautionLink": null,
       "date": "12-10"
      }
-    },
-    {
-     "name": "자동차부품",
-     "count": 11,
-     "excess": 55.8,
-     "stocks": [
-      {
-       "code": "004100",
-       "name": "태양금속",
-       "what": "자동차부품",
-       "close": 4215.0,
-       "high": 4250.0,
-       "month": 34,
-       "stage": 3,
-       "news": []
-      },
-      {
-       "code": "212560",
-       "name": "네오오토",
-       "what": "자동차부품",
-       "close": 15620.0,
-       "high": 16100.0,
-       "month": 78,
-       "stage": 2,
-       "news": [
-        {
-         "title": "네오오토, 휴머노이드 부품 공급망에서 주목할 부품사…목표가 1.9만원...",
-         "url": "https://n.news.naver.com/mnews/article/008/0005455323",
-         "source": "머니투데이",
-         "date": "12-15"
-        },
-        {
-         "title": "네오오토, 휴머노이드 기어 사업 진출…내년 실적 급증 기대-KB",
-         "url": "https://n.news.naver.com/mnews/article/018/0006423127",
-         "source": "이데일리",
-         "date": "12-10"
-        },
-        {
-         "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양...",
-         "url": "https://n.news.naver.com/mnews/article/015/0005363786",
-         "source": "한국경제",
-         "date": "12-09"
-        }
-       ]
-      },
-      {
-       "code": "125490",
-       "name": "한라캐스트",
-       "what": "자동차부품",
-       "close": 14520.0,
-       "high": 25350.0,
-       "month": 62,
-       "stage": 1,
-       "news": []
-      }
-     ]
     }
    ]
   },
@@ -632,5 +624,7 @@
    ]
   }
  },
- "kept": []
+ "kept": [
+  "미국"
+ ]
 }
