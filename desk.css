@@ -125,6 +125,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
 .indexGuide{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .indexGuide summary{padding:12px;color:var(--text);font-size:15px;font-weight:700;cursor:pointer;border-radius:12px}
+.indexGuide details:not([open]) > :not(summary){display:none}
 .indexGuide details[open]{padding:0 12px 12px}
 .indexGuide details[open] summary{margin-inline:-12px}
 .indexGuide .guideTabs{display:flex;flex-wrap:wrap;gap:5px}

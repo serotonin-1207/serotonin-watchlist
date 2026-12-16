@@ -273,6 +273,9 @@ window.Desk = (() => {
     disclosure.addEventListener("toggle", () => {
       if (!disclosure.open) select(-1);
     });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) disclosure.open = false;
+    });
     tablist.addEventListener("click", (event) => {
       const index = buttons.indexOf(event.target.closest('[role="tab"]'));
       if (index >= 0) select(index);

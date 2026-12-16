@@ -551,7 +551,8 @@ def theme_page(template, route):
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
     for asset in ("desk.css", "shell.js", "desk.js", "krw.js"):
-        page = page.replace('="' + asset + '"', '="../' + asset + '"')
+        for suffix in ('"', "?"):
+            page = page.replace(f'="{asset}{suffix}', f'="../{asset}{suffix}')
     return page.replace('href="valuation.css"', 'href="../valuation.css"', 1).replace(
         'src="valuation.js"', 'src="../valuation.js"', 1
     )
