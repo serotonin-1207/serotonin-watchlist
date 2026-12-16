@@ -43,7 +43,7 @@
   @media (min-width:1200px) {
     body.has-side { padding-left:370px; }
     body.has-side .tabs.ixtabs { display:none; }
-    .side { display:block; position:fixed; top:0; left:0; bottom:0; width:360px; overflow-y:auto; z-index:25;
+    :where(body.has-side) .side { display:block; position:fixed; top:0; left:0; bottom:0; width:360px; overflow-y:auto; z-index:25;
             background:var(--bg); border-right:1px solid var(--line); padding:12px 10px 40px; }
   }
   .side h3 { margin:0 0 6px; font-size:16px; }
@@ -177,6 +177,13 @@
   .flows .ftabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .flows .ftabs button { background:transparent; color:var(--text); border:1px solid var(--accent); padding:5px 12px; border-radius:999px; font-size:13px; }
   .flows .ftabs button.on { background:var(--accent); color:#fff; }
+  .flows .ftabs.periods { flex-wrap:nowrap; }
+  .flows .ftabs.periods button { white-space:nowrap; }
+  @media (max-width:480px) {
+    .flows .ftabs.periods { gap:4px; }
+    .flows .ftabs.periods button { flex:auto; padding:7px 2px; font-size:12px; }
+    .ftabs .tabIcon { display:none; }
+  }
   .cap-now { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); line-height: 1.55; }
   .cap-now.on { border: 2px solid #d93025; background: color-mix(in srgb, #d93025 12%, transparent); }
   .cap-now.on b { color: #d93025; }
@@ -238,6 +245,18 @@
   .fvals b { font-size:16px; white-space:nowrap; }
   .flowPreviousCaption { margin:7px 0 3px; color:var(--sub); font-size:12px; }
   .flowPreviousValues { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; font-size:13px; font-variant-numeric:tabular-nums; }
+  .flowStreak { display:flex; flex-wrap:wrap; align-items:center; gap:3px 10px; justify-content:space-between;
+    margin:7px 0 9px; padding:7px 10px; font-size:13px; line-height:1.45; border-radius:7px;
+    border-left:3px solid var(--down); background:color-mix(in srgb,var(--down) 10%,transparent); }
+  .flowStreak span { color:var(--sub); font-size:12px; }
+  .flowBreakdown { margin:10px 0; border-block:1px solid var(--line); padding:8px 0; container-type:inline-size; }
+  .flowBreakdown .flowHeading { display:flex; gap:4px 8px; flex-wrap:wrap; align-items:baseline; font-size:12px; margin-bottom:6px; }
+  .flowBreakdown .flowHeading span { color:var(--sub); }
+  .flowKinds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px 4px; font-size:12px; color:var(--sub); }
+  .flowKinds b { display:block; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .flowKinds .corp { border-left:1px solid var(--line); padding-left:6px; }
+  @container (max-width:325px) { .flowKinds { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:390px) { .fvals b {font-size:14px;} .flowPreviousValues {font-size:12px;} }
   .flows svg { display:block; width:100%; height:auto; margin-top:6px; }
   .flows svg text { fill:var(--sub); font-size:10px; }
   .fnote { margin-top:6px; font-size:11px; color:var(--sub); }
@@ -796,7 +815,7 @@ function longChart(days, label = (d) => d.slice(5).replace("-", "/")) {  // 날�
   const width = days.length - 1 || 1;  // 새해 첫날은 하루뿐
   const points = days.map((d, n) => { sum = sum.map((v, i) => v + d[i + 1]); return [n / width, ...sum]; });
   const day = (n) => label(days[n][0]), mid = Math.floor((days.length - 1) / 2);
-  return { total: sum, chart: flowChart(points, [[0, day(0)], [mid / width, day(mid)], [1, day(days.length - 1)]]) };
+  return { total: sum.map(v => Number(v.toFixed(1))), chart: flowChart(points, [[0, day(0)], [mid / width, day(mid)], [1, day(days.length - 1)]]) };
 }
 // 연도별·5년: 하루 한 번 올라오는 지난 자료(lock-long 브랜치)를 누를 때만 받는다. 같은 비밀번호로 풀린다.
 // 연도 버튼은 자료의 날짜를 보고 만든다: 2027년 첫 장부터 2027년이 새로 생기고 앞의 해는 그대로 남는다
@@ -1074,6 +1093,40 @@ function marketFlowValues(net) {
   return `<div class="fvals">${WHO.map(([who, c], i) =>
     `<div><i style="--c:${c}">${who}</i><b class="${tone(net[i])}">${eok(net[i])}</b></div>`).join("")}</div>`;
 }
+function foreignSelling(f, history, today) {
+  if (!(f.now[1] < 0)) return "";
+  const nets = new Map([...(history || []), ...(f.days || [])].map(d => [d[0], d[2]]));
+  nets.set(f.date, f.now[1]); // today's partial net replaces the morning snapshot, never add it twice
+  const dates = [...nets.keys()].filter(d => d <= f.date).sort().reverse();
+  let count = 0, sold = 0;
+  for (const d of dates) {
+    const value = nets.get(d);
+    if (!Number.isFinite(value) || value >= 0) break;
+    sold -= value;
+    count++;
+  }
+  const limited = count === dates.length || !Number.isFinite(nets.get(dates[count]));
+  const date = f.date === today ? "오늘" : esc(f.date.slice(5));
+  const units = Math.round(sold * 10), jo = Math.floor(units / 100000), rest = (units % 100000) / 10;
+  const amount = (jo ? jo + "조 " : "") + (rest ? rest.toLocaleString("ko-KR") + "억" : "");
+  return `<div class="flowStreak"><b>${date} 외국인 ${count}거래일${limited ? " 이상" : "째"} 순매도${f.date === today ? " 중" : ""}</b>
+    <span>${esc(dates[count-1].slice(5))}부터 누적 <b class="down">${amount.trim()}원</b></span></div>`;
+}
+function flowBreakdown(f, past, k, dates) {
+  // Same order as scripts/flows_web.py detail_days. 기타법인은 기관 소계와 별개.
+  const kinds = ["기타법인", "연기금", "금융투자", "투신", "사모", "보험", "은행", "기타금융"];
+  const [asOf, time] = past?.detailAsOf?.[k] || [];
+  const fallback = !f.details?.[f.date] && dates.includes(f.date);
+  const rows = dates.map(d => f.details?.[d] ?? (d !== f.date || (asOf === d && time) ? past?.details?.[k]?.[d] : null));
+  if (rows.some(row => !row)) return '<div class="fnote">기관 상세 · 해당 기간 자료 대기 중</div>';
+  const snapshot = fallback ? ` · ${esc(asOf.slice(5))} ${esc(time)} 기준` : "";
+  const cells = [2,1,3,4,5,6,7,0].map(i => {
+    const net = rows.every(row => Number.isFinite(row[i])) ? Number(rows.reduce((sum,row) => sum + row[i], 0).toFixed(1)) : null;
+    const value = net === null ? "—" : eok(Math.abs(net) < 1 ? net : Math.round(net));
+    return `<div${i ? "" : ' class="corp"'}>${kinds[i]}<b class="${tone(net)}">${value}</b></div>`;
+  }).join("");
+  return `<div class="flowBreakdown"><div class="flowHeading"><b>기관 상세${snapshot}</b><span>기타법인은 기관 합계에서 제외</span></div><div class="flowKinds">${cells}</div></div>`;
+}
 function previousFlow(f, minuteDays) {
   const previous = (f.days || []).reduce((day, [d]) => d < f.date && d > day ? d : day, "");
   const point = (minuteDays?.[previous] || []).find(([time]) => time === f.time);
@@ -1107,20 +1160,23 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
       }).join("")}</div>` : `<div class="fnote">${esc(unavailable)}</div>`;
       previousRow = `<div class="flowPreviousCaption">${caption}</div>${values}`;
     }
-    let g;
+    let g, displayed = long ? f.days : [[f.date]];
     if (period) {
       const days = past && past[k] ? periodDays(past[k], F[k].days, mode, F[k].date) : [];
       if (!days.length) return `<div><h3>${name}</h3><div class="fnote">${past ? "이 기간의 기록이 아직 없습니다" : note || "지난 기록을 받는 중…"}</div></div>`;
       span = span || days;
+      displayed = days;
       g = longChart(days, mode === "five" ? (d) => d.slice(2, 7).replace("-", ".") : undefined);
     } else g = long ? longChart(F[k].days) : { total: F[k].now, chart: dayChart(F[k].series) };
     const stamp = dayView ? ` <small>${f.date === today ? "오늘" : esc(f.date.slice(5))} ${esc(f.time)} 누적</small>` : "";
-    return `<div><h3>${name}${stamp}</h3>${marketFlowValues(g.total)}${previousRow}${g.chart}</div>`;
+    const selling = dayView ? foreignSelling(f, past?.[k], today) : "";
+    const detail = flowBreakdown(f, past, k, displayed.map(d => d[0]));
+    return `<div><h3>${name}${stamp}</h3>${selling}${marketFlowValues(g.total)}${previousRow}${detail}${g.chart}</div>`;
   };
   const cap = mode === "cap", ret = mode === "ret";
   const on = cap || ret || period ? mode : long ? "days" : "day";
   const button = ([m, text]) => `<button type="button" data-m="${m}" class="${on === m ? "on" : ""}">${text}</button>`;
-  const tabs = sessions > 1 ? `<div class="ftabs">${[["day", first.date === today ? "오늘" : "하루"], ["cap", "🚨 항복"], ["ret", "🔄 복귀"], ["days", `최근 ${sessions}일`], ["five", "5년"]].map(button).join("")}</div>
+  const tabs = sessions > 1 ? `<div class="ftabs periods">${[["day", first.date === today ? "오늘" : "하루"], ["days", `최근 ${sessions}일`], ["five", "5년"], ["cap", '<span class="tabIcon">🚨 </span>항복'], ["ret", '<span class="tabIcon">🔄 </span>복귀']].map(button).join("")}</div>
     <div class="ftabs years">${yearsOf(first.date).map((y) => button([y, y + "년"])).join("")}</div>` : "";
   const boxes = cap ? capBoxes(F, past, note, quotes) : ret ? retBoxes(F, past, note) : have.map(box).join("");  // 상자를 먼저 그려야 보이는 기간(span)을 안다
   const what = span ? `${span[0][0]} ~ ${span[span.length - 1][0]} (${span.length.toLocaleString()}일) 순매수를 더한 값`
