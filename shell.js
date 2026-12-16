@@ -4,7 +4,7 @@
   const route=document.body.dataset.page === "watch" ? "watch" : path === "index.html" ? "" : path;
   // Distinct silhouettes stay legible even in a crowded 16px tab strip.
   const tabs={
-    "":["홈","167d70","M4 15L16 4L28 15M8 13V27H24V13M14 27V19H18V27"],
+    "":["지수·수급","167d70","M3 17H9L13 8L18 23L22 14H29"],
     watch:["감시종목","2463e8","M4 21L12 12L18 18L28 7M18 7H28V17"],
     opening:["미국 개장","e46512","M4 23H28M9 23A7 7 0 0 1 23 23M16 5V9M5 10L8 13M27 10L24 13"],
     find:["종목 검색","07866c","M21 13A8 8 0 1 1 5 13A8 8 0 1 1 21 13M19 19L27 27"],
@@ -33,7 +33,7 @@
   tabName();
   window.addEventListener("hashchange",tabName);
   const groups=[
-    ["홈","", "M3 11l9-8 9 8 M5 10v11h14V10 M10 21v-7h4v7",[]],
+    ["지수·수급","", "M2 12h5l3-7 4 14 3-7h5",[]],
     ["감시종목","watch/", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["주요 지수와 반등 신호","#market"],["반등 확인일(FTD) 기록","app/#ftd"],["국내 투자자별 수급","#flows"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
     ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"]]],

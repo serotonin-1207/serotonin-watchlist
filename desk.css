@@ -96,9 +96,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk #deskTools .tabs{margin:0;flex:0 1 264px}
 .watchdesk #deskTools #theme-tools{margin:0;flex:1;min-width:0;gap:8px}
 .watchdesk #theme-tools input{min-width:0;flex:1;width:100%;max-width:420px;font-size:15px;background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:10px;min-height:42px}
-.watchdesk #reload,.watchdesk .quick button,.watchdesk dialog button,.session button{position:static;padding:9px 14px;min-height:40px;border:1px solid var(--line);color:var(--text);background:var(--card);cursor:pointer;border-radius:10px;font-size:13px;box-shadow:none}
-.watchdesk .quick{display:flex;gap:6px;margin:8px 0 12px}
-.watchdesk .quick button{flex:1;font-weight:600;color:var(--accent);padding:4px}
+.watchdesk #reload,.watchdesk dialog button,.session button{position:static;padding:9px 14px;min-height:40px;border:1px solid var(--line);color:var(--text);background:var(--card);cursor:pointer;border-radius:10px;font-size:13px;box-shadow:none}
 
 .watchdesk .tabs{border:1px solid var(--line);background:var(--card);border-radius:10px}
 .watchdesk .tabs button,.watchdesk .chip{color:var(--text);min-height:38px;cursor:pointer}
@@ -127,13 +125,8 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 #flowsDesk .flowEmpty span{font-size:13px;color:var(--sub)}
 #flowsDesk form{max-width:500px}
 #flowsDesk .flows svg{max-width:800px;margin-inline:auto}
-#sectorPanel{scroll-margin-top:166px}
-.homeHeading,.homeSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.homeHeading h1,.homeSectionHead h2{margin:0}
-.homeSectionHead h2{font-size:16px}
-.homeSectionHead .tabs{margin:0}
-.market-home #homeSectors{margin:16px 0;scroll-margin-top:calc(var(--serobar-height,62px) + 12px)}
-.market-home #sectorPanel{scroll-margin-top:calc(var(--serobar-height,62px) + 12px)}
+.homeHeading,.dialogHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.homeHeading h1,.dialogHeading h2{margin:0}
 @media(max-width:440px){
   #marketDesk .ix-row{padding:8px;gap:4px}
   #marketDesk .ix-row .n{font-size:13px}
@@ -169,8 +162,11 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk .hold .card{padding:11px}
 .watchdesk .hold .nm{font-size:15px}
 .watchdesk .hold .px b{font-size:16px}
-#compare{width:min(590px,96%);max-width:96%;max-height:85dvh;padding:18px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px}
-#compare::backdrop{background:#0b162a99}
+#compare,#sectorDialog{width:min(590px,96%);max-width:96%;max-height:85dvh;padding:18px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;overscroll-behavior:contain}
+#compare::backdrop,#sectorDialog::backdrop{background:#0b162a99}
+#sectorDialog{width:min(820px,96%)}
+#sectorDialog h2{font-size:19px}
+#sectorDialog #ixtabs{display:flex;margin-top:10px}
 #compare h2{margin:6px 0 12px;color:var(--text);font-size:19px}
 #compare #dismiss{float:right}
 #compare p{font-size:13px;line-height:1.65;color:var(--sub)}
@@ -204,7 +200,6 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk #theme-tools input{font-size:16px}
   .watchdesk #theme-count{font-size:11px}
   .watchdesk #theme-priority{padding-inline:5px}
-  .watchdesk .quick button{font-size:11px}
   .watchdesk #strategy-tabs button{font-size:12px;flex:auto;padding:5px 7px}
   .watchdesk #strategy-tabs button span{display:none}
   .watchdesk #strategy-tabs button{padding:4px 6px}
@@ -219,7 +214,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk #boxes button b{font-size:17px}
   .watchdesk .drawers{gap:4px;justify-content:space-between}
   .watchdesk .drawer summary{padding:9px 2px;font-size:11px}
-  #compare{padding:12px}
+  #compare,#sectorDialog{padding:12px}
   #compare .bt-row{font-size:12px}
   .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -238,7 +233,6 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #serobar nav a,#serobar nav button{font-size:10px;letter-spacing:-.5px}
 }
 @media(max-width:380px){
-  .watchdesk .quick{display:grid;grid-template-columns:1fr 1fr}
   #compare .bt-row{grid-template-columns:1.2fr .88fr 1fr 1fr}
   #compare .bt-head{font-size:10px}
   #serobar nav button,#serobar nav a{letter-spacing:-.45px}
