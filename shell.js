@@ -30,11 +30,11 @@
   window.addEventListener("hashchange",tabName);
   const groups=[
     ["감시종목","", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
-    ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["주요 지수와 반등 신호","#market"],["반등 확인일(FTD) 기록","app/#ftd"],["국내 투자자별 수급","#flows"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
     ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"]]],
     ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
-    ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]]
+    ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]],
+    ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]]
   ];
   const icon=path=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
   const url=p=>new URL(p,base).href;
@@ -78,7 +78,7 @@
   if(route==="semi"&&refresh){refresh.textContent="새로고침";scheme.before(refresh)}
   function theme(key){
     document.documentElement.dataset.sero=key;
-    scheme.innerHTML=key==="dark"?icon(groups[1][2]):icon("M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11");
+    scheme.innerHTML=key==="dark"?icon(groups.find(g=>g[1]==="opening/")[2]):icon("M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11");
   }
   theme(localStorage.getItem("seroMode")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
   scheme.onclick=()=>{const key=document.documentElement.dataset.sero==="dark"?"light":"dark";localStorage.setItem("seroMode",key);theme(key)};
