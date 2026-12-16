@@ -92,7 +92,7 @@ window.Desk = (() => {
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
     const stats = (two, total, source) => `<small class="interestStats">
-      <strong>2단계 ${two}/${total}</strong><span class="interestSource">${source}</span>
+      <strong><span class="stageBadge" title="와인스타인 주봉 단계" aria-hidden="true">와</span> 2단계 ${two}/${total}</strong><span class="interestSource">${source}</span>
       </small><i aria-hidden="true">›</i>`;
     for(const g of w.ranked){
       const color=!g.leader?"rise":g.day<0?"cool":"lead";
@@ -112,6 +112,7 @@ window.Desk = (() => {
     }
     const html=links.length?`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
+      <p class="interestIntro">최근 강한 섹터와 상승 추세 종목이 늘어나는 섹터를 모았습니다. ‘와’는 와인스타인 주봉 단계이며 2단계는 상승 추세입니다.</p>
       ${links.join("")}</section>`:"";
     return {marks,html};
   }
