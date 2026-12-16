@@ -1462,6 +1462,8 @@ function ftdLine(f) {
   if (f.low && (f.state === "uptrend" || f.rally_day > 0)) {
     if (f.broken) rows.unshift(`<b class="warnb">저점 이탈 · ${f.state === "uptrend" ? "조정 진입" : "반등 재집계 필요"} (잠정)</b>`);
     rows.push(`실패 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)})</small> · ${f.distance || "시세 대기"}`);
+  } else if (f.low?.price) {
+    rows.push(`조정 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)} · 참고)</small> · ${f.distance || "시세 대기"}`);
   }
   const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
   if (f.state === "uptrend") {

@@ -112,19 +112,28 @@ def kr_live(codes):
 def us_days(code):
     j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}", dict(range="2y", interval="1d")))
     res = j["chart"]["result"][0]
-    tz = ZoneInfo(res["meta"].get("exchangeTimezoneName") or "America/New_York")
+    meta = res["meta"]
+    tz = ZoneInfo(meta.get("exchangeTimezoneName") or "America/New_York")
     q = res["indicators"]["quote"][0]
     out = []
     timestamps = res.get("timestamp") or []
-    highs = q.get("high") or [None] * len(timestamps)
-    lows = q.get("low") or [None] * len(timestamps)
-    for t, c, v, h, low in zip(timestamps, q.get("close") or [], q.get("volume") or [], highs, lows):
+    missing = [None] * len(timestamps)
+    regular_at = meta.get("regularMarketTime")
+    regular_price = meta.get("regularMarketPrice") or 0
+    regular_day = datetime.fromtimestamp(regular_at, tz).date().isoformat() if regular_at and regular_price > 0 else ""
+    for t, c, v, h, low in zip(timestamps, q.get("close") or missing, q.get("volume") or missing,
+                                q.get("high") or missing, q.get("low") or missing):
+        day = datetime.fromtimestamp(t, tz).date().isoformat()
+        if day == regular_day:
+            c = regular_price
+            h, low = h or meta.get("regularMarketDayHigh"), low or meta.get("regularMarketDayLow")
+            v = v or meta.get("regularMarketVolume")
         if c:
-            out.append(dict(time=datetime.fromtimestamp(t, tz).date().isoformat(), close=float(c), volume=float(v or 0),
-                            high=float(h or 0), low=float(low or 0)))
-    meta = res["meta"]
-    if out and meta.get("regularMarketPrice"):  # the last bar at the latest price
-        out[-1]["close"] = float(meta["regularMarketPrice"])
+            out.append(dict(time=day, close=float(c), volume=float(v or 0), high=float(h or 0), low=float(low or 0)))
+    # A quote can arrive before its daily candle. Never change the close of the preceding session.
+    if regular_day and (not out or regular_day > out[-1]["time"]):
+        out.append(dict(time=regular_day, close=float(regular_price), volume=float(meta.get("regularMarketVolume") or 0),
+                        high=float(meta.get("regularMarketDayHigh") or 0), low=float(meta.get("regularMarketDayLow") or 0)))
     return out
 
 
@@ -397,7 +406,9 @@ def ftd_notes(path=None):
         rows = json.loads((path or HERE / "app" / "data.json").read_text(encoding="utf-8"))["ftd"]["indices"]
     except (OSError, ValueError, KeyError, TypeError):
         return {}
-    by = {r.get("symbol"): r for r in rows if isinstance(r, dict) and not r.get("error")}
+    # A provider warning can accompany a valid saved decision. Its date remains visible on the card.
+    by = {r.get("symbol"): r for r in rows if isinstance(r, dict) and r.get("date") and r.get("label")
+          and r.get("state") in ("uptrend", "correction")}
 
     def note(r):
         ftd, ref, crash = r.get("ftd") or {}, r.get("ref") or {}, r.get("crash") or {}

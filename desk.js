@@ -6,7 +6,10 @@ window.Desk = (() => {
     : "guide/";
   function ftd(x,date,price) {
     const f=x.ftd, level=f?.low?.price;
-    if (!level || !price || !(f.state==="uptrend" || f.rally_day>0)) return f;
+    if (!level || !price) return f;
+    const gap=(price/level-1)*100;
+    const distance=gap===0?"저점과 동일":"저점보다 "+Math.abs(gap).toFixed(2)+"% "+(gap>0?"위":"아래");
+    if (!(f.state==="uptrend" || f.rally_day>0)) return {...f,distance};
     const start=f.day1 || f.low.date, id=[x.code,start,level].join(":");
     if ((date>start && price<level) || (x.lows||[]).some(([day,low])=>day>start && low>0 && low<level)) {
       seen.add(id);
@@ -14,8 +17,6 @@ window.Desk = (() => {
     }
     let broken=seen.has(id);
     try {broken ||= sessionStorage.getItem("ftd:"+id)==="1"} catch {}
-    const gap=(price/level-1)*100;
-    const distance=gap===0?"저점과 동일":"저점보다 "+Math.abs(gap).toFixed(2)+"% "+(gap>0?"위":"아래");
     return {...f,broken,distance};
   }
   function status(code,date,q,stamp=Date.now()) {
