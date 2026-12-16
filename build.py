@@ -380,9 +380,12 @@ def sector_indices(now=None, kr=None, us=None):
         if len(days) < 21:
             return None
         st = weinstein.of_days(days, market, now or time.time())
-        return dict(code=code, name=name, sector=sector, long=60,
-                    days=[[d["time"][:10], round(float(d["close"]), 2)] for d in days[-65:]],
-                    stage=st and dict(stage=st["stage"], weeks=st["weeks"], live=st["live"], slope=st["slope"]))
+        row = dict(code=code, name=name, sector=sector, long=60,
+                   days=[[d["time"][:10], round(float(d["close"]), 2)] for d in days[-65:]],
+                   stage=st and dict(stage=st["stage"], weeks=st["weeks"], live=st["live"], slope=st["slope"]))
+        if code == "SOXX":
+            row["ftd_volumes"] = {d["time"][:10]: d["volume"] for d in days[-2:] if (d.get("volume") or 0) > 0}
+        return row
 
     jobs = [(m, *s) for m, rows in SECTORS.items() for s in rows]
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -412,7 +415,7 @@ def ftd_notes(path=None):
 
     def note(r):
         ftd, ref, crash = r.get("ftd") or {}, r.get("ref") or {}, r.get("crash") or {}
-        return dict(state=r.get("state", ""), label=r.get("label", ""), short=r.get("short", ""),
+        return dict(state=r.get("state", ""), label=r.get("label", ""), short=r.get("short", ""), close=r.get("close"),
                     today=r.get("today", ""), date=r.get("date", ""),
                     rally_day=r.get("rally_day") or 0, day1=r.get("day1_date", ""), pink=bool(r.get("day1_pink")),
                     ftd=dict(date=ftd["date"], day=ftd.get("day"), since=r.get("since")) if ftd.get("date") else None,
@@ -440,8 +443,10 @@ def indices(kr=None, us=None):
             final = [d for d in days if d["time"][:10] < str(now.date()) or
                      (d["time"][:10] == str(now.date()) and (now.hour, now.minute) >= weinstein.CLOSE[market])]
             stage = weinstein.of_days(days, market)
+            last = final[-1] if final else {}
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
-                            last_close=final[-1]["close"] if final else None,
+                            last_close=last.get("close"), last_close_date=last.get("time", "")[:10],
+                            last_volume=last.get("volume") if code != "^SOX" else None,
                             ma50=sum(d["close"] for d in final[-50:])/50 if len(final)>=50 else None,
                             lows=[[d["time"][:10], d["low"]] for d in days[-45:] if d.get("low", 0)>0],
                             days=[[d["time"], round(d["close"], 2)] for d in days[-(long_days + 5):]]))
@@ -582,9 +587,12 @@ def main(argv=None):
         sector_breadth(data["rows"], held, data["sectors"])
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
+        soxx_volumes = next((s["ftd_volumes"] for s in data["sectors"]["US"] if "ftd_volumes" in s), {})
         for x in data["indices"]:
             if x["code"] in notes:
                 x["ftd"] = notes[x["code"]]
+            if x["code"] == "^SOX":
+                x["last_volume"] = soxx_volumes.get(x["last_close_date"])
     if BARS:
         chart = {f"{r['market']}:{r['code']}": r.pop("_days") for r in data["rows"] if r.get("_days")}
         dst.with_name("chart.json").write_text(json.dumps(chart, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

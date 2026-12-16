@@ -1442,24 +1442,12 @@ function ixRow(c) {
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd)
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd, c.ftdBase, c.quote)
     + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
     + (c.warning ? `<span class="f"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + "</div>";
 }
-function ixBuyWarning(x, ftd) {
-  if (!x.code.startsWith("^")) {
-    return x.last_close > 0 && x.ma50 > x.last_close ? "종가 50일선 아래" : "";
-  }
-  if (!ftd?.label) return "";
-  const reasons = [];
-  if (ftd.broken) reasons.push("반등 저점 이탈 (잠정)");
-  if (ftd.state !== "uptrend") reasons.push(ftd.rally_day > 0 ? "FTD 미완성 · 반등 시도 중" : "FTD 미완성 · 조정 중");
-  const n = ftd.dist?.length || 0;
-  if (n >= 4) reasons.push(`분산일 ${n}회 · 상승 압박`);
-  return reasons.length ? `[IBD 방식] ${reasons.join(" / ")}` : "";
-}
 // FTD 상태와 반등 경과를 첫 두 줄에 표시한다. 판정 출처는 trading/ftd.py (app/data.json → build.py ftd_notes).
-function ftdLine(f) {
+function ftdLine(f, base, quote) {
   if (!f || !f.label) return "";
   const md = (d) => String(d || "").slice(5), pc = (v) => `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
   const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -1475,7 +1463,7 @@ function ftdLine(f) {
       `반등 시작 ${md(f.day1)}일${start} · 반등 시도 <b>${f.rally_day}</b>일째`);
   } else {
     rows.push('<em class="try">FTD 미완성</em>',
-      '<em class="cor">조정</em> · 1일째를 기다리는 중 <small>(오르거나 핑크 데이로 마감하면 1일째)</small>');
+      '<em class="cor">조정</em> · 반등 1일째를 기다리는 중');
   }
   if (f.low && (f.state === "uptrend" || f.rally_day > 0)) {
     if (f.broken) rows.push(`<b class="warnb">저점 이탈 · ${f.state === "uptrend" ? "조정 진입" : "반등 재집계 필요"} (잠정)</b>`);
@@ -1483,6 +1471,7 @@ function ftdLine(f) {
   } else if (f.low?.price) {
     rows.push(`조정 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)} · 참고)</small> · ${f.distance || "시세 대기"}`);
   }
+  if (f.state === "correction" && base) rows.push(...ftdTargets(f, base, quote));
   const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
   if (f.state === "uptrend") {
     const dates = f.dist || [];
@@ -1496,6 +1485,37 @@ function ftdLine(f) {
     rows.push(`<b class="warnb">${crash}</b> <small>(반등 힘이 약해졌다는 신호)</small>`);
   }
   return rows.map((r) => `<span class="f">${r}</span>`).join("");
+}
+function ftdTargets(f, base, quote) {
+  // 다음 거래일 기준도 기존 FTD 엔진과 같은 반등 4일째·1.5% 규칙을 쓴다.
+  const firstFtdDay = 4, gain = 1.5;
+  const close = f.close > 0 ? f.close : base.close;
+  if (!base.date || base.date !== f.date || !(close > 0)) {
+    return ["반등·FTD 필요 수치 · 최신 확정 자료 대기"];
+  }
+  const format = (value) => value.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const date = base.date.slice(5);
+  const live = quote?.open && quote.date > base.date && quote.price > 0 && Math.abs(Date.now() - quote.seen) < 180000;
+  const gapTo = (target) => {
+    if (!live) return "";
+    const gap = target - quote.price;
+    return gap > 0 ? ` · 현재가에서 ${format(gap)}p 필요` : " · 현재가 기준 충족";
+  };
+  if (!f.rally_day || f.broken) {
+    const target = (Math.floor(close * 100 + 1e-7) + 1) / 100;
+    return [`반등 1일째 · <b>${format(target)}p 이상 마감</b><small> (${date} 종가 기준)${gapTo(target)}</small>`,
+      "또는 핑크 데이 · 당일 고가·저가의 중간값 이상 마감",
+      `1일째 거래량 최소 조건 없음 · FTD는 반등 ${firstFtdDay}일째부터`];
+  }
+  const remaining = firstFtdDay - f.rally_day;
+  if (remaining > 1) {
+    return [`FTD는 빠르면 반등 ${firstFtdDay}일째 · ${remaining}거래일 뒤 마감 판정`,
+      `직전 거래일 대비 종가 +${gain}% 이상 · 거래량 증가 필요`];
+  }
+  const target = Math.ceil(close * (100 + gain) - 1e-7) / 100;
+  const volume = base.volume > 0 ? `<b>${base.volume.toLocaleString("ko-KR")}${base.unit} 초과</b>` : "직전 거래일 초과 (기준량 대기)";
+  return [`FTD 필요 종가 · <b>${format(target)}p 이상</b><small> (${date} 종가 대비 +${gain}%)${gapTo(target)}</small>`,
+    `FTD 필요 ${base.volumeName}거래량 · ${volume}`];
 }
 // 지수 줄 위의 탭: 주요 지수 / 한국 섹터 / 미국 섹터 (user 2026-12-15). 섹터는 섹터 ETF로 대신 (build.py SECTORS)
 let ixTab = mk;
@@ -1701,8 +1721,11 @@ function drawIndices() {
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
-    c.warning = ixBuyWarning(x, c.ftd);
-    c.ftdPending = x.code.startsWith("^") && !c.ftd?.label;
+    const us = x.code.startsWith("^");
+    if (x.last_close > 0 && x.ma50 > x.last_close) c.warning = "종가 50일선 아래 [IBD 방식]";
+    c.ftdPending = !c.ftd?.label;
+    c.ftdBase = { date: x.last_close_date, close: x.last_close, volume: x.last_volume,
+      unit: us ? "주" : "천 주", volumeName: x.code === "^SOX" ? "SOXX " : "" };
     return ixRow(c);
   };
   const kr = D.indices.filter((x) => x.code[0] !== "^").map(row).join(""), us = D.indices.filter((x) => x.code[0] === "^").map(row).join("");
