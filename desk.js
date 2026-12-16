@@ -94,15 +94,20 @@ window.Desk = (() => {
   function interests(m,funds,uses){
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
-    const stats = (two, total, source) => `<small class="interestStats">
-      <strong><span class="stageBadge" title="와인스타인 주봉 단계" aria-hidden="true">와</span> 2단계 ${two}/${total}</strong><span class="interestSource">${source}</span>
-      </small><i aria-hidden="true">›</i>`;
+    const stageLink = (extra = "") => `<a class="stageGuide${extra}" href="${guideUrl}#stages" aria-label="와인스타인 4단계 설명 보기">와</a>`;
+    const card = ({mark, target, label, name, two, total, source}) => `
+      <div class="interest" data-mark="${mark}" ${target}>
+        <button type="button" class="interestOpen"><span>${label}</span><b>${esc(name)}</b></button>
+        ${stageLink(" cardStageGuide")}
+        <small class="interestStats"><strong>2단계 ${two}/${total}</strong><span class="interestSource">${source}</span></small>
+        <i aria-hidden="true">›</i>
+      </div>`;
     for(const g of w.ranked){
       const color=!g.leader?"rise":g.day<0?"cool":"lead";
       const fund=uses[g.name]===1 && funds.find(x=>x.sector===g.name);
       if(fund)marks.set(fund.code,{color,label:g.tag,reason:"감시목록 기준"});
-      links.push(`<button type="button" class="interest" data-mark="${color}" data-interest="${esc(g.name)}" data-region="${m}">
-        <span>${g.tag}</span><b>${esc(g.name)}</b>${stats(g.two, g.n, "감시종목")}</button>`);
+      links.push(card({mark:color, target:`data-interest="${esc(g.name)}" data-region="${m}"`,
+        label:g.tag, name:g.name, two:g.two, total:g.n, source:"감시종목"}));
     }
     for(const x of funds){
       const p=x.breadth?.[5];
@@ -110,12 +115,12 @@ window.Desk = (() => {
           (p.after-p.before)/p.n>=.05) || marks.has(x.code))continue;
       const reason=`5일간 ${p.before}→${p.after}개`;
       marks.set(x.code,{color:"spread",label:"2단계 확산",reason});
-      links.push(`<button type="button" class="interest" data-mark="spread" data-fund-jump="${esc(m+":"+x.code)}">
-        <span>2단계 확산</span><b>${esc(x.name)}</b>${stats(x.breadth.two, x.breadth.valid, "ETF 구성종목")}</button>`);
+      links.push(card({mark:"spread", target:`data-fund-jump="${esc(m+":"+x.code)}"`,
+        label:"2단계 확산", name:x.name, two:x.breadth.two, total:x.breadth.valid, source:"ETF 구성종목"}));
     }
     const html=links.length?`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
-      <p class="interestIntro">최근 강한 섹터와 상승 추세 종목이 늘어나는 섹터를 모았습니다. <a class="stageGuide" href="${guideUrl}#stages" aria-label="와인스타인 4단계 설명 보기">와</a>는 와인스타인 주봉 단계이며 2단계는 상승 추세입니다.</p>
+      <p class="interestIntro">최근 강한 섹터와 상승 추세 종목이 늘어나는 섹터를 모았습니다. ${stageLink()}는 와인스타인 주봉 단계이며 2단계는 상승 추세입니다.</p>
       ${links.join("")}</section>`:"";
     return {marks,html};
   }
@@ -175,7 +180,7 @@ window.Desk = (() => {
         selectSector(button.getAttribute("aria-pressed")==="true"?"all":button.dataset.wave,mk);
       };
       document.addEventListener("click",e=>{
-        const b=e.target.closest(".interestList button");
+        const b=e.target.closest(".interestOpen")?.closest(".interest");
         if(!b)return;
         if(b.dataset.interest){
           selectSector(b.dataset.interest,b.dataset.region);
