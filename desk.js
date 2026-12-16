@@ -128,7 +128,8 @@ window.Desk = (() => {
     const url = new URL("watch/", document.baseURI);
     url.searchParams.set("market", region);
     url.searchParams.set("sector", name);
-    location.assign(url);
+    const target = document.body.dataset.page === "sector-panel" ? window.parent : window;
+    target.location.assign(url);
   }
   function showWaves(region) {
     const w=waves[region];
@@ -198,6 +199,9 @@ window.Desk = (() => {
       const button = event.target.closest("[data-wave]");
       if (button) openSectorWatch(button.dataset.wave, ixTab);
     };
+    mountSectorLinks();
+  }
+  function mountSectorLinks() {
     document.addEventListener("click", event => {
       const card = event.target.closest(".interestOpen")?.closest(".interest");
       if (!card) return;
@@ -270,5 +274,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,sync,breadth,levels,status,ftd,interests,homeSection,showWaves};
+  return {mount,prepare,sync,breadth,levels,status,ftd,interests,homeSection,showWaves,mountSectorLinks};
 })();

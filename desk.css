@@ -38,6 +38,12 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk #when{line-height:1.55;font-size:12px;margin-top:4px}
 .watchdesk .side{top:var(--serobar-height,62px);background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
 .watchdesk.has-side #serobar{margin-left:-370px}
+.serosite.with-sector-sidebar{padding-left:370px}
+.serosite.with-sector-sidebar #serobar{margin-left:-370px}
+#sectorSidebarFrame{position:fixed;inset:var(--serobar-height,62px) auto 0 0;width:360px;height:calc(100dvh - var(--serobar-height,62px));border:0;border-right:1px solid var(--line);background:var(--card);z-index:25}
+.sector-embed{background:var(--card);min-height:100vh}
+.sector-embed>header,.sector-embed>main,.sector-embed>footer,.sector-embed>.reload{display:none!important}
+.watchdesk.sector-embed .side{display:block;position:static;width:100%;height:auto;box-sizing:border-box;border:0}
 .watchdesk .rankTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;margin:6px 0;font-size:16px;letter-spacing:-.5px}
 .watchdesk .side h3{font-size:18px;letter-spacing:-.5px}
 .watchdesk .rankTime{color:var(--sub);font-size:12px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}

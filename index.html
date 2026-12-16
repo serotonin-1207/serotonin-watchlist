@@ -320,9 +320,18 @@ let D = /*DATA*/null;
 const fixedMarket = document.body.dataset.market;
 const THEME_PAGE = Boolean(fixedMarket);
 const pageParams = new URLSearchParams(location.search);
+const SECTOR_EMBED = !THEME_PAGE && pageParams.get("panel") === "sector";
 const legacyWatch = /^#(?:s=|c-|canslim$)/.test(location.hash);
-const HOME_PAGE = !THEME_PAGE && !D && document.body.dataset.page !== "watch" && !legacyWatch;
-if (!THEME_PAGE) document.body.dataset.page = HOME_PAGE ? "home" : "watch";
+const HOME_PAGE = !SECTOR_EMBED && !THEME_PAGE && !D && document.body.dataset.page !== "watch" && !legacyWatch;
+if (SECTOR_EMBED) {
+  document.body.dataset.page = "sector-panel";
+  document.body.classList.add("sector-embed", "serosite", "watchdesk");
+  document.title = "섹터 등락 순위";
+  const target = document.createElement("base");
+  target.target = "_top";
+  document.head.prepend(target);
+}
+else if (!THEME_PAGE) document.body.dataset.page = HOME_PAGE ? "home" : "watch";
 const watchSector = !THEME_PAGE && !HOME_PAGE ? pageParams.get("sector") : null;
 const pageMarket = pageParams.get("market");
 let priorityOnly = false;
@@ -542,7 +551,7 @@ function boxes() {
 // 가격이 움직이면 네모의 숫자도 따라간다. ⚡만 보고 있을 때는 목록도 다시 그린다.
 let rtShown = "";
 setInterval(() => {
-  if (HOME_PAGE || !D || document.hidden) return;
+  if (HOME_PAGE || SECTOR_EMBED || !D || document.hidden) return;
   $("boxes").querySelectorAll("button").forEach((b) => {
     const e = b.querySelector("b"), n = String(mine().filter((r) => inBox(r, b.dataset.v)).length);
     if (e.textContent !== n) e.textContent = n;
@@ -687,14 +696,22 @@ if (THEME_PAGE) {
     : "미국 시세는 Yahoo Finance에서 받습니다. 단계·차트·시총·밸류에이션은 예약 갱신합니다. 20거래일 고가는 마감한 정규장 일봉으로 계산합니다.";
 }
 async function boot() {
-  window.Desk?.mount();
+  if (SECTOR_EMBED) window.Desk?.mountSectorLinks();
+  else window.Desk?.mount();
   const remote = !D;
   if (remote) {
-    try { D = await fetch("data.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); }
-    catch (e) { $(HOME_PAGE ? "ix" : "list").textContent = "자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."; return; }
+    try {
+      D = await fetch(SECTOR_EMBED ? "data.json" : "data.json?" + Date.now(),
+        {cache: SECTOR_EMBED ? "no-cache" : "no-store"}).then((r) => r.json());
+    } catch (e) {
+      $(SECTOR_EMBED ? "side" : HOME_PAGE ? "ix" : "list").textContent =
+        "자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.";
+      return;
+    }
   }
   if (!THEME_PAGE) window.Desk?.prepare?.(D);
-  if (HOME_PAGE) {
+  if (SECTOR_EMBED) drawSide();
+  else if (HOME_PAGE) {
     window.Desk?.sync();
     drawIndices();
     if (location.hash) requestAnimationFrame(() => window.Desk?.homeSection(location.hash));
@@ -707,6 +724,7 @@ async function boot() {
     setInterval(refreshSnapshot, 60000);
     document.addEventListener("visibilitychange", refreshSnapshot);
   }
+  if (SECTOR_EMBED) return;
   pollLive();
   setInterval(pollLive, LIVE_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
@@ -740,7 +758,8 @@ async function refreshSnapshot() {
     if (funds(next)!==funds(D)) ixWs?.close();
     D=next;
     for (const cache of [holdCache,secExtra,secFail]) for (const key of Object.keys(cache)) delete cache[key];
-    if (HOME_PAGE) { window.Desk?.sync(); drawIndices(); }
+    if (SECTOR_EMBED) drawSide();
+    else if (HOME_PAGE) { window.Desk?.sync(); drawIndices(); }
     else init();
   } catch (err) { console.warn("감시목록 집계 갱신 보류",err); }
   finally { snapshotBusy=false; }
@@ -1557,7 +1576,8 @@ function sectorHtml(market, tabs="") {
 // 🌡️ 섹터 등락 순위 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
 const secQuote = {};  // code -> {price, change, date, time, open, seen} (ixQuote 와 같은 모양)
 const SIDE_MQ = window.matchMedia("(min-width:1200px)");
-const sideOn = () => HOME_PAGE && SIDE_MQ.matches && !!(D && D.sectors && (D.sectors.KR || []).length);
+const sideOn = () => (SECTOR_EMBED || (HOME_PAGE && SIDE_MQ.matches))
+  && Boolean(D?.sectors?.KR?.length || D?.sectors?.US?.length);
 SIDE_MQ.addEventListener("change", () => drawIndices());
 // 사이드바: 위에서 한국·미국을 고르고, 그 나라 지수 카드(FTD 한 줄)와 섹터 카드(와인스타인 단계)를 오늘 등락순으로
 const sideHour = () => new Date(Date.now() + 9 * 3600000).getUTCHours();
@@ -1590,7 +1610,7 @@ document.addEventListener("keydown",e=>{
 });
 function drawSide() {
   const on = sideOn();
-  document.body.classList.toggle("has-side", on);
+  if (!SECTOR_EMBED) document.body.classList.toggle("has-side", on);
   if (!on) { if (sideHtml) { $("side").innerHTML = sideHtml = ""; } return; }
   const m = sideTab === "US" ? "US" : "KR";
   const tabs = `<div class="tabs">${[["KR", "한국"], ["US", "미국"]].map(([v, label]) =>
@@ -1646,6 +1666,7 @@ function nightRow() {
     + `<b>주간 종가<small>${f(n.base)}</small></b><b>저~고<small>${Number(n.low).toFixed(1)}~${Number(n.high).toFixed(1)}</small></b></div>`;
 }
 function drawIndices() {
+  if (SECTOR_EMBED) { drawSide(); return; }
   if ((!HOME_PAGE && !THEME_PAGE) || !D || !D.indices) return;
   ixTabs();
   drawSide();
@@ -1698,9 +1719,10 @@ function ixTick() {  // 국내 지수: 네이버 (JSONP), 장중 5초마다
 }
 let ixWs = null, ixRetry = 2000, ixPaint = 0;
 function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
-  if (!D || !D.indices || (ixWs && ixWs.readyState <= 1)) return;
+  if (!D || (ixWs && ixWs.readyState <= 1)) return;
   const secs = ((D.sectors && D.sectors.US) || []).map((x) => x.code);
-  const codes = D.indices.map((x) => x.code).filter((c) => c[0] === "^").concat(secs);
+  const codes = SECTOR_EMBED ? secs : (D.indices || []).map((x) => x.code).filter((c) => c[0] === "^").concat(secs);
+  if (!codes.length) return;
   ixWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
   ixWs.onopen = () => { ixRetry = 2000; ixWs.send(JSON.stringify({ subscribe: codes })); };
   ixWs.onmessage = (ev) => {
@@ -1720,6 +1742,7 @@ function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
   ixWs.onerror = () => { try { ixWs.close(); } catch (e) {} };
 }
 function startQuotes() {
+  if (SECTOR_EMBED) { secTick(); ixStream(); return; }
   if (!HOME_PAGE) { krTick(); usStream(); }
   if (HOME_PAGE || THEME_PAGE) { drawIndices(); ixTick(); ixStream(); secTick(); }
 }

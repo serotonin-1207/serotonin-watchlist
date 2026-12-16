@@ -1,4 +1,11 @@
 (()=>{
+  const readTheme=()=>localStorage.getItem("seroMode")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  if(document.body.dataset.page==="sector-panel"){
+    const applyTheme=()=>{document.documentElement.dataset.sero=readTheme()};
+    applyTheme();
+    window.addEventListener("storage",e=>{if(e.key==="seroMode")applyTheme()});
+    return;
+  }
   const base=new URL("./",document.currentScript.src);
   const path=location.pathname.slice(base.pathname.length).split("/")[0];
   const route=document.body.dataset.page === "watch" ? "watch" : path === "index.html" ? "" : path;
@@ -56,6 +63,25 @@
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
   }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" aria-label="화면 테마 변경"></button></div><div id="subnav" role="navigation" hidden></div>`;
   document.body.prepend(nav);document.body.classList.add("serosite");
+  if(route && location.protocol!=="file:"){
+    const wide=matchMedia("(min-width:1200px)");
+    let frame;
+    const updateSidebar=()=>{
+      document.body.classList.toggle("with-sector-sidebar",wide.matches);
+      if(wide.matches && !frame){
+        frame=document.createElement("iframe");
+        frame.id="sectorSidebarFrame";
+        frame.title="섹터 등락 순위";
+        frame.src=url("?panel=sector");
+        nav.after(frame);
+      }else if(!wide.matches && frame){
+        frame.remove();
+        frame=null;
+      }
+    };
+    wide.addEventListener("change",updateSidebar);
+    updateSidebar();
+  }
   const popup=nav.querySelector("#subnav");
   // Keep the sticky tools and sector sidebar below both rows when the menu wraps.
   new ResizeObserver(() => document.body.style.setProperty("--serobar-height", nav.offsetHeight + "px")).observe(nav);
@@ -96,6 +122,6 @@
     document.documentElement.dataset.sero=key;
     scheme.innerHTML=key==="dark"?icon(groups.find(g=>g[1]==="opening/")[2]):icon("M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11");
   }
-  theme(localStorage.getItem("seroMode")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+  theme(readTheme());
   scheme.onclick=()=>{const key=document.documentElement.dataset.sero==="dark"?"light":"dark";localStorage.setItem("seroMode",key);theme(key)};
 })();
