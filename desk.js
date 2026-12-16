@@ -216,6 +216,73 @@ window.Desk = (() => {
       fund?.querySelector(".ix-row[role=button]")?.focus({preventScroll:true});
     });
   }
+  function indexGuide() {
+    const tabs = [
+      ["ftd", "FTD", `
+        <p>FTD(반등 확인일)는 조정 뒤 지수가 거래량을 동반해 상승하면서 반등을 확인한 날입니다.</p>
+        <dl>
+          <dt>반등 1일째</dt><dd>전 거래일보다 오르거나, 당일 고가와 저가의 중간값 이상에서 마감한 핑크 데이가 나오면 시작합니다. 거래량 최저 조건은 없습니다.</dd>
+          <dt>FTD 완성</dt><dd>반등 4거래일째부터 지수가 전 거래일 종가보다 1.5% 이상 오르고 거래량도 늘어난 날을 FTD로 판정합니다. 장중에 반등 1일째 저점 아래로 내려가면 반등을 다시 셉니다.</dd>
+          <dt>필요 종가·거래량</dt><dd>직전 확정 일봉을 기준으로 필요한 수치를 보여줍니다. ‘현재 대비’ 상승·하락률은 카드에 표시된 현재 지수값에서 계산합니다.</dd>
+        </dl>`],
+      ["distribution", "분산일", `
+        <p>상승 추세에서 지수가 전 거래일보다 0.2% 이상 내리고 거래량이 늘어난 날입니다. 쌓일수록 상승세가 약해지는 신호로 봅니다.</p>
+        <dl>
+          <dt>집계 기간</dt><dd>최근 25거래일 안의 분산일을 셉니다. 지수가 해당 분산일 종가보다 5% 이상 오르면 그날은 집계에서 빠집니다.</dd>
+          <dt>4회부터</dt><dd>상승 압박으로 표시합니다.</dd>
+          <dt>6회에 도달</dt><dd>조정 진입으로 판정합니다.</dd>
+        </dl>`],
+      ["averages", "20일·50일선", `
+        <p>20일선은 최근 20거래일, 50일선은 최근 50거래일의 종가 평균입니다. 카드 오른쪽의 화살표와 퍼센트는 표시된 지수가 각 평균선보다 얼마나 위나 아래인지 보여줍니다.</p>
+        <dl>
+          <dt>20일 ↓ −1.3%</dt><dd>현재 표시된 지수가 20일선보다 1.3% 아래라는 뜻입니다.</dd>
+          <dt>신규 매수 주의</dt><dd>국내·미국 지수 모두 최근 확정 종가가 50일선 아래면 경고가 표시됩니다. 미국 지수는 FTD 미완성, 반등 저점 이탈, 분산일 누적도 경고 이유로 표시합니다.</dd>
+          <dt>추가 이동평균선</dt><dd>코스닥에는 120일선, 미국 지수에는 60일선도 함께 표시합니다.</dd>
+        </dl>`],
+      ["card", "카드 읽는 법", `
+        <p><strong>코스피 12월 16일 마감 카드</strong>를 예로 들면 이렇게 읽습니다.</p>
+        <dl>
+          <dt>지수와 이동평균선</dt><dd>5,039.69p로 전 거래일보다 0.59% 올랐습니다. 지수는 20일선보다 1.3%, 50일선보다 7.1% 아래입니다.</dd>
+          <dt>FTD와 실패 저점</dt><dd>11월 23일에 반등을 시작해 5거래일째인 11월 27일에 FTD가 완성됐습니다. 카드 기준 완성 후 13거래일이 지났고, 현재 지수에서 8.99% 하락하면 이탈 경계인 4,586.80p에 닿습니다.</dd>
+          <dt>분산일</dt><dd>집계에 남은 분산일은 1회입니다. 12월 15일의 −2.36%는 그날 지수의 종가 등락률입니다.</dd>
+          <dt>폭락 경고</dt><dd>12월 11일 종가가 전 거래일보다 5.36% 낮았다는 기록입니다. 반등 시도나 상승 확인 중 종가가 전 거래일보다 3% 이상 하락하면 표시됩니다.</dd>
+          <dt>신규 매수 주의</dt><dd>이 카드에서는 종가가 50일선 아래여서 경고가 표시됐습니다. FTD는 카드에 표시된 대로 유효합니다.</dd>
+        </dl>`],
+    ];
+    const guide = document.createElement("section");
+    guide.className = "indexGuide";
+    guide.setAttribute("aria-labelledby", "indexGuideHeading");
+    guide.innerHTML = `<h3 id="indexGuideHeading">지수 해석 가이드</h3>
+      <div class="guideTabs" role="tablist" aria-label="지수 해석 주제">
+        ${tabs.map(([id, title]) => `<button type="button" role="tab" id="indexGuideTab-${id}" aria-controls="indexGuidePanel-${id}" aria-selected="${id === "card"}" tabindex="${id === "card" ? 0 : -1}">${title}</button>`).join("")}
+      </div>
+      ${tabs.map(([id, , body]) => `<div class="guidePanel" role="tabpanel" id="indexGuidePanel-${id}" aria-labelledby="indexGuideTab-${id}" tabindex="0"${id === "card" ? "" : " hidden"}>${body}</div>`).join("")}`;
+    const tablist = guide.querySelector('[role="tablist"]');
+    const buttons = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = guide.querySelectorAll('[role="tabpanel"]');
+    function select(index) {
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-selected", String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+    }
+    tablist.addEventListener("click", (event) => {
+      const index = buttons.indexOf(event.target.closest('[role="tab"]'));
+      if (index >= 0) select(index);
+    });
+    tablist.addEventListener("keydown", (event) => {
+      const index = buttons.indexOf(event.target);
+      if (index < 0) return;
+      const last = buttons.length - 1;
+      const next = {ArrowLeft: index === 0 ? last : index - 1, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last}[event.key];
+      if (next == null) return;
+      event.preventDefault();
+      select(next);
+      buttons[next].focus();
+    });
+    return guide;
+  }
   function mountHome(head) {
     const home = document.createElement("main");
     home.id = "homeDesk";
@@ -224,17 +291,12 @@ window.Desk = (() => {
       <div class="homeHeading"></div>
       <section id="marketDesk" aria-labelledby="marketHeading">
         <h2 id="marketHeading">주요 지수</h2>
-        <details class="distributionHelp">
-          <summary>분산일 기준</summary>
-          <p>상승 추세에서 지수가 전 거래일보다 0.2% 이상 내리고 거래량이 늘어난 날입니다. 최근 25거래일을 세며, 지수가 해당 분산일 종가보다 5% 이상 오르면 그날은 집계에서 빠집니다.</p>
-          <p>분산일이 4회 이상이면 상승 추세가 약해지는 <strong>상승 압박</strong>, 6회에 이르면 <strong>조정 진입</strong>으로 판정합니다.</p>
-        </details>
       </section>
       <div id="flowsDesk"><div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div></div>`;
     $("title").textContent = "지수·수급";
     $("reload").textContent = "새로고침";
     home.querySelector(".homeHeading").append($("title"), $("reload"));
-    home.querySelector("#marketDesk").append($("ix"));
+    home.querySelector("#marketDesk").append($("ix"), indexGuide());
     home.querySelector("#flowsDesk").prepend($("flows"));
     mountSectorTools();
     head.replaceWith(home);

@@ -123,11 +123,17 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
-#marketDesk .distributionHelp{font-size:12px;line-height:1.5;color:var(--sub)}
-#marketDesk .distributionHelp summary{width:fit-content;padding:5px 2px;cursor:pointer;color:var(--accent)}
-#marketDesk .distributionHelp[open]{padding:3px 10px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-#marketDesk .distributionHelp p{margin:4px 0}
-#marketDesk .distributionHelp strong{color:var(--text)}
+.indexGuide{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.indexGuide h3{margin:0 0 8px;color:var(--text);font-size:15px}
+.indexGuide .guideTabs{display:flex;flex-wrap:wrap;gap:5px}
+.indexGuide [role=tab]{min-height:36px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);font:inherit;font-size:12px;cursor:pointer}
+.indexGuide [role=tab][aria-selected=true]{background:var(--bg);border-color:var(--accent);color:var(--text);font-weight:700}
+.indexGuide [role=tab]:focus-visible,.indexGuide .guidePanel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.indexGuide .guidePanel{margin-top:10px;font-size:13px;line-height:1.55;color:var(--sub)}
+.indexGuide .guidePanel p{margin:0 0 6px}
+.indexGuide .guidePanel dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
+.indexGuide .guidePanel dt,.indexGuide .guidePanel strong{font-weight:700;color:var(--text)}
+.indexGuide .guidePanel dd{margin:0}
 #marketDesk .ix-line{gap:8px}
 #marketDesk .ix-row{padding:10px 12px;align-content:start;row-gap:6px;min-width:0}
 #marketDesk .ix-row .n{font-size:14px}
@@ -142,6 +148,10 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #marketDesk .ix-row{padding:8px;gap:4px}
   #marketDesk .ix-row .n{font-size:13px}
   #marketDesk .ix-row .f{font-size:11.5px}
+  .indexGuide .guideTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .indexGuide [role=tab]{min-height:42px}
+  .indexGuide .guidePanel dl{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .indexGuide .guidePanel dd:not(:last-child){margin-bottom:6px}
   #flowsDesk .flows,#flowsDesk .flowEmpty{padding:10px}
 }
 @media(max-width:365px){
