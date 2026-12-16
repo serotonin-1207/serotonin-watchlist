@@ -1451,7 +1451,8 @@ function ftdLine(f) {
   const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
   const rows = [];
   if (f.state === "uptrend" && f.ftd) {
-    rows.push(`<em class="up2">FTD 완성</em> ${md(f.ftd.date)} · 완성 후 <b>${f.ftd.since}</b>거래일째 <small>(반등 ${f.ftd.day}일째 · 1일째 ${md(f.day1)})</small>`
+    const rallyDay = f.ftd.day > 0 ? `반등 ${f.ftd.day}일째 ` : "";
+    rows.push(`<em class="up2">${rallyDay}FTD 완성</em> ${md(f.ftd.date)} · 완성 후 <b>${f.ftd.since}</b>거래일째 <small>(1일째 ${md(f.day1)})</small>`
       + (/압박/.test(f.label) ? ' · <b class="warnb">상승 압박</b>' : ""));
   } else if (f.rally_day > 0) {
     rows.push(`<em class="try">FTD 미완성</em> · ${f.pink ? `<span class="pk">핑크 데이</span> ${md(f.day1)} (1일째)` : `1일째 ${md(f.day1)} (오른 날)`} · 반등 시도 <b>${f.rally_day}</b>일째`);
