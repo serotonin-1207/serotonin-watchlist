@@ -2,10 +2,8 @@
 const StockValuation = (() => {
   let catalog = {};
   const formatter = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
-  const whole = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 0 });
   const positive = (n) => Number.isFinite(n) && n > 0;
-  const marketCap = (n) => n >= 1e13 ? whole.format(n / 1e12) + "조원"
-    : n >= 1e12 ? (n / 1e12).toFixed(1) + "조원" : whole.format(n / 1e8) + "억원";
+  const marketCap = (n) => KrwAmount.compactWon(n, { unit: true });
   const ratio = (n) => n === "loss" ? "적자" : positive(n) ? formatter.format(n) + "배" : "—";
   const fields = [
     ["per", "PER", "최근 실적 기준 주가수익비율"],

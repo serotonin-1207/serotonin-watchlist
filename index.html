@@ -305,6 +305,7 @@
 <aside class="side" id="side" aria-label="섹터 등락 순위"></aside>
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
+<script src="krw.js"></script>
 <script src="valuation.js"></script>
 <script src="desk.js"></script>
 <script>
@@ -383,8 +384,6 @@ function pull(r) {
 }
 const MARK_CLASS = { O: "mO", "△": "mT" };
 const condInner = (v) => v.marks.map(([name, m, note]) => `<div>${name}<b class="${MARK_CLASS[m] || "mX"}">${m}</b><i>${note}</i></div>`).join("");
-// 시총(원): 1조 아래는 억, 10조 아래는 소수 한 자리 조.
-const capText = (v) => v >= 1e13 ? Math.round(v / 1e12).toLocaleString() + "조" : v >= 1e12 ? (v / 1e12).toFixed(1) + "조" : Math.round(v / 1e8).toLocaleString() + "억";
 const pullTag = (v) => (v && v.state === "in" ? "▼ 눌림 구간" : v && v.state === "near" ? "▼ 눌림 구간 근접" : "");
 // 마지막 종가에 걸린 매수 조건. 눌림은 build.py 가, 돌파(깡토+와인스타인)는 목록을 올리는 PC 가 계산한다.
 function buys(r) {
@@ -475,7 +474,7 @@ function card(r) {
     ${b.length ? `<span class="btag">✅ 종가 조건 충족 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
-    ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${capText(r.cap)}원</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
+    ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${KrwAmount.compactWon(r.cap, {unit:true})}</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
     ${THEME_PAGE ? `<div class="theme-level">${themeLevel(r)}</div>${r.note ? `<div class="theme-note">${esc(r.note)}</div>` : ""}` : ""}
     ${detail}
     ${spark(r)}
@@ -786,7 +785,7 @@ async function openLocked(key, env) {  // a wrong key throws
   const k = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(env.iv) }, k, bytes(env.data))));
 }
-const eok = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(1) + "조" : Math.abs(v).toLocaleString() + "억");
+const eok = (v) => KrwAmount.eok(v, { signed: true });
 // 그래프 한 장. points = [[가로 0~1, 개인, 외국인, 기관]], ticks = [[가로 0~1, 글자]], early = 점선으로 그릴 앞부분
 function flowChart(points, ticks, early = []) {
   if (points.length + early.length < 2) return `<div class="fnote">그래프는 숫자가 두 번 쌓이면 나타납니다 (2분 뒤)</div>`;
@@ -831,7 +830,7 @@ function periodDays(rows, recent, mode, today) {
 // 항복 그림: 점 하나 = 하루. 가로 = 지수 등락(%), 세로 = 개인 순매수(억). 왼쪽 아래(3사분면) = 지수도 내리고 개인도 판 날
 const capDown = (p) => p[1] < 0 && p[2] < 0;
 const capSign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "");
-const capSum = (v) => capSign(v) + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
+const capSum = eok;
 const capPct = (v) => capSign(v) + Math.abs(v).toFixed(2) + "%";
 const capTone = (v) => (v > 0 ? "cap-up" : v < 0 ? "cap-dn" : "");
 const CAP_SPANS = [[20, "1개월"], [60, "3개월"], [250, "1년"]];
@@ -884,7 +883,7 @@ function capView(points, now, key, score, compare) {
   const line = (x1, y1, x2, y2, more) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${more}/>`;
   let s = `<rect x="${L}" y="${y(0)}" width="${x(0) - L}" height="${H - B - y(0)}" fill="#d93025" opacity=".13"/>`;
   [-1, -0.5, 0, 0.5, 1].forEach((f) => {
-    s += line(L, y(f * ym), W - R, y(f * ym), `stroke-opacity="${f ? 0.13 : 0.5}"`) + text(L - 4, y(f * ym) + 3.5, capSign(f) + (f ? Math.abs(f * ym) / 10000 + "조" : "0"), 'text-anchor="end" opacity=".65"');
+    s += line(L, y(f * ym), W - R, y(f * ym), `stroke-opacity="${f ? 0.13 : 0.5}"`) + text(L - 4, y(f * ym) + 3.5, f ? capSum(f * ym) : "0", 'text-anchor="end" opacity=".65"');
     s += line(x(f * xm), T, x(f * xm), H - B, `stroke-opacity="${f ? 0.13 : 0.5}"`) + text(x(f * xm), H - B + 13, capSign(f) + Math.abs(f * xm) + "%", `text-anchor="${f === -1 ? "start" : f === 1 ? "end" : "middle"}" opacity=".65"`);
   });
   s += text(W - R, H - 3, "지수 등락 →", 'text-anchor="end" opacity=".65"') + text(L + 3, T + 11, "내렸는데 개인은 삼", 'opacity=".65"')
@@ -1107,10 +1106,9 @@ function foreignSelling(f, history, today) {
   }
   const limited = count === dates.length || !Number.isFinite(nets.get(dates[count]));
   const date = f.date === today ? "오늘" : esc(f.date.slice(5));
-  const units = Math.round(sold * 10), jo = Math.floor(units / 100000), rest = (units % 100000) / 10;
-  const amount = (jo ? jo + "조 " : "") + (rest ? rest.toLocaleString("ko-KR") + "억" : "");
+  const amount = KrwAmount.eok(sold, {unit:true});
   return `<div class="flowStreak"><b>${date} 외국인 ${count}거래일${limited ? " 이상" : "째"} 순매도${f.date === today ? " 중" : ""}</b>
-    <span>${esc(dates[count-1].slice(5))}부터 누적 <b class="down">${amount.trim()}원</b></span></div>`;
+    <span>${esc(dates[count-1].slice(5))}부터 누적 <b class="down">${amount}</b></span></div>`;
 }
 function flowBreakdown(f, past, k, dates) {
   // Same order as scripts/flows_web.py detail_days. 기타법인은 기관 소계와 별개.
@@ -1122,7 +1120,7 @@ function flowBreakdown(f, past, k, dates) {
   const snapshot = fallback ? ` · ${esc(asOf.slice(5))} ${esc(time)} 기준` : "";
   const cells = [2,1,3,4,5,6,7,0].map(i => {
     const net = rows.every(row => Number.isFinite(row[i])) ? Number(rows.reduce((sum,row) => sum + row[i], 0).toFixed(1)) : null;
-    const value = net === null ? "—" : eok(Math.abs(net) < 1 ? net : Math.round(net));
+    const value = net === null ? "—" : eok(net);
     return `<div${i ? "" : ' class="corp"'}>${kinds[i]}<b class="${tone(net)}">${value}</b></div>`;
   }).join("");
   return `<div class="flowBreakdown"><div class="flowHeading"><b>기관 상세${snapshot}</b><span>기타법인은 기관 합계에서 제외</span></div><div class="flowKinds">${cells}</div></div>`;
@@ -1153,10 +1151,9 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
       const caption = `전 거래일${date} ${esc(f.time)} 누적`;
       const unavailable = !past ? (note || "전 거래일 수급 기록을 받는 중…") : "같은 시각의 합산 기록이 없습니다";
       const values = prior.net ? `<div class="flowPreviousValues">${prior.net.map((net,i) => {
-        const amount = Math.abs(net).toLocaleString("ko-KR") + "억";
-        const sign = net > 0 ? "+" : net < 0 ? "−" : "";
+        const amount = KrwAmount.eok(Math.abs(net));
         const side = net > 0 ? "순매수" : net < 0 ? "순매도" : "수급";
-        return `<b class="${tone(net)}" aria-label="전 거래일 ${WHO[i][0]} ${side} ${amount}">${sign}${amount}</b>`;
+        return `<b class="${tone(net)}" aria-label="전 거래일 ${WHO[i][0]} ${side} ${amount}">${eok(net)}</b>`;
       }).join("")}</div>` : `<div class="fnote">${esc(unavailable)}</div>`;
       previousRow = `<div class="flowPreviousCaption">${caption}</div>${values}`;
     }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>세로토닌 모의운용 · 웹</title>
 <script src="lib/lightweight-charts.js"></script>
+<script src="../krw.js"></script>
 <script>
 /* 웹에서 보기 (scripts/app_web.py): the phone's bridge answered from data.json, read only. */
 (function () {
@@ -1327,9 +1328,11 @@
 </script>
 <script>
   const $ = (id) => document.getElementById(id);
+  const webKrw = typeof KrwAmount === "undefined" ? null : KrwAmount;
+  const largeWon = (value) => Math.abs(value) >= 1e12 && webKrw ? webKrw.won(Number(value)) : null;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (v, cur) => cur === "KRW"
-    ? Math.round(v).toLocaleString("ko-KR") + "원"
+    ? largeWon(v) ?? Math.round(v).toLocaleString("ko-KR") + "원"
     : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const price_ = (v, cur) => price(v, cur);
   const price = (v, cur) => cur === "KRW" ? Math.round(v).toLocaleString("ko-KR") : Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -1972,7 +1975,7 @@
   function pbCard(b, head) {
     const what = b.dip_market ? `<div class="filt"><b>오늘 판단</b>: ${esc(b.dip_market)}</div>` : "";
     if (!b.items.length) return `<section class="card">${head}${what}<div class="empty">어제 종가로 눌림 구간에 처음 들어온 주도주가 없습니다.</div></section>`;
-    const val = (v) => b.currency === "USD" ? `$${Math.round(v / 1e6).toLocaleString()}M` : `${Math.round(v / 1e8).toLocaleString()}억`;
+    const val = (v) => b.currency === "USD" ? `$${Math.round(v / 1e6).toLocaleString()}M` : webKrw?.compactWon(v) ?? `${Math.round(v / 1e8).toLocaleString()}억`;
     const rows = b.items.map((i) => `<div class="watch" data-chart='${esc(JSON.stringify({ key: i.key, name: i.name }))}'>
         <div class="pos-top"><span>${esc(shortName(i.name))} <span class="muted">${esc(i.code)}</span></span>
           <span>${price_(i.price, b.currency)} ${i.change != null ? `<span class="${tone(i.change)}">${pct(i.change)}</span>` : ""}</span></div>
@@ -1993,7 +1996,7 @@
         <div class="pos-top"><span>${esc(shortName(i.name))} <span class="muted">${esc(i.code)}</span></span>
           <span>${price_(i.price, b.currency)} ${i.change != null ? `<span class="${tone(i.change)}">${pct(i.change)}</span>` : ""}</span></div>
         <div class="pos-sub">20일선 ${price_(i.ma20, b.currency)} 대비 <b class="down">${pct(i.below)}</b></div>
-        <div class="src">시가총액 ${(i.mcap / 1e12).toFixed(1)}조 · 20일 평균 거래대금 ${Math.round(i.value20 / 1e8).toLocaleString()}억</div>
+        <div class="src">시가총액 ${webKrw?.compactWon(i.mcap) ?? `${(i.mcap / 1e12).toFixed(1)}조`} · 20일 평균 거래대금 ${webKrw?.compactWon(i.value20) ?? `${Math.round(i.value20 / 1e8).toLocaleString()}억`}</div>
         <span class="chip go">${esc(i.label)}</span></div>`).join("");
     return `<section class="card">${head}${market}${rows}</section>`;
   }
@@ -2073,7 +2076,7 @@
     if (!c) return "";
     const cls = /마감하면 FTD|1일째$|상승 유지/.test(c.verdict) && !/아님/.test(c.verdict) ? "go" : /실패|조정 진입|아님|부족 예상/.test(c.verdict) ? "bad" : "";
     const icon = (ok) => ok === true ? `<i class="y">✓</i>` : ok === false ? `<i class="n">✗</i>` : `<i class="w">…</i>`;
-    const value = c.value ? `<li><i>₩</i><span>1억 모의 보유분 지금 ${Math.round(c.value.value / 10000).toLocaleString()}만원 (${pct(c.value.ret)})</span></li>` : "";
+    const value = c.value ? `<li><i>₩</i><span>1억 모의 보유분 지금 ${largeWon(c.value.value) ?? `${Math.round(c.value.value / 10000).toLocaleString()}만원`} (${pct(c.value.ret)})</span></li>` : "";
     return `<div class="ftd-check"><div class="h"><span>${esc(c.title)}</span><b class="${cls}">${esc(c.verdict)}</b></div>
       <ul>${c.items.map((x) => `<li>${icon(x.ok)}<span>${esc(x.text)}</span></li>`).join("")}${value}</ul></div>`;
   }
@@ -2209,7 +2212,7 @@
   }
   function ftdCard(i) {
         const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
-        const man = (v) => `${Math.round(v / 10000).toLocaleString()}만원`;
+        const man = (v) => largeWon(v) ?? `${Math.round(v / 10000).toLocaleString()}만원`;
         const price = i.close != null ? `${num(i.close)} <span class="${tone(i.change)}">${pct(i.change)}</span>` : "";
         const lv = i.live;
         const live = lv ? `<div class="live"><b>장중 ${esc(lv.at.slice(11, 16))}</b> ${num(lv.close)} <span class="${tone(lv.change)}">${pct(lv.change)}</span>
@@ -2384,6 +2387,7 @@
   let flowChartObj = null;
   let flowCfgData = null;
   const flowEok = (v) => {
+    if (webKrw) return webKrw.eok(v, {signed:true});
     const a = Math.abs(Math.round(v)), sign = v > 0 ? "+" : v < 0 ? "−" : "";
     return a >= 10000 ? `${sign}${(a / 10000).toFixed(1)}조` : `${sign}${a.toLocaleString()}억`;
   };
@@ -2508,7 +2512,7 @@
   // 항복 그림: 점 하나 = 하루. 가로 = 지수 등락(%), 세로 = 개인 순매수(억). 왼쪽 아래(3사분면) = 지수도 내리고 개인도 판 날
   const capDown = (p) => p[1] < 0 && p[2] < 0;
   const capSign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "");
-  const capSum = (v) => capSign(v) + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
+  const capSum = (v) => webKrw ? flowEok(v) : capSign(v) + (Math.abs(v) >= 10000 ? (Math.abs(v) / 10000).toFixed(2) + "조" : Math.abs(Math.round(v)).toLocaleString() + "억");
   const capPct = (v) => capSign(v) + Math.abs(v).toFixed(2) + "%";
   const capTone = (v) => (v > 0 ? "cap-up" : v < 0 ? "cap-dn" : "");
   const CAP_SPANS = [[20, "1개월"], [60, "3개월"], [250, "1년"]];
