@@ -1473,7 +1473,7 @@ function ftdLine(f) {
   const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
   if (f.state === "uptrend") {
     const dates = f.dist || [];
-    rows.push(`분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b>`);
+    rows.push(`분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small>`);
     if (dates.length) {
       const items = dates.map((d) => `<span role="listitem">${md(d.date)} <span class="down">${pc(d.change)}</span></span>`);
       rows.push(`<span class="dist-days" role="list" aria-label="분산일 기록">${items.join("")}</span>`);
