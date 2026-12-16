@@ -617,6 +617,7 @@
   .ix-strip { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
   .ix-strip:empty { display: none; }
   .ix-row { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 2px 8px; padding: 6px 10px; background: var(--chip); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .ix-row.has-mid { grid-template-columns: 1fr auto auto auto auto; column-gap: 4px; }
   .ix-row .n { font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ix-row .n small { display: block; font-weight: 500; font-size: 10.5px; color: var(--sub); }
   .ix-row .p { text-align: right; }
@@ -1362,15 +1363,15 @@
   }
   window.onBridge = (id, result) => { const r = waiting[id]; delete waiting[id]; if (r) r(result); };
 
-  // ---- 맨 위 지수 5개: 20일선 · 60일선(코스닥 120일선) 위인지, 지금 가격으로. 장중 7초마다, 아니면 1분마다.
+  // ---- 주요 지수와 현재 가격의 이동평균선 간격. 장중 7초마다, 아니면 1분마다.
   let ixBusy = false, ixAt = 0, ixLive = true;
   const ixRow = (c) => {
     const move = c.change == null ? "" : `<small class="${c.change > 0 ? "up" : c.change < 0 ? "down" : ""}">${c.change > 0 ? "+" : ""}${c.change.toFixed(2)}%</small>`;
     const line = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
       + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
-    return `<div class="ix-row"><span class="n">${c.name}<small>${c.when}</small></span>`
+    return `<div class="ix-row${c.mid ? " has-mid" : ""}"><span class="n">${c.name}<small>${c.when}</small></span>`
       + `<span class="p">${c.price == null ? "–" : c.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${move}</span>`
-      + line(c.short) + line(c.long) + "</div>";
+      + line(c.short) + (c.mid ? line(c.mid) : "") + line(c.long) + "</div>";
   };
   // 주도주 탭의 시장 판정: 지수 카드와 같은 지금 가격으로 (trading/leaders.live_timing)
   let leadNow = {};
@@ -1804,6 +1805,13 @@
       ${items || '<div class="empty">눌림 계좌에 보유하거나 감시 중인 보안주가 없습니다.</div>'}</section>`;
   }
 
+  function dn4WeeklyLabel(weekly, currency) {
+    if (!weekly) return "";
+    const stage = weekly.stage === 1 ? "1단계 · 1→2 전환 관찰" : weekly.stage + "단계";
+    const level = weekly.stage <= 2 ? " · 기준가 " + price(weekly.level, currency) : "";
+    return " · 와인스타인 주봉 " + stage + level;
+  }
+
   function dn4Plans(data, options) {
     return [["KR", "kr", "국내", "KRW"], ["US", "us", "미국", "USD"]].filter(([, opt]) => options[opt])
       .map(([market, , label, currency]) => {
@@ -1817,7 +1825,7 @@
         const diagnostics = plan.diagnostics.map(r => `<div class="pos">
           <div class="pos-top"><span>${esc(r.name)} <span class="muted">${esc(r.code)}</span></span><span>${esc(r.reason)}</span></div>
           <div class="pos-sub">${esc(r.theme)}${r.pivot ? ` · ${r.setup ? "저항" : "참고 고점"} ${price(r.pivot, currency)}` : ""}
-          ${r.tests?.length ? ` · 시험일 ${r.tests.map(d => esc(d.slice(5))).join("·")}` : ""}</div>
+          ${r.tests?.length ? ` · 시험일 ${r.tests.map(d => esc(d.slice(5))).join("·")}` : ""}${dn4WeeklyLabel(r.weekly, currency)}</div>
         </div>`).join("");
         return `<details id="${id}" class="card"${$(id)?.open ? " open" : ""}>
           <summary><b>${label} V4 테마·저항선</b> · 돌파 관측 ${plan.themes.length}개 그룹</summary>
@@ -1936,9 +1944,9 @@
       if (bookKind(b.book) === "pb") return pbCard(b, head);
       if (!b.items.length) {
         const why = cur === "kc" ? "완료 주봉 패턴과 CAN SLIM 7개 조건을 모두 확인한 종목이 없습니다."
-          : cur === "dn4" ? "JDL 또는 베이스 저항 범위에 들어온 후보가 없습니다."
+          : cur === "dn4" ? "주봉 단계와 JDL·베이스 저항 범위를 함께 충족한 후보가 없습니다."
           : b.needs_market && !b.market_ok
-          ? "시장이 약세(지수가 60일 평균 아래)라 이 규칙은 신규 매수를 쉽니다."
+          ? "시장 이동평균 조건을 충족하지 않아 이 규칙은 신규 매수를 보류합니다."
           : "지금은 저항선 근처의 후보가 없습니다. 다음 일일 선별 뒤 다시 채워집니다.";
         return `<section class="card">${head}<div class="empty">${why}</div></section>`;
       }
@@ -1950,7 +1958,7 @@
         return `<div class="watch" data-chart='${esc(JSON.stringify({ key: i.key, name: i.name }))}'>
           <div class="pos-top"><span>${esc(shortName(i.name))} <span class="muted">${esc(i.code)}</span></span><span>${price} ${chg}</span></div>
           <div class="pos-sub">저항선 ${price_(i.pivot, b.currency)}${i.pace != null ? ` · 거래량 ${i.pace.toFixed(1)}배` : ""}</div>
-          <div class="src">${i.industry ? esc(i.theme || i.industry) + " · " + esc(i.setup || "주도 업종 베이스") : i.setup === "VCP" ? "VCP 조정" : i.stage != null ? `깡토 ${i.stage}단계` : ""}${i.rating != null ? ` · RS 등급 ${i.rating}` : i.rs != null ? ` · 상대강도 ${Number(i.rs).toFixed(0)}` : ""}${i.last_close != null && i.pivot ? ` · 선별 때 저항선 대비 ${pct((i.last_close / i.pivot - 1) * 100)}` : ""}</div>
+          <div class="src">${i.industry ? esc(i.theme || i.industry) + " · " + esc(i.setup || "주도 업종 베이스") : i.setup === "VCP" ? "VCP 조정" : i.stage != null ? `깡토 ${i.stage}단계` : ""}${dn4WeeklyLabel(i.weekly, b.currency)}${i.rating != null ? ` · RS 등급 ${i.rating}` : i.rs != null ? ` · 상대강도 ${Number(i.rs).toFixed(0)}` : ""}${i.last_close != null && i.pivot ? ` · 선별 때 저항선 대비 ${pct((i.last_close / i.pivot - 1) * 100)}` : ""}</div>
           <span class="chip ${WATCH_TONE[i.status] || ""}">${esc(i.label)}</span>${bar}
           ${i.canslim ? `<div class="filt"><b>CAN SLIM 7/7</b> · 컵 ${esc(i.canslim.cup_weeks)}주 · 손잡이 ${esc(i.canslim.handle_weeks)}주 · 깊이 ${esc(i.canslim.depth)}%<br>${Object.entries(i.canslim.checks || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</div>` : ""}
         </div>`;
