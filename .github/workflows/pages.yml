@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
-      - run: python bongsoo.py
+      - run: python bongsoo.py || python bongsoo.py --filings-only || echo "::warning::김봉수 전략 자료를 만들지 못했습니다."
       - run: python opening.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
       - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
@@ -45,7 +45,8 @@ jobs:
           cp index.html data.json valuation.json valuation.js valuation.css _site/
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
           mkdir -p _site/bongsoo
-          cp bongsoo/index.html bongsoo/data.js _site/bongsoo/
+          cp bongsoo/index.html _site/bongsoo/
+          if [ -s bongsoo/data.js ]; then cp bongsoo/data.js _site/bongsoo/; fi
           cp sector/*.json _site/sector/  # 섹터 온도계: 섹터 카드를 눌렀을 때 받는 구성 종목 카드 자료 (build.py)
           cp rules/index.html _site/rules/
           cp cycle/index.html _site/cycle/

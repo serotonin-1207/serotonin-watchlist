@@ -1,5 +1,6 @@
 """Build the public, read-only order-cycle research tab. No broker/phone calls."""
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -11,17 +12,13 @@ HERE = Path(__file__).resolve().parent
 FOLDER = HERE / 'bongsoo'
 
 
-def growing(seq):
-    return bool(seq and len(seq) == 3 and all(isinstance(v, (int,float)) for v in seq)
-                and 0 < seq[0] < seq[1] < seq[2])
-
-
-def category(item):
-    if not growing(item['balances']):
-        return '잔고 둔화'
-    if item.get('kind') == '신규 수주' and growing(item.get('orders')) and (item.get('div') or 0) > 0:
-        return '우선 연구'
-    return '추가 확인'
+def industry(item):
+    sector = item['sector']
+    if sector in ('조선', '선박 엔진', 'LNG 보냉재'):
+        return '조선·엔진'
+    if sector == '전력기기':
+        return sector
+    return '기타 비교'
 
 
 def market_check(index):
@@ -49,21 +46,27 @@ def snapshot(item):
     code = item['code']
     row = build.one({'code':code, 'market':'KR'}, {})
     ratios = valuation.lookup('KR', code, lambda url: build.get(url, tries=1, timeout=5), cap=True)
-    return dict(item, group=category(item), price=row.get('price'), date=row.get('date'),
+    return dict(item, price=row.get('price'), date=row.get('date'),
                 day=row.get('day'), stage=row.get('stage'), **ratios)
 
 
-def main():
+def main(filings_only=False):
     doc = json.loads((FOLDER/'filings.json').read_text(encoding='utf8'))
-    market_file = HERE/'data.json'
-    indices = (json.loads(market_file.read_text(encoding='utf8'))['indices'] if market_file.exists()
-               else build.indices(us=lambda code: []))
-    markets = {x['code']:market_check(x) for x in indices if x['code'] in ('KOSPI','KOSDAQ')}
-    with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(snapshot, doc['rows']))
-    data = dict(doc, rows=rows, markets=markets, at=datetime.now(build.KST).strftime('%Y-%m-%d %H:%M'))
-    (FOLDER/'data.js').write_text('window.orderStudy = ' + json.dumps(data,ensure_ascii=False) + ';\n',encoding='utf8')
+    rows, markets, at = doc['rows'], {}, None
+    if not filings_only:
+        market_file = HERE/'data.json'
+        indices = (json.loads(market_file.read_text(encoding='utf8'))['indices'] if market_file.exists()
+                   else build.indices(us=lambda code: []))
+        markets = {x['code']:market_check(x) for x in indices if x['code'] in ('KOSPI','KOSDAQ')}
+        with ThreadPoolExecutor(4) as pool:
+            rows = list(pool.map(snapshot, rows))
+        at = datetime.now(build.KST).strftime('%Y-%m-%d %H:%M')
+    rows = [dict(row, industry=industry(row)) for row in rows]
+    data = dict(doc, rows=rows, markets=markets, at=at)
+    temporary = FOLDER/'data.js.tmp'
+    temporary.write_text('window.orderStudy = ' + json.dumps(data, ensure_ascii=False) + ';\n', encoding='utf8')
+    temporary.replace(FOLDER/'data.js')
 
 
 if __name__ == '__main__':
-    main()
+    main(filings_only='--filings-only' in sys.argv[1:])

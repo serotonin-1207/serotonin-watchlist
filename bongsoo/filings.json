@@ -27,7 +27,10 @@
       "thesis": "3분기 신규 수주가 분기 매출 1,460억원의 1.91배다. 9개월 영업현금흐름은 전년 351억에서 629억원으로 늘었다.",
       "risk": "3분기 영업이익은 전년 대비 4.6% 증가에 그쳤다. 변압기 납기와 이익률 회복을 확인한다.",
       "extra": "12월 3일 미국향 변압기 254억원 계약",
-      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800226"
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800226",
+      "sales9m": 4605.12,
+      "salesBasis": "연결 수주·매출",
+      "capComparable": true
     },
     {
       "code": "103590",
@@ -81,7 +84,14 @@
       "thesis": "선박 엔진이 9월 잔고의 약 92%다. 9개월 매출은 전년 대비 62% 증가했다.",
       "risk": "신규 증감에는 계약 변경도 포함될 수 있다. 3분기 순증액은 둔화했고 이익은 이미 증가했다. 주주환원도 재확인이 필요하다.",
       "extra": "11월 9일 삼성중공업 엔진 361억원 계약",
-      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800366"
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800366",
+      "sales9m": 4729.98,
+      "salesBasis": "연결 엔진·기자재",
+      "capComparable": true,
+      "reportedMargin": [
+        18.86,
+        26.25
+      ]
     },
     {
       "code": "319400",
@@ -127,7 +137,10 @@
       "thesis": "9월 잔고 중 조선해양이 34조 9,024억원이다. 9개월 영업이익은 전년 대비 약 65% 증가했다.",
       "risk": "6월 대비 잔고 증가율은 0.23%다. 새 계약의 선가와 마진, 현금 환원을 따로 확인한다.",
       "extra": null,
-      "source": null
+      "source": null,
+      "sales9m": 92834,
+      "salesBasis": "연결 조선해양·토건",
+      "capComparable": true
     },
     {
       "code": "082740",
@@ -150,7 +163,14 @@
       "thesis": "3분기 누적 신규 수주는 2조 7,973억원이다. 잔고는 6월보다 줄었다.",
       "risk": "증감액에 연결 편입이 포함된다. 잔고만 보고 신규 수주가 꺾였다고 단정할 수 없다.",
       "extra": "한화엔진 3분기 실적 발표",
-      "source": "https://www.hanwha-engine.com/attach/download/48970ec7-2c9c-4214-8e81-76f82faf5f0f#page=3"
+      "source": "https://www.hanwha-engine.com/attach/download/48970ec7-2c9c-4214-8e81-76f82faf5f0f#page=3",
+      "sales9m": 11210.71,
+      "salesBasis": "연결 매출 대비 공시 잔고",
+      "capComparable": true,
+      "reportedMargin": [
+        9.5,
+        11.6
+      ]
     },
     {
       "code": "033500",
@@ -173,7 +193,9 @@
       "thesis": "초저온 보냉재 잔고가 두 분기 연속 감소했다.",
       "risk": "낮은 배수만으로 판단하기 어렵다. 신규 발주 회복과 현금 유입을 확인한다.",
       "extra": null,
-      "source": null
+      "source": null,
+      "sales9m": 5751.49,
+      "salesBasis": "초저온 보냉재 잔고 / PU단열재 부문 매출"
     },
     {
       "code": "042660",
@@ -196,7 +218,9 @@
       "thesis": "9개월 영업이익은 1조 6,629억원으로 늘었지만 잔고는 감소했다.",
       "risk": "선박 인도와 신규 계약의 속도, 수익성 높은 물량의 비중을 비교한다.",
       "extra": null,
-      "source": null
+      "source": null,
+      "sales9m": 125621.28,
+      "salesBasis": "해양부문, 연결조정 전"
     },
     {
       "code": "267260",
@@ -219,7 +243,10 @@
       "thesis": "연결 기준 잔고가 6월 정점에서 내려왔다.",
       "risk": "환율 영향을 분리하고 다음 분기 변압기 수주와 영업현금흐름을 확인한다.",
       "extra": null,
-      "source": null
+      "source": null,
+      "sales9m": 33581.76,
+      "salesBasis": "연결 전기전자부문",
+      "capComparable": true
     },
     {
       "code": "052460",
