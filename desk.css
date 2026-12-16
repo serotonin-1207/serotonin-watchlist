@@ -123,6 +123,11 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
+#marketDesk .distributionHelp{font-size:12px;line-height:1.5;color:var(--sub)}
+#marketDesk .distributionHelp summary{width:fit-content;padding:5px 2px;cursor:pointer;color:var(--accent)}
+#marketDesk .distributionHelp[open]{padding:3px 10px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#marketDesk .distributionHelp p{margin:4px 0}
+#marketDesk .distributionHelp strong{color:var(--text)}
 #marketDesk .ix-line{gap:8px}
 #marketDesk .ix-row{padding:10px 12px;align-content:start;row-gap:6px;min-width:0}
 #marketDesk .ix-row .n{font-size:14px}

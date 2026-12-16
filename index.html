@@ -63,6 +63,8 @@
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
+  .ix-row .dist-days { display:flex; flex-wrap:wrap; gap:4px; }
+  .ix-row .dist-days [role="listitem"] { padding:1px 6px; border:1px solid var(--line); border-radius:5px; white-space:nowrap; }
   .ix-strip:empty { display:none; }
   .ix-row { display:grid; grid-template-columns:1fr auto repeat(var(--nl, 2), auto); align-items:center; gap:2px 8px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13px; font-variant-numeric:tabular-nums; }
   .ix-row .n { font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -1470,10 +1472,12 @@ function ftdLine(f) {
   }
   const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
   if (f.state === "uptrend") {
-    const n = (f.dist || []).length;
-    const dates = (f.dist || []).map((d) => `${md(d.date)} ${pc(d.change)}`).join(", ");
-    rows.push(`분산일 <b class="${n >= 4 ? "warnb" : ""}">${n}회</b>`,
-      `<small>${dates ? `${dates} · ` : ""}25거래일 · 4회 압박 · 6회 조정</small>`);
+    const dates = f.dist || [];
+    rows.push(`분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b>`);
+    if (dates.length) {
+      const items = dates.map((d) => `<span role="listitem">${md(d.date)} <span class="down">${pc(d.change)}</span></span>`);
+      rows.push(`<span class="dist-days" role="list" aria-label="분산일 기록">${items.join("")}</span>`);
+    }
     if (crash) rows.push(`<b class="warnb">${crash}</b>`);
   } else if (crash) {
     rows.push(`<b class="warnb">${crash}</b> <small>(반등 힘이 약해졌다는 신호)</small>`);

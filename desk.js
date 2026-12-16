@@ -222,7 +222,14 @@ window.Desk = (() => {
     home.className = "deskHead";
     home.innerHTML = `
       <div class="homeHeading"></div>
-      <section id="marketDesk" aria-labelledby="marketHeading"><h2 id="marketHeading">주요 지수</h2></section>
+      <section id="marketDesk" aria-labelledby="marketHeading">
+        <h2 id="marketHeading">주요 지수</h2>
+        <details class="distributionHelp">
+          <summary>분산일 기준</summary>
+          <p>상승 추세에서 지수가 전 거래일보다 0.2% 이상 내리고 거래량이 늘어난 날입니다. 최근 25거래일을 세며, 지수가 해당 분산일 종가보다 5% 이상 오르면 그날은 집계에서 빠집니다.</p>
+          <p>분산일이 4회 이상이면 상승 추세가 약해지는 <strong>상승 압박</strong>, 6회에 이르면 <strong>조정 진입</strong>으로 판정합니다.</p>
+        </details>
+      </section>
       <div id="flowsDesk"><div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div></div>`;
     $("title").textContent = "지수·수급";
     $("reload").textContent = "새로고침";
