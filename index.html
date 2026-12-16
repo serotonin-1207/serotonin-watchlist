@@ -60,6 +60,7 @@
   .hold .card { margin:0; }
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
+  .ix-row .f.divider { border-top:1px solid var(--line); padding-top:4px; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
@@ -1443,9 +1444,9 @@ function ixRow(c) {
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   return `<div class="ix-row"${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd, c.ftdBase, c.quote)
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd, c.ftdBase, c.price)
     + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
-    + (c.warning ? `<span class="f"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + "</div>";
+    + (c.warning ? `<span class="f divider"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + "</div>";
 }
 function ixBuyWarning(x, ftd) {
   const reasons = [];
@@ -1459,7 +1460,7 @@ function ixBuyWarning(x, ftd) {
   return reasons.length ? `${reasons.join(" · ")} [IBD 방식]` : "";
 }
 // FTD 상태와 반등 경과를 첫 두 줄에 표시한다. 판정 출처는 trading/ftd.py (app/data.json → build.py ftd_notes).
-function ftdLine(f, base, quote) {
+function ftdLine(f, base, price) {
   if (!f || !f.label) return "";
   const md = (d) => String(d || "").slice(5), pc = (v) => `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
   const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -1479,26 +1480,38 @@ function ftdLine(f, base, quote) {
   }
   if (f.low && (f.state === "uptrend" || f.rally_day > 0)) {
     if (f.broken) rows.push(`<b class="warnb">저점 이탈 · ${f.state === "uptrend" ? "조정 진입" : "반등 재집계 필요"} (잠정)</b>`);
-    rows.push(`실패 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)})</small> · ${f.distance || "시세 대기"}`);
+    rows.push(`실패 저점 <b>${num(f.low.price)}p</b> <small>(${md(f.low.date)})</small> · ${ixLowDistance(f.low.price, price, true)}`);
   } else if (f.low?.price) {
-    rows.push(`조정 저점 <b>${num(f.low.price)}</b> <small>(${md(f.low.date)} · 참고)</small> · ${f.distance || "시세 대기"}`);
+    rows.push(`조정 저점 <b>${num(f.low.price)}p</b> <small>(${md(f.low.date)} · 참고)</small> · ${ixLowDistance(f.low.price, price, false)}`);
   }
-  if (f.state === "correction" && base) rows.push(...ftdTargets(f, base, quote));
-  const crash = f.crash ? `⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}` : "";
+  if (f.state === "correction" && base) rows.push(...ftdTargets(f, base, price));
+  let html = rows.map((r) => `<span class="f">${r}</span>`).join("");
   if (f.state === "uptrend") {
     const dates = f.dist || [];
-    rows.push(`분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small>`);
+    html += `<span class="f divider">분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small></span>`;
     if (dates.length) {
       const items = dates.map((d) => `<span role="listitem">${md(d.date)} <span class="down">${pc(d.change)}</span></span>`);
-      rows.push(`<span class="dist-days" role="list" aria-label="분산일 기록">${items.join("")}</span>`);
+      html += `<span class="f dist-days" role="list" aria-label="분산일 기록">${items.join("")}</span>`;
     }
-    if (crash) rows.push(`<b class="warnb">${crash}</b>`);
-  } else if (crash) {
-    rows.push(`<b class="warnb">${crash}</b> <small>(반등 힘이 약해졌다는 신호)</small>`);
   }
-  return rows.map((r) => `<span class="f">${r}</span>`).join("");
+  if (f.crash) {
+    const hint = f.state === "uptrend" ? "" : " <small>(반등 힘이 약해졌다는 신호)</small>";
+    html += `<span class="f divider"><b class="warnb">⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}</b>${hint}</span>`;
+  }
+  return html;
 }
-function ftdTargets(f, base, quote) {
+function ixDistancePct(change) {
+  const distance = Math.abs(change);
+  return distance > 0 && distance < 0.01 - 1e-9 ? "0.01% 미만" : `${distance.toFixed(2)}%`;
+}
+function ixLowDistance(level, price, failure) {
+  if (!(price > 0 && level > 0)) return "시세 대기";
+  const gap = (level - price) / price * 100;
+  if (gap > 0) return `저점 회복까지 <b>${ixDistancePct(gap)} 상승</b> 필요`;
+  if (gap === 0) return failure ? "현재 지수와 동일 · 이 아래면 이탈" : "현재 지수와 동일";
+  return `현재 대비 <b>${ixDistancePct(gap)} 하락</b> 시 ${failure ? "이탈 경계" : "저점 도달"}`;
+}
+function ftdTargets(f, base, price) {
   // 다음 거래일 기준도 기존 FTD 엔진과 같은 반등 4일째·1.5% 규칙을 쓴다.
   const firstFtdDay = 4, gain = 1.5;
   const close = f.close > 0 ? f.close : base.close;
@@ -1507,11 +1520,10 @@ function ftdTargets(f, base, quote) {
   }
   const format = (value) => value.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const date = base.date.slice(5);
-  const live = quote?.open && quote.date > base.date && quote.price > 0 && Math.abs(Date.now() - quote.seen) < 180000;
   const gapTo = (target) => {
-    if (!live) return "";
-    const gap = target - quote.price;
-    return gap > 0 ? ` · 현재가에서 ${format(gap)}p 필요` : " · 현재가 기준 충족";
+    if (!(price > 0)) return "";
+    const gap = (target - price) / price * 100;
+    return gap > 0 ? ` · 현재 대비 <b>${ixDistancePct(gap)} 상승</b> 필요` : " · 현재 지수는 목표가 이상";
   };
   if (!f.rally_day || f.broken) {
     const target = (Math.round(close * 100) + 1) / 100;
