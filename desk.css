@@ -19,7 +19,8 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .serosite{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .serosite .pages,.serosite .web-pages{display:none!important}
 #serobar,#serobar *,.watchdesk *,.session *{box-sizing:border-box}
-#serobar{background:#101e37;color:#fff;display:flex;align-items:center;gap:24px;padding:0 max(18px,calc((100% - 1350px)/2));height:62px;position:sticky;top:0;z-index:110;font:600 14px -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+#serobar{background:#101e37;color:#fff;position:sticky;top:0;z-index:110;font:600 14px -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+#serobar .serobarMain{display:flex;align-items:center;gap:24px;padding:0 max(18px,calc((100% - 1350px)/2));height:62px}
 #serobar a,#serobar button{font:inherit;background:none;color:inherit;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap;min-height:40px;cursor:pointer;padding:0 10px;margin:0;border-radius:8px;width:auto}
 #serobar .logo{font-size:21px;letter-spacing:-.8px;padding:0;color:#fff}
 #serobar svg{width:20px;height:20px;margin:0;flex:none}
@@ -28,14 +29,14 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 #serobar .here,#serobar button:hover,#serobar a:hover,#serobar button[aria-expanded=true]{color:#fff;background:#284468}
 #serobar .mobileGuide{display:none}
 #serobar #scheme{margin-left:auto}
-#subnav{position:absolute;top:54px;right:5%;max-width:90%;padding:10px;background:#182d4d;border-radius:12px;box-shadow:0 12px 32px #030c2133}
-#subnav:not([hidden]){display:flex;flex-wrap:wrap}
+#subnav{padding:4px 12px;background:#182d4d;border-top:1px solid #304464}
+#subnav:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
 .serosite :focus-visible{outline:3px solid #498dff;outline-offset:2px}
 .watchdesk header,.watchdesk #list,.watchdesk footer{max-width:1380px;padding-inline:22px}
 .watchdesk header{padding-top:20px;padding-bottom:0}
 .watchdesk #title{display:inline-block;letter-spacing:-.8px;font-size:24px;margin-bottom:8px}
 .watchdesk #when{line-height:1.55;font-size:12px;margin-top:4px}
-.watchdesk .side{top:62px;background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
+.watchdesk .side{top:var(--serobar-height,62px);background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
 .watchdesk.has-side #serobar{margin-left:-370px}
 .watchdesk .rankTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;margin:6px 0;font-size:16px;letter-spacing:-.5px}
 .watchdesk .side h3{font-size:18px;letter-spacing:-.5px}
@@ -85,7 +86,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk header:has(#deskTools){display:contents}
 .watchdesk #deskTools,.watchdesk .deskHead{max-width:1380px;margin:auto;padding-inline:22px}
 .watchdesk .deskHead{padding-top:14px}
-.watchdesk #deskTools{position:sticky;top:62px;z-index:22;background:var(--bg);padding-block:6px}
+.watchdesk #deskTools{position:sticky;top:var(--serobar-height,62px);z-index:22;background:var(--bg);padding-block:6px}
 .watchdesk #deskTools+.deskHead{padding-top:0}
 .watchdesk #list{scroll-margin-top:160px}
 .serosite:not(.watchdesk) #serobar .reload{position:static;box-shadow:none;font-size:12px;margin-left:auto;color:#e1eeff;padding-inline:6px}
@@ -174,7 +175,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 @media(max-width:920px){
   .watchdesk #deskTools,.watchdesk .deskHead{padding-inline:12px}
   .watchdesk #deskTools{top:48px}
-  #serobar{height:48px;padding:0 12px;gap:6px}
+  #serobar .serobarMain{height:48px;padding:0 12px;gap:6px}
   #serobar nav .guideTab{display:none}
   #serobar .mobileGuide{display:inline-flex;margin-left:auto;padding:0 7px;font-size:12px;gap:4px}
   #serobar .mobileGuide svg{width:16px;height:16px}
@@ -182,7 +183,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #serobar .logo{font-size:18px}
   #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;justify-content:space-around;gap:0;width:100%;border-top:1px solid #304464}
   #serobar nav a,#serobar nav button{font-size:11px;flex-direction:column;gap:5px;padding:5px 0;min-height:50px;width:16%;border-radius:9px}
-  #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));max-width:none;z-index:111}
+  #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));padding:4px;border:1px solid #304464;border-radius:12px;box-shadow:0 12px 32px #030c2133;z-index:111}
   .serosite{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   .serosite:not(.watchdesk) .reload{bottom:85px}
   .watchdesk header,.watchdesk #list{padding-inline:12px}
@@ -221,7 +222,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #serobar .wideLabel{display:none}
 }
 @media(min-width:921px) and (max-width:1250px){
-  #serobar{gap:8px;padding-inline:12px}
+  #serobar .serobarMain{gap:8px;padding-inline:12px}
   #serobar nav a,#serobar nav button{padding-inline:5px;gap:4px;font-size:13px}
 }
 @media(min-width:921px) and (max-width:1010px){

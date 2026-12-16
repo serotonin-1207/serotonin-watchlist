@@ -45,27 +45,32 @@
   const guideIcon=groups.find(([,path])=>path==="guide/")[2];
   const guideActive=route==="guide"?' aria-current="page"':"";
   const nav=document.createElement("div");nav.id="serobar";
-  nav.innerHTML=`<a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
+  nav.innerHTML=`<div class="serobarMain"><a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
     const current=links.length?links.some(([,p])=>p.startsWith(route+"/") && (route!=="app"||p==="app/"+(location.hash||"#accounts"))):route===path.split("/")[0];
     const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':
       path==="bongsoo/"?'<span>김봉수<span class="wideLabel"> 전략</span></span>':label);
-    return links.length?`<button data-menu="${i}" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
-  }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" aria-label="화면 테마 변경"></button><div id="subnav" hidden></div>`;
+    return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
+  }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" aria-label="화면 테마 변경"></button></div><div id="subnav" role="navigation" hidden></div>`;
   document.body.prepend(nav);document.body.classList.add("serosite");
   const popup=nav.querySelector("#subnav");
+  // Keep the sticky tools and sector sidebar below both rows when the menu wraps.
+  new ResizeObserver(() => document.body.style.setProperty("--serobar-height", nav.offsetHeight + "px")).observe(nav);
   function close(){popup.hidden=true;nav.querySelectorAll("[data-menu]").forEach(b=>b.setAttribute("aria-expanded","false"))}
   document.addEventListener("click",e=>{
     const b=e.target.closest("#serobar [data-menu]");
     const isOpen=b?.getAttribute("aria-expanded")==="true";close();
     if(!b||isOpen)return;
     b.setAttribute("aria-expanded","true");
-    popup.innerHTML=groups[b.dataset.menu][3].map(([l,p])=>`<a href="${url(p)}">${l}</a>`).join("");
+    const [label,,,links]=groups[b.dataset.menu];
+    popup.setAttribute("aria-label", label);
+    popup.innerHTML=links.map(([l,p])=>`<a href="${url(p)}">${l}</a>`).join("");
     popup.hidden=false;
     if(e.detail===0)popup.querySelector("a").focus();
   });
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!popup.hidden){nav.querySelector('[aria-expanded=true]')?.focus();close()}});
   popup.addEventListener("click",e=>{
     const a=e.target.closest("a");
+    if(a)close();
     if(route==="app" && a?.pathname===location.pathname && a.hash)window.showTabWeb?.(a.hash.slice(1));
     if(route||!a?.hash||a.pathname!==base.pathname)return;
     e.preventDefault();
