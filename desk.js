@@ -1,6 +1,9 @@
 /* The live quote and FTD snapshot deliberately retain separate timestamps. */
 window.Desk = (() => {
   const seen = new Set();
+  const guideUrl = window.location?.protocol === "file:"
+    ? "https://serotonin-1207.github.io/serotonin-watchlist/guide/"
+    : "guide/";
   function ftd(x,date,price) {
     const f=x.ftd, level=f?.low?.price;
     if (!level || !price || !(f.state==="uptrend" || f.rally_day>0)) return f;
@@ -112,7 +115,7 @@ window.Desk = (() => {
     }
     const html=links.length?`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
-      <p class="interestIntro">최근 강한 섹터와 상승 추세 종목이 늘어나는 섹터를 모았습니다. ‘와’는 와인스타인 주봉 단계이며 2단계는 상승 추세입니다.</p>
+      <p class="interestIntro">최근 강한 섹터와 상승 추세 종목이 늘어나는 섹터를 모았습니다. <a class="stageGuide" href="${guideUrl}#stages" aria-label="와인스타인 4단계 설명 보기">와</a>는 와인스타인 주봉 단계이며 2단계는 상승 추세입니다.</p>
       ${links.join("")}</section>`:"";
     return {marks,html};
   }
@@ -165,7 +168,7 @@ window.Desk = (() => {
       $("when").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
         <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
         <div id="waveList"></div>
-        <a class="waveGuide" href="${location.protocol==="file:" ? "https://serotonin-1207.github.io/serotonin-watchlist/" : ""}guide/#sectors">섹터 판정 기준 보기</a></section>`);
+        <a class="waveGuide" href="${guideUrl}#sectors">섹터 판정 기준 보기</a></section>`);
       $("waveList").onclick=e=>{
         const button=e.target.closest("[data-wave]");
         if(!button)return;
