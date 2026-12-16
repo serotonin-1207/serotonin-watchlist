@@ -252,21 +252,27 @@ window.Desk = (() => {
     const guide = document.createElement("section");
     guide.className = "indexGuide";
     guide.setAttribute("aria-labelledby", "indexGuideHeading");
-    guide.innerHTML = `<h3 id="indexGuideHeading">지수 해석 가이드</h3>
+    guide.innerHTML = `<details>
+      <summary id="indexGuideHeading">지수 해석 가이드</summary>
       <div class="guideTabs" role="tablist" aria-label="지수 해석 주제">
-        ${tabs.map(([id, title]) => `<button type="button" role="tab" id="indexGuideTab-${id}" aria-controls="indexGuidePanel-${id}" aria-selected="${id === "card"}" tabindex="${id === "card" ? 0 : -1}">${title}</button>`).join("")}
+        ${tabs.map(([id, title], i) => `<button type="button" role="tab" id="indexGuideTab-${id}" aria-controls="indexGuidePanel-${id}" aria-selected="false" tabindex="${i === 0 ? 0 : -1}">${title}</button>`).join("")}
       </div>
-      ${tabs.map(([id, , body]) => `<div class="guidePanel" role="tabpanel" id="indexGuidePanel-${id}" aria-labelledby="indexGuideTab-${id}" tabindex="0"${id === "card" ? "" : " hidden"}>${body}</div>`).join("")}`;
+      ${tabs.map(([id, , body]) => `<div class="guidePanel" role="tabpanel" id="indexGuidePanel-${id}" aria-labelledby="indexGuideTab-${id}" tabindex="0" hidden>${body}</div>`).join("")}
+    </details>`;
+    const disclosure = guide.querySelector("details");
     const tablist = guide.querySelector('[role="tablist"]');
     const buttons = Array.from(tablist.querySelectorAll('[role="tab"]'));
     const panels = guide.querySelectorAll('[role="tabpanel"]');
     function select(index) {
       buttons.forEach((button, i) => {
         button.setAttribute("aria-selected", String(i === index));
-        button.tabIndex = i === index ? 0 : -1;
+        button.tabIndex = i === (index < 0 ? 0 : index) ? 0 : -1;
         panels[i].hidden = i !== index;
       });
     }
+    disclosure.addEventListener("toggle", () => {
+      if (!disclosure.open) select(-1);
+    });
     tablist.addEventListener("click", (event) => {
       const index = buttons.indexOf(event.target.closest('[role="tab"]'));
       if (index >= 0) select(index);

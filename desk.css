@@ -123,12 +123,14 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
-.indexGuide{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.indexGuide h3{margin:0 0 8px;color:var(--text);font-size:15px}
+.indexGuide{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.indexGuide summary{padding:12px;color:var(--text);font-size:15px;font-weight:700;cursor:pointer;border-radius:12px}
+.indexGuide details[open]{padding:0 12px 12px}
+.indexGuide details[open] summary{margin-inline:-12px}
 .indexGuide .guideTabs{display:flex;flex-wrap:wrap;gap:5px}
 .indexGuide [role=tab]{min-height:36px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);font:inherit;font-size:12px;cursor:pointer}
 .indexGuide [role=tab][aria-selected=true]{background:var(--bg);border-color:var(--accent);color:var(--text);font-weight:700}
-.indexGuide [role=tab]:focus-visible,.indexGuide .guidePanel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.indexGuide summary:focus-visible,.indexGuide [role=tab]:focus-visible,.indexGuide .guidePanel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .indexGuide .guidePanel{margin-top:10px;font-size:13px;line-height:1.55;color:var(--sub)}
 .indexGuide .guidePanel p{margin:0 0 6px}
 .indexGuide .guidePanel dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
