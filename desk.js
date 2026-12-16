@@ -91,12 +91,15 @@ window.Desk = (() => {
   function interests(m,funds,uses){
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
+    const stats = (two, total, source) => `<small class="interestStats">
+      <strong>2단계 ${two}/${total}</strong><span class="interestSource">${source}</span>
+      </small><i aria-hidden="true">›</i>`;
     for(const g of w.ranked){
       const color=!g.leader?"rise":g.day<0?"cool":"lead";
       const fund=uses[g.name]===1 && funds.find(x=>x.sector===g.name);
       if(fund)marks.set(fund.code,{color,label:g.tag,reason:"감시목록 기준"});
       links.push(`<button type="button" class="interest" data-mark="${color}" data-interest="${esc(g.name)}" data-region="${m}">
-        <span>${g.tag}</span><b>${esc(g.name)}</b><small>2단계 ${g.two}/${g.n}</small><i aria-hidden="true">›</i></button>`);
+        <span>${g.tag}</span><b>${esc(g.name)}</b>${stats(g.two, g.n, "감시종목")}</button>`);
     }
     for(const x of funds){
       const p=x.breadth?.[5];
@@ -105,7 +108,7 @@ window.Desk = (() => {
       const reason=`5일간 ${p.before}→${p.after}개`;
       marks.set(x.code,{color:"spread",label:"2단계 확산",reason});
       links.push(`<button type="button" class="interest" data-mark="spread" data-fund-jump="${esc(m+":"+x.code)}">
-        <span>2단계 확산</span><b>${esc(x.name)}</b><small>ETF ${x.stage?.stage?x.stage.stage+"단계":"확인 중"}</small><i aria-hidden="true">↓</i></button>`);
+        <span>2단계 확산</span><b>${esc(x.name)}</b>${stats(x.breadth.two, x.breadth.valid, "ETF 구성종목")}</button>`);
     }
     const html=links.length?`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
