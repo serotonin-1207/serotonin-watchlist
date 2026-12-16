@@ -269,7 +269,7 @@ function chips(el, items, get, set) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => { set(b.dataset.v); init(); });
 }
 function whenText() {
-  if (D.title) { $("title").textContent = D.title; document.title = D.title; }
+  if (D.title) { $("title").textContent = D.title; if (!$("serobar")) document.title = D.title; }
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
   if (D.liveText) parts.push(`미국 ${D.liveText}`);

@@ -84,13 +84,45 @@ window.Desk = (() => {
       const leads=ranked.filter(x=>x.leader).sort((a,b)=>b.m1-a.m1);
       const rising=ranked.filter(x=>!x.leader).sort((a,b)=>b.week-a.week);
       const top=[leads[0],rising[0],leads[1],rising[1],leads[2],rising[2]].filter(Boolean).slice(0,3);
-      waves[m]={date,top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
+      waves[m]={date,built:data.built,ranked:[...leads,...rising],top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
     }
+  }
+  // Keep ambiguous themes separate from single-fund signals.
+  function interests(m,funds,uses){
+    const w=waves[m], marks=new Map(), links=[];
+    if(!w)return {marks,html:""};
+    for(const g of w.ranked){
+      const color=!g.leader?"rise":g.day<0?"cool":"lead";
+      const fund=uses[g.name]===1 && funds.find(x=>x.sector===g.name);
+      if(fund)marks.set(fund.code,{color,label:g.tag,reason:"감시목록 기준"});
+      links.push(`<button type="button" class="interest" data-mark="${color}" data-interest="${esc(g.name)}" data-region="${m}">
+        <span>${g.tag}</span><b>${esc(g.name)}</b><small>2단계 ${g.two}/${g.n}</small><i aria-hidden="true">›</i></button>`);
+    }
+    for(const x of funds){
+      const p=x.breadth?.[5];
+      if(!p || !(p.n>=10 && p.before>=0 && p.after<=p.n && p.after-p.before>=2 &&
+          (p.after-p.before)/p.n>=.05) || marks.has(x.code))continue;
+      const reason=`5일간 ${p.before}→${p.after}개`;
+      marks.set(x.code,{color:"spread",label:"2단계 확산",reason});
+      links.push(`<button type="button" class="interest" data-mark="spread" data-fund-jump="${esc(m+":"+x.code)}">
+        <span>2단계 확산</span><b>${esc(x.name)}</b><small>ETF ${x.stage?.stage?x.stage.stage+"단계":"확인 중"}</small><i aria-hidden="true">↓</i></button>`);
+    }
+    const html=links.length?`<section class="interestList" aria-label="관심 섹터">
+      <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
+      ${links.join("")}</section>`:"";
+    return {marks,html};
+  }
+  function selectSector(name,region){
+    mk=region;sessionStorage.setItem("mk",mk);
+    grp=name;view="sector";strat=box=$("theme-search").value=$("sort").value="";priorityOnly=false;
+    history.replaceState(null,"",location.pathname+location.search);
+    init();
+    $("list").scrollIntoView({block:"start"});
   }
   function showWaves(){
     const panel=$("sectorWave"), w=waves[mk];
     if(!panel||!w)return;
-    document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 세로토닌";
+    document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 주도주 레이더";
     $("waveDate").textContent=(mk==="KR"?"국내":"미국")+" 감시목록 · "+(w.date||"집계 대기");
     const active=view==="sector"&&!strat&&!box?grp:"";
     $("waveList").innerHTML=w.top.map(x=>
@@ -136,17 +168,26 @@ window.Desk = (() => {
           전체 감시목록의 최신 일봉 기준입니다. 섹터당 5종목 이상, 국내 1천 원·미국 5달러 이상만 집계합니다. 수익률은 중앙값, 상승은 전일 대비 오른 종목 수입니다. 새 데이터로 페이지를 열 때 다시 계산합니다. 핀테크·결제는 지정한 종목 중 감시목록에 있는 종목을 집계합니다. 웹 시세는 앱 정규장 종가와 다를 수 있습니다.<br>
           <b>주도</b> 1개월 +10% 이상, 2단계 40% 이상, 52주 종가 고점과 10% 이내인 종목 ⅓ 이상. 하루 수익률이 음수면 조정, 5일 하락 중 하루 수익률이 양수면 반등입니다.<br>
           <b>부상</b> 주도에 들기 전 5거래일 +5% 이상이며 하루와 5거래일 각각 상승 종목 60% 이상. 2단계가 적으면 반등에 그칠 수 있습니다.<br>
-          주도는 2단계 우선 1개월순, 부상은 5일순으로 대표 종목을 표시합니다. 상위 3개까지 표시하며 두 유형 모두 있으면 각 한 자리를 확보합니다. [프로그램 표시 기준]
+          주도는 2단계 우선 1개월순, 부상은 5일순으로 대표 종목을 표시합니다. 상위 3개까지 표시하며 두 유형 모두 있으면 각 한 자리를 확보합니다.<br>
+          <b>섹터 순위의 테두리</b> 주도·부상은 감시목록 기준입니다. 대응하는 ETF가 하나일 때 해당 카드에도 표시합니다. 보라색 ‘2단계 확산’은 ETF 공통 구성종목 10개 이상 중 5거래일간 2단계가 2개 이상, 비율이 5%p 이상 늘어난 경우입니다. ETF 자체는 하락 중일 수 있습니다. [프로그램 표시 기준]
         </details></section>`);
       $("waveList").onclick=e=>{
         const button=e.target.closest("[data-wave]");
         if(!button)return;
-        grp=button.getAttribute("aria-pressed")==="true"?"all":button.dataset.wave;
-        view="sector";strat=box=$("theme-search").value=$("sort").value="";priorityOnly=false;
-        history.replaceState(null,"",location.pathname+location.search);
-        init();
-        $("list").scrollIntoView({block:"start"});
+        selectSector(button.getAttribute("aria-pressed")==="true"?"all":button.dataset.wave,mk);
       };
+      document.addEventListener("click",e=>{
+        const b=e.target.closest(".interestList button");
+        if(!b)return;
+        if(b.dataset.interest){
+          selectSector(b.dataset.interest,b.dataset.region);
+          return;
+        }
+        const card=document.querySelector('[data-sec="'+CSS.escape(b.dataset.fundJump)+'"]');
+        if(!card)return;
+        card.scrollIntoView({block:"center"});
+        card.querySelector(".ix-row[role=button]")?.focus({preventScroll:true});
+      });
       const market=document.createElement("section"), flows=document.createElement("div");
       market.id="marketDesk";market.setAttribute("aria-labelledby","marketHeading");
       market.innerHTML='<h2 id="marketHeading">주요 지수와 섹터</h2>';
@@ -194,5 +235,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,sync,breadth,levels,status,ftd};
+  return {mount,prepare,sync,breadth,levels,status,ftd,interests};
 })();

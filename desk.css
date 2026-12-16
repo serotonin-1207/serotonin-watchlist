@@ -36,10 +36,31 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 .watchdesk #when{line-height:1.55;font-size:12px;margin-top:4px}
 .watchdesk .side{top:62px;background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
 .watchdesk.has-side #serobar{margin-left:-370px}
+.watchdesk .rankTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;margin:6px 0;font-size:16px;letter-spacing:-.5px}
 .watchdesk .side h3{font-size:18px;letter-spacing:-.5px}
+.watchdesk .rankTime{color:var(--sub);font-size:12px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:370px){.watchdesk .rankTitle{font-size:14px}.watchdesk .rankTime{font-size:11px}}
 .watchdesk .side .ix-row,.watchdesk .sec,.watchdesk .ix-sum{background:var(--card);border-color:var(--line)}
 .watchdesk .sec .ix-row{border:0;cursor:pointer}
 .watchdesk .sec{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+[data-mark="lead"]{--mark:var(--accent)}
+[data-mark="rise"]{--mark:var(--s2)}
+[data-mark="cool"]{--mark:var(--s3)}
+[data-mark="spread"]{--mark:var(--band)}
+.watchdesk .interestList{display:grid;gap:6px;margin:12px 0 14px}
+.watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
+.watchdesk .side>.ix-line{margin-top:6px}
+.interestList>div,.interestFlag{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.interestList>div{font-size:14px;color:var(--text);margin-bottom:2px}
+.interestList small,.interestFlag span{font-size:11.5px;color:var(--sub);font-weight:500}
+.watchdesk .interest{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;text-align:left;gap:7px;min-height:42px;padding:7px 9px;background:var(--card);color:var(--text);border:2px solid var(--mark);border-radius:9px;font:inherit;font-size:13px;letter-spacing:-.25px}
+.interest span,.interestFlag b{font-size:12px;font-weight:750;color:var(--mark)}
+.interest i{font-style:normal;font-size:16px;color:var(--mark)}
+.watchdesk .sec[data-mark]{border:2px solid var(--mark)}
+.interestFlag{padding:6px 9px}
+.interestFlag,.watchdesk .interest:hover{background:color-mix(in srgb,var(--mark) 10%,var(--card))}
+.watchdesk .interest:focus-visible,.watchdesk .sec[data-mark]:focus-within{outline:2px solid var(--text);outline-offset:2px}
+@media(max-width:370px){.watchdesk .interest{gap:5px;padding:6px}.interestList small{font-size:11px}}
 .watchdesk .sec.open{border-color:var(--accent)}
 .watchdesk .ix-line{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .watchdesk .breadth{font-size:12px;background:var(--bg);display:flex;justify-content:space-between;padding:7px 10px;color:var(--sub)}

@@ -24,7 +24,7 @@
   function tabName(){
     if((!route||route==="index.html")&&document.getElementById("sectorWave"))return;
     const section=route==="app"&&({ftd:"반등 확인",fear:"공포·변동성",btc:"비트코인",fills:"매매 기록",be:"본전 계산"})[location.hash.slice(1)];
-    document.title=(section||page)+" · 세로토닌";
+    document.title=(section||page)+" · 주도주 레이더";
   }
   tabName();
   window.addEventListener("hashchange",tabName);
@@ -39,7 +39,7 @@
   const icon=path=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
   const url=p=>new URL(p,base).href;
   const nav=document.createElement("div");nav.id="serobar";
-  nav.innerHTML=`<a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}Serotonin</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
+  nav.innerHTML=`<a class="logo" href="${base.href}">${icon("M3 16l6-7 4 4 8-9 M15 4h6v6 M3 21h18")}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
     const current=links.length?links.some(([,p])=>p.startsWith(route+"/") && (route!=="app"||p==="app/"+(location.hash||"#accounts"))):route===path.split("/")[0];
     const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':label);
     return links.length?`<button data-menu="${i}" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}">${a}</a>`
