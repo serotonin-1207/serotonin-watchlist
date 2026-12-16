@@ -516,6 +516,13 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def watch_page(template):
+    """The watchlist uses the same assets and snapshot as home."""
+    return template.replace('<head>', '<head><base href="../">', 1).replace(
+        '<body>', '<body data-page="watch">', 1
+    )
+
+
 def theme_page(template, route):
     """Render a themed route from the shared watchlist page."""
     label, market = THEME_PAGES[route]
@@ -525,7 +532,7 @@ def theme_page(template, route):
     if not nav or not end:
         raise ValueError("watchlist navigation not found")
     links = links.replace('href="', 'href="../')
-    links = links.replace("<b>📈 감시 종목</b>", '<a href="../">📈 감시 종목</a>')
+    links = links.replace("<b>📈 감시 종목</b>", '<a href="../watch/">📈 감시 종목</a>')
     links = links.replace(f'<a href="../{route}/">{label}</a>', f'<b aria-current="page">{label}</b>')
     page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1

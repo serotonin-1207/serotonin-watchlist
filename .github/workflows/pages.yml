@@ -41,8 +41,9 @@ jobs:
           done
       - run: python valuation.py valuation.json
       - run: |
-          mkdir -p _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
+          mkdir -p _site/watch _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
           cp index.html data.json krw.js valuation.json valuation.js valuation.css _site/
+          python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
           mkdir -p _site/bongsoo
           cp bongsoo/index.html _site/bongsoo/

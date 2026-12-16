@@ -1,9 +1,11 @@
 (()=>{
   const base=new URL("./",document.currentScript.src);
-  const route=location.pathname.slice(base.pathname.length).split("/")[0];
+  const path=location.pathname.slice(base.pathname.length).split("/")[0];
+  const route=document.body.dataset.page === "watch" ? "watch" : path === "index.html" ? "" : path;
   // Distinct silhouettes stay legible even in a crowded 16px tab strip.
   const tabs={
-    "":["감시종목","2463e8","M4 21L12 12L18 18L28 7M18 7H28V17"],
+    "":["홈","167d70","M4 15L16 4L28 15M8 13V27H24V13M14 27V19H18V27"],
+    watch:["감시종목","2463e8","M4 21L12 12L18 18L28 7M18 7H28V17"],
     opening:["미국 개장","e46512","M4 23H28M9 23A7 7 0 0 1 23 23M16 5V9M5 10L8 13M27 10L24 13"],
     find:["종목 검색","07866c","M21 13A8 8 0 1 1 5 13A8 8 0 1 1 21 13M19 19L27 27"],
     lead:["주도주","c6434d","M5 24V18M16 24V6M27 24V12"],
@@ -24,14 +26,15 @@
   favicon.href="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#${color}"/><path fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="${symbol}"/></svg>`);
   document.head.append(favicon);
   function tabName(){
-    if((!route||route==="index.html")&&document.getElementById("sectorWave"))return;
+    if(route==="watch" && document.getElementById("deskTools") && document.title.endsWith("주도주 레이더"))return;
     const section=route==="app"&&({ftd:"반등 확인",fear:"공포·변동성",btc:"비트코인",fills:"매매 기록",be:"본전 계산"})[location.hash.slice(1)];
     document.title=(section||page)+" · 주도주 레이더";
   }
   tabName();
   window.addEventListener("hashchange",tabName);
   const groups=[
-    ["감시종목","", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
+    ["홈","", "M3 11l9-8 9 8 M5 10v11h14V10 M10 21v-7h4v7",[]],
+    ["감시종목","watch/", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["주요 지수와 반등 신호","#market"],["반등 확인일(FTD) 기록","app/#ftd"],["국내 투자자별 수급","#flows"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
     ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"]]],
     ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
@@ -72,15 +75,10 @@
     const a=e.target.closest("a");
     if(a)close();
     if(route==="app" && a?.pathname===location.pathname && a.hash)window.showTabWeb?.(a.hash.slice(1));
-    if(route||!a?.hash||a.pathname!==base.pathname)return;
+    if(route||!a?.hash||a.pathname!==base.pathname || !window.Desk?.homeSection)return;
     e.preventDefault();
-    const anchor={"#market":"marketDesk","#flows":"flowsDesk"}[a.hash];
-    if(anchor){document.getElementById(anchor)?.scrollIntoView({block:"start"});return}
-    const id={"#sector":"showSector","#breadth":"showBreadth"}[a.hash];
-    if(id==="showSector" && document.getElementById(id)?.getAttribute("aria-expanded")==="true"){
-      document.getElementById("sectorPanel")?.scrollIntoView();return;
-    }
-    if(id){window.scrollTo(0,0);document.getElementById(id)?.click()}
+    history.replaceState(null, "", a.href);
+    window.Desk.homeSection(a.hash);
   });
   if(route==="app"){
     const markTab=()=>nav.querySelectorAll("[data-menu]").forEach(button=>{

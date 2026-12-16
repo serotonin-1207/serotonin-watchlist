@@ -124,29 +124,27 @@ window.Desk = (() => {
       ${links.join("")}</section>`:"";
     return {marks,html};
   }
-  function selectSector(name,region){
-    mk=region;sessionStorage.setItem("mk",mk);
-    grp=name;view="sector";strat=box=$("theme-search").value=$("sort").value="";priorityOnly=false;
-    history.replaceState(null,"",location.pathname+location.search);
-    init();
-    $("list").scrollIntoView({block:"start"});
+  function openSectorWatch(name, region) {
+    const url = new URL("watch/", document.baseURI);
+    url.searchParams.set("market", region);
+    url.searchParams.set("sector", name);
+    location.assign(url);
   }
   function showWaves(){
     const panel=$("sectorWave"), w=waves[mk];
     if(!panel||!w)return;
-    document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 주도주 레이더";
     $("waveDate").textContent=(mk==="KR"?"국내":"미국")+" 감시목록 · "+(w.date||"집계 대기");
-    const active=view==="sector"&&!strat&&!box?grp:"";
     $("waveList").innerHTML=w.top.map(x=>
-      `<button type="button" data-wave="${esc(x.name)}" aria-pressed="${active===x.name}" class="${x.leader?"established":"rising"}">
-        <span class="waveName"><em>${x.tag}</em><b>${esc(x.name)}</b><i>${active===x.name?"해제":"종목 보기 ›"}</i></span>
+      `<button type="button" data-wave="${esc(x.name)}" class="${x.leader?"established":"rising"}">
+        <span class="waveName"><em>${x.tag}</em><b>${esc(x.name)}</b><i>종목 보기 ›</i></span>
         <span class="waveReturns">1개월 <b class="${tone(x.m1)}">${pct(x.m1)}</b> 5일 <b class="${tone(x.week)}">${pct(x.week)}</b> 하루 <b class="${tone(x.day)}">${pct(x.day)}</b></span>
         <span class="waveBreadth">2단계 ${x.two}/${x.n} · 상승 ${x.up}/${x.n} <strong>${esc(x.names)}</strong></span>
       </button>`).join("")||"<small>현재 주도·부상 기준을 충족한 섹터가 없습니다.</small>";
   }
   function sync(){
     showWaves();
-    if (!$("deskTools"))return;
+    if (!$("moreStrats"))return;
+    document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 주도주 레이더";
     $("strategy-tabs").querySelectorAll("button").forEach(b=>{
       const key=b.dataset.strategy;
       b.hidden=!!key && key!==strat && !["다바스 V4","주도주 눌림","주도주 돌파","VCP"].includes(key) && !$("moreStrats").checked;
@@ -154,9 +152,109 @@ window.Desk = (() => {
     $("extraHead").textContent=grp!=="all"?grp+" · 필터 변경":"필터·정렬";
     $("shortlist").hidden=!$("focus").innerHTML;
   }
+  function homeSection(hash) {
+    if (!HOME_PAGE) return;
+    const targets = {"#market":"marketDesk", "#flows":"flowsDesk", "#sector":"homeSectors"};
+    if (hash === "#breadth") $("showBreadth").click();
+    else if (targets[hash]) {
+      if (hash === "#sector" && !sideOn() && ixTab === "main") {
+        ixTab = mk;
+        drawIndices();
+      }
+      $(targets[hash]).scrollIntoView({block:"start"});
+    }
+  }
+  function mountHome(head) {
+    document.body.classList.add("market-home");
+    const home = document.createElement("main");
+    home.id = "homeDesk";
+    home.className = "deskHead";
+    home.innerHTML = `
+      <div class="homeHeading"></div>
+      <section id="marketDesk" aria-labelledby="marketHeading"><h2 id="marketHeading">주요 지수</h2></section>
+      <section id="homeSectors" aria-labelledby="homeSectorsHeading">
+        <div class="homeSectionHead"><h2 id="homeSectorsHeading">섹터</h2>
+          <div class="tabs" id="homeRegion" aria-label="섹터 시장">
+            <button type="button" data-region="KR">국내</button><button type="button" data-region="US">미국</button>
+          </div>
+        </div>
+        <section id="sectorWave" aria-label="주도·부상 섹터">
+          <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
+          <div id="waveList"></div>
+          <a class="waveGuide" href="${guideUrl}#sectors">섹터 판정 기준 보기</a>
+        </section>
+        <div class="quick"><button id="showSector" aria-controls="sectorPanel">섹터 등락 순위</button><button id="showBreadth">상승 추세 비율</button></div>
+        <section id="sectorPanel" aria-label="섹터 등락 순위" hidden><div id="sectorRows" class="ix-strip"></div></section>
+      </section>
+      <div id="flowsDesk"><div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div></div>`;
+    $("title").textContent = "홈";
+    $("reload").textContent = "새로고침";
+    home.querySelector(".homeHeading").append($("title"), $("reload"));
+    home.querySelector("#marketDesk").append($("ix"));
+    home.querySelector("#sectorPanel").prepend($("ixtabs"));
+    home.querySelector("#flowsDesk").prepend($("flows"));
+    head.replaceWith(home);
+    $("list").hidden = true;
+    document.querySelector("footer").hidden = true;
+
+    const regionButtons = [...$("homeRegion").querySelectorAll("button")];
+    function markRegion() {
+      for (const button of regionButtons) {
+        const on = button.dataset.region === mk;
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-pressed", String(on));
+      }
+    }
+    markRegion();
+    for (const button of regionButtons) {
+      button.onclick = () => {
+        mk = button.dataset.region;
+        sessionStorage.setItem("mk", mk);
+        sideTab = mk;
+        localStorage.setItem("sideTab", mk);
+        if (ixTab !== "main") ixTab = mk;
+        markRegion();
+        showWaves();
+        drawIndices();
+      };
+    }
+    $("waveList").onclick = event => {
+      const button = event.target.closest("[data-wave]");
+      if (button) openSectorWatch(button.dataset.wave, mk);
+    };
+    document.addEventListener("click", event => {
+      const card = event.target.closest(".interestOpen")?.closest(".interest");
+      if (!card) return;
+      if (card.dataset.interest) {
+        openSectorWatch(card.dataset.interest, card.dataset.region);
+        return;
+      }
+      const fund = document.querySelector('[data-sec="' + CSS.escape(card.dataset.fundJump) + '"]');
+      fund?.scrollIntoView({block:"center"});
+      fund?.querySelector(".ix-row[role=button]")?.focus({preventScroll:true});
+    });
+    $("showSector").onclick = () => {
+      if (sideOn()) {
+        const sidebar = $("side");
+        sidebar.querySelector('[data-side="' + mk + '"]')?.click();
+        sidebar.scrollTop = 0;
+        sidebar.querySelector('[data-side="' + mk + '"]')?.focus({preventScroll:true});
+        return;
+      }
+      ixTab = ixTab === "main" ? mk : "main";
+      drawIndices();
+      if (ixTab !== "main") $("sectorPanel").scrollIntoView({block:"start"});
+    };
+
+    document.body.insertAdjacentHTML("beforeend",`<dialog id="compare" aria-labelledby="compareTitle"><button id="dismiss">닫기</button><h2 id="compareTitle">상승 추세 종목 비율</h2><p>섹터 ETF 구성종목 중 상승 추세(와인스타인 2단계)에 있는 종목의 비율입니다. 마감된 주봉으로 계산해 주중에는 값이 같을 수 있습니다.</p><button data-fund="KR">국내</button> <button data-fund="US">미국</button><div id="breadthTable"></div><p>현재 구성종목 중 단계를 확인할 수 있는 종목만 집계합니다. 변화폭(%p)은 두 날짜에 모두 집계된 종목 기준입니다. 섹터를 누르면 비교 날짜와 종목 수가 보입니다.</p></dialog>`);
+    $("showBreadth").onclick=()=>{if(D){table(mk);$("compare").showModal()}};
+    $("dismiss").onclick=()=>$("compare").close();
+    document.querySelectorAll("[data-fund]").forEach(b=>b.onclick=()=>table(b.dataset.fund));
+  }
   function mount(){
     document.body.classList.add("watchdesk");
     const head=$("title").parentNode;
+    if (HOME_PAGE) { mountHome(head); return; }
     const fold=(id,title,children)=>{
       const d=document.createElement("details"); d.className="drawer"; d.id=id;
       d.innerHTML='<summary id="'+id+'Head">'+title+'</summary>';
@@ -169,52 +267,7 @@ window.Desk = (() => {
     $("theme-search").oninput=()=>{if(D)draw()};
     $("reload").textContent="새로고침";$("reload").title="시세와 차트 다시 불러오기";
     $("sort").setAttribute("aria-label","정렬 방식");
-    if(!THEME_PAGE){
-      $("when").insertAdjacentHTML("afterend",`<section id="sectorWave" aria-label="주도·부상 섹터">
-        <div class="waveHead"><b>주도·부상 섹터</b><small id="waveDate"></small></div>
-        <div id="waveList"></div>
-        <a class="waveGuide" href="${guideUrl}#sectors">섹터 판정 기준 보기</a></section>`);
-      $("waveList").onclick=e=>{
-        const button=e.target.closest("[data-wave]");
-        if(!button)return;
-        selectSector(button.getAttribute("aria-pressed")==="true"?"all":button.dataset.wave,mk);
-      };
-      document.addEventListener("click",e=>{
-        const b=e.target.closest(".interestOpen")?.closest(".interest");
-        if(!b)return;
-        if(b.dataset.interest){
-          selectSector(b.dataset.interest,b.dataset.region);
-          return;
-        }
-        const card=document.querySelector('[data-sec="'+CSS.escape(b.dataset.fundJump)+'"]');
-        if(!card)return;
-        card.scrollIntoView({block:"center"});
-        card.querySelector(".ix-row[role=button]")?.focus({preventScroll:true});
-      });
-      const market=document.createElement("section"), flows=document.createElement("div");
-      market.id="marketDesk";market.setAttribute("aria-labelledby","marketHeading");
-      market.innerHTML='<h2 id="marketHeading">주요 지수와 섹터</h2>';
-      market.append($("ix"));
-      flows.id="flowsDesk";
-      flows.append($("flows"));
-      flows.insertAdjacentHTML("beforeend",'<div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div>');
-      $("when").after(market,flows);
-      $("sectorWave").insertAdjacentHTML("afterend",`<div class="quick"><button id="showSector" aria-controls="sectorPanel">섹터 순위</button><button id="showBreadth">상승 추세 비율</button></div>
-        <section id="sectorPanel" aria-label="섹터 순위" hidden><div id="sectorRows" class="ix-strip"></div></section>`);
-      $("sectorPanel").prepend($("ixtabs"));
-      $("showSector").onclick=()=>{
-        if(sideOn()){
-          $("side").querySelector('[data-side="'+mk+'"]')?.click();$("side").scrollTop=0;
-          $("side").animate([{opacity:.45},{opacity:1}],{duration:420});return;
-        }
-        ixTab=ixTab==="main"?mk:"main";
-        drawIndices();
-        if(ixTab!=="main") $("sectorPanel").scrollIntoView({block:"start"});
-      };
-      document.body.insertAdjacentHTML("beforeend",`<dialog id="compare" aria-labelledby="compareTitle"><button id="dismiss">닫기</button><h2 id="compareTitle">상승 추세 종목 비율</h2><p>섹터 ETF 구성종목 중 상승 추세(와인스타인 2단계)에 있는 종목의 비율입니다. 마감된 주봉으로 계산해 주중에는 값이 같을 수 있습니다.</p><button data-fund="KR">국내</button> <button data-fund="US">미국</button><div id="breadthTable"></div><p>현재 구성종목 중 단계를 확인할 수 있는 종목만 집계합니다. 변화폭(%p)은 두 날짜에 모두 집계된 종목 기준입니다. 섹터를 누르면 비교 날짜와 종목 수가 보입니다.</p></dialog>`);
-      $("showBreadth").onclick=()=>{if(D){table(mk);$("compare").showModal()}};
-      $("dismiss").onclick=()=>$("compare").close();
-      document.querySelectorAll("[data-fund]").forEach(b=>b.onclick=()=>table(b.dataset.fund));
+    if (!THEME_PAGE) {
       $("strategy-tabs").insertAdjacentHTML("afterend",'<label class="moreStrats"><input type="checkbox" id="moreStrats"> 전체 전략 보기</label>');
       $("moreStrats").onchange=sync;
     }
@@ -226,7 +279,8 @@ window.Desk = (() => {
     const top=document.createElement("div"), lower=document.createElement("div");
     top.className=lower.className="deskHead";
     top.append($("title"));
-    if(!THEME_PAGE)top.append($("when"),$("marketDesk"),$("flowsDesk"));
+    if (!THEME_PAGE) top.append($("when"));
+    for (const id of ["ixtabs", "ix", "flows"]) if (!THEME_PAGE) $(id).hidden = true;
     lower.append(...Array.from(head.children).filter(el=>el!==tools&&!el.matches("nav")));
     head.append(top,tools,lower);
     document.addEventListener("click",e=>{
@@ -238,5 +292,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,sync,breadth,levels,status,ftd,interests};
+  return {mount,prepare,sync,breadth,levels,status,ftd,interests,homeSection};
 })();

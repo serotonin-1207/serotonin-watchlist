@@ -128,6 +128,12 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
 #flowsDesk form{max-width:500px}
 #flowsDesk .flows svg{max-width:800px;margin-inline:auto}
 #sectorPanel{scroll-margin-top:166px}
+.homeHeading,.homeSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.homeHeading h1,.homeSectionHead h2{margin:0}
+.homeSectionHead h2{font-size:16px}
+.homeSectionHead .tabs{margin:0}
+.market-home #homeSectors{margin:16px 0;scroll-margin-top:calc(var(--serobar-height,62px) + 12px)}
+.market-home #sectorPanel{scroll-margin-top:calc(var(--serobar-height,62px) + 12px)}
 @media(max-width:440px){
   #marketDesk .ix-row{padding:8px;gap:4px}
   #marketDesk .ix-row .n{font-size:13px}
@@ -182,7 +188,7 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   #serobar #scheme{margin-left:0}
   #serobar .logo{font-size:18px}
   #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;justify-content:space-around;gap:0;width:100%;border-top:1px solid #304464}
-  #serobar nav a,#serobar nav button{font-size:11px;flex-direction:column;gap:5px;padding:5px 0;min-height:50px;width:16%;border-radius:9px}
+  #serobar nav a,#serobar nav button{font-size:10.5px;flex-direction:column;gap:5px;padding:5px 1px;min-height:50px;width:12.5%;border-radius:9px}
   #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));padding:4px;border:1px solid #304464;border-radius:12px;box-shadow:0 12px 32px #030c2133;z-index:111}
   .serosite{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   .serosite:not(.watchdesk) .reload{bottom:85px}
@@ -218,14 +224,14 @@ html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--
   .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-@media(max-width:1250px){
+@media(max-width:1340px){
   #serobar .wideLabel{display:none}
 }
-@media(min-width:921px) and (max-width:1250px){
+@media(min-width:921px) and (max-width:1340px){
   #serobar .serobarMain{gap:8px;padding-inline:12px}
   #serobar nav a,#serobar nav button{padding-inline:5px;gap:4px;font-size:13px}
 }
-@media(min-width:921px) and (max-width:1010px){
+@media(min-width:921px) and (max-width:1120px){
   #serobar nav svg{display:none}
 }
 @media(max-width:365px){

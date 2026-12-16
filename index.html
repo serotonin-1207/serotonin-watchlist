@@ -272,7 +272,7 @@
 </style><link rel="stylesheet" href="desk.css"><script defer src="shell.js"></script></head>
 <body>
 <header>
-  <nav class="pages"><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
+  <nav class="pages"><a href="./">홈</a><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
   <h1 id="title">감시 종목</h1>
   <div class="sub" id="when"></div>
   <div class="tabs ixtabs" id="ixtabs" aria-label="지수 · 섹터"></div>
@@ -312,11 +312,19 @@
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
   e.target.textContent = "갱신 중…";
-  location.replace(location.pathname + "?r=" + Date.now() + location.hash);
+  const url = new URL(location.href);
+  url.searchParams.set("r", Date.now());
+  location.replace(url);
 };
 let D = /*DATA*/null;
 const fixedMarket = document.body.dataset.market;
 const THEME_PAGE = Boolean(fixedMarket);
+const pageParams = new URLSearchParams(location.search);
+const legacyWatch = /^#(?:s=|c-|canslim$)/.test(location.hash);
+const HOME_PAGE = !THEME_PAGE && !D && document.body.dataset.page !== "watch" && !legacyWatch;
+if (!THEME_PAGE) document.body.dataset.page = HOME_PAGE ? "home" : "watch";
+const watchSector = !THEME_PAGE && !HOME_PAGE ? pageParams.get("sector") : null;
+const pageMarket = pageParams.get("market");
 let priorityOnly = false;
 const foldName = (name) => String(name || "").replace(/\s+/g, "").toLowerCase();
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
@@ -324,7 +332,7 @@ const FOCUS_GROUP = "★ 다음 장에 볼 주도주";
 const FOCUS_TAG = { entry: "종가 기준 첫 눌림", dip: "주도 업종 눌림", near: "고점 근처" };
 // 국내·미국은 따로 본다. 처음에는 한국 시각으로 고른다 (06~21시 국내, 그 밖 미국: 미국 장은 밤 11시 반에 열림).
 const kstHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
-let mk = fixedMarket || sessionStorage.getItem("mk") || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = "all";
+let mk = fixedMarket || (["KR", "US"].includes(pageMarket) ? pageMarket : sessionStorage.getItem("mk")) || (kstHour >= 6 && kstHour < 21 ? "KR" : "US"), grp = watchSector || "all";
 // 전략별 보기: 주소 뒤 #s=<전략 이름>으로 남겨 새로고침·공유에도 같은 전략이 열림. 옛 #canslim 주소도 받음.
 const CANSLIM = "CAN SLIM 주봉";
 const STRATEGIES_DEFAULT = ["깡토 원문", "하락장 축소", "깡토+템플릿", CANSLIM, "다바스 니콜라스", "VCP", "바닥 줍기", "주도주 눌림", "주도주 돌파"];
@@ -489,7 +497,7 @@ function card(r) {
 // 탭: 섹터별(기본) / 감시 목록별(어느 목록에서 온 종목인지). 위쪽 단추도 고른 탭을 따라간다. 고른 탭은 다음에 열 때도 유지.
 const VIEWS = [["sector", "섹터별"], ["group", "감시 목록별"]];
 let view = "sector";
-try { if (localStorage.getItem("view") === "group") view = "group"; } catch (e) {}
+try { if (!watchSector && localStorage.getItem("view") === "group") view = "group"; } catch (e) {}
 const byGroup = () => view === "group";
 // 섹터 성적은 1,000원·$5 이상 종목으로만 낸다: 몇 센트짜리 하나가 2,000% 뛰면 섹터 전체가 1위로 보인다.
 const counted = (r) => r.ok && r.price >= (r.market === "US" ? 5 : 1000);
@@ -534,7 +542,7 @@ function boxes() {
 // 가격이 움직이면 네모의 숫자도 따라간다. ⚡만 보고 있을 때는 목록도 다시 그린다.
 let rtShown = "";
 setInterval(() => {
-  if (!D || document.hidden) return;
+  if (HOME_PAGE || !D || document.hidden) return;
   $("boxes").querySelectorAll("button").forEach((b) => {
     const e = b.querySelector("b"), n = String(mine().filter((r) => inBox(r, b.dataset.v)).length);
     if (e.textContent !== n) e.textContent = n;
@@ -592,7 +600,12 @@ function tabs() {
   $("mk").innerHTML = [["KR", "국내"], ["US", "미국"]].map(([v, label]) =>
     `<button class="${mk === v ? "on" : ""}" data-v="${v}">${label}<span>${n(v)}종목</span></button>`).join("");
   $("mk").querySelectorAll("button").forEach((b) => b.onclick = () => {
-    mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk); init();
+    mk = b.dataset.v; grp = "all"; sessionStorage.setItem("mk", mk);
+    const address = new URL(location.href);
+    address.searchParams.delete("sector");
+    if (address.searchParams.has("market")) address.searchParams.set("market", mk);
+    history.replaceState(null, "", address);
+    init();
   });
   const stratBox = $("strategy-tabs");
   const names = (D.strategies && D.strategies.length ? D.strategies : STRATEGIES_DEFAULT);
@@ -601,7 +614,10 @@ function tabs() {
     names.map((s) => `<button class="${strat === s ? "on" : count(s) ? "" : "none"}" data-strategy="${esc(s)}">${esc(s)}<span>${count(s)}종목</span></button>`).join("");
   stratBox.querySelectorAll("button").forEach((b) => b.onclick = () => {
     strat = b.dataset.strategy; grp = "all"; box = "";
-    history.replaceState(null, "", strat ? "#s=" + encodeURIComponent(strat) : location.pathname + location.search);
+    const address = new URL(location.href);
+    address.hash = strat ? "s=" + encodeURIComponent(strat) : "";
+    address.searchParams.delete("sector");
+    history.replaceState(null, "", address);
     init();
   });
 }
@@ -675,14 +691,16 @@ async function boot() {
   const remote = !D;
   if (remote) {
     try { D = await fetch("data.json?" + Date.now(), { cache: "no-store" }).then((r) => r.json()); }
-    catch (e) { $("list").innerHTML = `<div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>`; return; }
+    catch (e) { $(HOME_PAGE ? "ix" : "list").textContent = "자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."; return; }
   }
   if (!THEME_PAGE) window.Desk?.prepare?.(D);
-  init();
-  if (!THEME_PAGE && location.hash==="#breadth") $("showBreadth")?.click();
-  if (!THEME_PAGE && location.hash==="#sector") requestAnimationFrame(()=>$("showSector")?.click());
-  if (!THEME_PAGE && ["#market","#flows"].includes(location.hash)) {
-    requestAnimationFrame(()=>$(location.hash==="#market"?"marketDesk":"flowsDesk")?.scrollIntoView());
+  if (HOME_PAGE) {
+    window.Desk?.sync();
+    drawIndices();
+    if (location.hash) requestAnimationFrame(() => window.Desk?.homeSection(location.hash));
+  } else {
+    init();
+    if (location.hash.startsWith("#c-")) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView({block:"center"}));
   }
   if (remote && !THEME_PAGE && D.built_at) {
     snapshotChecked = Date.now();
@@ -722,8 +740,8 @@ async function refreshSnapshot() {
     if (funds(next)!==funds(D)) ixWs?.close();
     D=next;
     for (const cache of [holdCache,secExtra,secFail]) for (const key of Object.keys(cache)) delete cache[key];
-    init();
-    drawIndices();
+    if (HOME_PAGE) { window.Desk?.sync(); drawIndices(); }
+    else init();
   } catch (err) { console.warn("감시목록 집계 갱신 보류",err); }
   finally { snapshotBusy=false; }
 }
@@ -752,6 +770,7 @@ async function pollLive() {
     if (ghLimited(r) || !r.ok) return;
     const L = await r.json();
     if (L && L.nf && (!NF || L.nf.at !== NF.at)) { NF = L.nf; drawIndices(); }
+    if (HOME_PAGE) return;
     if (!L || !L.q || L.at === liveAt) return;
     liveAt = L.at;
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
@@ -1258,7 +1277,7 @@ async function pollFlows() {
     else if (!$("fform")) askFlows();
   } catch (e) { /* the page keeps what it has */ }
 }
-if (!THEME_PAGE) {
+if (HOME_PAGE) {
   const flowsTick = () => { pollFlows(); setTimeout(flowsTick, flowHours() ? LOCK_EVERY : LOCK_IDLE); };
   flowsTick();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
@@ -1538,7 +1557,7 @@ function sectorHtml(market, tabs="") {
 // 🌡️ 섹터 등락 순위 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
 const secQuote = {};  // code -> {price, change, date, time, open, seen} (ixQuote 와 같은 모양)
 const SIDE_MQ = window.matchMedia("(min-width:1200px)");
-const sideOn = () => SIDE_MQ.matches && !!(D && D.sectors && (D.sectors.KR || []).length);
+const sideOn = () => HOME_PAGE && SIDE_MQ.matches && !!(D && D.sectors && (D.sectors.KR || []).length);
 SIDE_MQ.addEventListener("change", () => drawIndices());
 // 사이드바: 위에서 한국·미국을 고르고, 그 나라 지수 카드(FTD 한 줄)와 섹터 카드(와인스타인 단계)를 오늘 등락순으로
 const sideHour = () => new Date(Date.now() + 9 * 3600000).getUTCHours();
@@ -1624,7 +1643,7 @@ function nightRow() {
     + `<b>주간 종가<small>${f(n.base)}</small></b><b>저~고<small>${Number(n.low).toFixed(1)}~${Number(n.high).toFixed(1)}</small></b></div>`;
 }
 function drawIndices() {
-  if (!D || !D.indices) return;
+  if ((!HOME_PAGE && !THEME_PAGE) || !D || !D.indices) return;
   ixTabs();
   drawSide();
   if ($("sectorPanel")) {
@@ -1699,8 +1718,12 @@ function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
   ixWs.onclose = () => { ixWs = null; if (!document.hidden) setTimeout(ixStream, ixRetry); ixRetry = Math.min(ixRetry * 2, 60000); };
   ixWs.onerror = () => { try { ixWs.close(); } catch (e) {} };
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { krTick(); usStream(); ixTick(); ixStream(); secTick(); } });
-boot().then(() => { krTick(); usStream(); drawIndices(); ixTick(); ixStream(); secTick(); });
+function startQuotes() {
+  if (!HOME_PAGE) { krTick(); usStream(); }
+  if (HOME_PAGE || THEME_PAGE) { drawIndices(); ixTick(); ixStream(); secTick(); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) startQuotes(); });
+boot().then(startQuotes);
 setInterval(()=>{ if (!document.hidden) drawIndices(); }, 30000);
 </script>
 </body></html>
