@@ -1450,8 +1450,8 @@ function ftdLine(f) {
   const num = (v) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
   const rows = [];
   if (f.state === "uptrend" && f.ftd) {
-    const rallyDay = f.ftd.day > 0 ? ` 반등 ${f.ftd.day}일째` : "";
-    rows.push(`<em class="up2">FTD 완성</em> <small>(${md(f.ftd.date)}${rallyDay} 완성)</small>`,
+    const rallyDay = f.ftd.day > 0 ? `, 반등 ${f.ftd.day}일째 완성` : "";
+    rows.push(`<em class="up2">FTD 완성</em><small>(${md(f.ftd.date)} 확정${rallyDay})</small>`,
       `반등 시작 ${md(f.day1)}일 · 완성 후 <b>${f.ftd.since}거래일째</b>`
       + (/압박/.test(f.label) ? ' · <b class="warnb">상승 압박</b>' : ""));
   } else if (f.rally_day > 0) {
