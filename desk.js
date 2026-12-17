@@ -260,12 +260,8 @@ window.Desk = (() => {
     if ($("waveList").innerHTML !== html) $("waveList").innerHTML=html;
   }
   function sync(){
-    if (!$("moreStrats"))return;
+    if (THEME_PAGE || !$("extraHead"))return;
     document.title=(mk==="KR"?"국내":"미국")+" 감시종목 · 주도주 레이더";
-    $("strategy-tabs").querySelectorAll("button").forEach(b=>{
-      const key=b.dataset.strategy;
-      b.hidden=!!key && key!==strat && !["다바스 V4","주도주 눌림","주도주 돌파","VCP"].includes(key) && !$("moreStrats").checked;
-    });
     $("extraHead").textContent=grp!=="all"?grp+" · 필터 변경":"필터·정렬";
     $("shortlist").hidden=!$("focus").innerHTML;
   }
@@ -443,10 +439,6 @@ window.Desk = (() => {
     $("theme-search").oninput=()=>{if(D)draw()};
     $("reload").textContent="새로고침";$("reload").title="시세와 차트 다시 불러오기";
     $("sort").setAttribute("aria-label","정렬 방식");
-    if (!THEME_PAGE) {
-      $("strategy-tabs").insertAdjacentHTML("afterend",'<label class="moreStrats"><input type="checkbox" id="moreStrats"> 전체 전략 보기</label>');
-      $("moreStrats").onchange=sync;
-    }
     const sort=$("sort").parentNode;
     const more=fold("extra","필터·정렬",[$("view"),$("grp"),sort,$("sum"),$("xnote")]);
     const shortlist=fold("shortlist","주도주 요약",[$("focus")]);

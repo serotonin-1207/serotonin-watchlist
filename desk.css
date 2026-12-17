@@ -169,7 +169,6 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk #strategy-tabs button{border-color:var(--line);background:var(--card);font-size:13px;padding:7px 12px}
 .watchdesk #strategy-tabs button.on{background:var(--soft);color:var(--accent);border-color:var(--accent)}
 .watchdesk [hidden]{display:none!important}
-.moreStrats{display:inline-flex;align-items:center;font-size:13px;min-height:36px;gap:4px;color:var(--sub);margin-left:8px;cursor:pointer}
 .watchdesk #boxes{max-width:none;display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
 .watchdesk #boxes button{flex:1;padding:10px 4px;background:var(--card);border:1px solid var(--line);min-height:55px;border-radius:11px;font-size:12px;color:var(--sub)}
 .watchdesk #boxes button b{font-size:20px;color:var(--text);margin-bottom:3px}
@@ -224,7 +223,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk #list{padding-top:0}
 .watchdesk #list h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;color:var(--text);margin:16px 0 10px}
 .watchdesk #list h2 small{margin:0;font-size:12px;color:var(--sub)}
-.watchdesk[data-watch-fund] :is(#theme-tools,#strategy-tabs,.moreStrats,.drawers,#boxes){display:none}
+.watchdesk[data-watch-fund] :is(#theme-tools,#strategy-tabs,.drawers,#boxes){display:none}
 .watchdesk[data-watch-fund] #deskTools #reload{margin-left:auto}
 .fundHead{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:10px 0}
 .watchdesk #list .fundHead h2{margin:0}
@@ -297,7 +296,6 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   .watchdesk .card .btag,.watchdesk .card .ptag,.watchdesk .card .tag{font-size:10.5px;padding:2px 4px}
   .watchdesk #strategy-tabs button:first-child{font-size:0}
   .watchdesk #strategy-tabs button:first-child:after{content:"전체";font-size:12px}
-  .watchdesk .moreStrats{font-size:12px;margin:0;min-height:30px}
   .watchdesk #list h2{margin-top:9px}
   .watchdesk #boxes button{flex:1 1 27%;min-height:48px;font-size:11px;padding:5px 2px}
   .watchdesk #boxes button b{font-size:17px}
