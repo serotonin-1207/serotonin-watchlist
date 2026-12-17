@@ -356,7 +356,9 @@ SECTORS = {
            ("화장품", "228790", "소비재·식품"), ("필수소비재", "266410", "소비재·식품"), ("은행", "091170", "금융·결제"),
            ("증권", "102970", "금융·결제"), ("건설", "117700", "산업재·기계"), ("기계장비", "102960", "산업재·기계"),
            ("철강", "117680", "에너지·소재"), ("에너지화학", "117460", "에너지·소재"), ("운송", "140710", "운송"),
-           ("여행·레저", "228800", "여행·외식·레저")),
+           ("여행·레저", "228800", "여행·외식·레저"),
+           ("반도체 전공정", "475300", ""), ("반도체 후공정", "475310", ""),
+           ("우주항공", "0207G0", ""), ("휴머노이드", "0148J0", ""), ("광통신", "0219B0", "")),
     "US": (("기술", "XLK", ""), ("반도체", "SOXX", "반도체"), ("소프트웨어", "IGV", "소프트웨어·IT"),
            ("사이버 보안", "CIBR", "사이버 보안"), ("로봇·AI", "BOTZ", "로봇"), ("커뮤니케이션", "XLC", "미디어·콘텐츠"),
            ("헬스케어", "XLV", "바이오·헬스케어"), ("바이오", "XBI", "바이오·헬스케어"), ("금융", "XLF", "금융·결제"),
@@ -364,6 +366,15 @@ SECTORS = {
            ("경기소비재", "XLY", "유통"), ("필수소비재", "XLP", "소비재·식품"), ("에너지", "XLE", "에너지·소재"),
            ("소재", "XLB", "에너지·소재"), ("유틸리티", "XLU", ""), ("리츠", "XLRE", "리츠·부동산")),
 }
+
+# The ETF ticker identifies each signal. The parent controls display and notification grouping.
+SECTOR_SIGNALS = dict(
+    funds={"091160": ["반도체", "대표 ETF"], "475300": ["반도체", "전공정"], "475310": ["반도체", "후공정"],
+           "0207G0": ["우주항공", "대표 ETF"], "445290": ["로봇", "대표 ETF"], "0148J0": ["로봇", "휴머노이드"],
+           "0219B0": ["광통신", "대표 ETF"]},
+    benchmark="KOSPI", breadth=0.60, coverage=0.80, minimum=5, stage_minimum=10,
+    stage_delta=2, stage_ratio=0.05, max_quote_age=150,
+)
 
 
 def sector_indices(now=None, kr=None, us=None):
@@ -583,6 +594,7 @@ def main(argv=None):
         held = sector_tops(data["rows"])
         data["sector_tops"] = held["tops"]
         sector_breadth(data["rows"], held, data["sectors"])
+        data["sector_signals"] = SECTOR_SIGNALS
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:

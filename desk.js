@@ -20,7 +20,7 @@ window.Desk = (() => {
     return {...f,broken,distance};
   }
   function status(code,date,q,stamp=Date.now()) {
-    const kr=/^\d{6}$|^KOS/.test(code), tz=kr?"Asia/Seoul":"America/New_York";
+    const kr=/^[0-9][0-9A-Z]{5}$|^KOS/.test(code), tz=kr?"Asia/Seoul":"America/New_York";
     const dt=new Date(stamp), local=dt.toLocaleDateString("sv-SE",{timeZone:tz});
     const hhmm=dt.toLocaleTimeString("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit"});
     const weekday=new Date(local+"T12:00Z").getUTCDay()%6!==0;
@@ -136,8 +136,43 @@ window.Desk = (() => {
     const stamp=at?`장중 판정 ${kstStamp(at)} KST`:h.built?`판정 자료 ${h.built} KST`:`판정 자료 ${date||"대기"}`;
     waves[m]={date,stamp,ranked:[...leads,...rising],top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
   }
-  // Keep ambiguous themes separate from single-fund signals.
-  function interests(m,funds,uses){
+  const signalNames={strength:"ETF 강세",breadth:"상승 확산",stage:"2단계 확산"};
+  function signalMembers(data,code){
+    return [...new Set((data.sector_tops?.KR?.[code]||[]).filter(x=>x.mk==="KR").map(x=>x.code))];
+  }
+  function signalCodes(data){
+    return Object.keys(data.sector_signals?.funds||{}).flatMap(code=>[code,...signalMembers(data,code)]);
+  }
+  function fundSignals(data,quotes,at=Date.now()){
+    const rules=data.sector_signals;
+    if(!rules)return [];
+    const date=marketDays.KR.format(at);
+    const byCode=new Map((data.sectors?.KR||[]).map(f=>[f.code,f]));
+    const quote=code=>{
+      const q=quotes[code], age=(at-q?.seen)/1000;
+      return q?.open && age>=-5 && age<=rules.max_quote_age ? q : null;
+    };
+    const week=(fund,q)=>{
+      const base=fund?.days?.filter(([day])=>day<date).at(-5)?.[1];
+      return base>0 && q ? 100*(q.price/base-1) : null;
+    };
+    const bench=quote(rules.benchmark);
+    const benchWeek=week(data.indices?.find(x=>x.code===rules.benchmark),bench);
+    return Object.entries(rules.funds).map(([code,[sector,label]])=>{
+      const fund=byCode.get(code), q=quote(code), recent=week(fund,q);
+      const members=signalMembers(data,code), valid=members.map(quote).filter(Boolean);
+      const up=valid.filter(x=>x.change>0).length, pair=fund?.breadth?.[5];
+      const covered=valid.length>=Math.max(rules.minimum,members.length*rules.coverage);
+      const active={
+        strength:q && bench && recent!==null && benchWeek!==null ? q.change>Math.max(0,bench.change) && recent>Math.max(0,benchWeek) : null,
+        breadth:covered ? up/valid.length>=rules.breadth : null,
+        stage:pair && pair.n>=rules.stage_minimum ? pair.after-pair.before>=rules.stage_delta && (pair.after-pair.before)/pair.n>=rules.stage_ratio : null
+      };
+      return {code,sector,label,fund,day:q?.change??null,week:recent,up,valid:valid.length,active,
+        seen:Math.max(q?.seen||0,...valid.map(x=>x.seen))};
+    });
+  }
+  function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
     const stageLink = (extra = "") => `<a class="stageGuide${extra}" href="${guideUrl}#stages" aria-label="와인스타인 4단계 설명 보기">와</a>`;
@@ -148,9 +183,32 @@ window.Desk = (() => {
         ${stageLink(" cardStageGuide")}
         <small class="interestStats"><strong>2단계 종목 ${two}/${total}</strong><span class="interestSource">${source}</span></small>
         <i aria-hidden="true">›</i>
-        <small class="interestDetails">${details}</small>
+        <div class="interestDetails">${details}</div>
       </div>`;
+    const groupNames=new Set(themes.map(x=>x.sector));
+    const themeCodes=new Set(themes.map(x=>x.code));
+    for(const name of groupNames){
+      const rows=themes.filter(x=>x.sector===name), base=rows.find(x=>x.fund)||rows[0];
+      const original=w.ranked.find(x=>x.name===name);
+      const breadthCounts=base.fund?.breadth;
+      const signals=Object.keys(signalNames).filter(signal=>rows.some(x=>x.active[signal]));
+      const label=original?.tag || (signals.length ? "부상" : "관찰");
+      const mark=original?.leader ? (original.day<0?"cool":"lead") : signals.includes("stage")?"spread":signals.length||original?"rise":"observe";
+      const details=rows.map(x=>{
+        if(!x.fund)return `<span>${esc(x.label)} · 자료 대기</span>`;
+        const tags=Object.keys(signalNames).filter(signal=>x.active[signal]).map(signal=>signalNames[signal]);
+        const state=tags.join(" · ") || (x.seen?"관찰":"장중 시세 대기");
+        const counts=x.active.breadth!==null ? ` · 상승 ${x.up}/${x.valid}` : "";
+        const hint=`${fundInfo(x.fund)}${x.day===null?"":` · 당일 ${pct(x.day)}`}${x.week===null?"":` · 5거래일 ${pct(x.week)}`}${counts}`;
+        if(tags.length)marks.set(x.code,{color:x.active.stage?"spread":"rise",label:tags.join(" · "),reason:counts.slice(3)||"ETF 신호"});
+        return `<button type="button" data-interest-fund="${esc(m+":"+x.code)}" title="${esc(hint)}"><b>${esc(x.label)}</b> <span>${esc(state)}${esc(counts)}</span> ›</button>`;
+      }).join("");
+      links.push(card({mark,label,name,target:original ? `data-interest="${esc(name)}" data-region="${m}"` : `data-fund-jump="${esc(m+":"+base.code)}"`,
+        two:original?.two ?? breadthCounts?.two ?? "—",total:original?.n ?? breadthCounts?.valid ?? "—",
+        source:original?"감시종목":"대표 ETF 구성종목",details}));
+    }
     for(const g of w.ranked){
+      if(groupNames.has(g.name))continue;
       const color=!g.leader?"rise":g.day<0?"cool":"lead";
       const fund=uses[g.name]===1 && funds.find(x=>x.sector===g.name);
       if(fund)marks.set(fund.code,{color,label:g.tag,reason:"감시목록 기준"});
@@ -162,6 +220,7 @@ window.Desk = (() => {
         details:`<span>5거래일 중앙값 ${pct(g.week)} · 당일 상승 ${g.up}/${g.n}</span>${fundButton}`}));
     }
     for(const x of funds){
+      if(themeCodes.has(x.code))continue;
       const p=x.breadth?.[5];
       if(!p || !(p.n>=10 && p.before>=0 && p.after<=p.n && p.after-p.before>=2 &&
           (p.after-p.before)/p.n>=.05) || marks.has(x.code))continue;
@@ -171,9 +230,13 @@ window.Desk = (() => {
         label:"2단계 확산", name:x.name, two:x.breadth.two, total:x.breadth.valid, source:"ETF 구성종목",
         details:`<span>${fundInfo(x)}</span>`}));
     }
+    const themeAt=Math.max(0,...themes.map(x=>x.seen));
+    const stamp=themes.length ? (themeAt?`ETF 판정 ${kstStamp(themeAt)} KST`:`ETF 시세 대기 · ${w.stamp}`) : w.stamp;
+    const intro=themes.length ? `ETF 강세는 당일·5거래일 코스피 대비 우위, 상승 확산은 구성종목 60% 이상 상승입니다. ${stageLink()} 2단계는 완료 주봉 기준입니다.`
+      : `‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.`;
     const html=`<section class="interestList" aria-label="관심 섹터">
-      <div><b>관심 섹터</b><small>${esc(w.stamp)}</small></div>
-      <p class="interestIntro">‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.</p>
+      <div><b>관심 섹터</b><small>${esc(stamp)}</small></div>
+      <p class="interestIntro">${intro}</p>
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
     return {marks,html};
   }
@@ -404,5 +467,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,homeSection,showWaves,mountSectorLinks};
+  return {mount,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks};
 })();

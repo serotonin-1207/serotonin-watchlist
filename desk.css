@@ -103,6 +103,8 @@ html[data-sero=dark][data-sero-palette]{
 [data-mark="rise"]{--mark:var(--s2)}
 [data-mark="cool"]{--mark:var(--s3)}
 [data-mark="spread"]{--mark:var(--band)}
+[data-mark="observe"]{--mark:var(--line)}
+[data-mark="observe"] .interestOpen span{color:var(--sub)}
 .watchdesk .interestList{display:grid;gap:6px;margin:12px 0 14px}
 .watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
 .watchdesk .side>.ix-line{margin-top:6px}
@@ -120,6 +122,7 @@ html[data-sero=dark][data-sero-palette]{
 .interestSource{font-size:10.5px}
 .interestDetails{grid-column:1/-1;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
 .interestDetails button{position:relative;z-index:1;color:var(--accent);background:var(--soft);border:1px solid var(--line);border-radius:6px;min-height:28px;padding:3px 6px;font:inherit;cursor:pointer}
+.interestDetails button span{color:var(--sub)}
 .interestIntro{margin:0 0 3px;color:var(--sub);font-size:11.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .stageGuide{display:inline-grid;place-items:center;min-width:32px;min-height:28px;padding:0 5px;border:1px solid var(--accent);border-radius:5px;color:var(--accent);background:var(--soft);font-weight:750;text-decoration:underline;text-underline-offset:2px;vertical-align:middle}
 .stageGuide:hover{background:var(--card)}
