@@ -631,6 +631,11 @@ function tabs() {
     const address = new URL(location.href);
     address.searchParams.delete("sector");
     address.searchParams.delete("fund");
+    const currentStrategy = D.strategy_catalog?.find(item => item.label === strat);
+    if (currentStrategy && !currentStrategy.markets.includes(mk)) {
+      strat = "";
+      address.hash = "";
+    }
     if (address.searchParams.has("market")) address.searchParams.set("market", mk);
     history.replaceState(null, "", address);
     init();

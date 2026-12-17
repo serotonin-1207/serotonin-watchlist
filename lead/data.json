@@ -1,8 +1,8 @@
 {
- "at": "2026-12-17 09:20",
+ "at": "2026-12-17 16:40",
  "markets": {
   "KR": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 1,
-     "close": 5039.69
+     "close": 5153.66
     },
     {
      "index": "코스닥",
@@ -28,61 +28,51 @@
      "line": 618.74,
      "rally_day": 0,
      "dist": 3,
-     "close": 732.52
+     "close": 743.46
     }
    ],
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 18,
-     "excess": 68.8,
+     "count": 19,
+     "excess": 77.3,
      "stocks": [
       {
        "code": "041460",
        "name": "한국전자인증",
        "what": "IT서비스",
-       "close": 5720.0,
-       "high": 6150.0,
-       "month": 93,
+       "close": 6180.0,
+       "high": 6180.0,
+       "month": 106,
        "stage": 1,
-       "news": []
-      },
-      {
-       "code": "136540",
-       "name": "윈스테크넷",
-       "what": "소프트웨어",
-       "close": 18720.0,
-       "high": 22500.0,
-       "month": 53,
-       "stage": 2,
        "news": []
       },
       {
        "code": "053800",
        "name": "안랩",
        "what": "소프트웨어",
-       "close": 245000.0,
-       "high": 297000.0,
-       "month": 134,
+       "close": 308000.0,
+       "high": 309500.0,
+       "month": 161,
        "stage": 2,
        "news": [
         {
-         "title": "1년 새 안철수 재산 '4000억' 불었다…안랩 주가 급등 '대박'",
-         "url": "https://n.news.naver.com/mnews/article/015/0005366354",
-         "source": "한국경제",
-         "date": "12-16"
+         "title": "[ET특징주]안랩, 해킹 사고에 따른 보안 수요 확대 기대감에 상승세",
+         "url": "https://n.news.naver.com/mnews/article/030/0003498074",
+         "source": "전자신문",
+         "date": "12-17"
         },
         {
-         "title": "안랩, 투자경고에도 5거래일째 강세…장중 52주 신고가[종목NOW]",
-         "url": "https://n.news.naver.com/mnews/article/014/0005619941",
-         "source": "파이낸셜뉴스",
-         "date": "12-16"
+         "title": "\"해킹 공포에 보안주 들썩\"…안랩 19%·엔키화이트햇 11%↑[특징주]",
+         "url": "https://n.news.naver.com/mnews/article/119/0003167522",
+         "source": "데일리안",
+         "date": "12-17"
         },
         {
-         "title": "작년 1257억서 올해 5166억으로 폭등…안철수, 안랩 주가 뛰자 재산도...",
-         "url": "https://n.news.naver.com/mnews/article/009/0005778381",
-         "source": "매일경제",
-         "date": "12-15"
+         "title": "잇단 해킹 사고에 보안株 급등…안랩 14%↑[코주부]",
+         "url": "https://n.news.naver.com/mnews/article/011/0004693807",
+         "source": "서울경제",
+         "date": "12-17"
         }
        ],
        "note": {
@@ -93,6 +83,16 @@
         "url": "https://www.fnnews.com/news/202612040924038107",
         "date": "12-10"
        }
+      },
+      {
+       "code": "136540",
+       "name": "윈스테크넷",
+       "what": "소프트웨어",
+       "close": 23700.0,
+       "high": 24300.0,
+       "month": 89,
+       "stage": 2,
+       "news": []
       }
      ],
      "note": {
@@ -123,16 +123,16 @@
     },
     {
      "name": "IT서비스",
-     "count": 13,
-     "excess": 46.5,
+     "count": 15,
+     "excess": 47.0,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
        "close": 8920.0,
-       "high": 9000.0,
-       "month": 43,
+       "high": 9120.0,
+       "month": 39,
        "stage": 2,
        "news": []
       },
@@ -140,11 +140,17 @@
        "code": "294570",
        "name": "쿠콘",
        "what": "IT서비스",
-       "close": 34950.0,
+       "close": 37100.0,
        "high": 39850.0,
-       "month": 75,
+       "month": 81,
        "stage": 4,
        "news": [
+        {
+         "title": "쿠콘, 내년 역대 최대 실적 넘본다…“매출 820억·영업익 220억 전망”",
+         "url": "https://n.news.naver.com/mnews/article/016/0002738525",
+         "source": "헤럴드경제",
+         "date": "12-17"
+        },
         {
          "title": "지역화폐 관련주 일제히 강세…쿠콘 급등 [애프터마켓 리뷰]",
          "url": "https://n.news.naver.com/mnews/article/374/0000549613",
@@ -156,58 +162,50 @@
          "url": "https://n.news.naver.com/mnews/article/119/0003162544",
          "source": "데일리안",
          "date": "12-03"
-        },
-        {
-         "title": "쿠콘·메타리치·한자산홀딩스, 금융 마이데이터 기반 보험 상담 서비...",
-         "url": "https://n.news.naver.com/mnews/article/366/0001212092",
-         "source": "조선비즈",
-         "date": "12-16"
         }
        ]
       },
       {
-       "code": "038680",
-       "name": "에스넷",
+       "code": "018260",
+       "name": "삼성에스디에스",
        "what": "IT서비스",
-       "close": 4465.0,
-       "high": 6280.0,
-       "month": 44,
-       "stage": 4,
-       "news": [
-        {
-         "title": "박효대 에스넷 회장 “GPU·AI 인프라 수주 1600억원 돌파...AI 운영·관...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003495211",
-         "source": "전자신문",
-         "date": "12-09"
-        },
-        {
-         "title": "스마트 팩토리 초연결 시대, 에스넷시스템 “산업 데이터 신뢰와 OT 보...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003495918",
-         "source": "전자신문",
-         "date": "12-11"
-        },
-        {
-         "title": "에스넷시스템, GPU 운영·AI 비용 관리 등 7대 사업 제시(종합)",
-         "url": "https://n.news.naver.com/mnews/article/031/0001082680",
-         "source": "아이뉴스24",
-         "date": "12-09"
-        }
-       ]
+       "close": 291500.0,
+       "high": 388500.0,
+       "month": 36,
+       "stage": 2,
+       "news": []
       }
      ]
     },
     {
      "name": "자동차부품",
-     "count": 10,
-     "excess": 52.4,
+     "count": 13,
+     "excess": 52.2,
      "stocks": [
+      {
+       "code": "122350",
+       "name": "삼기",
+       "what": "자동차부품",
+       "close": 2165.0,
+       "high": 2345.0,
+       "month": 46,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[ET특징주]삼기, 휴머노이드 로봇 부품 추가 수주에 상승세",
+         "url": "https://n.news.naver.com/mnews/article/030/0003498075",
+         "source": "전자신문",
+         "date": "12-17"
+        }
+       ]
+      },
       {
        "code": "212560",
        "name": "네오오토",
        "what": "자동차부품",
-       "close": 14780.0,
+       "close": 14790.0,
        "high": 16100.0,
-       "month": 61,
+       "month": 59,
        "stage": 2,
        "news": [
         {
@@ -234,9 +232,9 @@
        "code": "005850",
        "name": "에스엘",
        "what": "자동차부품",
-       "close": 52400.0,
+       "close": 51200.0,
        "high": 79500.0,
-       "month": 31,
+       "month": 35,
        "stage": 4,
        "news": [
         {
@@ -258,31 +256,21 @@
          "date": "12-03"
         }
        ]
-      },
-      {
-       "code": "125490",
-       "name": "한라캐스트",
-       "what": "자동차부품",
-       "close": 14870.0,
-       "high": 25350.0,
-       "month": 46,
-       "stage": 1,
-       "news": []
       }
      ]
     },
     {
      "name": "로봇",
-     "count": 7,
-     "excess": 69.7,
+     "count": 8,
+     "excess": 66.8,
      "stocks": [
       {
        "code": "437730",
        "name": "삼현",
        "what": "자동차부품",
-       "close": 80600.0,
+       "close": 81700.0,
        "high": 91500.0,
-       "month": 52,
+       "month": 53,
        "stage": 2,
        "news": [],
        "note": {
@@ -298,9 +286,9 @@
        "code": "129920",
        "name": "대성하이텍",
        "what": "기계",
-       "close": 12270.0,
+       "close": 12810.0,
        "high": 15350.0,
-       "month": 174,
+       "month": 183,
        "stage": 1,
        "news": [
         {
@@ -335,9 +323,9 @@
        "code": "058610",
        "name": "에스피지",
        "what": "전기 제품",
-       "close": 109700.0,
+       "close": 109900.0,
        "high": 165700.0,
-       "month": 44,
+       "month": 40,
        "stage": 4,
        "news": [
         {
@@ -389,7 +377,7 @@
      "line": 22632.400390625,
      "rally_day": 15,
      "dist": 0,
-     "close": 23448.498046875
+     "close": 23448.5
     },
     {
      "index": "S&P 500",
@@ -407,8 +395,8 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 39,
-     "excess": 56.7,
+     "count": 38,
+     "excess": 57.4,
      "stocks": [
       {
        "code": "PVLA",

@@ -373,6 +373,30 @@
   .fl-tbl tr.kind td:first-child { padding-left: 14px; }
   .fl-tbl tr.main td:first-child { font-weight: 700; }
   .fl-who { margin-top: 8px; font-size: 13.5px; }
+  .fl-day { --flow-line:#21413d; --flow-sub:#a3b9cf; padding:12px; background:#112424; border:1px solid var(--flow-line); border-radius:12px; color:#f1f6fc; }
+  .fl-day-head { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; gap:6px; min-height:49px; margin-bottom:5px; }
+  .fl-day h3 { margin:2px 0 0; font-size:16px; line-height:1.25; }
+  .fl-day h3 span { font-size:12px; display:inline-block; }
+  .fl-day .up { color:#ff7384; } .fl-day .down { color:#73aeff; }
+  .fl-streak { display:grid; justify-self:end; justify-items:end; text-align:right; word-break:keep-all; min-width:0; gap:1px; padding:3px 6px; background:#1b323a; border-right:2px solid #73aeff; border-radius:6px; font-size:clamp(10px,3vw,13px); line-height:1.35; }
+  .fl-streak span { font-size:11px; }
+  @media (max-width:420px) { .fl-day-head { min-height:65px; } }
+  .fl-streak span, .fl-caption, .fl-breakdown span, .fl-note { color:var(--flow-sub); }
+  .fl-vals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .fl-vals i { display:block; font-style:normal; font-size:12px; color:var(--flow-sub); }
+  .fl-vals i::before { content:""; display:inline-block; vertical-align:middle; width:10px; height:3px; margin-right:4px; background:var(--series); border-radius:2px; }
+  .fl-vals b { display:block; margin-top:2px; font-size:clamp(14px,4vw,19px); overflow-wrap:anywhere; }
+  .fl-previous b { font-size:clamp(12px,3.5vw,16px); }
+  .fl-caption { margin-top:8px; font-size:12px; }
+  .fl-breakdown, .fl-plot { border-top:1px solid var(--flow-line); margin-top:10px; padding-top:8px; }
+  .fl-breakdown { font-size:12px; } .fl-breakdown span { margin-left:5px; }
+  .fl-kinds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px 4px; margin-top:6px; }
+  .fl-kinds div { color:var(--flow-sub); }
+  .fl-kinds b { display:block; color:#f1f6fc; font-size:clamp(11px,3.4vw,15px); overflow-wrap:anywhere; }
+  .fl-kinds .corp { border-left:1px solid var(--flow-line); padding-left:4px; }
+  .fl-plot svg { display:block; width:100%; height:auto; }
+  .fl-plot text { fill:var(--flow-sub); font-size:10px; }
+  .fl-note { margin-top:6px; font-size:11px; }
   .flow-chart { height: 240px; margin-top: 6px; position: relative; }
   .fl-imp { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
   .fl-imp th { font-size: 11px; color: var(--sub); font-weight: 600; text-align: right; padding: 3px 2px; }
@@ -408,8 +432,7 @@
   .ftd-check li i { font-style: normal; font-weight: 800; }
   .ftd-check li i.y { color: var(--ok); } .ftd-check li i.n { color: var(--up); } .ftd-check li i.w { color: var(--warn); }
   .ftd-crash { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-    color: var(--text); border: 1px solid var(--line); }
-  .ftd-crash.intraday { border-color: var(--up); }
+    color: #fff; background: var(--up); }
   .ftd-crash span { display: block; font-size: 12px; font-weight: 500; opacity: .92; margin-top: 2px; }
   .ftd-low.ref .t { color: var(--sub); }
   .ftd-chart { height: 190px; margin-top: 8px; position: relative; }
@@ -869,11 +892,6 @@
       <div class="acct-head"><span class="acct-name">개인 항복 신호</span><span class="muted" id="flowCapHead"></span></div>
       <div id="flowCap"><div class="empty">불러오는 중…</div></div>
       <div class="muted" style="margin-top:6px">항복 = 지수가 내린 날 개인도 순매도 · 거래소 기준 · 장중에는 30초마다 (마감까지 바뀔 수 있음)</div>
-    </section>
-    <section class="card">
-      <div class="acct-head"><span class="acct-name">장중 흐름</span><span class="muted">누적 순매수(억, 왼쪽) · 지수(오른쪽)</span></div>
-      <div class="flow-chart" id="flowChart"></div>
-      <div class="ftd-key"><span><i style="color:#e0704a">━</i> 외국인</span><span><i style="color:#3a7bd5">━</i> 기관</span><span><i style="color:#8f8f8f">━</i> 개인</span><span><i style="color:var(--text)">—</i> 지수</span><span id="flowEarlyKey" class="hidden">┈ 점선 = 거래소만 (합산 기록 전)</span></div>
     </section>
     <section class="card">
       <div class="acct-head"><span class="acct-name">기간 수급</span><span class="muted" id="flowLongHead"></span></div>
@@ -2141,15 +2159,12 @@
     return `<div class="ftd-low ${cls}"><span class="t">${esc(ref.title)} (${esc(ref.date.slice(5))})</span><span class="v">${num(ref.price)}</span>
       <span class="r">${esc(ref.role)}</span><span class="g">${line}</span></div>`;
   }
-  const ftdRecordText = (text, intraday = false) => esc((text || "").replaceAll("폭락 경고", intraday ? "장중 급락" : "종가 급락"));
-  // A loss of at least 3% during a rally attempt or confirmed uptrend. Prefer the current observation.
+  // 폭락 경고: a day down 3% or more during a rally attempt or an uptrend (today's, live, comes first).
   function ftdCrash(i) {
     const lc = i.live && i.live.crash, c = lc || i.crash;
-    const scope = (lc ? i.live.state : i.state) === "uptrend" ? "FTD 확정 이후" : "반등 1일째 이후";
-    if (!c) return i.state === "uptrend" || i.rally_day > 0 ? `<div class="note">최근 급락일 · 기록 없음 (${scope})</div>` : "";
-    const when = lc ? esc(i.live.at.slice(11, 16)) : esc(c.date.slice(5));
-    const basis = lc ? "장중 잠정" : c.days_ago > 0 ? `종가 기준 · ${c.days_ago}거래일 전` : "종가 기준";
-    return `<div class="ftd-crash${lc ? " intraday" : ""}">${lc ? "오늘 장중 급락" : "최근 급락일"} · ${when} <strong class="down">${pct(c.change)}</strong><span>${scope} · ${basis}</span></div>`;
+    if (!c) return "";
+    const when = lc ? `오늘 장중 ${esc(i.live.at.slice(11, 16))}` : c.days_ago ? `${esc(c.date.slice(5))} (${c.days_ago}거래일 전)` : `${esc(c.date.slice(5))} 마감`;
+    return `<div class="ftd-crash">⚠ 폭락 경고 · ${when} ${pct(c.change)}<span>규칙상 실패는 아니지만 반등 힘이 약해졌다는 신호입니다. 1일째 저점을 꼭 보세요.</span></div>`;
   }
   // Bitcoin's reference gauges (50일선, 메이어 배수, 200주선): not part of the FTD rules.
   function ftdGauge(g) {
@@ -2279,7 +2294,7 @@
           <b>돌파 매수 실패 누적</b> <span class="muted">· 모의 계좌 최근 10건 중 7건 이상 손실이면 셀 시그널</span>
           ${r.fail_signal.map((f) => `<div style="margin-top:4px" class="${f.on ? "down" : ""}">${f.on ? "🚨 " : ""}${esc(f.text)}${f.since ? ` <span class="muted">(${esc(f.since.slice(5))}부터)</span>` : ""}</div>`).join("")}
         </div></div>` : "";
-      $("ftdRules").innerHTML = (r.rules || []).map((t) => `<div style="margin-top:4px">${ftdRecordText(t)}</div>`).join("");
+      $("ftdRules").innerHTML = (r.rules || []).map((t) => `<div style="margin-top:4px">${esc(t)}</div>`).join("");
       ftdCharts.forEach((c) => c.remove());
       ftdCharts = [];
       $("ftdList").innerHTML = r.indices.map(ftdCard).join("");
@@ -2304,20 +2319,20 @@
         const price = i.close != null ? `${num(i.close)} <span class="${tone(i.change)}">${pct(i.change)}</span>` : "";
         const lv = i.live;
         const live = lv ? `<div class="live"><b>장중 ${esc(lv.at.slice(11, 16))}</b> ${num(lv.close)} <span class="${tone(lv.change)}">${pct(lv.change)}</span>
-            → <b>${esc(lv.label)}</b>${lv.today ? ` · ${ftdRecordText(lv.today, true)}` : ""}</div>${ftdCheck(lv)}`
+            → <b>${esc(lv.label)}</b>${lv.today ? ` · ${esc(lv.today)}` : ""}</div>${ftdCheck(lv)}`
           : i.live_status ? `<div class="note">${esc(i.live_status)}</div>` : "";
         const sm = i.sim, pos = sm && sm.position;
         const simline = sm ? `<div class="simline">1억 → <b>${man(sm.equity)}</b> <span class="${tone(sm.ret)}">${pct(sm.ret)}</span>
             · ${pos ? `보유 중 <span class="${tone(pos.ret)}">${pct(pos.ret)}</span>` : "현금"}<br><span class="muted">▶ ${esc(sm.action)}</span></div>` : "";
-        const events = (i.events || []).slice(0, 40).map((e) => `<span>${esc(e.date)}</span><b>${ftdRecordText(e.text)}</b>`).join("");
+        const events = (i.events || []).slice(0, 40).map((e) => `<span>${esc(e.date)}</span><b>${esc(e.text)}</b>`).join("");
         const trades = sm && (sm.trades.length || pos) ? `<div class="ftd-trades"><span>매수 (다음날 시가)</span><span>매도 (다음날 시가)</span><span>수익률</span>
             ${pos ? `<b>${esc(pos.date.slice(2))} ${num(pos.price)}</b><b>보유 중</b><b class="${tone(pos.ret)}">${pct(pos.ret)}</b>` : ""}
             ${sm.trades.map((t) => `<b>${esc(t.buy_date.slice(2))} ${num(t.buy_price)}</b><b>${esc(t.sell_date.slice(2))} ${num(t.sell_price)}</b><b class="${tone(t.ret)}">${pct(t.ret)}</b>`).join("")}
             </div>` : "";
         const more = `<details class="ftd-more" data-ftd="${esc(i.key)}"${FTD_OPEN.has(i.key) ? " open" : ""}><summary>설명 보기</summary>
-            ${i.today ? `<div class="today">마감 기준 오늘: ${ftdRecordText(i.today)}</div>` : ""}
-            <div class="note">${ftdRecordText(i.note)}${i.volume_note ? " · " + esc(i.volume_note) : ""}</div>
-            ${lv && lv.note ? `<div class="note">장중 잠정: ${ftdRecordText(lv.note, true)}</div>` : ""}
+            ${i.today ? `<div class="today">마감 기준 오늘: ${esc(i.today)}</div>` : ""}
+            <div class="note">${esc(i.note || "")}${i.volume_note ? " · " + esc(i.volume_note) : ""}</div>
+            ${lv && lv.note ? `<div class="note">장중 잠정: ${esc(lv.note)}</div>` : ""}
             ${i.error ? `<div class="note">갱신 실패 · 저장된 자료로 판정: ${esc(i.error.slice(0, 120))}</div>` : ""}
             ${i.live_error ? `<div class="note">장중 판정 실패: ${esc(i.live_error.slice(0, 120))}</div>` : ""}
             ${sm ? `<div class="note">1억 모의 매매 ${esc(sm.start)}부터 · 계속 보유했다면 ${pct(sm.hold_ret)} · ${sm.count}번 매매${sm.win_rate != null ? ` · 승률 ${sm.win_rate}%` : ""} · 최대 낙폭 ${sm.mdd.toFixed(1)}%</div>` : ""}
@@ -2325,7 +2340,7 @@
         return `<div class="ftd-ix" data-card="${esc(i.key)}">
             <div class="pos-top"><span>${esc(i.name)}${i.date ? ` <span class="muted">${esc(i.date.slice(5))}</span>` : ""}</span><span>${price}</span></div>
             <span class="chip ${ftdTone(i)}">${esc(i.label)}</span>
-            <div class="short">${ftdRecordText(i.short || i.note)}</div>
+            <div class="short">${esc(i.short || i.note || "")}</div>
             ${ftdCrash(i)}
             ${ftdLow(i)}
             ${ftdGauge(i.gauges)}
@@ -2472,50 +2487,48 @@
   // ---- 수급 (trading/flows.py): 개인·외국인·기관(종류별), the session's flow, flows against the index, Telegram choices.
   let flowBusy = false;
   let flowMarket = "KOSPI";
-  let flowChartObj = null;
   let flowCfgData = null;
+  const flowNumber = new Intl.NumberFormat("ko-KR", {maximumFractionDigits:1});
   const flowEok = (v) => {
     if (webKrw) return webKrw.eok(v, {signed:true});
-    const a = Math.abs(Math.round(v)), sign = v > 0 ? "+" : v < 0 ? "−" : "";
-    return a >= 10000 ? `${sign}${(a / 10000).toFixed(1)}조` : `${sign}${a.toLocaleString()}억`;
+    const a = Math.abs(v), sign = v > 0 ? "+" : v < 0 ? "−" : "";
+    return Math.round(a * 10) >= 100000 ? `${sign}${flowNumber.format(a / 10000)}조` : `${sign}${flowNumber.format(a)}억`;
   };
   const flowTone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
-  function flowDrawChart(c) {
-    const L = window.LightweightCharts;
-    if (flowChartObj) { flowChartObj.remove(); flowChartObj = null; }
-    const el = $("flowChart");
-    const early = c.early || [];  // 합산 기록이 시작되기 전 (거래소만) — 점선
-    $("flowEarlyKey").classList.toggle("hidden", !early.length);
-    if (!L || !c.series.length) { el.innerHTML = `<div class="empty">장중 자료가 아직 없습니다</div>`; return; }
-    el.innerHTML = "";
-    const day = c.date;
-    const ts = (hm) => Math.floor(Date.parse(`${day}T${hm}:00Z`) / 1000);  // the clock as UTC, so labels read in Korean time
-    const chart = L.createChart(el, {
-      autoSize: true,
-      layout: { background: { type: "solid", color: cssVar("--card") }, textColor: cssVar("--sub"), fontSize: 10, attributionLogo: false },
-      grid: { vertLines: { visible: false }, horzLines: { color: cssVar("--line") } },
-      leftPriceScale: { visible: true, borderVisible: false },
-      rightPriceScale: { visible: true, borderVisible: false },
-      timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, fixLeftEdge: true, fixRightEdge: true },
-      handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-      crosshair: { horzLine: { visible: false, labelVisible: false } },
-      localization: { locale: "ko-KR", priceFormatter: (v) => Math.round(v).toLocaleString() },
-    });
-    const uniq = (rows) => rows.filter((r, i, a) => i === 0 || r.time > a[i - 1].time);
-    [["FOREIGN", "#e0704a"], ["INST", "#3a7bd5"], ["INDIVIDUAL", "#8f8f8f"]].forEach(([k, color]) => {
-      if (early.length) {
-        chart.addSeries(L.LineSeries, { color, lineWidth: 2, lineStyle: 1, priceScaleId: "left", priceLineVisible: false, lastValueVisible: false })
-          .setData(uniq(early.map((p) => ({ time: ts(p.t), value: p[k] }))));
-      }
-      chart.addSeries(L.LineSeries, { color, lineWidth: 2, priceScaleId: "left", priceLineVisible: false, lastValueVisible: true })
-        .setData(uniq(c.series.map((p) => ({ time: ts(p.t), value: p[k] }))));
-    });
-    if (c.minutes.length) {
-      chart.addSeries(L.LineSeries, { color: cssVar("--text"), lineWidth: 1, priceScaleId: "right", priceLineVisible: false, lastValueVisible: true })
-        .setData(uniq(c.minutes.map(([t, v]) => ({ time: ts(t), value: v }))));
-    }
-    chart.timeScale().fitContent();
-    flowChartObj = chart;
+  function flowPlot(plot) {
+    if (!plot) return '<div class="fl-note">장중 기록이 두 번 쌓이면 추이를 표시합니다</div>';
+    const left = 55, right = 334, top = 8, bottom = 150;
+    const x = n => (left + (right - left) * n).toFixed(1);
+    const y = n => (top + (bottom - top) * n).toFixed(1);
+    const path = rows => rows.map(([a,b], i) => `${i ? "L" : "M"}${x(a)},${y(b)}`).join(" ");
+    const guides = plot.marks.map(([at, value]) => `<line x1="${left}" x2="${right}" y1="${y(at)}" y2="${y(at)}"
+      stroke="var(--flow-${value ? "line" : "sub"})"${value ? ' stroke-dasharray="3 3"' : ""}/>
+      <text x="${left-4}" y="${Number(y(at))+3.5}" text-anchor="end">${value ? esc(flowEok(Math.round(value))) : "0"}</text>`).join("");
+    const lines = plot.series.map(({color,live,early}) => {
+      const [a,b] = live[live.length-1];
+      return (early.length ? `<path d="${path(early)}" stroke="${esc(color)}" stroke-width="1.6" stroke-dasharray="2 3"/>` : "")
+        + `<path d="${path(live)}" stroke="${esc(color)}" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="${x(a)}" cy="${y(b)}" r="2.8" fill="${esc(color)}"/>`;
+    }).join("");
+    const ticks = plot.ticks.map(([at,label]) => `<text x="${x(at)}" y="165" text-anchor="${at ? "middle" : "start"}">${esc(label)}</text>`).join("");
+    return `<svg viewBox="0 0 340 170" role="img" aria-label="개인·외국인·기관 누적 순매수 추이">
+      ${guides}<g fill="none">${lines}</g>${ticks}</svg>`;
+  }
+  function flowDay(d) {
+    const value = v => `<b class="${flowTone(v)}">${Number.isFinite(v) ? esc(flowEok(v)) : "—"}</b>`;
+    const groups = d.groups.map(r => `<div><i style="--series:${esc(r.color)}">${esc(r.name)}</i>${value(r.value)}</div>`).join("");
+    const prior = d.previous_available
+      ? `<div class="fl-vals fl-previous">${d.groups.map(r => `<div aria-label="전 거래일 ${esc(r.name)}">${value(r.previous)}</div>`).join("")}</div>`
+      : '<div class="fl-note">같은 시각의 기록이 없습니다</div>';
+    const s = d.streak;
+    const streak = s ? `<div class="fl-streak"><b>${esc(s.title)}</b><span>${esc(s.since)} <b class="down">${esc(flowEok(s.amount).replace(/^\+/,""))}원</b></span></div>` : "";
+    const details = d.details.map(r => `<div${r.corporate ? ' class="corp"' : ""}>${esc(r.name)}${value(r.value)}</div>`).join("");
+    const early = d.plot?.series[0].early.length ? " · 점선: 거래소만 집계" : "";
+    return `<div class="fl-day"><div class="fl-day-head"><h3>${esc(d.name)} <span>${esc(d.time_label)}</span></h3>${streak}</div>
+      <div class="fl-vals">${groups}</div><div class="fl-caption">${esc(d.previous_label)}</div>${prior}
+      <div class="fl-breakdown"><b>기관 상세</b><span>기타법인은 기관 합계에서 제외</span><div class="fl-kinds">${details}</div></div>
+      <div class="fl-plot">${flowPlot(d.plot)}</div>
+      <div class="fl-note">순매수 (+ 샀음 · − 팔았음) · ${esc(d.source)}${early}</div></div>`;
   }
   function flowImpactHtml(c) {
     const imp = c.impact;
@@ -2548,7 +2561,7 @@
       <div class="row"><b>시장</b><div class="opts">${mk}</div></div>
       <div class="row"><b>정기 보고</b><select id="fcEvery">${ev}</select>
         <label class="switch-row" style="margin-top:8px"><input type="checkbox" id="fcDetails" ${ck(s.details)}> 기관 종류(연기금·금융투자·투신·사모·보험·은행) 함께</label>
-        <label class="switch-row"><input type="checkbox" id="fcChart" ${ck(s.chart !== false)}> 금액 막대·장중 흐름 차트 그림으로 (글은 그림 설명에)</label></div>
+        <label class="switch-row"><input type="checkbox" id="fcChart" ${ck(s.chart !== false)}> 웹과 같은 수급 카드 이미지를 함께 보내기</label></div>
       <div class="row"><label class="switch-row"><input type="checkbox" id="fcFlip" ${ck(s.flip)}> <b>매수↔매도 0을 넘으면 바로</b></label>
         <div class="opts">${gr}</div>
         <div class="muted">하루 순매수가 코스피 <input type="number" id="fcBandK" value="${s.band.KOSPI}">억 · 코스닥 <input type="number" id="fcBandQ" value="${s.band.KOSDAQ}">억의 2배를 넘어 한쪽이 정해진 뒤, 0을 넘으면</div>
@@ -2564,26 +2577,22 @@
   async function loadFlow(refresh) {
     if (flowBusy) return;
     flowBusy = true;
+    const market = flowMarket;
     $("flowRefresh").disabled = true;
     try {
-      const raw = await call("flows", JSON.stringify({ market: flowMarket }));
+      const raw = await call("flows", JSON.stringify({ market }));
       let c;
       try { c = JSON.parse(raw); } catch (e) { c = { ok: false, error: raw }; }
+      if (market !== flowMarket) return;
       if (!c.ok) { $("flowNow").innerHTML = `<div class="empty">${esc(c.error || "불러오지 못했습니다")}</div>`; return; }
-      $("flowHead").textContent = c.time ? `${c.date.slice(5)} ${c.time} 기준` : "";
       const ix = c.index;
-      const head = ix ? `<div class="fl-ix">${esc(c.name)} ${ix.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="${flowTone(ix.change)}">${pct(ix.change)}</span></div>` : "";
-      if (!c.rows.length) {
-        $("flowNow").innerHTML = head + `<div class="empty">오늘 수급 자료가 아직 없습니다 (장 시작 뒤 1분부터)</div>`;
-      } else {
-        const tr = (r) => `<tr class="${r.kind ? "kind" : "main"}"><td>${r.kind ? "▸ " : ""}${esc(r.name)}</td>
-          <td class="${flowTone(r.value)}">${flowEok(r.value)}</td><td>${flowEok(r.d10)}</td><td>${flowEok(r.d30)}</td></tr>`;
-        const main = c.rows.filter((r) => !r.kind), kinds = c.rows.filter((r) => r.kind).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
-        const body = main.map((r) => tr(r) + (r.key === "INST" ? kinds.map(tr).join("") : "")).join("");
-        $("flowNow").innerHTML = head + `<table class="fl-tbl"><tr><th>투자자</th><th>오늘 순매수</th><th>10분</th><th>30분</th></tr>${body}</table>
-          <div class="fl-who">${c.who.map(esc).join("<br>")}</div><div class="muted" style="font-size:12px;margin-top:6px">${esc(c.source)} · 장중 수치는 바뀔 수 있음</div>`;
-      }
-      flowDrawChart(c);
+      $("flowHead").textContent = ix ? `${ix.price.toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2})} (${pct(ix.change)})` : "";
+      const tr = r => `<tr><td>${esc(r.name)}</td><td class="${flowTone(r.d10)}">${flowEok(r.d10)}</td><td class="${flowTone(r.d30)}">${flowEok(r.d30)}</td></tr>`;
+      $("flowNow").innerHTML = c.dashboard ? flowDay(c.dashboard)
+        + `<details style="margin-top:8px"><summary class="muted">10분·30분 수급 변화</summary>
+          <table class="fl-tbl"><tr><th>투자자</th><th>10분</th><th>30분</th></tr>${c.rows.map(tr).join("")}</table>
+          <div class="fl-who">${c.who.map(esc).join("<br>")}</div></details>`
+        : '<div class="empty">오늘 수급 자료가 아직 없습니다 (장 시작 뒤 1분부터)</div>';
       $("flowImpact").innerHTML = flowImpactHtml(c);
       if (!flowCfgData || refresh === "cfg") {
         flowCfgData = c.settings;
@@ -2594,6 +2603,7 @@
       $("flowRefresh").disabled = false;
       loadFlowCap();
       loadFlowLong();
+      if (market !== flowMarket) loadFlow(refresh);
     }
   }
 
