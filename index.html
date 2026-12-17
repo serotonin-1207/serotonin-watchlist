@@ -310,7 +310,7 @@
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="krw.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=guide-folded"></script>
+<script src="desk.js?v=sector-live"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -732,7 +732,7 @@ async function boot() {
   setInterval(pollLive, LIVE_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
 }
-// 주도·부상은 장중 일부 시세와 섞지 않고, 새로 게시된 전체 자료로만 다시 계산한다.
+// 전체 집계의 주봉·과거 기준값을 갱신한다. 장중 섹터 수익률은 시세 응답에서도 다시 계산한다.
 let snapshotChecked = 0, snapshotBusy = false;
 async function refreshSnapshot() {
   if (document.hidden || snapshotBusy || Date.now()-snapshotChecked < 300000) return;
@@ -758,7 +758,7 @@ async function refreshSnapshot() {
     const symbols = data => data.rows.filter(r=>r.market==="US" && r.ok).map(r=>r.code).sort().join(",");
     const funds = data => (data.sectors?.US||[]).map(x=>x.code).sort().join(",");
     if (symbols(next)!==symbols(D)) usWs?.close();
-    if (funds(next)!==funds(D)) ixWs?.close();
+    if (funds(next)!==funds(D) || ((HOME_PAGE || SECTOR_EMBED) && symbols(next)!==symbols(D))) ixWs?.close();
     D=next;
     for (const cache of [holdCache,secExtra,secFail]) for (const key of Object.keys(cache)) delete cache[key];
     if (SECTOR_EMBED) drawSide();
@@ -1305,7 +1305,7 @@ if (HOME_PAGE) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
 }
 // 국내: 네이버 실시간 시세 (JSONP: 브라우저가 바로 받음) 5초마다, 장이 닫혀 있으면 1분마다
-const KR_EVERY = fixedMarket === "KR" ? 7000 : 1000, KR_IDLE = 60000;
+const KR_EVERY = fixedMarket === "KR" || HOME_PAGE || SECTOR_EMBED ? 7000 : 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
   const el = document.getElementById(`c-${row.market}-${row.code}`);
@@ -1343,6 +1343,14 @@ function krTick() {
     try {
       const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
       const at = new Date((j.result && j.result.time) || Date.now());
+      if (HOME_PAGE || SECTOR_EMBED) {
+        const ticks = datas.filter(d => d.ms === "OPEN" && d.sv > 0).map(d => ({
+          code:d.cd,price:d.nv,day:100*(d.nv/d.sv-1),at:Number(j.result.time)
+        }));
+        open=ticks.length>0;
+        if (window.Desk?.updateSectors("KR",ticks)) drawSectorViews();
+        return;
+      }
       datas.forEach((d) => {
         const row = D.rows.find((r) => r.market==="KR" && r.ok && r.code === d.cd);
         if (!row || !d.nv || !d.sv) return;
@@ -1733,15 +1741,10 @@ function nightRow() {
     + `<b>주간 종가<small>${f(n.base)}</small></b><b>저~고<small>${Number(n.low).toFixed(1)}~${Number(n.high).toFixed(1)}</small></b></div>`;
 }
 function drawIndices() {
-  if (SECTOR_EMBED) { drawSide(); return; }
+  if (SECTOR_EMBED) { drawSectorViews(); return; }
   if ((!HOME_PAGE && !THEME_PAGE) || !D || !D.indices) return;
   ixTabs();
-  drawSide();
-  if ($("sectorDialog")?.open) {
-    window.Desk?.showWaves(ixTab);
-    const h = sectorHtml(ixTab);
-    if ($("sectorRows").innerHTML !== h) $("sectorRows").innerHTML = h;
-  }
+  drawSectorViews();
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
@@ -1759,6 +1762,13 @@ function drawIndices() {
     capAt = Date.now();
     if (fmode === "cap") drawFlows(); else paintCapStrip();
   }
+}
+function drawSectorViews() {
+  drawSide();
+  if (!$("sectorDialog")?.open) return;
+  window.Desk?.showWaves(ixTab);
+  const h = sectorHtml(ixTab);
+  if ($("sectorRows").innerHTML !== h) $("sectorRows").innerHTML = h;
 }
 let capAt = 0;
 let ixTimer = null, ixSeq = 0;
@@ -1788,17 +1798,34 @@ function ixTick() {  // 국내 지수: 네이버 (JSONP), 장중 5초마다
   document.head.appendChild(tag);
 }
 let ixWs = null, ixRetry = 2000, ixPaint = 0;
+const sectorUsTicks = new Map();
+let sectorUsTimer = null;
+function queueSectorUs(d) {
+  const at=d[3]/2;
+  if (!Number.isFinite(at) || !Number.isFinite(d[8]) || at<=(sectorUsTicks.get(d[1])?.at||0)) return;
+  sectorUsTicks.set(d[1],{code:d[1],price:d[2],day:d[8],at});
+  if (sectorUsTimer!==null) return;
+  sectorUsTimer=setTimeout(()=>{
+    sectorUsTimer=null;
+    if (window.Desk?.updateSectors("US",sectorUsTicks.values())) drawSectorViews();
+    sectorUsTicks.clear();
+  },2000);
+}
 function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
   if (!D || (ixWs && ixWs.readyState <= 1)) return;
   const secs = ((D.sectors && D.sectors.US) || []).map((x) => x.code);
   const codes = SECTOR_EMBED ? secs : (D.indices || []).map((x) => x.code).filter((c) => c[0] === "^").concat(secs);
-  if (!codes.length) return;
+  const stocks = new Set((HOME_PAGE || SECTOR_EMBED) ? D.rows.filter(r=>r.market==="US" && r.ok).map(r=>r.code) : []);
+  const subscribed = [...new Set([...codes,...stocks])];
+  if (!subscribed.length) return;
   ixWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
-  ixWs.onopen = () => { ixRetry = 2000; ixWs.send(JSON.stringify({ subscribe: codes })); };
+  ixWs.onopen = () => { ixRetry = 2000; ixWs.send(JSON.stringify({ subscribe: subscribed })); };
   ixWs.onmessage = (ev) => {
     try {
       const d = pbDecode(Uint8Array.from(atob(JSON.parse(ev.data).message || ""), (c) => c.charCodeAt(0)));
-      if (!codes.includes(d[1]) || !d[2] || d[7] !== 1) return;  // 정규장 값만
+      if (!d[2] || d[7] !== 1) return;  // 정규장 값만
+      if (stocks.has(d[1])) queueSectorUs(d);
+      if (!codes.includes(d[1])) return;
       const at = new Date(d[3] ? d[3] / 2 : Date.now()), ny = { timeZone: "America/New_York" };
       const time = new Intl.DateTimeFormat("en-GB", { ...ny, hour: "2-digit", minute: "2-digit" }).format(at);
       // 마감 뒤에도 지수 값이 한 번씩 옵니다 (17:15 나스닥): 09:30~16:00 의 것만 '장중'
@@ -1812,8 +1839,9 @@ function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
   ixWs.onerror = () => { try { ixWs.close(); } catch (e) {} };
 }
 function startQuotes() {
+  krTick();
   if (SECTOR_EMBED) { secTick(); ixStream(); return; }
-  if (!HOME_PAGE) { krTick(); usStream(); }
+  if (!HOME_PAGE) usStream();
   if (HOME_PAGE || THEME_PAGE) { drawIndices(); ixTick(); ixStream(); secTick(); }
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) startQuotes(); });

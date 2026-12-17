@@ -52,8 +52,14 @@ window.Desk = (() => {
     const val=x=>x?money({...r,price:r.market==="KR"?Math.round(x):x}):"—";
     return `<div class="levels"><span>${r.high20&&!r.kk?"20일 고가":"돌파 기준가"}<b>${val(pivot)}</b></span><span>눌림 가격대<b>${peak?val(peak*.75)+"~"+val(peak*.85):"—"}</b></span><span>기준가 −8%<b>${val(pivot*.92)}</b></span></div>`;
   }
-  // Keep a single dated snapshot. Streaming prices can overwrite the last daily bar.
   const waves={};
+  const sectorHistory={};
+  const sectorQuotes={KR:new Map(),US:new Map()};
+  const marketDays={
+    KR:new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}),
+    US:new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York"})
+  };
+  const kstStamp=at=>new Date(at+9*3600000).toISOString().slice(5,19).replace("T"," ");
   function prepare(data) {
     const payment=new Set(["294570","052400","025770","060250","234340","462860","094480","035600","046440","064260","377300","053580"]);
     for(const r of data.rows) {
@@ -68,28 +74,67 @@ window.Desk = (() => {
            !Number.isFinite(r.day) || !(r.spark?.at(-6)>0))continue;
         unique.set(r.code,{...r,week:100*(r.price/r.spark.at(-6)-1)});
       }
-      const ranked=[];
-      for(const g of sectorList([...unique.values()])) {
-        const {name,rows,n,m1,day}=g;
-        if(n<5) continue;
-        const two=rows.filter(r=>r.stage?.stage===2).length;
-        const high=rows.filter(r=>Number.isFinite(r.from_hi)&&r.from_hi>=-10).length;
-        const up=rows.filter(r=>r.day>0).length;
-        const week=median(rows.map(r=>r.week));
-        const leader=m1>=10 && two/n>=0.4 && high/n>=1/3;
-        const rising=week>=5 && up/n>=0.6 && rows.filter(r=>r.week>0).length/n>=0.6;
-        if(!leader && !rising)continue;
-        const tag=leader ? (day<0?"주도 · 조정":week<0&&day>0?"주도 · 반등":"주도") : "부상";
-        const names=rows.slice().sort((a,b)=>leader?
-          Number(b.stage?.stage===2)-Number(a.stage?.stage===2)||b.m1-a.m1:b.week-a.week)
-          .slice(0,2).map(r=>m==="US"?r.code:r.name).join(" · ");
-        ranked.push({name,n,two,up,week,m1,day,leader,tag,names});
+      const at=Date.parse(data.built_at)||0;
+      sectorHistory[m]={date,built:data.built,at,stocks:unique};
+      for(const [code,q] of sectorQuotes[m]) {
+        if(!unique.has(code)||q.at<=at||q.date<date)sectorQuotes[m].delete(code);
       }
-      const leads=ranked.filter(x=>x.leader).sort((a,b)=>b.m1-a.m1);
-      const rising=ranked.filter(x=>!x.leader).sort((a,b)=>b.week-a.week);
-      const top=[leads[0],rising[0],leads[1],rising[1],leads[2],rising[2]].filter(Boolean).slice(0,3);
-      waves[m]={date,built:data.built,ranked:[...leads,...rising],top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
+      rankSectors(m);
     }
+  }
+  function updateSectors(m,ticks) {
+    const history=sectorHistory[m],quotes=sectorQuotes[m],now=Date.now();
+    if(!history)return false;
+    let updated=false;
+    for(const {code,price,day,at} of ticks){
+      if(!history.stocks.has(code)||!Number.isFinite(at)||Math.abs(now-at)>180000||
+          at<=history.at||at<=(quotes.get(code)?.at||0)||!(price>0)||!Number.isFinite(day))continue;
+      const date=marketDays[m].format(at);
+      if(date<history.date||date<(waves[m]?.date||""))continue;
+      quotes.set(code,{price,day,at,date});
+      updated=true;
+    }
+    if(updated)rankSectors(m);
+    return updated;
+  }
+  function rankSectors(m) {
+    const h=sectorHistory[m],quotes=sectorQuotes[m];
+    const at=Math.max(0,...Array.from(quotes.values(),q=>q.at));
+    const date=at?marketDays[m].format(at):h.date;
+    const tradingDayChanged=date>h.date;
+    const rows=Array.from(h.stocks.values(),r=>{
+      const q=quotes.get(r.code);
+      if(!tradingDayChanged && q?.date!==date)return r;
+      const price=q?.date===date?q.price:r.price;
+      const day=q?.date===date?q.day:0;
+      const m1Base=r.spark.at(tradingDayChanged?-21:-22);
+      const weekBase=r.spark.at(tradingDayChanged?-5:-6);
+      const oldHigh=Number.isFinite(r.from_hi)?r.price/(1+r.from_hi/100):null;
+      return {...r,price,day,m1:m1Base>0?100*(price/m1Base-1):r.m1,
+        week:100*(price/weekBase-1),from_hi:oldHigh?100*(price/Math.max(price,oldHigh)-1):null};
+    }).filter(counted);
+    const ranked=[];
+    for(const g of sectorList(rows)) {
+      const {name,rows,n,m1,day}=g;
+      if(n<5) continue;
+      const two=rows.filter(r=>r.stage?.stage===2).length;
+      const high=rows.filter(r=>Number.isFinite(r.from_hi)&&r.from_hi>=-10).length;
+      const up=rows.filter(r=>r.day>0).length;
+      const week=median(rows.map(r=>r.week));
+      const leader=m1>=10 && two/n>=0.4 && high/n>=1/3;
+      const rising=week>=5 && up/n>=0.6 && rows.filter(r=>r.week>0).length/n>=0.6;
+      if(!leader && !rising)continue;
+      const tag=leader ? (day<0?"주도 · 조정":week<0&&day>0?"주도 · 반등":"주도") : "부상";
+      const names=rows.slice().sort((a,b)=>leader?
+        Number(b.stage?.stage===2)-Number(a.stage?.stage===2)||b.m1-a.m1:b.week-a.week)
+        .slice(0,2).map(r=>m==="US"?r.code:r.name).join(" · ");
+      ranked.push({name,n,two,up,week,m1,day,leader,tag,names});
+    }
+    const leads=ranked.filter(x=>x.leader).sort((a,b)=>b.m1-a.m1);
+    const rising=ranked.filter(x=>!x.leader).sort((a,b)=>b.week-a.week);
+    const top=[leads[0],rising[0],leads[1],rising[1],leads[2],rising[2]].filter(Boolean).slice(0,3);
+    const stamp=at?`장중 판정 ${kstStamp(at)} KST`:h.built?`판정 자료 ${h.built} KST`:`판정 자료 ${date||"대기"}`;
+    waves[m]={date,stamp,ranked:[...leads,...rising],top:top.sort((a,b)=>Number(b.leader)-Number(a.leader))};
   }
   // Keep ambiguous themes separate from single-fund signals.
   function interests(m,funds,uses){
@@ -126,10 +171,10 @@ window.Desk = (() => {
         label:"2단계 확산", name:x.name, two:x.breadth.two, total:x.breadth.valid, source:"ETF 구성종목",
         details:`<span>${fundInfo(x)}</span>`}));
     }
-    const html=links.length?`<section class="interestList" aria-label="관심 섹터">
-      <div><b>관심 섹터</b><small>판정 자료 ${esc(w.built || w.date || "대기")}${w.built?" KST":""}</small></div>
+    const html=`<section class="interestList" aria-label="관심 섹터">
+      <div><b>관심 섹터</b><small>${esc(w.stamp)}</small></div>
       <p class="interestIntro">‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.</p>
-      ${links.join("")}</section>`:"";
+      ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
     return {marks,html};
   }
   function openSectorWatch(name, region) {
@@ -142,7 +187,7 @@ window.Desk = (() => {
   function showWaves(region) {
     const w=waves[region];
     if (!w) return;
-    $("waveDate").textContent=(region==="KR"?"국내":"미국")+" 감시목록 · "+(w.date||"집계 대기");
+    $("waveDate").textContent=(region==="KR"?"국내":"미국")+" 감시목록 · "+w.stamp;
     const html=w.top.map(x=>
       `<button type="button" data-wave="${esc(x.name)}" class="${x.leader?"established":"rising"}">
         <span class="waveName"><em>${x.tag}</em><b>${esc(x.name)}</b><i>종목 보기 ›</i></span>
@@ -362,5 +407,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,sync,breadth,levels,status,ftd,interests,homeSection,showWaves,mountSectorLinks};
+  return {mount,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,homeSection,showWaves,mountSectorLinks};
 })();
