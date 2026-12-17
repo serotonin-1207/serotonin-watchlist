@@ -403,6 +403,54 @@ window.Desk = (() => {
     });
     return guide;
   }
+  let rateSnapshot;
+  function showRates(next) {
+    const panel=$("usRates");
+    if (!panel) return;
+    if (next?.rows && next.at > (rateSnapshot?.at || 0)) rateSnapshot=next;
+    if (!rateSnapshot) return;
+    const {at,rows,status,tone,summary,label}=rateSnapshot;
+    const clock=t=>new Date(t*1000+32400000).toISOString().slice(5,16).replace("T"," ");
+    const signed=(n,d)=>(n>0?"+":"")+n.toFixed(d);
+    const now=Date.now()/1000;
+    const live=status==="live" && now-Math.min(at,...Object.values(rows).map(x=>x.at))<=300
+      && Object.values(rows).every(x=>!x.end || now<x.end);
+    const ref=status==="reference" && now-at<3600;
+    const valid=live||ref;
+    panel.dataset.tone=valid?tone:"neutral";
+    panel.querySelector(".rateTime").textContent=(live?"정규장":ref?"장후 · 지수 종가 비교":"최근 조회")+" · "+clock(at)+" KST";
+    panel.querySelector(".rateSummary").textContent=valid?summary:"판정 대기";
+    panel.querySelector(".rateVerdict").textContent=valid?label:"정규장에 최신 금리와 지수가 모두 들어오면 판정합니다.";
+    for (const key of ["10","2"]) {
+      const item=panel.querySelector('[data-term="'+key+'"]'), x=rows[key];
+      item.querySelector("b").textContent=x?x.value.toFixed(3)+"%":"—";
+      item.querySelector("strong").textContent=x?signed(x.bp,1)+"bp":"수신 대기";
+      item.querySelector("small").textContent=x?clock(x.at)+" KST":"";
+    }
+    panel.querySelector(".rateStocks").textContent=[["SPX","S&P 500"],["IXIC","나스닥"],["SOX","SOX"]]
+      .map(([key,name])=>name+" "+(rows[key]?signed(rows[key].pct,2)+"%":"—")).join("  ·  ");
+  }
+  function ratePanel() {
+    const panel=document.createElement("section");
+    panel.id="usRates";
+    panel.setAttribute("aria-label","미국 국채와 증시");
+    panel.innerHTML=`
+      <div class="rateTitle"><h2>미국 국채와 증시</h2><span class="rateTime">자료 확인 중</span></div>
+      <div class="rateBody">
+        ${["10","2"].map(k=>`<div class="rateTerm" data-term="${k}"><span>미국 ${k}년물</span><div><b>—</b> <strong></strong></div><small></small></div>`).join("")}
+        <div class="rateCall" aria-live="polite"><span class="rateSummary">판정 대기</span><b class="rateVerdict"></b><small class="rateStocks"></small></div>
+      </div>
+      <details><summary>전일 대비 · 판정 기준</summary>
+        <p>금리는 전일 대비 ±2bp 이상이면 해당 방향으로 봅니다. 두 금리가 반대로 움직이면 혼조, 둘 다 2bp 미만이면 안정입니다. 1bp는 0.01%p입니다.</p>
+        <p>미국 3개 지수 중 2개 이상이 전일 종가보다 0.2% 이상 같은 방향으로 움직이면 상승 또는 하락으로 봅니다. 나머지는 혼조입니다.</p>
+        <p>TradingView 국채 금리 · Yahoo Finance 지수. 정규장 중 5분 넘게 지연되면 판정을 보류합니다. 장후에는 종가와 이후 금리를 비교합니다. 프로그램 참고 신호이며 매매 조건은 별도로 확인하세요.</p>
+      </details>`;
+    fetch("us-rates.json",{cache:"no-store"}).then(r=>r.json()).then(showRates).catch(()=>{}).finally(()=>{
+      if (!rateSnapshot) panel.querySelector(".rateTime").textContent="시세 수신 대기";
+    });
+    setInterval(()=>showRates(),30000);
+    return panel;
+  }
   function mountHome(head) {
     const home = document.createElement("main");
     home.id = "homeDesk";
@@ -417,7 +465,7 @@ window.Desk = (() => {
     $("title").textContent = "지수·수급";
     $("reload").textContent = "새로고침";
     home.querySelector(".homeHeading").append($("title"), $("reload"));
-    home.querySelector("#marketDesk").append($("ix"), indexGuide());
+    home.querySelector("#marketDesk").append($("ix"), ratePanel(), indexGuide());
     home.querySelector("#flowsDesk").prepend($("flows"));
     mountSectorTools();
     head.replaceWith(home);
@@ -461,5 +509,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks};
+  return {mount,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks};
 })();

@@ -179,6 +179,25 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk .drawer summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
+#usRates{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 15px;color:var(--sub);font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;container-type:inline-size}
+#usRates .rateTitle{display:flex;align-items:center;justify-content:space-between;gap:2px 12px;flex-wrap:wrap}
+#usRates .rateBody{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin:11px 0}
+#usRates .rateTerm b{font-size:20px;color:var(--text)}
+#usRates .rateTerm strong{display:inline-block;font-size:13px;color:var(--text)}
+#usRates small,#usRates .rateVerdict{display:block}
+#usRates small,#usRates .rateTime{font-size:12px}
+#usRates .rateCall{border-left:3px solid var(--line);padding-left:14px;align-content:center}
+#usRates[data-tone=good] .rateCall{border-color:var(--s2)}
+#usRates[data-tone=risk] .rateCall{border-color:var(--up)}
+#usRates[data-tone=warn] .rateCall{border-color:var(--s3)}
+#usRates .rateVerdict{color:var(--text);font-size:16px}
+#usRates summary{cursor:pointer;min-height:24px;display:list-item}
+#usRates p{margin:5px 0}
+@container (max-width:660px){
+  #usRates .rateBody{grid-template-columns:1fr 1fr}
+  #usRates .rateCall{grid-column:1/-1;padding-left:10px}
+  #usRates .rateTerm b{font-size:17px}
+}
 .marketTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .marketTitle h2#marketHeading{margin:0}
 .marketTitle a{color:var(--accent);border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 9px;font-size:13px;text-decoration:none}
