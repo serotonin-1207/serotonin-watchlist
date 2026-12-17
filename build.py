@@ -9,6 +9,7 @@ today in the session) for Korea, Yahoo's chart for the US. No key, no account.
 from __future__ import annotations
 
 import json
+from math import floor, fsum
 import sys
 import time
 import urllib.parse
@@ -460,7 +461,11 @@ def index_stage_target(weeks, stage):
             high, high_stage = mid, mid_stage
         else:
             low = mid
-    return dict(stage=high_stage, close=high / 100)
+    # The hypothetical close also enters the 30-week average. It must exceed
+    # the average of the other 29 closes to finish above the updated line.
+    carry = weinstein.MA_WEEKS - 1
+    reclaim_ticks = floor(fsum(bar["close"] for bar in weeks[-carry:]) * 100 / carry) + 1
+    return dict(stage=high_stage, close=high / 100, reclaim=reclaim_ticks / 100)
 
 
 def indices(kr=None, us=None):
