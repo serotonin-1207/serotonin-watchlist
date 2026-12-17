@@ -1,11 +1,56 @@
 (()=>{
-  const readTheme=()=>localStorage.getItem("seroMode")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
-  if(document.body.dataset.page==="sector-panel"){
-    const applyTheme=()=>{document.documentElement.dataset.sero=readTheme()};
-    applyTheme();
-    window.addEventListener("storage",e=>{if(e.key==="seroMode")applyTheme()});
-    return;
+  const modes={system:"시스템",light:"밝게",dark:"어둡게"};
+  const palettes={
+    blue:["기본 파랑","#182d4d","#2058c0"],
+    green:["에메랄드","#167561","#12a47a"],
+    violet:["보라","#6946a5","#9870e5"],
+    amber:["앰버","#ad671f","#e69627"],
+    slate:["슬레이트","#666b76","#7a8394"]
+  };
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme:dark)");
+  const read=key=>{try{return localStorage.getItem(key)}catch{return null}};
+  const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+  const color=(value,fallback)=>typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value:fallback;
+  const readMode=()=>{
+    const mode=read("seroMode");
+    return Object.hasOwn(modes,mode)?mode:"system";
+  };
+  const readPalette=()=>{
+    let saved;
+    try{saved=JSON.parse(read("seroPalette"))}catch{}
+    const [,tone,accent]=palettes.blue;
+    const name=saved?.name;
+    return {
+      name:typeof name==="string"&&(name==="custom"||Object.hasOwn(palettes,name))?name:"blue",
+      tone:color(saved?.tone,tone),
+      accent:color(saved?.accent,accent)
+    };
+  };
+  let mode=readMode(),palette=readPalette();
+  let syncControls=()=>{};
+  function applyTheme(){
+    root.dataset.sero=mode==="system"?(system.matches?"dark":"light"):mode;
+    if(palette.name==="blue"){
+      delete root.dataset.seroPalette;
+      root.style.removeProperty("--theme-tone");
+      root.style.removeProperty("--theme-accent");
+    }else{
+      const [,tone,accent]=palette.name==="custom"?["직접 선택",palette.tone,palette.accent]:palettes[palette.name];
+      root.dataset.seroPalette=palette.name;
+      root.style.setProperty("--theme-tone",tone);
+      root.style.setProperty("--theme-accent",accent);
+    }
+    syncControls();
   }
+  applyTheme();
+  system.addEventListener("change",()=>{if(mode==="system")applyTheme()});
+  window.addEventListener("storage",e=>{
+    if(e.key==="seroMode"||e.key===null)mode=readMode();
+    if(e.key==="seroPalette"||e.key===null)palette=readPalette();
+    if(e.key==="seroMode"||e.key==="seroPalette"||e.key===null)applyTheme();
+  });
+  if(document.body.dataset.page==="sector-panel")return;
   const base=new URL("./",document.currentScript.src);
   const path=location.pathname.slice(base.pathname.length).split("/")[0];
   const route=document.body.dataset.page === "watch" ? "watch" : path === "index.html" ? "" : path;
@@ -61,7 +106,7 @@
     const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':
       path==="bongsoo/"?'<span>김봉수<span class="wideLabel"> 전략</span></span>':label);
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}" class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
-  }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" aria-label="화면 테마 변경"></button></div><div id="subnav" role="navigation" hidden></div>`;
+  }).join("")}</nav><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" type="button" aria-label="화면 색상" aria-haspopup="dialog" aria-controls="schemeDialog" title="화면 색상">${icon("M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H17a4 4 0 0 0 4-4 9 9 0 0 0-9-8.8z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01 M17.5 11h.01", "currentColor", 2)}<span>색상</span></button></div><div id="subnav" role="navigation" hidden></div>`;
   document.body.prepend(nav);document.body.classList.add("serosite");
   if(route && location.protocol!=="file:"){
     const wide=matchMedia("(min-width:1200px)");
@@ -118,10 +163,50 @@
   const scheme=nav.querySelector("#scheme");
   const refresh=document.querySelector(".reload");
   if(route==="semi"&&refresh){refresh.textContent="새로고침";scheme.before(refresh)}
-  function theme(key){
-    document.documentElement.dataset.sero=key;
-    scheme.innerHTML=key==="dark"?icon(groups.find(g=>g[1]==="opening/")[2]):icon("M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11");
+  const dialog=document.createElement("dialog");
+  dialog.id="schemeDialog";
+  dialog.setAttribute("aria-labelledby","schemeTitle");
+  const option=(key,[label,tone,accent])=>`<button type="button" data-palette="${key}" aria-pressed="false"><span aria-hidden="true" class="schemeSample" style="--sample-tone:${tone};--sample-accent:${accent}"></span>${label}</button>`;
+  dialog.innerHTML=`
+    <div class="schemeHead"><h2 id="schemeTitle">화면 색상</h2><button type="button" data-close aria-label="화면 색상 닫기">${icon("M6 6l12 12M18 6L6 18")}</button></div>
+    <fieldset><legend>화면 밝기</legend><div class="schemeModes">${Object.entries(modes).map(([key,label])=>`<button type="button" data-mode="${key}" aria-pressed="false">${label}</button>`).join("")}</div></fieldset>
+    <fieldset><legend>색상 테마</legend><div class="schemePalettes">${Object.entries(palettes).map(([key,value])=>option(key,value)).join("")}${option("custom",["직접 선택",palette.tone,palette.accent])}</div></fieldset>
+    <fieldset id="schemeCustom" hidden><legend>직접 선택한 색상</legend><div class="schemeColors"><label>배경 계열 <input type="color" data-color="tone"></label><label>강조색 <input type="color" data-color="accent"></label></div></fieldset>
+    <div class="schemeActions"><button type="button" data-reset>기본으로</button></div>`;
+  document.body.append(dialog);
+  const custom=dialog.querySelector("#schemeCustom");
+  const sample=dialog.querySelector('[data-palette="custom"] .schemeSample');
+  syncControls=()=>{
+    dialog.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+    dialog.querySelectorAll("[data-palette]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.palette===palette.name)));
+    custom.hidden=palette.name!=="custom";
+    custom.querySelectorAll("input").forEach(input=>{const value=palette[input.dataset.color];if(input.value!==value)input.value=value});
+    sample.style.setProperty("--sample-tone",palette.tone);
+    sample.style.setProperty("--sample-accent",palette.accent);
+  };
+  function setPalette(next){
+    palette=next;
+    save("seroPalette",JSON.stringify(palette));
+    applyTheme();
   }
-  theme(readTheme());
-  scheme.onclick=()=>{const key=document.documentElement.dataset.sero==="dark"?"light":"dark";localStorage.setItem("seroMode",key);theme(key)};
+  syncControls();
+  scheme.onclick=()=>dialog.showModal();
+  dialog.addEventListener("click",e=>{
+    const button=e.target.closest("button");
+    if(button?.hasAttribute("data-close"))dialog.close();
+    else if(button?.hasAttribute("data-reset")){
+      mode="system";
+      save("seroMode",mode);
+      const [,tone,accent]=palettes.blue;
+      setPalette({name:"blue",tone,accent});
+    }else if(button?.dataset.mode){
+      mode=button.dataset.mode;
+      save("seroMode",mode);
+      applyTheme();
+    }else if(button?.dataset.palette)setPalette({...palette,name:button.dataset.palette});
+  });
+  dialog.addEventListener("input",e=>{
+    const key=e.target.dataset.color;
+    if(key)setPalette({...palette,name:"custom",[key]:color(e.target.value,palette[key])});
+  });
 })();
