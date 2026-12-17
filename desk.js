@@ -410,7 +410,8 @@ window.Desk = (() => {
     home.innerHTML = `
       <div class="homeHeading"></div>
       <section id="marketDesk" aria-labelledby="marketHeading">
-        <h2 id="marketHeading">주요 지수</h2>
+        <div class="marketTitle"><h2 id="marketHeading">주요 지수</h2>
+          <a href="app/#ftd" aria-label="FTD 반등 확인 기록 열기">FTD 기록 ›</a></div>
       </section>
       <div id="flowsDesk"><div class="flowEmpty"><h2>국내 투자자별 수급</h2><span>수급 자료를 불러오는 중입니다. 지연되면 자동으로 다시 확인합니다.</span></div></div>`;
     $("title").textContent = "지수·수급";

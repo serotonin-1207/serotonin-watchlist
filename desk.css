@@ -179,6 +179,9 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk .drawer summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
+.marketTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.marketTitle h2#marketHeading{margin:0}
+.marketTitle a{color:var(--accent);border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 9px;font-size:13px;text-decoration:none}
 #marketDesk h2,#flowsDesk h2{margin:0;font-size:16px;line-height:1.5;color:var(--text);letter-spacing:-.3px}
 .indexGuide{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .indexGuide summary{padding:12px;color:var(--text);font-size:15px;font-weight:700;cursor:pointer;border-radius:12px}
