@@ -242,16 +242,23 @@
   .cap-score.ret td { font-size:12px; }
   .cap-score tr.now th, .cap-score tr.now td { background:color-mix(in srgb, var(--accent) 12%, transparent); }
   .fgrid h3 { margin:0 0 4px; font-size:14px; color:var(--text); }
+  @media (min-width:561px) {
+    .fgrid.daygrid { row-gap:0; }
+    .fgrid.daygrid > div { display:grid; grid-template-rows:subgrid; grid-row:span 2; min-width:0; }
+    .fgrid.daygrid .flowMarketHead { min-height:42px; }
+  }
   .fvals { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
   .fvals i { display:block; font-style:normal; font-size:12px; color:var(--sub); }
   .fvals i::before { content:""; display:inline-block; width:12px; height:4px; border-radius:2px; margin-right:5px; vertical-align:middle; background:var(--c); }
   .fvals b { font-size:16px; white-space:nowrap; }
   .flowPreviousCaption { margin:7px 0 3px; color:var(--sub); font-size:12px; }
   .flowPreviousValues { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; font-size:13px; font-variant-numeric:tabular-nums; }
-  .flowStreak { display:flex; flex-wrap:wrap; align-items:center; gap:3px 10px; justify-content:space-between;
-    margin:7px 0 9px; padding:7px 10px; font-size:13px; line-height:1.45; border-radius:7px;
-    border-left:3px solid var(--down); background:color-mix(in srgb,var(--down) 10%,transparent); }
-  .flowStreak span { color:var(--sub); font-size:12px; }
+  .flowMarketHead { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; gap:6px; min-height:58px; margin-bottom:5px; }
+  .flowMarketHead h3 { margin:3px 0 0; line-height:1.3; }
+  .flowMarketHead h3 small { display:inline-block; }
+  .flowStreak { display:grid; justify-self:end; justify-items:end; text-align:right; word-break:keep-all; min-width:0; gap:1px; padding:3px 7px; border-radius:6px; font-size:12px;
+    line-height:1.35; border-right:2px solid var(--down); background:color-mix(in srgb,var(--down) 10%,transparent); }
+  .flowStreak span { color:var(--sub); font-size:11px; }
   .flowBreakdown { margin:10px 0; border-block:1px solid var(--line); padding:8px 0; container-type:inline-size; }
   .flowBreakdown .flowHeading { display:flex; gap:4px 8px; flex-wrap:wrap; align-items:baseline; font-size:12px; margin-bottom:6px; }
   .flowBreakdown .flowHeading span { color:var(--sub); }
@@ -1214,7 +1221,10 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
     const stamp = dayView ? ` <small>${f.date === today ? "오늘" : esc(f.date.slice(5))} ${esc(f.time)} 누적</small>` : "";
     const selling = dayView ? foreignSelling(f, past?.[k], today) : "";
     const detail = flowBreakdown(f, past, k, displayed.map(d => d[0]));
-    return `<div><h3>${name}${stamp}</h3>${selling}${marketFlowValues(g.total)}${previousRow}${detail}${g.chart}</div>`;
+    const heading = `<h3>${name}${stamp}</h3>`;
+    const content = `${marketFlowValues(g.total)}${previousRow}${detail}${g.chart}`;
+    return dayView ? `<div><div class="flowMarketHead">${heading}${selling}</div><div>${content}</div></div>`
+      : `<div>${heading}${content}</div>`;
   };
   const cap = mode === "cap", ret = mode === "ret";
   const on = cap || ret || period ? mode : long ? "days" : "day";
@@ -1228,7 +1238,7 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
   return `<h2>💰 국내 투자자별 수급 · 합산<small>${(first.date === today ? "" : first.date.slice(5) + " ") + first.time} 기준</small></h2>
     ${late ? `<div class="fwarn">⚠️ 10분 넘게 새 숫자가 없습니다 (PC가 꺼졌는지 확인)</div>` : ""}
     <div id="capstrip">${capStrip(F, quotes)}</div>
-    ${tabs}${ret ? retIntro() : ""}<div class="fgrid${cap ? " capgrid" : ""}">${boxes}</div>
+    ${tabs}${ret ? retIntro() : ""}<div class="fgrid${cap ? " capgrid" : on === "day" ? " daygrid" : ""}">${boxes}</div>
     <div class="fnote">${cap ? "항복 = 지수가 내린 날 개인도 순매도 · 점 하나 = 하루 · 거래소 기준 · 지수는 실시간, 개인은 2분마다"
       : ret ? "외국인 순매수 · 토스 합산(KRX+넥스트레이드) · 지수는 네이버 일봉 · 하루 한 번 새로 계산, 오늘 상태는 2분마다"
       : `${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 장중 약 70초마다 새 자료 확인`}<a href="#" id="flock">잠그기</a></div>`;
