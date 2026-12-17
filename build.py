@@ -347,8 +347,8 @@ def one(item, live):
 
 
 # 맨 위 지수 줄: (코드, 이름, 장기선 일수). 국내는 네이버, ^ 로 시작하면 Yahoo.
-INDEXES = (("KOSPI", "KOSPI", 50), ("KOSDAQ", "KOSDAQ", 120), ("^GSPC", "S&P 500", 60), ("^IXIC", "나스닥 종합", 60),
-           ("^SOX", "필라델피아 반도체", 60))
+INDEXES = (("KOSPI", "KOSPI", 50), ("KOSDAQ", "KOSDAQ", 120), ("^GSPC", "S&P 500", 50), ("^IXIC", "나스닥 종합", 50),
+           ("^SOX", "필라델피아 반도체", 50))
 
 
 # 섹터 지수 탭 (user 2026-12-15 "위에 탭을 만들어서 섹터 지수를 각 한국 미국에서 파악해서 만들어줘"): 무료로 매번 받을
@@ -451,7 +451,7 @@ def index_weekly_reclaim(weeks):
 
 
 def indices(kr=None, us=None):
-    """Recent closes of each index; the page puts the live price on top and compares it with the 20 and 60(120) day lines.
+    """Recent closes for the 20- and 50-day lines, plus the 120-day line for KOSDAQ.
     An index that cannot be read is left out."""
     kr, us = kr or kr_days, us or us_days
     out = []
