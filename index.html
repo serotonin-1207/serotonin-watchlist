@@ -62,6 +62,8 @@
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f.divider { border-top:1px solid var(--line); padding-top:4px; }
   .ix-row .ixStage { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  .ixStageTarget { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 8px; }
+  .ixStageTarget strong { color:var(--text); }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
@@ -1469,7 +1471,15 @@ function ixStageLine(stage, price) {
   const gap = (price / stage.ma - 1) * 100, distance = Math.abs(gap).toFixed(1);
   const position = distance === "0.0" ? "30주선 부근" : `30주선 ${gap > 0 ? "위" : "아래"} ${distance}%`;
   const week = stage.week ? ` · ${stage.week.slice(5)} 주봉 확정` : "";
-  return `<span class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span></span>`;
+  const goal = stage.target;
+  let target = "";
+  if (goal && [1, 2].includes(goal.stage) && goal.close > 0) {
+    const points = value => value.toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2}) + "p";
+    const remaining = (Math.round(goal.close * 100) - Math.round(price * 100)) / 100;
+    const status = remaining > 0 ? `표시값 대비 +${points(remaining)} (${pct(100 * remaining / price)}) 필요` : "표시값 도달 · 주봉 마감 대기";
+    target = `<span class="ixStageTarget" title="단계가 다음 주봉 하나에서 바뀌는 최소 종가 · 주봉 갱신 시 다시 계산"><span>다음 주봉 ${goal.stage}단계 최소 종가 <strong>${points(goal.close)}</strong></span><span>${status}</span></span>`;
+  }
+  return `<span class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span>${target}</span>`;
 }
 function ixRow(c, link = "", extra = "") {
   const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`

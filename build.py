@@ -437,6 +437,32 @@ def ftd_notes(path=None):
     return {code: note(r) for code, sym in FTD_SYMBOLS.items() if (r := by.get(sym))}
 
 
+def index_stage_target(weeks, stage):
+    """Minimum next weekly close on the index's 0.01-point grid."""
+    if stage not in (3, 4):
+        return None
+    reached = (1, 2) if stage == 4 else (2,)
+    # Classify the hypothetical bar with the same 30-week average and slope rules.
+    # Only the closing price can alter the resulting stage.
+    def next_stage(ticks):
+        bar = dict(weeks[-1], close=ticks / 100, volume=0)
+        return weinstein.classify([*weeks, bar])["stage"]
+
+    low, high = 0, max(1, round(weeks[-1]["close"] * 100))
+    high_stage = next_stage(high)
+    while high_stage not in reached:
+        high *= 2
+        high_stage = next_stage(high)
+    while high - low > 1:
+        mid = (low + high) // 2
+        mid_stage = next_stage(mid)
+        if mid_stage in reached:
+            high, high_stage = mid, mid_stage
+        else:
+            low = mid
+    return dict(stage=high_stage, close=high / 100)
+
+
 def indices(kr=None, us=None):
     """Recent closes of each index; the page puts the live price on top and compares it with the 20 and 60(120) day lines.
     An index that cannot be read is left out."""
@@ -452,7 +478,10 @@ def indices(kr=None, us=None):
             now = datetime.now(US_EASTERN if market == "US" else KST)
             final = [d for d in days if d["time"][:10] < str(now.date()) or
                      (d["time"][:10] == str(now.date()) and (now.hour, now.minute) >= weinstein.CLOSE[market])]
-            stage = weinstein.of_days(days, market)
+            stage = weinstein.of_days(days, market, now.timestamp())
+            if stage and stage["stage"] in (3, 4):
+                weeks = weinstein.completed(weinstein.weeks_of(days, market), market, now.timestamp())
+                stage["target"] = index_stage_target(weeks, stage["stage"])
             last = final[-1] if final else {}
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
                             last_close=last.get("close"), last_close_date=last.get("time", "")[:10],
