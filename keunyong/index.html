@@ -47,6 +47,24 @@ main li+li{margin-top:5px}
 .tools input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
 .entry:target{border-color:var(--accent)}
 .stock.reference{align-self:start}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.metric strong{font-size:22px;letter-spacing:-.03em}
+.metric svg{display:block;width:100%;height:95px;margin-top:12px}
+.metric .lineup span{font-size:13px;color:var(--sub)}
+#tracker .hyp{margin-block:12px}
+#tracker table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%;text-align:right}
+#tracker td,#tracker th{border-bottom:1px solid var(--line);padding:8px 5px}
+#tracker tr>:first-child{text-align:left}
+#tracker th{font-size:12px;color:var(--sub)}
+#tracker .rise{color:var(--s2);font-weight:bold}
+#tracker .fall{color:var(--s4);font-weight:bold}
+#tracker .scroll{max-height:440px;overflow:auto}
+#tracker .scroll th{position:sticky;top:0;background:var(--card)}
+#tracker .scroll table{min-width:540px}
+#tracker .scroll a{color:var(--text)}
+#tracker .metric summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:10px}
+#tracker [hidden]{display:none}
+@media(max-width:740px){.track-grid{grid-template-columns:1fr}#tracker .scroll td:first-child,#tracker .scroll th:first-child{position:sticky;left:0;background:var(--card);max-width:118px}#tracker .scroll th:first-child{z-index:1}}
 .stock h3 a{text-decoration:none;color:var(--text)}
 .stock h3 a:hover{text-decoration:underline}
 .stock .quote{font-size:19px;font-weight:700}
@@ -67,14 +85,18 @@ main .rules summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6
 <main>
 <div class="headline"><div><div class="kicker">가치투자 전략 · 국내 기업 연구</div><h1>송근용 전략</h1></div><a href="../bongsoo/">김봉수 전략 보기</a></div>
 <p class="muted">송근용의 글에서 투자 가설을 찾고 공시와 주가로 점검합니다. 종목 선정과 기술적 기준은 주도주 레이더의 자체 분석입니다.</p>
-<div class="jump"><a href="#notes">연구 노트</a><a href="#beauty">뷰티 산업 한눈에</a><a href="#criteria">판정 기준</a></div>
+<div class="jump"><a href="#tracker">지표 추적</a><a href="#notes">연구 노트</a><a href="#beauty">뷰티 산업 한눈에</a><a href="#criteria">판정 기준</a></div>
+<section id="tracker"><div class="headline"><h2>뷰티 지표 추적</h2><small id="tracked"></small></div>
+<p id="reading" class="hyp" aria-live="polite">지표를 확인하고 있습니다.</p>
+<div class="filters" role="group" aria-label="지표 선택" id="views"></div><div id="metrics"></div>
+</section>
 <section id="notes"><div class="headline"><h2>연구 노트</h2><small id="count"></small></div><div id="entries">자료를 읽는 중…</div></section>
 <section id="beauty">
 <div class="headline"><h2>뷰티 산업 한눈에</h2><small id="asof"></small></div>
 <p class="muted" id="scope"></p>
 <p class="rules">분야별 숫자는 <b style="color:var(--s2)">와인스타인 2단계 / 단계 확인 종목</b>입니다. 확정 주봉으로 판정하며, 우선주와 목록 작성일 거래정지 종목은 참고용으로만 표시합니다.</p>
 <div class="filters" role="group" aria-label="뷰티 세부 업종 선택"></div>
-<div class="tools"><input type="search" id="query" placeholder="선택한 분야에서 종목명·코드 검색" aria-label="종목명 또는 코드 검색">
+<div class="tools"><input type="search" id="query" placeholder="종목명·코드 검색" aria-label="종목명 또는 코드 검색">
 <label><input type="checkbox" id="twoOnly">2단계만 보기</label></div>
 <p class="rules" id="stats" aria-live="polite"></p>
 <div class="grid" id="cards">시세를 읽는 중…</div>
@@ -86,6 +108,7 @@ main .rules summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6
 <p class="rules">연도별 예상 PER은 표시 주가를 증권사 보고서의 해당 연도 예상 EPS로 나눈 값입니다. 주가는 사이트 갱신 때 다시 계산하며 EPS는 보고서 작성 당시 추정치로 고정됩니다. 공통 F-PER과 기준 기간이 다를 수 있습니다. 이 화면에서는 주문하지 않습니다.</p>
 </section>
 </main>
+<script src="indicators.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -140,7 +163,7 @@ function beauty(data){
  const extra=data.rows.filter(r=>r.related).length;
  $('scope').innerHTML='목록 기준 '+esc(data.listed?.slice(0,10))+' · '+link('https://finance.naver.com/sise/sise_group_detail.naver?type=upjong&no=266','네이버 화장품 업종')+' '+(data.rows.length-extra)+'종목과 별도 관련주 '+extra+'종목입니다. 각 종목은 한 분야에만 배정했습니다. 시세는 네이버 정규장 기준입니다.';
  $('asof').textContent='자료 갱신 '+data.built_at.slice(0,16).replace('T',' ')+' KST';
- const filters=document.querySelector('.filters');
+ const filters=document.querySelector('#beauty .filters');
  const subset=group=>data.rows.filter(r=>group==='전체'||r.sector===group);
  const rated=r=>!r.reference&&r.ok&&r.stage;
  const second=r=>rated(r)&&r.stage.stage===2;
@@ -165,7 +188,7 @@ function beauty(data){
  draw();
 }
 function locate(){
- const key=location.hash.slice(1)||'notes', target=$(key);
+ const key=location.hash.slice(1)||'tracker', target=$(key);
  document.querySelectorAll('.jump a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
  if(target && location.hash){
   if(target.matches('details.entry'))document.querySelectorAll('details.entry').forEach(el=>el.open=el===target);
@@ -173,9 +196,13 @@ function locate(){
  }
 }
 window.addEventListener('hashchange',locate);
+const quotes=load('data.json');
 Promise.all([
  load('notes.json').then(notes).catch(()=>$('entries').textContent='연구 노트를 불러오지 못했습니다.'),
- load('data.json').then(beauty).catch(()=>$('cards').textContent='시세 자료를 불러오지 못했습니다.')
+ quotes.then(beauty).catch(()=>$('cards').textContent='시세 자료를 불러오지 못했습니다.'),
+ Promise.all([quotes,load('history.json'),load('observations.json')])
+  .then(([market,history,manual])=>renderIndicators(market,history,manual))
+  .catch(()=>$('reading').textContent='지표를 불러오지 못했습니다. 아래 연구 노트와 종목 자료는 별도로 확인할 수 있습니다.')
 ]).then(locate);
 </script>
 </body>

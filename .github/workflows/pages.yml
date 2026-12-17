@@ -49,6 +49,7 @@ jobs:
           mkdir -p _site/bongsoo
           mkdir -p _site/keunyong
           cp keunyong/index.html keunyong/data.json keunyong/notes.json _site/keunyong/
+          cp keunyong/indicators.js keunyong/observations.json keunyong/history.json _site/keunyong/
           cp bongsoo/index.html _site/bongsoo/
           if [ -s bongsoo/data.js ]; then cp bongsoo/data.js _site/bongsoo/; fi
           cp sector/*.json _site/sector/  # 섹터 온도계: 섹터 카드를 눌렀을 때 받는 구성 종목 카드 자료 (build.py)
