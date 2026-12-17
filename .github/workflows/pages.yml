@@ -34,6 +34,7 @@ jobs:
       - run: python build.py keunyong/watchlist.json keunyong/data.json
       - run: python bongsoo.py || python bongsoo.py --filings-only || echo "::warning::김봉수 전략 자료를 만들지 못했습니다."
       - run: python opening.py
+      - run: python us_rates.py || echo '{}' > us-rates.json
       - run: python build.py semi/watchlist.json semi/data.json --bars
       - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
       - run: python build.py scalp/watchlist.json scalp/data.json --bars
@@ -44,7 +45,7 @@ jobs:
       - run: python valuation.py valuation.json
       - run: |
           mkdir -p _site/watch _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
-          cp index.html data.json krw.js stock-risk.js valuation.json valuation.js valuation.css _site/
+          cp index.html data.json us-rates.json krw.js stock-risk.js valuation.json valuation.js valuation.css _site/
           python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
           mkdir -p _site/bongsoo

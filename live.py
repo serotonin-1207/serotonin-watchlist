@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402
+import us_rates  # noqa: E402
 
 KST = ZoneInfo("Asia/Seoul")
 ET = ZoneInfo("America/New_York")
@@ -232,7 +233,9 @@ def main(argv=None):
     semi, scalp = semi_items(), scalp_items()
     mins, last_fill = minute_backfill(semi), time.time()
     body = None
-    nf = (last_live(repo) or {}).get("nf")  # the last night quote stays in live.json for the morning
+    previous = last_live(repo) or {}
+    nf = previous.get("nf")  # the last night quote stays in live.json for the morning
+    rates = previous.get("rates")
     while time.time() - started < RUN_LIMIT:
         now = datetime.now(KST)
         if time.time() - last_list >= 600:  # a list changed on the PC reaches the running job within 10 minutes
@@ -262,7 +265,13 @@ def main(argv=None):
                 body = dict(at=now.isoformat(timespec="seconds"), q=q)
             fresh = minute_backfill(scalp) if is_open("USX", now) else {}  # 스캘핑: true bars every minute, 04:00-20:00
             mins.update(fresh)
-            if q or fresh or night:
+            due = not rates or time.time() - rates.get("at", 0) >= (50 if is_open("US", now) else 600)
+            if due:
+                try:
+                    rates = us_rates.collect()
+                except Exception as exc:
+                    print("US rates snapshot unavailable:", type(exc).__name__)
+            if q or fresh or night or (due and rates):
                 body = body or last_live(repo) or dict(at=now.isoformat(timespec="seconds"), q={})
                 if is_open("US", now):
                     import opening
@@ -271,6 +280,8 @@ def main(argv=None):
                     opening_data = {}
                 if nf:
                     body["nf"] = nf
+                if rates:
+                    body["rates"] = rates
                 try:
                     push_live(body, repo, token, dict(at=now.isoformat(timespec="seconds"), m=mins, opening=opening_data))
                 except subprocess.CalledProcessError as exc:

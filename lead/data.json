@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17 23:51",
+ "at": "2026-12-18 07:00",
  "markets": {
   "KR": {
    "date": "2026-12-17",
@@ -74,15 +74,7 @@
          "source": "서울경제",
          "date": "12-17"
         }
-       ],
-       "note": {
-        "what": "국내 대표 백신·보안",
-        "why": "11월 말 미국 정보기관 해킹 소식에 상한가, 12-04 암호 우려로 또 급등.",
-        "warn": "",
-        "source": "파이낸셜뉴스",
-        "url": "https://www.fnnews.com/news/202612040924038107",
-        "date": "12-10"
-       }
+       ]
       },
       {
        "code": "136540",
@@ -94,32 +86,7 @@
        "stage": 2,
        "news": []
       }
-     ],
-     "note": {
-      "why": [
-       [
-        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
-        "한국경제TV",
-        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
-       ],
-       [
-        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ],
-       [
-        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ]
-      ],
-      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
-      "cautionLink": [
-       "기사",
-       "https://m.news.nate.com/view/20261209n32381"
-      ],
-      "date": "12-10"
-     }
+     ]
     },
     {
      "name": "IT서비스",
@@ -158,10 +125,10 @@
          "date": "12-16"
         },
         {
-         "title": "\"지역화폐 예산 두 배↑\"…코나아이·쿠콘 급등 [특징주]",
-         "url": "https://n.news.naver.com/mnews/article/119/0003162544",
-         "source": "데일리안",
-         "date": "12-03"
+         "title": "쿠콘·메타리치·한자산홀딩스, 금융 마이데이터 기반 보험 상담 서비...",
+         "url": "https://n.news.naver.com/mnews/article/366/0001212092",
+         "source": "조선비즈",
+         "date": "12-16"
         }
        ]
       },
@@ -272,15 +239,7 @@
        "high": 91500.0,
        "month": 53,
        "stage": 2,
-       "news": [],
-       "note": {
-        "what": "로봇 관절 부품",
-        "why": "9월에 북미 로봇 회사와 첫 양산 계약, 12월 첫 출하 예정. 실제 계약이 있는 편.",
-        "warn": "",
-        "source": "와이드경제",
-        "url": "https://www.widedaily.com/news/articleView.html?idxno=306082",
-        "date": "12-10"
-       }
+       "news": []
       },
       {
        "code": "129920",
@@ -309,15 +268,7 @@
          "source": "이데일리",
          "date": "12-11"
         }
-       ],
-       "note": {
-        "what": "정밀 부품 · 자율주행 로봇 제작",
-        "why": "올해 로봇 쪽 새 고객 7곳 확보, 대기업 로봇 관절용 부품도 만듦.",
-        "warn": "작은 회사라 하루 등락이 매우 큼",
-        "source": "와이드경제",
-        "url": "https://www.widedaily.com/news/articleView.html?idxno=304903",
-        "date": "12-10"
-       }
+       ]
       },
       {
        "code": "058610",
@@ -336,36 +287,14 @@
         }
        ]
       }
-     ],
-     "note": {
-      "why": [
-       [
-        "삼성전자가 사람 모양 로봇 사업을 키운다는 기대",
-        "글로벌이코노믹",
-        "https://g-enews.com/article/Economy/2026/12/20261210094009240244093b5d4e_1"
-       ],
-       [
-        "1월 6~9일 미국 전자 전시회(CES 2027)에서 로봇이 주인공이 될 것이라는 기대",
-        "서플",
-        "https://supple.kr/news/cmxgsvvbjrqlvffe89wdziwtk"
-       ],
-       [
-        "중국이 로봇 부품 수출을 막아 국내 업체가 대신 팔 것이라는 기대",
-        "매일일보",
-        "https://www.m-i.kr/news/articleView.html?idxno=2026243"
-       ]
-      ],
-      "caution": "대표 종목들이 아직 1단계(바닥)입니다. 기대가 먼저 가고 실적은 확인 전입니다.",
-      "cautionLink": null,
-      "date": "12-10"
-     }
+     ]
     }
    ]
   },
   "US": {
    "date": "2026-12-16",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 15일째 · S&P 500 반등 시도 1일째",
+   "timing": "나스닥 종합 반등 시도 15일째 · S&P 500 반등 시도 2일째",
    "indices": [
     {
      "index": "나스닥 종합",
@@ -383,13 +312,13 @@
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "반등 시도 1일째",
-     "text": "반등 시도 1일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 2일째",
+     "text": "반등 시도 2일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 6885.91015625,
-     "rally_day": 1,
+     "rally_day": 2,
      "dist": 0,
-     "close": 6974.080078125
+     "close": 7196.60009765625
     }
    ],
    "sectors": [
@@ -435,24 +364,7 @@
        "stage": 2,
        "news": []
       }
-     ],
-     "note": {
-      "why": [
-       [
-        "프랑스 사노피가 인스메드를 약 410억 달러에 사기로 함 (올해 최대) → 다음 인수 대상 기대",
-        "Yahoo Finance",
-        "https://finance.yahoo.com/healthcare/articles/5-biotech-stocks-watch-41b-153100426.html"
-       ],
-       [
-        "12월 들어 신약 임상 성공이 잇따름",
-        "Yahoo Finance",
-        "https://finance.yahoo.com/healthcare/articles/biotech-stocks-open-december-strong-024643499.html"
-       ]
-      ],
-      "caution": "임상 결과 하나에 하루 수십 %씩 움직입니다.",
-      "cautionLink": null,
-      "date": "12-10"
-     }
+     ]
     },
     {
      "name": "사이버 보안",
@@ -508,32 +420,7 @@
        "stage": 2,
        "news": []
       }
-     ],
-     "note": {
-      "why": [
-       [
-        "AI가 인터넷 암호를 뚫을 수 있다는 우려 → 미국 국가안보국(NSA)이 새 암호(양자내성암호)로 서둘러 바꾸라고 권고",
-        "한국경제TV",
-        "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090014"
-       ],
-       [
-        "미국 정보기관, 바이낸스, 국내 금융·공공기관 해킹이 잇따름",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ],
-       [
-        "정부가 대형 금융사의 보안 점검을 연 1회 → 2회로 늘리려 함",
-        "네이트 뉴스",
-        "https://news.nate.com/view/20261129n11894"
-       ]
-      ],
-      "caution": "한 달 만에 2~3배 오른 종목이 있어 과열 경고가 나옵니다.",
-      "cautionLink": [
-       "기사",
-       "https://m.news.nate.com/view/20261209n32381"
-      ],
-      "date": "12-10"
-     }
+     ]
     },
     {
      "name": "소프트웨어·IT",
