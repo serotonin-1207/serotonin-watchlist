@@ -18,7 +18,11 @@ html[data-sero]{--bg:#f2f5fa;--card:#fff;--text:#182841;--sub:#566781;--line:#da
 html[data-sero=dark]{--bg:#0b1220;--card:#141f32;--text:#ecf3ff;--sub:#a4b6d0;--line:#2b3b54;--up:#ff8190;--down:#74acff;--accent:#76aeff;--s1:#a6b4c9;--s2:#5dd8ad;--s3:#f0bb67;--s4:#ff8392;--band:#b092ff;--pivot:#eeb756;--soft:#233b61;color-scheme:dark}
 html[data-sero-palette]{
   --bg:color-mix(in srgb,var(--theme-tone) 12%,#f8f9fc);
-  --card:color-mix(in srgb,var(--theme-tone) 4%,white);
+  --surface-base:white;
+  --surface-tint:19%;
+  --panel-base:color-mix(in srgb,var(--theme-tone) 4%,var(--surface-base));
+  --card:var(--theme-card,var(--panel-base));
+  --sidebar:var(--theme-sidebar,var(--panel-base));
   --line:color-mix(in srgb,var(--theme-tone) 23%,#ecedf2);
   --accent:color-mix(in srgb,var(--theme-accent) 30%,#14233c);
   --accent-fill:color-mix(in srgb,var(--theme-accent) 40%,#0a1220);
@@ -32,7 +36,9 @@ html[data-sero-palette]{
 }
 html[data-sero=dark][data-sero-palette]{
   --bg:color-mix(in srgb,var(--theme-tone) 19%,#090f18);
-  --card:color-mix(in srgb,var(--theme-tone) 20%,#121924);
+  --surface-base:#121924;
+  --surface-tint:24%;
+  --panel-base:color-mix(in srgb,var(--theme-tone) 20%,var(--surface-base));
   --line:color-mix(in srgb,var(--theme-tone) 42%,#273346);
   --accent:color-mix(in srgb,var(--theme-accent) 34%,#f3f6ff);
   --soft:color-mix(in srgb,var(--theme-accent) 21%,var(--card));
@@ -78,12 +84,12 @@ html[data-sero=dark][data-sero-palette]{
 .watchdesk header{padding-top:20px;padding-bottom:0}
 .watchdesk #title{display:inline-block;letter-spacing:-.8px;font-size:24px;margin-bottom:8px}
 .watchdesk #when{line-height:1.55;font-size:12px;margin-top:4px}
-.watchdesk .side{top:var(--serobar-height,62px);background:var(--card);padding:16px 12px;border-right:1px solid var(--line)}
+.watchdesk .side{top:var(--serobar-height,62px);background:var(--sidebar,var(--card));padding:16px 12px;border-right:1px solid var(--line)}
 .watchdesk.has-side #serobar{margin-left:-370px}
 .serosite.with-sector-sidebar{padding-left:370px}
 .serosite.with-sector-sidebar #serobar{margin-left:-370px}
-#sectorSidebarFrame{position:fixed;inset:var(--serobar-height,62px) auto 0 0;width:360px;height:calc(100dvh - var(--serobar-height,62px));border:0;border-right:1px solid var(--line);background:var(--card);z-index:25}
-.sector-embed{background:var(--card);min-height:100vh}
+#sectorSidebarFrame{position:fixed;inset:var(--serobar-height,62px) auto 0 0;width:360px;height:calc(100dvh - var(--serobar-height,62px));border:0;border-right:1px solid var(--line);background:var(--sidebar,var(--card));z-index:25}
+.sector-embed{background:var(--sidebar,var(--card));min-height:100vh}
 .sector-embed>header,.sector-embed>main,.sector-embed>footer,.sector-embed>.reload{display:none!important}
 .watchdesk.sector-embed .side{display:block;position:static;width:100%;height:auto;box-sizing:border-box;border:0}
 .watchdesk .rankTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;margin:6px 0;font-size:16px;letter-spacing:-.5px}
@@ -112,6 +118,8 @@ html[data-sero=dark][data-sero-palette]{
 .interestStats{display:grid;gap:2px;text-align:right;white-space:nowrap;line-height:1.2}
 .interestStats strong{color:var(--text);font-variant-numeric:tabular-nums;font-weight:650}
 .interestSource{font-size:10.5px}
+.interestDetails{grid-column:1/-1;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.interestDetails button{position:relative;z-index:1;color:var(--accent);background:var(--soft);border:1px solid var(--line);border-radius:6px;min-height:28px;padding:3px 6px;font:inherit;cursor:pointer}
 .interestIntro{margin:0 0 3px;color:var(--sub);font-size:11.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .stageGuide{display:inline-grid;place-items:center;min-width:32px;min-height:28px;padding:0 5px;border:1px solid var(--accent);border-radius:5px;color:var(--accent);background:var(--soft);font-weight:750;text-decoration:underline;text-underline-offset:2px;vertical-align:middle}
 .stageGuide:hover{background:var(--card)}

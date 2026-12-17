@@ -24,7 +24,9 @@
     return {
       name:typeof name==="string"&&(name==="custom"||Object.hasOwn(palettes,name))?name:"blue",
       tone:color(saved?.tone,tone),
-      accent:color(saved?.accent,accent)
+      accent:color(saved?.accent,accent),
+      card:color(saved?.card,null),
+      sidebar:color(saved?.sidebar,null)
     };
   };
   let mode=readMode(),palette=readPalette();
@@ -40,6 +42,13 @@
       root.dataset.seroPalette=palette.name;
       root.style.setProperty("--theme-tone",tone);
       root.style.setProperty("--theme-accent",accent);
+    }
+    for(const surface of ["card","sidebar"]){
+      const property="--theme-"+surface;
+      if(palette.name==="custom"&&palette[surface]){
+        root.style.setProperty(property,`color-mix(in srgb,${palette[surface]} var(--surface-tint),var(--surface-base))`);
+      }
+      else root.style.removeProperty(property);
     }
     syncControls();
   }
@@ -171,7 +180,12 @@
     <div class="schemeHead"><h2 id="schemeTitle">화면 색상</h2><button type="button" data-close aria-label="화면 색상 닫기">${icon("M6 6l12 12M18 6L6 18")}</button></div>
     <fieldset><legend>화면 밝기</legend><div class="schemeModes">${Object.entries(modes).map(([key,label])=>`<button type="button" data-mode="${key}" aria-pressed="false">${label}</button>`).join("")}</div></fieldset>
     <fieldset><legend>색상 테마</legend><div class="schemePalettes">${Object.entries(palettes).map(([key,value])=>option(key,value)).join("")}${option("custom",["직접 선택",palette.tone,palette.accent])}</div></fieldset>
-    <fieldset id="schemeCustom" hidden><legend>직접 선택한 색상</legend><div class="schemeColors"><label>배경 계열 <input type="color" data-color="tone"></label><label>강조색 <input type="color" data-color="accent"></label></div></fieldset>
+    <fieldset id="schemeCustom" hidden><legend>직접 선택한 색상</legend><div class="schemeColors">
+      <label>배경 계열 <input type="color" data-color="tone"></label>
+      <label>강조색 <input type="color" data-color="accent"></label>
+      <label>카드 색상 <input type="color" data-color="card"></label>
+      <label>사이드바 색상 <input type="color" data-color="sidebar"></label>
+    </div></fieldset>
     <div class="schemeActions"><button type="button" data-reset>기본으로</button></div>`;
   document.body.append(dialog);
   const custom=dialog.querySelector("#schemeCustom");
@@ -180,7 +194,7 @@
     dialog.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
     dialog.querySelectorAll("[data-palette]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.palette===palette.name)));
     custom.hidden=palette.name!=="custom";
-    custom.querySelectorAll("input").forEach(input=>{const value=palette[input.dataset.color];if(input.value!==value)input.value=value});
+    custom.querySelectorAll("input").forEach(input=>{const value=palette[input.dataset.color]??palette.tone;if(input.value!==value)input.value=value});
     sample.style.setProperty("--sample-tone",palette.tone);
     sample.style.setProperty("--sample-accent",palette.accent);
   };
@@ -198,7 +212,7 @@
       mode="system";
       save("seroMode",mode);
       const [,tone,accent]=palettes.blue;
-      setPalette({name:"blue",tone,accent});
+      setPalette({name:"blue",tone,accent,card:null,sidebar:null});
     }else if(button?.dataset.mode){
       mode=button.dataset.mode;
       save("seroMode",mode);
@@ -207,6 +221,6 @@
   });
   dialog.addEventListener("input",e=>{
     const key=e.target.dataset.color;
-    if(key)setPalette({...palette,name:"custom",[key]:color(e.target.value,palette[key])});
+    if(key)setPalette({...palette,name:"custom",[key]:color(e.target.value,palette[key]??palette.tone)});
   });
 })();
