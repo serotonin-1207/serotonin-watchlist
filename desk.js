@@ -158,7 +158,8 @@ window.Desk = (() => {
     };
     const bench=quote(rules.benchmark);
     const benchWeek=week(data.indices?.find(x=>x.code===rules.benchmark),bench);
-    return Object.entries(rules.funds).map(([code,[sector,label]])=>{
+    return (rules.order||Object.keys(rules.funds)).map(code=>{
+      const [sector,label]=rules.funds[code];
       const fund=byCode.get(code), q=quote(code), recent=week(fund,q);
       const members=signalMembers(data,code), valid=members.map(quote).filter(Boolean);
       const up=valid.filter(x=>x.change>0).length, pair=fund?.breadth?.[5];

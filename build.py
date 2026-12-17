@@ -375,6 +375,7 @@ SECTOR_SIGNALS = dict(
     benchmark="KOSPI", breadth=0.60, coverage=0.80, minimum=5, stage_minimum=10,
     stage_delta=2, stage_ratio=0.05, max_quote_age=150,
 )
+SECTOR_SIGNALS["order"] = list(SECTOR_SIGNALS["funds"])
 
 
 def sector_indices(now=None, kr=None, us=None):
