@@ -221,6 +221,13 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk #list{padding-top:0}
 .watchdesk #list h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;color:var(--text);margin:16px 0 10px}
 .watchdesk #list h2 small{margin:0;font-size:12px;color:var(--sub)}
+.watchdesk[data-watch-fund] :is(#theme-tools,#strategy-tabs,.moreStrats,.drawers,#boxes){display:none}
+.watchdesk[data-watch-fund] #deskTools #reload{margin-left:auto}
+.fundHead{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:10px 0}
+.watchdesk #list .fundHead h2{margin:0}
+.fundReturn{padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:13px}
+.watchdesk[data-watch-fund] #list .hold{border:0;padding:0;margin:0;gap:12px}
+.watchdesk[data-watch-fund] #list .hold .hs{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .watchdesk .grid{grid-template-columns:repeat(auto-fill,minmax(min(302px,100%),1fr));gap:14px}
 .watchdesk a.card[class]{background:var(--card);border:1px solid var(--line);box-shadow:0 3px 10px #13264306;border-radius:16px;padding:16px;min-width:0}
 .watchdesk a.card[class]:hover{border-color:var(--accent)}

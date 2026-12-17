@@ -177,10 +177,9 @@ window.Desk = (() => {
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
     return {marks,html};
   }
-  function openSectorWatch(name, region) {
+  function openSectorWatch(region, filter) {
     const url = new URL("watch/", document.baseURI);
-    url.searchParams.set("market", region);
-    url.searchParams.set("sector", name);
+    url.search = new URLSearchParams({market:region,...filter});
     const target = document.body.dataset.page === "sector-panel" ? window.parent : window;
     target.location.assign(url);
   }
@@ -250,7 +249,7 @@ window.Desk = (() => {
     }
     $("waveList").onclick = event => {
       const button = event.target.closest("[data-wave]");
-      if (button) openSectorWatch(button.dataset.wave, ixTab);
+      if (button) openSectorWatch(ixTab, {sector:button.dataset.wave});
     };
     mountSectorLinks();
   }
@@ -261,13 +260,11 @@ window.Desk = (() => {
       if (!card) return;
       const fundKey = button.dataset.interestFund || card.dataset.fundJump;
       if (!fundKey) {
-        openSectorWatch(card.dataset.interest, card.dataset.region);
+        openSectorWatch(card.dataset.region, {sector:card.dataset.interest});
         return;
       }
-      const scope = card.closest("dialog, aside") || document;
-      const fund = scope.querySelector('[data-sec="' + CSS.escape(fundKey) + '"]');
-      fund?.scrollIntoView({block:"center"});
-      fund?.querySelector(".ix-row[role=button]")?.focus({preventScroll:true});
+      const [region,fund] = fundKey.split(":");
+      openSectorWatch(region, {fund});
     });
   }
   function indexGuide() {
