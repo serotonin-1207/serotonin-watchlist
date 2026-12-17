@@ -61,6 +61,7 @@
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f.divider { border-top:1px solid var(--line); padding-top:4px; }
+  .ix-row .ixStage { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
@@ -1462,13 +1463,21 @@ function ixCard(x, q) {
     when: day + " " + (window.Desk?.status(x.code,date,used && q) || "기준"), short: line(20),
     mid: x.code === "KOSDAQ" ? line(50) : null, long: line(x.code === "KOSPI" ? 50 : x.long) };
 }
+function ixStageLine(stage, price) {
+  if (!stage || ![1, 2, 3, 4].includes(stage.stage) || !(stage.ma > 0) || !(price > 0)) return "";
+  const name = ["", "바닥", "상승", "천장", "하락"][stage.stage];
+  const gap = (price / stage.ma - 1) * 100, distance = Math.abs(gap).toFixed(1);
+  const position = distance === "0.0" ? "30주선 부근" : `30주선 ${gap > 0 ? "위" : "아래"} ${distance}%`;
+  const week = stage.week ? ` · ${stage.week.slice(5)} 주봉 확정` : "";
+  return `<span class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span></span>`;
+}
 function ixRow(c, link = "", extra = "") {
   const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
     + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
   const tag = link ? "a" : "div";
   return `<${tag} class="ix-row"${link ? ` href="${esc(link)}"${SECTOR_EMBED ? ' target="_top"' : ""}` : ""}${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ftdLine(c.ftd, c.ftdBase, c.price)
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ixStageLine(c.stage, c.price) + ftdLine(c.ftd, c.ftdBase, c.price)
     + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
     + (c.warning ? `<span class="f divider"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + extra + `</${tag}>`;
 }
@@ -1799,6 +1808,7 @@ function drawIndices() {
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
     const us = x.code.startsWith("^");
+    if (HOME_PAGE) c.stage = x.stage;
     c.warning = ixBuyWarning(x, c.ftd);
     c.ftdPending = !c.ftd?.label;
     c.ftdBase = { date: x.last_close_date, close: x.last_close,
