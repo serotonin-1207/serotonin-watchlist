@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17 08:29",
+ "at": "2026-12-17 09:20",
  "markets": {
   "KR": {
    "date": "2026-12-16",
@@ -67,6 +67,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "1년 새 안철수 재산 '4000억' 불었다…안랩 주가 급등 '대박'",
+         "url": "https://n.news.naver.com/mnews/article/015/0005366354",
+         "source": "한국경제",
+         "date": "12-16"
+        },
+        {
          "title": "안랩, 투자경고에도 5거래일째 강세…장중 52주 신고가[종목NOW]",
          "url": "https://n.news.naver.com/mnews/article/014/0005619941",
          "source": "파이낸셜뉴스",
@@ -77,12 +83,6 @@
          "url": "https://n.news.naver.com/mnews/article/009/0005778381",
          "source": "매일경제",
          "date": "12-15"
-        },
-        {
-         "title": "안랩 이명수 팀장, AI 위협 분석 공로 KISA 원장상 수상",
-         "url": "https://n.news.naver.com/mnews/article/092/0002449549",
-         "source": "지디넷코리아",
-         "date": "12-14"
         }
        ],
        "note": {
@@ -345,12 +345,6 @@
          "url": "https://n.news.naver.com/mnews/article/011/0004692356",
          "source": "서울경제",
          "date": "12-13"
-        },
-        {
-         "title": "에스피지, 美 빅테크 3사에 휴머노이드 액추에이터 샘플 공급",
-         "url": "https://n.news.naver.com/mnews/article/092/0002448395",
-         "source": "지디넷코리아",
-         "date": "12-05"
         }
        ]
       }
@@ -381,67 +375,74 @@
    ]
   },
   "US": {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 14일째 · S&P 500 조정",
+   "timing": "나스닥 종합 반등 시도 15일째 · S&P 500 반등 시도 1일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "correction",
-     "label": "반등 시도 14일째",
-     "text": "반등 시도 14일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 15일째",
+     "text": "반등 시도 15일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 22632.400390625,
-     "rally_day": 14,
+     "rally_day": 15,
      "dist": 0,
-     "close": 23106.427734375
+     "close": 23448.498046875
     },
     {
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "조정",
-     "text": "조정: 1일째를 기다리는 중 · 아래 업종이 버티는지 볼 때",
+     "label": "반등 시도 1일째",
+     "text": "반등 시도 1일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
-     "line": null,
-     "rally_day": 0,
+     "line": 6885.91015625,
+     "rally_day": 1,
      "dist": 0,
-     "close": 6893.4599609375
+     "close": 6974.080078125
     }
    ],
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 44,
-     "excess": 49.3,
+     "count": 39,
+     "excess": 56.7,
      "stocks": [
       {
-       "code": "FENC",
-       "name": "페넥 파머수티컬스",
-       "what": "바이오 신약",
-       "close": 16.71,
-       "high": 16.85,
-       "month": 31,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "XERS",
-       "name": "제리스 바이오파마 홀딩스",
+       "code": "PVLA",
+       "name": "팔벨라 테라퓨틱스",
        "what": "바이오·제약",
-       "close": 20.24,
-       "high": 20.5,
-       "month": 21,
+       "close": 181.2,
+       "high": 181.58,
+       "month": 26,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "[속보] 팔벨라 테라퓨틱스, 피부 정맥 기형 치료를 위한 QTORIN 라파마이신 제3상 VIRTA 임상시험에서 첫 환자 투여 시작",
+         "url": "https://m.stock.naver.com/worldstock/stock/PVLA.O/localNews",
+         "source": "로이터",
+         "date": "12-15"
+        }
+       ]
       },
       {
        "code": "RLAY",
        "name": "릴레이 테라퓨틱스",
        "what": "바이오 신약",
-       "close": 22.81,
-       "high": 23.12,
+       "close": 23.56,
+       "high": 23.68,
+       "month": 43,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "SEPN",
+       "name": "셉테르나",
+       "what": "바이오·제약",
+       "close": 52.77,
+       "high": 53.34,
        "month": 32,
        "stage": 2,
        "news": []
@@ -468,54 +469,25 @@
     {
      "name": "사이버 보안",
      "count": 12,
-     "excess": 42.6,
+     "excess": 47.4,
      "stocks": [
       {
        "code": "TLS",
        "name": "텔로스",
        "what": "IT 서비스",
-       "close": 10.44,
-       "high": 10.75,
-       "month": 44,
+       "close": 10.69,
+       "high": 10.8,
+       "month": 54,
        "stage": 2,
        "news": []
-      },
-      {
-       "code": "S",
-       "name": "센티넬원",
-       "what": "소프트웨어",
-       "close": 31.83,
-       "high": 34.19,
-       "month": 45,
-       "stage": 2,
-       "news": [
-        {
-         "title": "센티넬원, 연간 실적 전망 상향 조정 후 주가 급등…증권사들, 목표주가 상향",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-05"
-        },
-        {
-         "title": "[속보] 센티넬원, 브라이언 베산세니를 이사회 이사로 선임",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        },
-        {
-         "title": "미국 증시 동향-센티넬원, 일라이 릴리, 젠맙 A/S",
-         "url": "https://m.stock.naver.com/worldstock/stock/S/localNews",
-         "source": "로이터",
-         "date": "12-05"
-        }
-       ]
       },
       {
        "code": "ATEN",
        "name": "A10 네트웍스",
        "what": "통신 장비",
-       "close": 37.94,
+       "close": 39.71,
        "high": 40.85,
-       "month": 30,
+       "month": 36,
        "stage": 2,
        "news": [
         {
@@ -537,6 +509,16 @@
          "date": "12-10"
         }
        ]
+      },
+      {
+       "code": "NTSK",
+       "name": "넷스코프",
+       "what": "소프트웨어",
+       "close": 35.68,
+       "high": 37.7,
+       "month": 71,
+       "stage": 2,
+       "news": []
       }
      ],
      "note": {
@@ -567,26 +549,16 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 10,
-     "excess": 73.6,
+     "count": 9,
+     "excess": 82.5,
      "stocks": [
-      {
-       "code": "GRND",
-       "name": "그라인더",
-       "what": "데이터 처리",
-       "close": 17.5,
-       "high": 18.5,
-       "month": 27,
-       "stage": 2,
-       "news": []
-      },
       {
        "code": "NAVN",
        "name": "나반",
        "what": "소프트웨어",
-       "close": 31.75,
+       "close": 32.36,
        "high": 34.93,
-       "month": 22,
+       "month": 29,
        "stage": 2,
        "news": [
         {
@@ -613,10 +585,20 @@
        "code": "OOMA",
        "name": "우마",
        "what": "IT 서비스",
-       "close": 22.48,
+       "close": 22.53,
        "high": 26.19,
-       "month": 25,
+       "month": 28,
        "stage": 3,
+       "news": []
+      },
+      {
+       "code": "PAYS",
+       "name": "페이사인",
+       "what": "IT 서비스",
+       "close": 13.8,
+       "high": 16.15,
+       "month": 41,
+       "stage": 2,
        "news": []
       }
      ]
@@ -624,7 +606,5 @@
    ]
   }
  },
- "kept": [
-  "미국"
- ]
+ "kept": []
 }
