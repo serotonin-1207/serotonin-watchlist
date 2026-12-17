@@ -546,7 +546,7 @@ def write_sector_files(extra, at, directory=None):
 
 def beauty_groups():
     with (HERE / "keunyong/watchlist.json").open(encoding="utf-8") as fp:
-        return {x["code"]: x["sector"] for x in json.load(fp)["items"]}
+        return {x["code"]: x["sector"] for x in json.load(fp)["items"] if not x.get("researchOnly")}
 
 
 def research_levels(days, now=None):
@@ -628,7 +628,8 @@ def main(argv=None):
     body = json.loads(src.read_text(encoding="utf-8"))
     items = body.get("items") or []
     if route == "keunyong":
-        items = [dict(item, research=True) for item in items]
+        references = [dict(item, link=link(item)) for item in items if item.get("reference")]
+        items = [dict(item, research=True) for item in items if not item.get("reference")]
     if src.resolve() == (HERE / "watchlist.json").resolve():
         labels = beauty_groups()
         items = [dict(x, sector=labels[x["code"]]) if x["market"] == "KR" and x["code"] in labels else x
@@ -636,6 +637,8 @@ def main(argv=None):
     if make_theme_page:
         items = [dict(item, show_high20=True) for item in items]
     data = build(items)
+    if route == "keunyong":
+        data["rows"].extend(references)
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
@@ -662,7 +665,7 @@ def main(argv=None):
     if make_theme_page:
         template = (HERE / "index.html").read_text(encoding="utf-8")
         dst.with_name("index.html").write_text(theme_page(template, route), encoding="utf-8")
-    bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok")]
+    bad = [r.get("name") or r["code"] for r in data["rows"] if not r.get("ok") and not r.get("reference")]
     print(f"{len(data['rows'])} stocks -> {dst}" + (f" (no prices: {', '.join(bad)})" if bad else ""))
 
 
