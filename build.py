@@ -470,6 +470,7 @@ def indices(kr=None, us=None):
                 stage["reclaim"] = index_weekly_reclaim(weeks)
             last = final[-1] if final else {}
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
+                            risk=weinstein.index_risk(final, market, now.timestamp()),
                             last_close=last.get("close"), last_close_date=last.get("time", "")[:10],
                             ma50=sum(d["close"] for d in final[-50:])/50 if len(final)>=50 else None,
                             lows=[[d["time"][:10], d["low"]] for d in days[-45:] if d.get("low", 0)>0],

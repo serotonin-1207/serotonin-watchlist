@@ -20,7 +20,7 @@ The book gives no numbers; these are this program's assumptions:
   to be a preview.
 """
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 MA_WEEKS = 30
@@ -158,3 +158,61 @@ def text(s):
 
 def _signed(v):
     return f"{'+' if v >= 0 else '−'}{abs(v):.1f}"
+
+
+def index_risk(days, region, now):
+    """Risk signals for confirmed index bars, plus the next session's intraday thresholds."""
+    here = datetime.fromtimestamp(now, ZoneInfo(ZONES[region]))
+    today = here.date().isoformat()
+    days = [b for b in days if b["time"][:10] < today or
+            (b["time"][:10] == today and (here.hour, here.minute) >= CLOSE[region])]
+    if len(days) < 50:
+        return {}
+    last = days[-1]
+    weeks = weeks_of(days, region)
+    fixed = {"KR": {(1, 1), (3, 1), (5, 1), (5, 5), (6, 6), (8, 15), (10, 3), (10, 9), (12, 25), (12, 31)},
+             "US": {(1, 1), (6, 19), (7, 4), (12, 25)}}[region]
+    end = date.fromisoformat(weeks[-1]["time"][:10])
+    later = [end + timedelta(days=i) for i in range(1, 5 - end.weekday())]
+    if end.isocalendar()[:2] == here.date().isocalendar()[:2] and any((d.month, d.day) not in fixed for d in later):
+        weeks.pop()
+
+    stage = classify(weeks)
+
+    def low20(window):
+        lows = [b.get("low") for b in window]
+        return min(lows) if len(lows) == 20 and all(v and v > 0 for v in lows) else None
+
+    def daily(window):
+        if len(window) < 50:
+            return None
+        bar = window[-1]
+        ma = sum(b["close"] for b in window[-50:]) / 50
+        low = low20(window[-21:-1])
+        if low and bar["close"] < min(ma, low):
+            return dict(kind="reduce", date=bar["time"][:10], price=bar["close"], ma50=ma, low20=low)
+        return None
+
+    flags = []
+    if stage and stage["stage"] == 3:
+        flags.append(dict(kind="watch", date=stage["since"], price=stage["close"], ma30=stage["ma"],
+                          slope=stage["slope"], new=stage["since"] == stage["week"]))
+    reduction = daily(days)
+    if reduction:
+        flags.append(dict(reduction, new=not daily(days[:-1])))
+    if stage and stage["close"] < stage["ma"]:
+        before = weeks[-31:-1]
+        new = len(before) == 30 and before[-1]["close"] >= sum(w["close"] for w in before) / 30
+        flags.append(dict(kind="exit", date=stage["week"], price=stage["close"], ma30=stage["ma"], new=new))
+    return dict(date=last["time"][:10], close=last["close"], flags=flags,
+                low20=low20(days[-20:]), prior49=sum(b["close"] for b in days[-49:]))
+
+
+def index_risk_text(signal):
+    kind = signal["kind"]
+    if kind == "reduce":
+        return f"비중 축소 · 종가 {signal['price']:,.2f}p · 50일선 {signal['ma50']:,.2f}p · 직전 20거래일 저점 {signal['low20']:,.2f}p 이탈"
+    if kind == "exit":
+        return f"정리 신호 · 주봉 종가 {signal['price']:,.2f}p < 30주선 {signal['ma30']:,.2f}p"
+    return (f"경계 · 와인스타인 3단계 · 주봉 {signal['price']:,.2f}p · "
+            f"30주선 {signal['ma30']:,.2f}p (4주 {signal['slope']:+.2f}%)")
