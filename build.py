@@ -31,7 +31,7 @@ THEME_PAGES = {
     "chip-ip": ("반도체 IP", "US"),
     "chip-security": ("보안반도체", "US"),
 }
-LIST_PATHS = ("watchlist.json", "semi/watchlist.json", *(f"{page}/watchlist.json" for page in THEME_PAGES))
+LIST_PATHS = ("watchlist.json", "keunyong/watchlist.json", "semi/watchlist.json", *(f"{page}/watchlist.json" for page in THEME_PAGES))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
 SPARK_DAYS = 130  # about half a year of sessions
 MA_DAYS = 150     # about the 30-week average, on daily bars
@@ -327,6 +327,8 @@ def one(item, live):
                 days[-1]["close"] = q[0]
                 item = dict(item, day_change=q[2])
         row = figures(item, days)
+        if item.get("research") and days:
+            row["levels"] = research_levels(days)
         if days and not BARS:
             row["_history"] = stage_window(days, item["market"], time.time())
         if BARS and days:
@@ -542,6 +544,36 @@ def write_sector_files(extra, at, directory=None):
             old.unlink()
 
 
+def beauty_groups():
+    with (HERE / "keunyong/watchlist.json").open(encoding="utf-8") as fp:
+        return {x["code"]: x["sector"] for x in json.load(fp)["items"]}
+
+
+def research_levels(days, now=None):
+    """Technical reference levels on the KR regular session only, never a trade signal."""
+    stamp = now or time.time()
+    local = datetime.fromtimestamp(stamp, KST)
+    pending = days[-1]["time"][:10] == local.date().isoformat() and (local.hour, local.minute) < weinstein.CLOSE["KR"]
+    done = days[:-1] if pending else days
+    result = {"pending": pending}
+    if len(done) < 21:
+        return result
+    window = done[-20:]
+    if all(d.get("high", 0) > 0 for d in window):
+        result["pivot"] = max(d["high"] for d in window)
+    result["ma20"] = sum(d["close"] for d in window) / 20
+    vol = [d.get("volume") for d in done[-21:]]
+    if all(v is not None for v in vol) and sum(vol[:-1]) > 0:
+        result["ratio"] = round(vol[-1] * 20 / sum(vol[:-1]), 2)
+    result["date"] = done[-1]["time"][:10]
+    if len(done) >= 60:
+        result["peak"] = max(d["close"] for d in done[-60:])
+    stage = weinstein.of_days(days,"KR",stamp)
+    if stage:
+        result.update(week=stage["week"], ma30w=round(stage["ma"]))
+    return result
+
+
 def build(items, now=None):
     now = now or datetime.now(KST)
     try:
@@ -595,6 +627,12 @@ def main(argv=None):
     route = "robot" if make_robot_page else src.parent.name
     body = json.loads(src.read_text(encoding="utf-8"))
     items = body.get("items") or []
+    if route == "keunyong":
+        items = [dict(item, research=True) for item in items]
+    if src.resolve() == (HERE / "watchlist.json").resolve():
+        labels = beauty_groups()
+        items = [dict(x, sector=labels[x["code"]]) if x["market"] == "KR" and x["code"] in labels else x
+                 for x in items]
     if make_theme_page:
         items = [dict(item, show_high20=True) for item in items]
     data = build(items)

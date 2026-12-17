@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-17",
+  "title": "송근용 전략 · 국내 화장품",
+  "items": [
+    {"market":"KR","code":"214450","name":"파마리서치","sector":"약국·더마 화장품","note":"리쥬비 약국 판매와 리쥬란 화장품 수출을 분리해 봅니다. 화장품 매출이 늘 때 전사 이익률도 확인합니다.","estimate":{"year":2027,"eps":21464,"date":"2026-11-09","firm":"유진투자증권","url":"https://consensus.hankyung.com/analysis/downpdf?report_idx=653883#page=7"}},
+    {"market":"KR","code":"086450","name":"DK센텔리안","sector":"약국·더마 화장품","note":"구 동국제약. 약국 전용 마데카파마시아와 센텔리안24 해외 매출이 영업이익으로 이어지는지 봅니다.","estimate":{"year":2027,"eps":2208,"date":"2026-11-17","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/16/Dongkook_261117.pdf#page=4"}},
+    {"market":"KR","code":"000640","name":"동아쏘시오홀딩스","sector":"약국·더마 화장품","note":"자회사 동아제약의 피부외용제와 더마화장품을 추적합니다. 지주사를 통한 간접 노출입니다."},
+    {"market":"KR","code":"278470","name":"에이피알","sector":"글로벌 화장품 브랜드","note":"메디큐브의 북미·유럽 판매와 국내 약국 입점 이후 재주문을 확인합니다."},
+    {"market":"KR","code":"483650","name":"달바글로벌","sector":"글로벌 화장품 브랜드","note":"미스트 세럼의 유럽 유통 확대와 광고비를 뺀 수익성을 봅니다."},
+    {"market":"KR","code":"192820","name":"코스맥스","sector":"화장품 ODM","note":"해외로 진출하는 브랜드의 생산 주문과 국내 공장 가동률을 확인합니다."},
+    {"market":"KR","code":"161890","name":"한국콜마","sector":"화장품 ODM","note":"기초·선케어 제품의 수주 증가와 생산 법인별 이익률을 확인합니다."},
+    {"market":"KR","code":"257720","name":"실리콘투","sector":"글로벌 화장품 유통","note":"유럽 유통 매출과 재고 회전, 환율·운송비가 마진에 미치는 영향을 봅니다."}
+  ]
+}

@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
+      - run: python build.py keunyong/watchlist.json keunyong/data.json
       - run: python bongsoo.py || python bongsoo.py --filings-only || echo "::warning::김봉수 전략 자료를 만들지 못했습니다."
       - run: python opening.py
       - run: python build.py semi/watchlist.json semi/data.json --bars
@@ -46,6 +47,8 @@ jobs:
           python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
           mkdir -p _site/bongsoo
+          mkdir -p _site/keunyong
+          cp keunyong/index.html keunyong/data.json keunyong/notes.json _site/keunyong/
           cp bongsoo/index.html _site/bongsoo/
           if [ -s bongsoo/data.js ]; then cp bongsoo/data.js _site/bongsoo/; fi
           cp sector/*.json _site/sector/  # 섹터 온도계: 섹터 카드를 눌렀을 때 받는 구성 종목 카드 자료 (build.py)
@@ -62,10 +65,10 @@ jobs:
             cp "$route/index.html" "$route/data.json" "_site/$route/"
           done
           for route in rules cycle find lead scalp app semi; do
-            sed -i 's|</head>|<link rel="stylesheet" href="../desk.css"><script defer src="../shell.js?v=market-menu"></script></head>|' "_site/$route/index.html"
+            sed -i 's|</head>|<link rel="stylesheet" href="../desk.css"><script defer src="../shell.js?v=value-research"></script></head>|' "_site/$route/index.html"
           done
-          for route in guide opening bongsoo; do
-            sed -i 's|src="../shell.js"|src="../shell.js?v=market-menu"|' "_site/$route/index.html"
+          for route in guide opening bongsoo keunyong; do
+            sed -i 's|src="../shell.js"|src="../shell.js?v=value-research"|' "_site/$route/index.html"
           done
       - uses: actions/upload-pages-artifact@v3
         with:

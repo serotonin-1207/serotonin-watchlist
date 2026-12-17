@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko" data-sero="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>송근용 전략 · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css">
+<link rel="stylesheet" href="../valuation.css">
+<script defer src="../shell.js"></script>
+<script src="../krw.js"></script>
+<script src="../valuation.js"></script>
+<style>
+main{max-width:1160px;margin:auto;padding:24px 20px 60px;line-height:1.6;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+main *{box-sizing:border-box}
+main h1,main h2,main h3,main p,main dl,main dd{margin:0}
+main h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+main h2{font-size:20px;letter-spacing:-.035em}
+main h3{font-size:17px}
+main a{color:var(--accent);text-underline-offset:3px}
+main small,main time,.muted,main dt{font-size:13px;color:var(--sub)}
+.headline,.lineup,.filters,.jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.headline,.lineup{justify-content:space-between}
+.kicker{font-weight:700;font-size:13px;color:var(--s2)}
+.jump{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+.jump a{padding:8px 0;text-decoration:none;font-weight:700;border-bottom:2px solid transparent}
+.jump a:focus,.jump a:hover,.jump a[aria-current]{border-bottom-color:currentColor}
+main section,main details[id]{scroll-margin-top:calc(var(--serobar-height,72px) + 14px);margin-bottom:24px}
+.box,.entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.entry{margin-top:10px}
+.entry summary{cursor:pointer;line-height:1.8}
+.entry summary b{font-size:16px}
+.entry summary time{margin-right:12px;color:var(--accent);font-weight:700}
+.entry p{margin:9px 0}
+main ul{margin:6px 0;padding-left:20px}
+main li+li{margin-top:5px}
+.entry h3{margin-top:14px;font-size:14px;color:var(--accent)}
+.hyp{padding:9px 12px;background:color-mix(in srgb,var(--s3) 8%,transparent);border-left:3px solid var(--s3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.filters{gap:7px;margin-top:12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:42px}
+.filters button[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--soft);font-weight:700}
+.stock h3 a{text-decoration:none;color:var(--text)}
+.stock h3 a:hover{text-decoration:underline}
+.stock .quote{font-size:19px;font-weight:700}
+.stock p{font-size:14px;margin-top:8px}
+.stock dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 0;margin-top:10px;border-block:1px solid var(--line)}
+.stock dd{font-size:14px;font-weight:700}
+.stock .pair{grid-column:1/-1}
+.stock .up{color:var(--up)}.stock .down{color:var(--down)}
+.stock .estimate{padding:10px 12px;margin-top:10px;border-radius:9px;background:var(--soft);font-size:14px}
+.stock .estimate a{font-size:12px}
+.stock .estimate b{font-size:18px}
+main .rules{font-size:13px;color:var(--sub);margin:10px 0}
+main .rules summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}
+@media(max-width:740px){main{padding:16px 12px 32px;font-size:14px}.grid{grid-template-columns:1fr}.entry,.box{padding:13px}.filters button{font-size:13px;padding:7px 9px}.stock dl{gap:7px}.entry summary time{display:block}.jump{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<div class="headline"><div><div class="kicker">가치투자 전략 · 국내 기업 연구</div><h1>송근용 전략</h1></div><a href="../bongsoo/">김봉수 전략 보기</a></div>
+<p class="muted">송근용의 글에서 투자 가설을 찾고 공시와 주가로 점검합니다. 종목 선정과 기술적 기준은 주도주 레이더의 자체 분석입니다.</p>
+<div class="jump"><a href="#notes">연구 노트</a><a href="#beauty">화장품 세부 업종</a><a href="#criteria">판정 기준</a></div>
+<section id="notes"><div class="headline"><h2>연구 노트</h2><small id="count"></small></div><div id="entries">자료를 읽는 중…</div></section>
+<section id="beauty">
+<div class="headline"><h2>화장품 세부 업종</h2><small id="asof"></small></div>
+<p class="muted">분야를 누르면 해당 기업만 표시됩니다. 단계는 확정 주봉, 가격은 네이버 국내 정규장 일봉 기준입니다.</p>
+<div class="filters" role="group" aria-label="화장품 세부 업종 선택"></div>
+<p class="rules" id="stats" aria-live="polite"></p>
+<div class="grid" id="cards">시세를 읽는 중…</div>
+</section>
+<section class="box" id="criteria"><h2>판정 기준</h2>
+<p class="rules">[와인스타인] 30주선 방향과 주봉 위치로 추세를 확인합니다. 4단계는 매수 관망입니다. <a href="../">지수·수급에서 시장 확인</a></p>
+<p class="rules">[프로그램 기본값] 돌파 관찰가는 최근 마감한 20거래일의 장중 최고가입니다. FTD 후 20거래일 이내 주도 업종 상위 8개에서 업종별 3위 이내인 종목이 관찰가를 넘어야 돌파 알림 대상입니다. 거래량은 직전 20일 평균과 비교한 참고값입니다.</p>
+<p class="rules">[프로그램 기본값] 눌림 범위는 60일 최고 종가에서 15% 이상, 25% 미만 하락한 구간입니다. 감시 기준은 연중 종가 저점의 1.3배 이상, 최근 60일 내 연중 신고가, 50일선이 상승 중인 200일선 위에 있어야 합니다. 모의계좌는 저점의 2배 기준과 상대 강도·유동성도 확인합니다. 처음 구간에 들어온 종가가 기준입니다.</p>
+<p class="rules">연도별 예상 PER은 표시 주가를 증권사 보고서의 해당 연도 예상 EPS로 나눈 값입니다. 주가는 사이트 갱신 때 다시 계산하며 EPS는 보고서 작성 당시 추정치로 고정됩니다. 공통 F-PER과 기준 기간이 다를 수 있습니다. 이 화면에서는 주문하지 않습니다.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(url,name)=>/^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>':esc(name);
+const list=xs=>'<ul>'+xs.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const money=n=>Number.isFinite(n)?KrwAmount.won(Math.round(n)):'—';
+const pct=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+'%':'—';
+const load=async path=>{const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()};
+function notes(rows){
+  $('count').textContent=rows.length+'건 · 최신순';
+  $('entries').innerHTML=rows.sort((a,b)=>b.date.localeCompare(a.date)).map((n,i)=>`
+   <details class="entry" id="${esc(n.id)}" ${i===0?'open':''}>
+    <summary><time>${esc(n.date)}</time><b>${esc(n.title)}</b></summary>
+    <p>${esc(n.summary)}</p><small>${link(n.url,n.author+' 원문 보기')}</small>
+    <h3>원문 관찰</h3>${list(n.observations.map(esc))}
+    <p class="hyp">${esc(n.hypothesis)}</p>
+    <h3>기업별 근거 · 자체 조사</h3>${list(n.evidence.map(([company,text,url])=>link(url,company)+' · '+esc(text)))}
+    <h3>다음 점검</h3>${list(n.followup.map(esc))}
+   </details>`).join('');
+}
+function stock(r){
+  const s=r.stage,l=r.levels||{},p=r.pull||{},e=r.estimate;
+  const field=(key,value,cls='')=>`<div class="${cls}"><dt>${key}</dt><dd>${value}</dd></div>`;
+  const title=`<div class="kicker">${esc(r.sector)}</div><div class="lineup"><h3>${link(r.link,r.name)} <small>${esc(r.code)}</small></h3>${s?`<b style="color:var(--s${s.stage})">${s.stage}단계 ${esc(s.name)} · ${s.weeks}주째</b>`:'단계 미확인'}</div>`;
+  if(!r.ok)return `<article class="box stock">${title}<p>시세 미수신</p><p>${esc(r.note)}</p></article>`;
+  const band=l.peak?money(l.peak*.75)+' 초과 ~ '+money(l.peak*.85)+' 이하':'—';
+  const drop=l.peak?(r.price/l.peak-1)*100:null;
+  const zone=drop==null?'미확인':r.price<=l.peak*.75?'하단 이탈':r.price<=l.peak*.85?'범위 안':'범위 위';
+  const lead=p.leader==null?'미확인':p.leader?'충족':'미충족';
+  return `<article class="box stock">${title}
+    <div class="lineup"><span class="quote">${money(r.price)} <small class="${r.day>0?'up':r.day<0?'down':''}">${pct(r.day)}</small></span><small>${esc(r.date)} ${l.pending?'장중':'종가'}</small></div>
+    ${StockValuation.row('KR',r.code,r.cap)}
+    ${e?.eps>0?`<div class="estimate"><div class="lineup"><span>${e.year}년 예상 PER</span><b>${(r.price/e.eps).toFixed(2)}배</b></div>EPS ${money(e.eps)} · ${link(e.url,e.firm+' '+e.date)}</div>`:''}
+    <dl>
+     ${field('30주선 · '+esc(l.week?.slice(5)||'—'),money(l.ma30w))}
+     ${field('30주선 대비',pct(s?.live))}
+     ${field('20일선',money(l.ma20))}${field('50일선'+(l.pending?' · 장중':''),money(p.ma50))}
+     ${field('돌파 관찰가',money(l.pivot)+(l.pivot?' 초과':''))}
+     ${field('거래량 · '+esc(l.date?.slice(5)||'—'),l.ratio!=null?l.ratio.toFixed(2)+'배':'—')}
+     ${field('눌림 관찰 범위',band,'pair')}
+     ${field('60일 고점 대비',pct(drop)+' · '+zone)}
+     ${field('눌림 주도주 요건',lead)}
+    </dl>
+    <p>${esc(r.note)}</p>
+  </article>`;
+}
+function beauty(data){
+ const groups=['전체',...new Set(data.rows.map(r=>r.sector))];
+ $('asof').textContent='자료 갱신 '+data.built_at.slice(0,16).replace('T',' ')+' KST';
+ const filters=document.querySelector('.filters');
+ function draw(group){
+  const rows=data.rows.filter(r=>group==='전체'||r.sector===group);
+  for(const btn of filters.children)btn.setAttribute('aria-pressed',String(btn.dataset.label===group));
+  const valid=rows.filter(r=>r.stage), two=valid.filter(r=>r.stage.stage===2);
+  $('stats').textContent='연구 대상 '+rows.length+'개사 · 2단계 '+two.length+'/'+valid.length+'개사 (단계 확인 기준) · 관찰 가격은 매수 신호와 구분하세요.';
+  $('cards').innerHTML=rows.map(stock).join('');
+ }
+ for(const group of groups){
+  const b=document.createElement('button');b.type='button';b.textContent=group;b.dataset.label=group;
+  b.onclick=()=>draw(group);filters.append(b);
+ }
+ draw('전체');
+}
+function locate(){
+ const key=location.hash.slice(1)||'notes', target=$(key);
+ document.querySelectorAll('.jump a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ if(target && location.hash){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',locate);
+Promise.all([
+ load('notes.json').then(notes).catch(()=>$('entries').textContent='연구 노트를 불러오지 못했습니다.'),
+ load('data.json').then(beauty).catch(()=>$('cards').textContent='시세 자료를 불러오지 못했습니다.')
+]).then(locate);
+</script>
+</body>
+</html>
