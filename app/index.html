@@ -10,7 +10,7 @@
 /* 웹에서 보기 (scripts/app_web.py): the phone's bridge answered from data.json, read only. */
 (function () {
   var HIDE = ["watch", "ftd", "flow", "btc", "fear", "live", "livecfg", "guard", "settings"];
-  var OPEN = ["accounts", "ftd", "btc", "fear", "fills", "be"];
+  var OPEN = ["accounts", "usindex", "ftd", "btc", "fear", "fills", "be"];
   var catalog = [{"id": "K", "label": "깡토 원문", "markets": ["KR", "US"]}, {"id": "KM", "label": "하락장 축소", "markets": ["KR", "US"]}, {"id": "KT", "label": "깡토+템플릿", "markets": ["KR", "US"]}, {"id": "KC", "label": "CAN SLIM 주봉", "markets": ["KR", "US"]}, {"id": "DN", "label": "다바스 니콜라스", "markets": ["KR", "US"]}, {"id": "DN3", "label": "다바스 V3", "markets": ["KR", "US"]}, {"id": "DN4", "label": "다바스 V4", "markets": ["KR", "US"]}, {"id": "V", "label": "VCP", "markets": ["KR", "US"]}, {"id": "D", "label": "바닥 줍기", "markets": ["KR"]}, {"id": "P", "label": "주도주 눌림", "markets": ["KR", "US"]}, {"id": "L", "label": "주도주 돌파", "markets": ["KR", "US"]}, {"id": "IX", "label": "지수이지", "markets": ["KR"]}, {"id": "S", "label": "깡토+심리", "markets": ["KR", "US"]}, {"id": "W", "label": "깡토+와인스타인", "markets": ["KR", "US"]}];
   var catalogKey = JSON.stringify(catalog);
   var paperBar;
@@ -309,6 +309,10 @@
   .scan.done .scan-bar i { background: var(--ok); }
   .scan.bad .scan-bar i { background: var(--up); }
   .tabs { display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; margin: 16px 0 4px; background: var(--chip); padding: 4px; border-radius: 14px; }
+  .index-fund-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 12px 0; }
+  .index-fund-tabs button { min-width: 0; padding-inline: 0; font-variant-numeric: tabular-nums; }
+  .index-fund-tabs button[aria-pressed="true"] { color: var(--text); outline: 2px solid var(--accent); outline-offset: -2px; }
+  .index-fund-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; }
   .tab { flex: 1; border: 0; background: transparent; color: var(--sub); padding: 10px 0; border-radius: 10px;
     font-size: 14.5px; font-weight: 600; }
   .tab.on { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
@@ -856,6 +860,7 @@
 
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="accounts">모의매매</button>
+    <button class="tab" data-tab="usindex">미국 지수 투자</button>
     <button class="tab" data-tab="watch">감시종목</button>
     <button class="tab" data-tab="ftd">FTD</button>
     <button class="tab" data-tab="flow">수급</button>
@@ -871,6 +876,7 @@
   </div>
 
   <div id="tab-accounts"></div>
+  <div id="tab-usindex" class="hidden" aria-label="미국 지수 투자"></div>
 
   <div id="tab-watch" class="hidden">
     <section class="card" id="searchCard">
@@ -1637,7 +1643,7 @@
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
     const onTab = document.querySelector(`.tab[data-tab="${name}"]`);
     if (onTab && onTab.scrollIntoView) onTab.scrollIntoView({ block: "nearest", inline: "nearest" });
-    ["accounts", "watch", "ftd", "flow", "btc", "fear", "fills", "live", "livecfg", "guard", "be", "settings"].forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== name));
+    ["accounts", "usindex", "watch", "ftd", "flow", "btc", "fear", "fills", "live", "livecfg", "guard", "be", "settings"].forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== name));
     if ((name === "live" || name === "livecfg" || name === "guard" || name === "settings") && window.liveStatus) liveStatus();
     // After this script has run: on start-up (the last tab remembered) these functions exist already (hoisted) but
     // the variables they use further down do not yet ("Cannot access 'ftdBusy' before initialization").
@@ -1720,7 +1726,7 @@
   }
 
   // Account and index, each as % change from the first close on record.
-  function chart(a) {
+  function chart(a, benchmarkName = a.market === "KR" ? "코스피" : "S&P 500") {
     const s = a.series || [];
     if (s.length < 2) {
       return `<div class="chart-note">일별 평가액 그래프는 장 마감 기록이 이틀 이상 쌓이면 나옵니다.</div>`;
@@ -1740,7 +1746,7 @@
         <path d="${line(acc)}" class="mine"/>
       </svg>
       <div class="legend"><span class="k mine"></span>계좌 <b class="${tone(last(acc))}">${pct(last(acc))}</b>
-        ${idx.length ? `<span class="k bench"></span>${a.market === "KR" ? "코스피" : "S&amp;P500"} <b class="${tone(last(idx))}">${pct(last(idx))}</b>` : ""}
+        ${idx.length ? `<span class="k bench"></span>${esc(benchmarkName)} <b class="${tone(last(idx))}">${pct(last(idx))}</b>` : ""}
         <span class="muted">${esc(s[0].date.slice(5))}~${esc(s[s.length - 1].date.slice(5))}</span></div>
     </div>`;
   }
@@ -1910,6 +1916,47 @@
       </section>`;
     }).join("")).join("");
     $("tab-accounts").innerHTML = stopWatch(d) + paperPerformance(d) + (cards || `<section class="card empty">${web ? "선택한 시장과 전략의 모의계좌가 없습니다." : "계좌 정보를 불러오지 못했습니다."}</section>`);
+  }
+
+  let indexFund = "SOXL";
+  function renderIndexFunds(funds) {
+    const panel = $("tab-usindex");
+    if (!funds?.length) {
+      panel.innerHTML = `<div class="card empty">미국 지수 투자 자료를 기다리는 중입니다.</div>`;
+      return;
+    }
+    const choice = funds.find((fund) => fund.symbol === indexFund) || funds[0];
+    const sample = choice.accounts[0]?.state?.assessment;
+    const index = choice.index === "NASDAQ" ? "나스닥 종합" : "필라델피아 반도체";
+    const html = `<section class="card"><h2>미국 지수 투자</h2>
+      <div class="index-fund-tabs" role="group" aria-label="ETF 선택">${funds.map((fund) =>
+        `<button type="button" data-index-fund="${esc(fund.symbol)}" aria-pressed="${fund === choice}">${esc(fund.symbol)}</button>`).join("")}</div>
+      <div class="acct-head"><strong>${esc(choice.symbol)}</strong><span class="muted">${index} 기준</span></div>
+      ${sample ? `<div class="pos-sub">${esc(sample.day)} 종가 ${sample.close.toLocaleString("ko-KR", {maximumFractionDigits:2})}p · 50일선 ${sample.ma50.toLocaleString("ko-KR", {maximumFractionDigits:2})}p · ${sample.stage}단계 · ${sample.ftd ? "유효 FTD " + esc(sample.ftd) : "FTD 대기"}</div>` : `<div class="muted">첫 정규장 마감 판정을 기다리는 중입니다.</div>`}
+      <p class="muted">두 전략 모두 계획 비중 10%의 1/3을 모의 매수합니다. 신호 다음 정규장 시가로 장 마감 후 모의 체결을 기록합니다.</p></section>
+      <div class="index-fund-results">${choice.accounts.map((a) => {
+        const early = a.key.endsWith("E");
+        const latest = a.state?.pending;
+        const holding = a.positions[0];
+        return `<section class="card"><div class="acct-head"><strong>${early ? "조기 회복형" : "확인형"}</strong>
+          <span class="ret ${a.fill_count ? tone(a.ret) : "muted"}">${a.fill_count ? pct(a.ret) : "미체결"}</span></div>
+          <div class="pos-sub">${early ? "3단계에서 50일선 신규 회복" : "2단계 복귀 · 50일선 위 · 유효 FTD"}</div>
+          <div class="ledger"><span>최대낙폭</span><b>${a.max_drawdown == null ? "—" : pct(a.max_drawdown)}</b>
+            <span>청산 · 승률</span><b>${a.closed}건 · ${a.win_rate == null ? "—" : a.win_rate.toFixed(1) + "%"}</b>
+            <span>평가자산</span><b>${money(a.equity, a.currency)}</b></div>
+          ${latest ? `<div class="pos-sub">${esc(latest.day)} 신호 · 다음 시가 대기</div>` : ""}
+          ${holding ? `<div class="pos-sub">보유 ${holding.qty}주 · 매입 ${price(holding.entry, a.currency)} · 손절 ${price(holding.stop, a.currency)}</div>` : ""}
+          ${chart(a, index)}
+          <details><summary>공통 청산 규칙 · 체결 기록</summary><div class="pos-sub">매수가 −8% · 30주선 밑 주봉 마감 · 4단계 · FTD 취소 · 최대 20거래일</div>
+          ${(a.fills || []).map((fill) => `<div class="run"><span>${esc(fill.at)} · ${esc(fill.side)} ${fill.qty}주</span><b>${price(fill.price, a.currency)}</b></div><div class="pos-sub">${esc(fill.reason)}</div>`).join("") || `<div class="muted">아직 체결 기록이 없습니다.</div>`}</details></section>`;
+      }).join("")}</div>`;
+    if (drawn[panel.id] === html) return;
+    setOnce(panel.id, html);
+    panel.querySelectorAll("[data-index-fund]").forEach((button) => button.addEventListener("click", () => {
+      indexFund = button.dataset.indexFund;
+      renderIndexFunds(funds);
+      panel.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    }));
   }
 
   const WATCH_TONE = { ready: "go", volume: "near", below: "", weak_day: "", earnings: "", chase: "", held: "go", bought: "go", cooldown: "", wait: "" };
@@ -3516,6 +3563,7 @@
       renderSellTop(d);
       renderStatus(s, d);
       renderAccounts(d);
+      renderIndexFunds(d.index_funds);
       renderWatch(d);
       renderTrades(d);
       renderFills(d);
