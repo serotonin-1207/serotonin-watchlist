@@ -9,7 +9,7 @@
 <script>
 /* 웹에서 보기 (scripts/app_web.py): the phone's bridge answered from data.json, read only. */
 (function () {
-  var HIDE = ["watch", "ftd", "flow", "live", "livecfg", "guard", "settings"];
+  var HIDE = ["watch", "ftd", "flow", "btc", "fear", "live", "livecfg", "guard", "settings"];
   var OPEN = ["accounts", "ftd", "btc", "fear", "fills", "be"];
   var catalog = [{"id": "K", "label": "깡토 원문", "markets": ["KR", "US"]}, {"id": "KM", "label": "하락장 축소", "markets": ["KR", "US"]}, {"id": "KT", "label": "깡토+템플릿", "markets": ["KR", "US"]}, {"id": "KC", "label": "CAN SLIM 주봉", "markets": ["KR", "US"]}, {"id": "DN", "label": "다바스 니콜라스", "markets": ["KR", "US"]}, {"id": "DN3", "label": "다바스 V3", "markets": ["KR", "US"]}, {"id": "DN4", "label": "다바스 V4", "markets": ["KR", "US"]}, {"id": "V", "label": "VCP", "markets": ["KR", "US"]}, {"id": "D", "label": "바닥 줍기", "markets": ["KR"]}, {"id": "P", "label": "주도주 눌림", "markets": ["KR", "US"]}, {"id": "L", "label": "주도주 돌파", "markets": ["KR", "US"]}, {"id": "IX", "label": "지수이지", "markets": ["KR"]}, {"id": "S", "label": "깡토+심리", "markets": ["KR", "US"]}, {"id": "W", "label": "깡토+와인스타인", "markets": ["KR", "US"]}];
   var catalogKey = JSON.stringify(catalog);
@@ -112,7 +112,7 @@
     document.querySelector("#tab-ftd").insertAdjacentHTML("afterbegin", '<a id="ftdBack" href="../#market">‹ 지수·수급 · 주요 지수</a>');
     var nav = document.createElement("nav");
     nav.className = "web-pages";
-    nav.innerHTML = "<a href=\"../watch/\">📈 감시 종목</a><a href=\"#accounts\" data-tab=\"accounts\">📱 모의운용</a><a href=\"#btc\" data-tab=\"btc\">₿ 비트코인</a><a href=\"#fear\" data-tab=\"fear\">😨 공포·변동성</a><a href=\"../scalp/\">⚡ 스캘핑</a><a href=\"../lead/\">🔥 주도주</a><a href=\"../find/\">🔍 종목 판단</a><a href=\"../rules/\">📋 매매 기준</a><a href=\"../cycle/\">⏳ 상승 주기</a><a href=\"../semi/\">반도체</a><a href=\"../chip-ip/\">반도체 IP</a><a href=\"../chip-security/\">보안반도체</a><a href=\"../robot/\">로봇</a>";
+    nav.innerHTML = "<a href=\"../watch/\">📈 감시 종목</a><a href=\"#accounts\" data-tab=\"accounts\">📱 모의운용</a><a href=\"../scalp/\">⚡ 스캘핑</a><a href=\"../lead/\">🔥 주도주</a><a href=\"../find/\">🔍 종목 판단</a><a href=\"../rules/\">📋 매매 기준</a><a href=\"../cycle/\">⏳ 상승 주기</a><a href=\"../semi/\">반도체</a><a href=\"../chip-ip/\">반도체 IP</a><a href=\"../chip-security/\">보안반도체</a><a href=\"../robot/\">로봇</a>";
     document.body.insertBefore(nav, document.body.firstChild);
     function mark() {
       var t = document.querySelector(".tab.on")?.dataset.tab || "accounts";
@@ -186,7 +186,7 @@
     body.web #tab-fills { grid-template-rows:auto auto; grid-auto-flow:column; grid-template-columns:repeat(2,minmax(0,1fr)); }
     body.web #tab-be { max-width: 720px; }
   }
-  body.web #toggle, body.web #openSearch, body.web .phone-only, body.web #ixStrip, body.web #lastRecord, body.web .no-web, body.web .tab[data-tab="watch"], body.web .tab[data-tab="ftd"], body.web .tab[data-tab="flow"], body.web .tab[data-tab="live"], body.web .tab[data-tab="livecfg"], body.web .tab[data-tab="guard"], body.web .tab[data-tab="settings"] { display: none !important; }
+  body.web #toggle, body.web #openSearch, body.web .phone-only, body.web #ixStrip, body.web #lastRecord, body.web .no-web, body.web .tab[data-tab="watch"], body.web .tab[data-tab="ftd"], body.web .tab[data-tab="flow"], body.web .tab[data-tab="btc"], body.web .tab[data-tab="fear"], body.web .tab[data-tab="live"], body.web .tab[data-tab="livecfg"], body.web .tab[data-tab="guard"], body.web .tab[data-tab="settings"] { display: none !important; }
   body.web header .sub a { color: inherit; }
 </style>
 

@@ -62,7 +62,10 @@ jobs:
             cp "$route/index.html" "$route/data.json" "_site/$route/"
           done
           for route in rules cycle find lead scalp app semi; do
-            sed -i 's|</head>|<link rel="stylesheet" href="../desk.css"><script defer src="../shell.js"></script></head>|' "_site/$route/index.html"
+            sed -i 's|</head>|<link rel="stylesheet" href="../desk.css"><script defer src="../shell.js?v=market-menu"></script></head>|' "_site/$route/index.html"
+          done
+          for route in guide opening bongsoo; do
+            sed -i 's|src="../shell.js"|src="../shell.js?v=market-menu"|' "_site/$route/index.html"
           done
       - uses: actions/upload-pages-artifact@v3
         with:
