@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../desk.css">
 <script defer src="../shell.js"></script>
 <script src="../krw.js"></script>
+<script src="../stock-risk.js"></script>
 <style>
 main{max-width:1200px;margin:auto;padding:28px 18px 60px;line-height:1.6;font-size:15px;word-break:keep-all}
 main *{box-sizing:border-box}
@@ -111,6 +112,7 @@ function card(r){
  const capToBacklog=r.capComparable&&r.unit==='억원'&&r.cap>0?r.cap/1e8/b[2]:null;
  return `<article>
  <div class="labels"><b>${r.sector}</b><span style="color:var(--s${s?.stage||1})">${s?'주봉 '+s.stage+'단계 · '+s.name:'주봉 미확인'}</span></div>
+ ${window.StockRisk?.html(r.risk,'KR',{stage:s?.stage})||''}
  <div class="ticker"><div><h2>${r.name}</h2><small>${r.code}　${r.date||'시세 대기'}</small></div>
  <div><span class="price">${r.price>0?fmt(r.price)+'원':'—'}</span> <b class="${r.day>0?'up':r.day<0?'dn':''}">${sign(r.day)}</b><small>30주선 대비 ${sign(s?.live)}</small></div></div>
  <div class="units"><span>시총 ${KrwAmount.compactWon(r.cap,{unit:true})}</span><span>PER ${ratio(r.per)}</span><span>F-PER ${ratio(r.fper)}</span><span>PBR ${ratio(r.pbr)}</span></div>

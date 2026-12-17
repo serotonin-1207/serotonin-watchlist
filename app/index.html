@@ -64,7 +64,7 @@
     else if (HIDE.indexOf(localStorage.getItem("tab")) >= 0) localStorage.setItem("tab", "accounts");
   } catch (e) {}
   window.addEventListener("hashchange", function () { var t = fromHash(); if (t && window.showTabWeb) window.showTabWeb(t); });
-  var data = null, dataAt = 0, charts = null;
+  var data = null, dataAt = 0, charts = null, sharedRisk = null;
   function get(f) { return fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }); }
   function load() {
     if (!data || Date.now() - dataAt > 60000) { dataAt = Date.now(); data = get("data.json"); }
@@ -79,9 +79,30 @@
       var a = {}; try { a = JSON.parse(arg || "{}"); } catch (e) {}
       if ((a.period || "day") !== "day") return Promise.resolve({ ok: false, error: "웹에서는 일봉만 봅니다" });
       charts = charts || get("charts.json");
-      return charts.then(function (c) { return c[a.key] || { ok: false, error: "웹에서는 보유 종목의 일봉 차트만 있습니다" }; });
+      return Promise.all([charts, risks()]).then(function ([c, r]) {
+        var chart = c[a.key];
+        return chart ? { ...chart, risk: chart.risk || r[riskKey(a.key)] } : { ok: false, error: "웹에서는 보유 종목의 일봉 차트만 있습니다" };
+      });
+    }
+    if (m === "live") {
+      var req = {}; try { req = JSON.parse(arg || "{}"); } catch (e) {}
+      if (req.fn === "guard_stock_risk") {
+        charts = charts || get("charts.json");
+        return Promise.all([charts, risks()]).then(function ([c, r]) {
+          var result = {};
+          for (var key of req.args.keys || []) result[key] = c[key]?.risk || r[riskKey(key)] || null;
+          return {ok:true,data:result};
+        });
+      }
     }
     return Promise.resolve(NO);
+  }
+  function riskKey(key) { return key?.replace(/^(KOSPI|KOSDAQ):/,"KR:"); }
+  function risks() {
+    sharedRisk = sharedRisk || get("../data.json").then(function (d) {
+      return Object.fromEntries((d.rows || []).filter(r=>r.risk).map(r=>[r.market+":"+r.code,r.risk]));
+    }).catch(function () { return {}; });
+    return sharedRisk;
   }
   window.Android = {
     state: function () { return JSON.stringify({ running: true, platform: "web", batteryExempt: true }); },
@@ -190,6 +211,54 @@
   body.web header .sub a { color: inherit; }
 </style>
 
+<script id="stock-risk-renderer">
+/* Common display for individual stock risk signals. */
+(() => {
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function html(risk, market, {price, at, stage} = {}) {
+    if (!risk?.date) return stage === 3
+      ? '<div class="stock-risk"><strong>경계 · 와인스타인 3단계</strong><span>가격 기준 자료 없음</span></div>'
+      : '<div class="stock-risk"><span>위험 신호 계산 자료 없음</span></div>';
+    const usd = market === "US" || market === "USD";
+    const value = (n) => usd ? "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits:2,maximumFractionDigits:2})
+      : Number(n).toLocaleString("ko-KR", {maximumFractionDigits:0}) + "원";
+    const flags = [...(risk.flags || [])];
+    if (price > 0 && at > 0 && Date.now() - at < 180000 && at <= Date.now() + 5000 && risk.low20 > 0) {
+      const fmt = new Intl.DateTimeFormat("sv-SE", {timeZone:usd ? "America/New_York":"Asia/Seoul",
+        year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+      const [day, hm] = fmt.format(at).split(" ");
+      const weekday = new Date(day + "T00:00:00Z").getUTCDay();
+      const ma50 = (risk.prior49 + price) / 50;
+      if (weekday > 0 && weekday < 6 && day > risk.date && hm >= (usd ? "09:30" : "09:00")
+          && hm < (usd ? "16:00" : "15:30") && price < Math.min(ma50, risk.low20)
+          && !flags.some(s => s.kind === "pending" && s.date === day)) {
+        flags.push({kind:"pending",date:day,price,ma50,low20:risk.low20});
+      }
+    }
+    const labels = {
+      exit: ["정리 신호", s => "주봉 " + value(s.price) + " < 30주선 " + value(s.ma30)],
+      reduce: ["비중 축소 검토", s => "종가 " + value(s.price) + " · 50일선 " + value(s.ma50) + " · 20일 저점 " + value(s.low20) + " 이탈"],
+      pending: ["장중 예비 경고", s => "50일선 " + value(s.ma50) + " · 20일 저점 " + value(s.low20) + " 이탈 · 마감 대기"],
+      watch: ["경계", s => "와인스타인 3단계 · 30주선 " + value(s.ma30)],
+      recovered: ["마감 회복", s => s.ma_recovered && s.low_recovered ? "50일선·20일 저점 모두 회복"
+        : s.ma_recovered ? "50일선 회복 · 20일 저점 아래" : "20일 저점 회복 · 50일선 아래"]
+    };
+    const active = Object.keys(labels).flatMap(kind => flags.filter(s => s.kind === kind));
+    const lines = active.map(s => {
+      const [name, reason] = labels[s.kind];
+      return '<div class="stock-risk-row risk-' + s.kind + '"><strong>' + name + '</strong><span>' +
+        esc(reason(s)) + '</span><small>' + esc(s.date.slice(5)) + '</small></div>';
+    });
+    if (!lines.length) lines.push('<div class="stock-risk-row"><span>이탈 신호 없음</span><small>' +
+      esc(risk.date.slice(5)) + ' 종가</small></div>');
+    return '<div class="stock-risk" aria-label="종목 위험 신호">' + lines.join("") + "</div>";
+  }
+
+  window.StockRisk = {html};
+})();
+</script>
 <style>
   :root {
     --bg: #f3f4f7; --card: #ffffff; --text: #191c22; --sub: #6b7180; --line: #e6e8ee;
@@ -743,6 +812,13 @@
   .ix-risk { grid-column: 1/-1; padding-top: 4px; margin-top: 3px; font-size: 11px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
   .ix-risk strong { color: var(--up); }
   .ix-risk.watch strong, .ix-risk.pending strong { color: var(--sub); }
+  .stock-risk { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); color: var(--sub); font-size: 12px; line-height: 1.5; }
+  .stock-risk-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; padding: 2px 0; }
+  .stock-risk-row strong { color: var(--text); }
+  .stock-risk-row small { white-space: nowrap; }
+  .stock-risk-row:is(.risk-exit,.risk-reduce) strong { color: var(--up); }
+  .stock-risk-row:is(.risk-pending,.risk-watch) strong { color: #ba790c; }
+  .stock-risk-row.risk-recovered strong { color: var(--ok); }
   body.capture .ix-strip, body.capture .sell-top { display: none; }
 </style>
 </head>
@@ -3457,6 +3533,46 @@
     const text = await call("live", JSON.stringify({ fn, args: args || {} }));
     try { return JSON.parse(text); } catch (e) { return { ok: false, error: text || "응답 없음" }; }
   }
+  const stockRiskMemo = new Map();
+  let stockRiskBusy = false;
+  const STOCK_RISK_ROWS = "#tab-accounts .pos[data-chart], #tab-watch .watch[data-chart], #tab-watch .pos[data-chart], #tab-guard .fill[data-chart], #searchHits [data-chart]";
+  async function paintStockRisks() {
+    if (CAP || stockRiskBusy || document.hidden) return;
+    const rows = [...document.querySelectorAll(STOCK_RISK_ROWS)].map(row => {
+      const bounds = row.getBoundingClientRect();
+      if (!bounds.width || bounds.bottom < -100 || bounds.top > innerHeight + 120) return null;
+      try {
+        const key = JSON.parse(row.dataset.chart).key;
+        return /^(KR|KOSPI|KOSDAQ|US):/.test(key) ? {row,key} : null;
+      } catch (e) { return null; }
+    }).filter(Boolean);
+    if (!rows.length) return;
+    const paint = () => {
+      rows.forEach(({row,key}) => {
+        if (!row.isConnected) return;
+        const memo = stockRiskMemo.get(key);
+        let slot = row.querySelector(":scope > .stock-risk-slot");
+        if (!slot) {
+          slot = document.createElement("div");
+          slot.className = "stock-risk-slot";
+          row.appendChild(slot);
+        }
+        const html = memo ? (window.StockRisk?.html(memo.data,key.split(":")[0]) || "")
+          : '<div class="stock-risk">위험 신호 확인 중…</div>';
+        if (slot.innerHTML !== html) slot.innerHTML = html;
+      });
+    };
+    paint();
+    const keys = [...new Set(rows.map(x=>x.key))].filter(key=>Date.now()-(stockRiskMemo.get(key)?.at||0)>60000).slice(0,24);
+    if (!keys.length) return;
+    stockRiskBusy = true;
+    try {
+      const result = await live("guard_stock_risk", {keys});
+      for (const key of keys) stockRiskMemo.set(key,{at:Date.now(),data:result.ok ? result.data?.[key] : null});
+      paint();
+    } finally { stockRiskBusy = false; }
+  }
+  setInterval(paintStockRisks,2000);
   function note(id, text, ok) {
     const el = $(id);
     el.textContent = text;
@@ -4707,9 +4823,10 @@
     cvLegend(n - 1);
     cvRangeButtons();
     const st = $("cvStage");
-    st.innerHTML = d.stage ? stageBadge(d.stage) + `<span>${esc(stageWords(d.stage, d.currency))}</span>`
-      + `<div class="muted">${esc(d.stage.hint)} · 와인스타인 기준, 완료 주봉 ${esc(d.stage.week.slice(5).replace("-", "/"))}까지</div>` : "";
-    st.classList.toggle("hidden", !d.stage);
+    st.innerHTML = (d.stage ? stageBadge(d.stage) + `<span>${esc(stageWords(d.stage, d.currency))}</span>`
+      + `<div class="muted">${esc(d.stage.hint)} · 와인스타인 기준, 완료 주봉 ${esc(d.stage.week.slice(5).replace("-", "/"))}까지</div>` : "")
+      + (d.market === "INDEX" ? "" : window.StockRisk?.html(d.risk,d.currency,{stage:d.stage?.stage}) || "");
+    st.classList.toggle("hidden", !st.innerHTML);
     const lv = $("cvLevels");
     const words = d.ranges && d.ranges.text ? d.ranges.text : [];
     lv.innerHTML = words.map((t) => {

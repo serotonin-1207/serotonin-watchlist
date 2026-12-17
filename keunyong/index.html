@@ -9,6 +9,7 @@
 <script defer src="../shell.js"></script>
 <script src="../krw.js"></script>
 <script src="../valuation.js"></script>
+<script src="../stock-risk.js"></script>
 <style>
 main{max-width:1160px;margin:auto;padding:24px 20px 60px;line-height:1.6;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
 main *{box-sizing:border-box}
@@ -144,6 +145,7 @@ function stock(r){
   return `<article class="box stock">${title}
     <div class="lineup"><span class="quote">${money(r.price)} <small class="${r.day>0?'up':r.day<0?'down':''}">${pct(r.day)}</small></span><small>${esc(r.date)} ${l.pending?'장중':'종가'}</small></div>
     ${StockValuation.row('KR',r.code,r.cap)}
+    ${window.StockRisk?.html(r.risk,'KR',{stage:s?.stage})||''}
     ${e?.eps>0?`<div class="estimate"><div class="lineup"><span>${e.year}년 예상 PER</span><b>${(r.price/e.eps).toFixed(2)}배</b></div>EPS ${money(e.eps)} · ${link(e.url,e.firm+' '+e.date)}</div>`:''}
     <dl>
      ${field('30주선 · '+esc(l.week?.slice(5)||'—'),money(l.ma30w))}

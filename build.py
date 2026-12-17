@@ -248,6 +248,7 @@ def figures(item, days, now=None):
         from_hi=_pct(last, max(year)), from_lo=_pct(last, min(year)),
         spark=closes[-SPARK_DAYS:], ma=ma[-SPARK_DAYS:],
         stage=st and dict(stage=st["stage"], name=st["name"], weeks=st["weeks"], slope=st["slope"], live=st["live"]),
+        risk=weinstein.stock_risk(days, "US" if item["market"] == "US" else "KR", now or time.time()),
         pull=pullback(days, "US" if item["market"] == "US" else "KR", now),
     )
     if item.get("robot") or item.get("show_high20"):
@@ -575,6 +576,33 @@ def research_levels(days, now=None):
     return result
 
 
+def add_leader_risk(path, snapshot):
+    """Reuse risk data from matching watch cards and fill the remaining public lead cards."""
+    path = Path(path)
+    lead = json.loads(path.read_text(encoding="utf-8"))
+    primary = json.loads(Path(snapshot).read_text(encoding="utf-8"))
+    by_key = {(r["market"], r["code"]): r.get("risk") for r in primary["rows"] if r.get("risk")}
+    targets = [(market, stock) for market, part in lead.get("markets", {}).items()
+               for sector in part.get("sectors", []) for stock in sector.get("stocks", [])]
+
+    def one_risk(entry):
+        market, s = entry
+        code = s["code"]
+        known = by_key.get((market, code))
+        if not known:
+            try:
+                daily = us_days(code) if market == "US" else kr_days(code)
+                known = weinstein.stock_risk(daily, market, time.time())
+            except Exception:
+                known = None
+        if known:
+            s["risk"] = known
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(one_risk, targets))
+    path.write_text(json.dumps(lead, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def build(items, now=None):
     now = now or datetime.now(KST)
     try:
@@ -608,7 +636,7 @@ def theme_page(template, route):
     page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
-    for asset in ("desk.css", "shell.js", "desk.js", "krw.js"):
+    for asset in ("desk.css", "shell.js", "desk.js", "krw.js", "stock-risk.js"):
         for suffix in ('"', "?"):
             page = page.replace(f'="{asset}{suffix}', f'="../{asset}{suffix}')
     return page.replace('href="valuation.css"', 'href="../valuation.css"', 1).replace(

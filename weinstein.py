@@ -216,3 +216,40 @@ def index_risk_text(signal):
         return f"정리 신호 · 주봉 종가 {signal['price']:,.2f}p < 30주선 {signal['ma30']:,.2f}p"
     return (f"경계 · 와인스타인 3단계 · 주봉 {signal['price']:,.2f}p · "
             f"30주선 {signal['ma30']:,.2f}p (4주 {signal['slope']:+.2f}%)")
+
+
+def stock_risk(days, region, now):
+    """The common index/stock thresholds with a stock's regular-session and closing status."""
+    if not days:
+        return {}
+    local = datetime.fromtimestamp(now, ZoneInfo(ZONES[region]))
+    day = local.date().isoformat()
+    tm = (local.hour, local.minute)
+    ready = (15, 45) if region == "KR" else (16, 15)
+    completed = [b for b in days if str(b["time"])[:10] < day or
+                 (str(b["time"])[:10] == day and tm >= ready)]
+    view = index_risk(completed, region, now)
+    if not view:
+        return {}
+    flags = view["flags"]
+    if len(completed) >= 51:
+        bar, prev = completed[-1], completed[:-1]
+        lows = [b.get("low") for b in prev[-20:]]
+        low = bar.get("low")
+        close = bar["close"]
+        past49 = sum(b["close"] for b in prev[-49:])
+        if low and all(v and v > 0 for v in lows) and low < min((past49+low)/50, min(lows)):
+            ma50, low20 = (past49+close)/50, min(lows)
+            if close >= min(ma50, low20):
+                flags.append(dict(kind="recovered", date=view["date"], price=close, ma50=ma50, low20=low20,
+                                  ma_recovered=close>=ma50, low_recovered=close>=low20))
+    start = (9, 0) if region == "KR" else (9, 30)
+    current = days[-1]
+    if (local.weekday() < 5 and start <= tm < CLOSE[region]
+            and str(current["time"])[:10] == day and view["date"] < day):
+        price = current["close"]
+        low = min(price, current.get("low") or price)
+        ma50 = (view["prior49"]+low)/50
+        if view["low20"] and low < min(ma50,view["low20"]):
+            flags.append(dict(kind="pending", date=day, price=price, ma50=ma50, low20=view["low20"]))
+    return view

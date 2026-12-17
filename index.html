@@ -325,6 +325,7 @@
 <footer>국내 가격은 네이버 실시간 시세를 1초마다, 미국 가격은 Yahoo 실시간 스트림으로 체결될 때마다(브라우저가 직접 받음), 단계·차트는 30분마다 새로 계산합니다 · 가격: 네이버 금융(국내)·Yahoo Finance(미국) · 와인스타인 단계는 마감한 주봉과 30주선 기준 · 선 = 반년 종가, 점선 = 약 30주(150일) 평균 · 카드를 누르면 종목 페이지가 열립니다 · 다음 장에 볼 섹터·주도주는 장 마감 뒤 일일 선별로 매일 새로 만듭니다(주도주: 1년 저점의 1.3배 이상, 60거래일 안에 1년 종가 신고가, 50일선이 200일선 위, 200일선 상승, 20일 평균 거래대금 10억원·$5M 이상) · 투자 권유가 아닌 기록용 화면입니다</footer>
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="krw.js"></script>
+<script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
 <script src="desk.js?v=paper-performance"></script>
 <script>
@@ -518,11 +519,15 @@ function card(r) {
     ${spark(r)}
     ${window.Desk?.levels(r) || ""}
     <div class="row2">${badge}<span>${stText}</span></div>
+    <div class="risk-slot">${stockRiskHtml(r)}</div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
     ${setup ? "" : `<div class="rtline">${liveInner(r)}</div><div class="watch">${watchInner(r)}</div>`}
   </a>`;
+}
+function stockRiskHtml(r) {
+  return window.StockRisk?.html(r.risk, r.market, {price:r.price, at:r.reg === false ? undefined : r._quoteAt, stage:r.stage?.stage}) || "";
 }
 // 탭: 섹터별(기본) / 감시 목록별(어느 목록에서 온 종목인지). 위쪽 단추도 고른 탭을 따라간다. 고른 탭은 다음에 열 때도 유지.
 const VIEWS = [["sector", "섹터별"], ["group", "감시 목록별"]];
@@ -1345,6 +1350,9 @@ let krSeq = 0, krTimer = null;
 function patch(row) {
   const el = document.getElementById(`c-${row.market}-${row.code}`);
   if (!el) return;
+  const riskSlot = el.querySelector(".risk-slot");
+  const riskHtml = stockRiskHtml(row);
+  if (riskSlot && riskSlot.innerHTML !== riskHtml) riskSlot.innerHTML = riskHtml;
   const rt = el.querySelector(".rtline"), lines = liveInner(row);  // 거래량만 늘어도 판정이 바뀐다
   if (rt && rt.innerHTML !== lines) rt.innerHTML = lines;
   el.classList.toggle("rt", isLive(row));

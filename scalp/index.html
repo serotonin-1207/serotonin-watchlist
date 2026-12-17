@@ -64,7 +64,7 @@
   ul.rules { margin:4px 0; padding-left:18px; } ul.rules li { margin:4px 0; }
   .soft { font-size:11.5px; font-weight:700; color:var(--warn); border:1px solid var(--warn); border-radius:6px; padding:0 5px; margin-left:4px; white-space:nowrap; }
   .note { font-size:12.5px; color:var(--sub); margin-top:6px; }
-</style></head>
+</style><script src="../stock-risk.js"></script></head>
 <body>
 <header>
   <nav class="pages"><a href="../watch/">📈 감시 종목</a><a href="../app/">📱 모의운용</a><a href="../app/#ftd">📊 FTD</a><a href="../app/#btc">₿ 비트코인</a><a href="../app/#fear">😨 공포·변동성</a><b>⚡ 스캘핑</b><a href="../lead/">🔥 주도주</a><a href="../find/">🔍 종목 판단</a><a href="../rules/">📋 매매 기준</a><a href="../cycle/">⏳ 상승 주기</a><a href="../semi/">반도체</a><a href="../chip-ip/">반도체 IP</a><a href="../chip-security/">보안반도체</a><a href="../robot/">로봇</a></nav>
@@ -77,6 +77,7 @@
       <section class="card">
         <div class="quote"><div><span class="px" id="px">–</span><span class="chg" id="chg"></span></div><div class="sub" id="session"></div></div>
         <div class="facts" id="facts"></div>
+        <div id="stockRisk"></div>
       </section>
       <div class="signal" id="signal"><b>불러오는 중…</b></div>
       <section class="card">
@@ -119,6 +120,10 @@ const hms = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(11, 19);
 const hm = (t) => { const d = new Date((t + 9 * 3600) * 1000); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
 const SHORT = { vwap: "V", ema: "E", orb: "O", mr: "B" };
 const STATE = { buy: "🟢 매수 신호", sell: "🔴 매도 신호", hold: "🟡 보유 중", wait: "⚪ 대기" };
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  const row=d.rows?.find(r=>r.code===CODE);
+  $("stockRisk").innerHTML=window.StockRisk?.html(row?.risk,"US",{stage:row?.stage?.stage})||"";
+}).catch(()=>{ $("stockRisk").textContent="일봉·주봉 위험 신호 자료 대기"; });
 
 let HIST = [], LIVE = [], liveAt = "", histAt = "", lastTick = 0, lastDayVol = null;
 const TICKS = new Map();   // minute start (s) -> [t, o, h, l, c, 0] from the live stream

@@ -329,3 +329,10 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #compare .bt-head{font-size:10px}
   #serobar nav button,#serobar nav a{letter-spacing:-.45px}
 }
+.stock-risk{margin-top:6px;font-size:12px;line-height:1.48;border-top:1px solid var(--line,#526274);padding-top:4px;color:var(--sub)}
+.stock-risk-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 7px;padding:2px 0}
+.stock-risk-row strong{color:var(--text)}
+.stock-risk-row small{white-space:nowrap}
+.stock-risk-row:is(.risk-exit,.risk-reduce) strong{color:var(--s4,#dc5961)}
+.stock-risk-row:is(.risk-pending,.risk-watch) strong{color:var(--s3,#b58229)}
+.stock-risk-row.risk-recovered strong{color:var(--s2,#39a27e)}

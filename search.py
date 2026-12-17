@@ -236,7 +236,7 @@ def weighted_return(bars):
 def judge(item, bars, bench, now):
     """One stock's figures for the page from its finished daily bars (oldest first)."""
     region = item["m"]
-    days = [dict(time=b["date"], close=b["close"], volume=b["volume"]) for b in bars]
+    days = [dict(time=b["date"], close=b["close"], volume=b["volume"], low=b.get("low")) for b in bars]
     f = build.figures(dict(market=region, code=item["code"], name=item["name"]), days, now)
     f.pop("market", None)
     st = weinstein.of_days(days, region, now)

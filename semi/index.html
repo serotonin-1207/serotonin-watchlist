@@ -189,6 +189,7 @@
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="../krw.js"></script>
 <script src="../valuation.js"></script>
+<script src="../stock-risk.js"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -246,6 +247,7 @@ function card(r) {
     ${StockValuation.row(r.market, r.code, r.cap)}
     <div class="mini">${mini(r)}</div>
     <div class="row2">${badge}<span>${stText}</span></div>
+    ${window.StockRisk?.html(r.risk,r.market,{stage:st?.stage}) || ""}
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
   </a>`;

@@ -47,7 +47,7 @@ def snapshot(item):
     row = build.one({'code':code, 'market':'KR'}, {})
     ratios = valuation.lookup('KR', code, lambda url: build.get(url, tries=1, timeout=5), cap=True)
     return dict(item, price=row.get('price'), date=row.get('date'),
-                day=row.get('day'), stage=row.get('stage'), **ratios)
+                day=row.get('day'), stage=row.get('stage'), risk=row.get('risk'), **ratios)
 
 
 def main(filings_only=False):
