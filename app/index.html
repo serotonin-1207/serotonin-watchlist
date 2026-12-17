@@ -2069,10 +2069,11 @@
   // A loss of at least 3% during a rally attempt or confirmed uptrend. Prefer the current observation.
   function ftdCrash(i) {
     const lc = i.live && i.live.crash, c = lc || i.crash;
-    if (!c) return "";
+    const scope = (lc ? i.live.state : i.state) === "uptrend" ? "FTD 확정 이후" : "반등 1일째 이후";
+    if (!c) return i.state === "uptrend" || i.rally_day > 0 ? `<div class="note">최근 급락일 · 기록 없음 (${scope})</div>` : "";
     const when = lc ? esc(i.live.at.slice(11, 16)) : esc(c.date.slice(5));
     const basis = lc ? "장중 잠정" : c.days_ago > 0 ? `종가 기준 · ${c.days_ago}거래일 전` : "종가 기준";
-    return `<div class="ftd-crash${lc ? " intraday" : ""}">${lc ? "오늘 장중 급락" : "최근 급락일"} · ${when} <strong class="down">${pct(c.change)}</strong><span>${basis}</span></div>`;
+    return `<div class="ftd-crash${lc ? " intraday" : ""}">${lc ? "오늘 장중 급락" : "최근 급락일"} · ${when} <strong class="down">${pct(c.change)}</strong><span>${scope} · ${basis}</span></div>`;
   }
   // Bitcoin's reference gauges (50일선, 메이어 배수, 200주선): not part of the FTD rules.
   function ftdGauge(g) {
