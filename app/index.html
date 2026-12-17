@@ -740,6 +740,9 @@
   .ix-row b { font-size: 12px; min-width: 50px; text-align: center; padding: 3px 4px; border-radius: 7px; border: 1px solid currentColor; color: var(--sub); }
   .ix-row b.y { color: var(--ok); } .ix-row b.x { color: var(--up); }
   .ix-row b small { display: block; font-size: 10.5px; font-weight: 600; }
+  .ix-risk { grid-column: 1/-1; padding-top: 4px; margin-top: 3px; font-size: 11px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .ix-risk strong { color: var(--up); }
+  .ix-risk.watch strong, .ix-risk.pending strong { color: var(--sub); }
   body.capture .ix-strip, body.capture .sell-top { display: none; }
 </style>
 </head>
@@ -1474,13 +1477,32 @@
 
   // ---- 주요 지수와 현재 가격의 이동평균선 간격. 장중 7초마다, 아니면 1분마다.
   let ixBusy = false, ixAt = 0, ixLive = true;
+  function ixRiskRows(c) {
+    const risk = c.risk;
+    if (!risk?.date) return "";
+    const pt = n => Number(n).toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2}) + "p";
+    const lines = [];
+    for (const s of [...risk.flags].reverse()) {
+      const rule = {
+        watch: ["경계", "와인스타인 3단계 · 30주선 " + pt(s.ma30)],
+        reduce: ["비중 축소", "종가 " + pt(s.price) + " · 50일선 " + pt(s.ma50) + " · 직전 20거래일 저점 " + pt(s.low20) + " 이탈"],
+        exit: ["정리 신호", "주봉 종가 " + pt(s.price) + " < 30주선 " + pt(s.ma30)]
+      }[s.kind];
+      if (rule) lines.push(`<div class="ix-risk ${s.kind}"><strong>${rule[0]}</strong> · ${esc(rule[1])} · ${esc(s.date.slice(5))} 확정</div>`);
+    }
+    const ma50 = (risk.prior49 + c.price) / 50;
+    if (c.live && c.date > risk.date && risk.low20 > 0 && c.price < Math.min(ma50,risk.low20)) {
+      lines.push(`<div class="ix-risk pending"><strong>장중 이탈 · 마감 대기</strong> · 50일선 ${pt(ma50)} · 직전 20거래일 저점 ${pt(risk.low20)}</div>`);
+    }
+    return lines.join("");
+  }
   const ixRow = (c) => {
     const move = c.change == null ? "" : `<small class="${c.change > 0 ? "up" : c.change < 0 ? "down" : ""}">${c.change > 0 ? "+" : ""}${c.change.toFixed(2)}%</small>`;
     const line = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
       + (l.gap == null ? "" : `<small>${l.gap > 0 ? "+" : ""}${l.gap.toFixed(1)}%</small>`) + "</b>";  // 선과의 거리
     return `<div class="ix-row${c.mid ? " has-mid" : ""}"><span class="n">${c.name}<small>${c.when}</small></span>`
       + `<span class="p">${c.price == null ? "–" : c.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${move}</span>`
-      + line(c.short) + (c.mid ? line(c.mid) : "") + line(c.long) + "</div>";
+      + line(c.short) + (c.mid ? line(c.mid) : "") + line(c.long) + ixRiskRows(c) + "</div>";
   };
   // 주도주 탭의 시장 판정: 지수 카드와 같은 지금 가격으로 (trading/leaders.live_timing)
   let leadNow = {};

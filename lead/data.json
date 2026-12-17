@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17 16:40",
+ "at": "2026-12-17 23:51",
  "markets": {
   "KR": {
    "date": "2026-12-17",
@@ -238,6 +238,12 @@
        "stage": 4,
        "news": [
         {
+         "title": "에스엘더블유랩, '2026 대한민국 유망기업대상' 수상",
+         "url": "https://n.news.naver.com/mnews/article/008/0005457036",
+         "source": "머니투데이",
+         "date": "12-17"
+        },
+        {
          "title": "에스엘더블유랩, 2026 오픈데이터포럼 리빙랩 우수과제 선정",
          "url": "https://n.news.naver.com/mnews/article/008/0005454246",
          "source": "머니투데이",
@@ -248,12 +254,6 @@
          "url": "https://n.news.naver.com/mnews/article/215/0001275077",
          "source": "한국경제TV",
          "date": "12-04"
-        },
-        {
-         "title": "車부품사 에스엘 \"대규모 구조조정설 사실무근…'AI 조작' 담화문에 법...",
-         "url": "https://n.news.naver.com/mnews/article/003/0014362484",
-         "source": "뉴시스",
-         "date": "12-03"
         }
        ]
       }
