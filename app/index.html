@@ -11,6 +11,51 @@
 (function () {
   var HIDE = ["watch", "flow", "live", "livecfg", "guard", "settings"];
   var OPEN = ["accounts", "ftd", "btc", "fear", "fills", "be"];
+  var catalog = [{"id": "K", "label": "깡토 원문", "markets": ["KR", "US"]}, {"id": "KM", "label": "하락장 축소", "markets": ["KR", "US"]}, {"id": "KT", "label": "깡토+템플릿", "markets": ["KR", "US"]}, {"id": "KC", "label": "CAN SLIM 주봉", "markets": ["KR", "US"]}, {"id": "DN", "label": "다바스 니콜라스", "markets": ["KR", "US"]}, {"id": "DN3", "label": "다바스 V3", "markets": ["KR", "US"]}, {"id": "DN4", "label": "다바스 V4", "markets": ["KR", "US"]}, {"id": "V", "label": "VCP", "markets": ["KR", "US"]}, {"id": "D", "label": "바닥 줍기", "markets": ["KR"]}, {"id": "P", "label": "주도주 눌림", "markets": ["KR", "US"]}, {"id": "L", "label": "주도주 돌파", "markets": ["KR", "US"]}, {"id": "IX", "label": "지수이지", "markets": ["KR"]}, {"id": "S", "label": "깡토+심리", "markets": ["KR", "US"]}, {"id": "W", "label": "깡토+와인스타인", "markets": ["KR", "US"]}];
+  var catalogKey = JSON.stringify(catalog);
+  var paperBar;
+  function paperFilter() {
+    var q = new URLSearchParams(location.search);
+    var market = ["KR", "US"].includes(q.get("market")) ? q.get("market") : "";
+    var choices = catalog.filter(function (s) { return !market || s.markets.includes(market); });
+    var strategy = choices.find(function (s) { return s.id === q.get("strategy"); });
+    return { market: market, choices: choices, strategy: strategy };
+  }
+  function updatePaperBar() {
+    if (!paperBar) return;
+    var tab = document.querySelector(".tab.on")?.dataset.tab || "accounts";
+    paperBar.hidden = !["accounts", "fills"].includes(tab);
+    var f = paperFilter(), market = paperBar.querySelector("#paperMarket"), strategy = paperBar.querySelector("#paperStrategy");
+    market.value = f.market;
+    if (strategy.dataset.market !== f.market) {
+      strategy.replaceChildren(new Option("전체 전략", ""), ...f.choices.map(function (s) { return new Option(s.label, s.id); }));
+      strategy.dataset.market = f.market;
+    }
+    strategy.value = f.strategy ? f.strategy.id : "";
+    var watch = paperBar.querySelector("#paperWatch");
+    var watchMarket = f.market || (f.strategy?.markets.length === 1 ? f.strategy.markets[0] : "");
+    watch.href = "../watch/" + (watchMarket ? "?" + new URLSearchParams({market:watchMarket}) : "")
+      + (f.strategy ? "#s=" + encodeURIComponent(f.strategy.label) : "");
+    paperBar.querySelector("#paperOtherTab").href = tab === "fills" ? "#accounts" : "#fills";
+    paperBar.querySelector("#paperOtherTab").textContent = tab === "fills" ? "모의계좌 수익률 ›" : "청산·체결 기록 ›";
+  }
+  function paperDashboard(data) {
+    if (data.strategies?.length && JSON.stringify(data.strategies) !== catalogKey) {
+      catalog = data.strategies;
+      catalogKey = JSON.stringify(catalog);
+      if (paperBar) delete paperBar.querySelector("#paperStrategy").dataset.market;
+    }
+    updatePaperBar();
+    var f = paperFilter(), id = f.strategy ? f.strategy.id : "";
+    var d = data.dashboard || {};
+    var accounts = (d.accounts || []).filter(function (a) {
+      return (!f.market || a.market === f.market) && (!id || a.key.split("_").slice(1).join("_") === id);
+    });
+    var keys = new Set(accounts.map(function (a) { return a.key; }));
+    var names = new Set(accounts.map(function (a) { return a.name; }));
+    var fills = (d.fills || []).filter(function (e) { return e.book ? keys.has(e.book) : names.has(e.account); });
+    return Object.assign({}, d, { accounts:accounts, fills:fills, paper_filter:id });
+  }
   function fromHash() { var h = (location.hash || "").slice(1); return OPEN.indexOf(h) >= 0 ? h : ""; }
   try {
     if (fromHash()) localStorage.setItem("tab", fromHash());
@@ -26,7 +71,7 @@
   var NO = { ok: false, error: "웹에서는 볼 수만 있습니다", message: "웹에서는 볼 수만 있습니다" };
   function answer(m, arg) {
     if (m === "dashboard" || m === "ftd" || m === "btc" || m === "fear") {
-      return load().then(function (d) { window.WEB_AT = d; if (window.webStamp) window.webStamp(d); return d[m]; });
+      return load().then(function (d) { window.WEB_AT = d; if (window.webStamp) window.webStamp(d); return m === "dashboard" ? paperDashboard(d) : d[m]; });
     }
     if (m === "chart") {
       var a = {}; try { a = JSON.parse(arg || "{}"); } catch (e) {}
@@ -46,6 +91,22 @@
   };
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("web");
+    paperBar = document.createElement("section");
+    paperBar.id = "paperFilters";
+    paperBar.setAttribute("aria-label", "모의투자 전략 필터");
+    paperBar.innerHTML = '<label>시장 <select id="paperMarket"><option value="">전체 시장</option><option value="KR">국내</option><option value="US">미국</option></select></label>'
+      + '<label>전략 <select id="paperStrategy"></select></label><a id="paperWatch">감시종목 보기 ›</a><a id="paperOtherTab"></a>';
+    document.querySelector("main").prepend(paperBar);
+    paperBar.addEventListener("change", function () {
+      var url = new URL(location.href), market = paperBar.querySelector("#paperMarket").value;
+      var id = paperBar.querySelector("#paperStrategy").value;
+      if (market) url.searchParams.set("market", market); else url.searchParams.delete("market");
+      if (catalog.some(function (s) { return s.id === id && (!market || s.markets.includes(market)); })) url.searchParams.set("strategy", id);
+      else url.searchParams.delete("strategy");
+      history.replaceState(null, "", url);
+      updatePaperBar();
+      if (window.refresh) window.refresh();
+    });
     // the public web's menu on top, with FTD · 비트코인 · 공포·변동성 as their own entries (user 2026-12-11)
     var nav = document.createElement("nav");
     nav.className = "web-pages";
@@ -54,6 +115,7 @@
     function mark() {
       var t = fromHash() || "accounts";
       nav.querySelectorAll("a").forEach(function (a) { a.classList.toggle("on", a.dataset.tab === t); });
+      updatePaperBar();
     }
     mark();
     window.addEventListener("hashchange", mark);
@@ -64,6 +126,10 @@
       });
     });
     window.showTabWeb = function (t) { var b = document.querySelector('.tab[data-tab="' + t + '"]'); if (b) b.click(); };
+    document.querySelector("#sellTop").addEventListener("click", function () {
+      history.replaceState(null, "", "#ftd");
+      mark();
+    });
     window.webStamp = function (d) {
       var sub = document.querySelector("header .sub");
       var t = (d.exported || d.at || "").slice(5, 16).replace("T", " ");
@@ -76,6 +142,11 @@
   .web-pages { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px 0; max-width: 1280px; margin: 0 auto; }
   .web-pages a { border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; text-decoration: none; color: inherit; font-size: 13px; }
   .web-pages a.on { background: var(--accent); color: #fff; }
+  #paperFilters { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 0; }
+  #paperFilters[hidden] { display:none; }
+  #paperFilters label { display:flex; align-items:center; gap:6px; max-width:100%; color:var(--sub); }
+  #paperFilters select { max-width:min(210px,75vw); padding:6px 8px; border:1px solid var(--line); border-radius:7px; background:var(--card); color:var(--text); font:inherit; }
+  #paperFilters a, body.web .paperRecord { color:var(--accent); }
   @media (max-width: 430px) { .web-pages { gap: 5px; padding: 10px 12px 0; } .web-pages a { padding: 5px 8px; font-size: 12px; white-space: nowrap; } }
   /* 넓은 화면: 휴대폰 화면을 늘리지 않고 웹 크기로 (user 2026-12-11 "모바일처럼 너무 확대되게 하지 말고 웹에서 보는 크기로") */
   @media (min-width: 900px) {
@@ -93,7 +164,7 @@
     body.web #tab-accounts > h2, body.web #tab-accounts > :first-child { grid-column: 1 / -1; }
     body.web #ftdList { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
     body.web #tab-btc, body.web #tab-fear, body.web #tab-fills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }
-    body.web #tab-fills { grid-template-rows: auto auto; grid-auto-flow: column; }
+    body.web #tab-fills { grid-template-rows:auto auto; grid-auto-flow:column; grid-template-columns:repeat(2,minmax(0,1fr)); }
     body.web #tab-be { max-width: 720px; }
   }
   body.web #toggle, body.web #openSearch, body.web .phone-only, body.web #ixStrip, body.web #lastRecord, body.web .no-web, body.web .tab[data-tab="watch"], body.web .tab[data-tab="flow"], body.web .tab[data-tab="live"], body.web .tab[data-tab="livecfg"], body.web .tab[data-tab="guard"], body.web .tab[data-tab="settings"] { display: none !important; }
@@ -1630,7 +1701,9 @@
     const groups = {};
     (d.accounts || []).forEach((a) => (groups[a.market] = groups[a.market] || []).push(a));
     const names = { KR: "국내", US: "미국" };
-    $("tab-accounts").innerHTML = stopWatch(d) + Object.keys(groups).map((m) => `<h2>${names[m] || m}</h2>` + davarsCompare(d, m) + groups[m].map((a) => {
+    const web = typeof d.paper_filter === "string";
+    const showComparison = !d.paper_filter || ["DN", "DN3", "DN4"].includes(d.paper_filter);
+    $("tab-accounts").innerHTML = stopWatch(d) + Object.keys(groups).map((m) => `<h2>${names[m] || m}</h2>` + (showComparison ? davarsCompare(d, m) : "") + groups[m].map((a) => {
       const pos = a.positions.length ? a.positions.map((p) => `
         <div class="pos" data-chart='${esc(JSON.stringify({ key: p.key, name: p.name }))}'>
           <div class="pos-top"><span>${esc(shortName(p.name))} <span class="muted">${esc(p.code)}</span></span>
@@ -1643,11 +1716,13 @@
             <span class="${tone(p.ext.change)}">(종가 대비 ${pct(p.ext.change)})</span> · 매수가 대비 <span class="${tone(p.ext.gain)}">${pct(p.ext.gain)} · ${signed((p.ext.price - p.entry) * p.qty, a.currency)}</span> · ${esc(p.ext.at)}</div>` : ""}
         </div>`).join("") : `<div class="empty">보유 종목 없음 · 조건에 맞는 종목이 나오면 매수합니다.</div>`;
       const record = a.closed ? `청산 ${a.closed}건 · 승률 ${Math.round(a.win_rate)}% · 실현 ${money(a.realized, a.currency)}` : "청산 0건";
+      const fills = web && Number.isInteger(a.fill_count) ? a.fill_count : null;
+      const recordUrl = web ? `?${new URLSearchParams({market:a.market,strategy:a.key.split("_").slice(1).join("_")})}#fills` : "";
       return `
       <section class="card">
         <div class="acct-head">
           <span class="acct-name">${esc(a.profile || a.name)}${a.unit ? `<span class="tag">${a.unit}유닛</span>` : ""}</span>
-          <span class="ret ${tone(a.ret)}">${pct(a.ret)}</span>
+          <span class="ret ${fills === 0 ? "muted" : tone(a.ret)}">${fills === 0 ? "미체결" : pct(a.ret)}</span>
         </div>
         ${a.caution ? `<div class="warnbox">⚠ ${esc(a.caution)}</div>` : ""}
         <div class="muted">총 평가자산</div>
@@ -1665,9 +1740,10 @@
           <div class="muted">위 금액은 정규장 기준입니다. 장외 가격은 참고만 하고 매매 규칙·기록에는 쓰지 않습니다.</div></div>` : ""}
         ${chart(a)}
         <div class="facts"><span>보유 ${a.positions.length}종목</span><span>${record}</span></div>
+        ${web ? `<div class="facts"><span>${a.avg_trade_return == null ? "" : `청산 평균 ${pct(a.avg_trade_return)}`}</span><a class="paperRecord" href="${esc(recordUrl)}">${fills == null ? "모의 체결 기록" : `모의 체결 ${fills}건`} ›</a></div>` : ""}
         ${pos}
       </section>`;
-    }).join("")).join("") || `<section class="card empty">계좌 정보를 불러오지 못했습니다.</section>`;
+    }).join("")).join("") || `<section class="card empty">${web ? "선택한 시장과 전략의 모의계좌가 없습니다." : "계좌 정보를 불러오지 못했습니다."}</section>`;
   }
 
   const WATCH_TONE = { ready: "go", volume: "near", below: "", weak_day: "", earnings: "", chase: "", held: "go", bought: "go", cooldown: "", wait: "" };

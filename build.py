@@ -438,34 +438,13 @@ def ftd_notes(path=None):
     return {code: note(r) for code, sym in FTD_SYMBOLS.items() if (r := by.get(sym))}
 
 
-def index_stage_target(weeks, stage):
-    """Minimum next weekly close on the index's 0.01-point grid."""
-    if stage not in (3, 4):
-        return None
-    reached = (1, 2) if stage == 4 else (2,)
-    # Classify the hypothetical bar with the same 30-week average and slope rules.
-    # Only the closing price can alter the resulting stage.
-    def next_stage(ticks):
-        bar = dict(weeks[-1], close=ticks / 100, volume=0)
-        return weinstein.classify([*weeks, bar])["stage"]
-
-    low, high = 0, max(1, round(weeks[-1]["close"] * 100))
-    high_stage = next_stage(high)
-    while high_stage not in reached:
-        high *= 2
-        high_stage = next_stage(high)
-    while high - low > 1:
-        mid = (low + high) // 2
-        mid_stage = next_stage(mid)
-        if mid_stage in reached:
-            high, high_stage = mid, mid_stage
-        else:
-            low = mid
+def index_weekly_reclaim(weeks):
+    """Minimum next weekly close above its updated 30-week moving average."""
     # The hypothetical close also enters the 30-week average. It must exceed
     # the average of the other 29 closes to finish above the updated line.
     carry = weinstein.MA_WEEKS - 1
     reclaim_ticks = floor(fsum(bar["close"] for bar in weeks[-carry:]) * 100 / carry) + 1
-    return dict(stage=high_stage, close=high / 100, reclaim=reclaim_ticks / 100)
+    return reclaim_ticks / 100
 
 
 def indices(kr=None, us=None):
@@ -486,7 +465,7 @@ def indices(kr=None, us=None):
             stage = weinstein.of_days(days, market, now.timestamp())
             if stage and stage["stage"] in (3, 4):
                 weeks = weinstein.completed(weinstein.weeks_of(days, market), market, now.timestamp())
-                stage["target"] = index_stage_target(weeks, stage["stage"])
+                stage["reclaim"] = index_weekly_reclaim(weeks)
             last = final[-1] if final else {}
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
                             last_close=last.get("close"), last_close_date=last.get("time", "")[:10],
@@ -623,6 +602,7 @@ def main(argv=None):
     data["title"] = str(body.get("title") or "")
     data["focus"] = body.get("focus") or {}
     data["strategies"] = body.get("strategies") or []
+    data["strategy_catalog"] = body.get("strategy_catalog") or []
     if src.resolve() == (HERE / "watchlist.json").resolve():
         data["indices"] = indices()
         data["sectors"] = sector_indices()

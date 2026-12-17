@@ -1976,6 +1976,42 @@
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
    "shares": 33618146
+  },
+  {
+   "market": "KR",
+   "code": "122630",
+   "name": "KODEX 레버리지",
+   "group": "지수이지",
+   "tabs": [
+    "지수이지"
+   ]
+  },
+  {
+   "market": "KR",
+   "code": "114800",
+   "name": "KODEX 인버스",
+   "group": "지수이지",
+   "tabs": [
+    "지수이지"
+   ]
+  },
+  {
+   "market": "KR",
+   "code": "233740",
+   "name": "KODEX 코스닥150레버리지",
+   "group": "지수이지",
+   "tabs": [
+    "지수이지"
+   ]
+  },
+  {
+   "market": "KR",
+   "code": "251340",
+   "name": "KODEX 코스닥150선물인버스",
+   "group": "지수이지",
+   "tabs": [
+    "지수이지"
+   ]
   }
  ],
  "focus": {
@@ -2820,6 +2856,121 @@
   "VCP",
   "바닥 줍기",
   "주도주 눌림",
-  "주도주 돌파"
+  "주도주 돌파",
+  "지수이지",
+  "깡토+심리",
+  "깡토+와인스타인"
+ ],
+ "strategy_catalog": [
+  {
+   "id": "K",
+   "label": "깡토 원문",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "KM",
+   "label": "하락장 축소",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "KT",
+   "label": "깡토+템플릿",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "KC",
+   "label": "CAN SLIM 주봉",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "DN",
+   "label": "다바스 니콜라스",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "DN3",
+   "label": "다바스 V3",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "DN4",
+   "label": "다바스 V4",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "V",
+   "label": "VCP",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "D",
+   "label": "바닥 줍기",
+   "markets": [
+    "KR"
+   ]
+  },
+  {
+   "id": "P",
+   "label": "주도주 눌림",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "L",
+   "label": "주도주 돌파",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "IX",
+   "label": "지수이지",
+   "markets": [
+    "KR"
+   ]
+  },
+  {
+   "id": "S",
+   "label": "깡토+심리",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "W",
+   "label": "깡토+와인스타인",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  }
  ]
 }

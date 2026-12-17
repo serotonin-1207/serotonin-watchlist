@@ -64,9 +64,6 @@
   .ix-row .ixStage { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
   .ixStageTarget { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 8px; }
   .ixStageTarget strong { color:var(--text); }
-  .ixStageTarget details { flex-basis:100%; }
-  .ixStageTarget summary { color:var(--accent); cursor:pointer; padding-block:2px; }
-  .ixStageTarget .stageOneWeek { margin:2px 0 0 12px; }
   .ix-row .f em { font-style:normal; font-weight:700; } .ix-row .f em.up2 { color:var(--s2); } .ix-row .f em.try { color:var(--s3); } .ix-row .f em.cor { color:var(--s4); }
   .ix-row .f .pk { color:#e8579b; font-weight:700; } .ix-row .f b { color:var(--text); } .ix-row .f b.warnb { color:var(--s4); }
   .ix-row .f small { font-size:10.5px; display:inline; } .ix-row .f b { min-width:0; padding:0; border:0; font-size:inherit; text-align:inherit; border-radius:0; }
@@ -107,6 +104,7 @@
   .tabs.strats { flex-wrap:wrap; max-width:none; border:0; gap:6px; overflow:visible; }
   .tabs.strats button { flex:0 1 auto; border:1px solid var(--accent); border-radius:10px; padding:8px 11px; font-size:14px; }
   .tabs.strats button.none { opacity:.55; }
+  #strategyPaper a { color:var(--accent); }
   h2 small { font-weight:400; font-size:12px; color:var(--sub); margin-left:6px; white-space:nowrap; }
   /* 눌림: 보라 = 눌림 구간, 하늘색 점선 = 눌림으로 가는 중. 금색(★) 테두리보다 앞선다. */
   .card.star { background:linear-gradient(180deg, rgba(201,138,22,.16), rgba(201,138,22,.04) 55%), var(--card); }
@@ -296,6 +294,7 @@
   <section class="flows" id="flows" aria-label="국내 투자자별 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs strats" id="strategy-tabs" aria-label="전략별 감시 종목"></div>
+  <div id="strategyPaper" class="sub" hidden></div>
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
   <div class="bar" id="theme-tools" hidden>
@@ -637,7 +636,9 @@ function tabs() {
     init();
   });
   const stratBox = $("strategy-tabs");
-  const names = (D.strategies && D.strategies.length ? D.strategies : STRATEGIES_DEFAULT);
+  const catalog = D.strategy_catalog?.filter(item => item.markets.includes(mk));
+  const names = catalog?.length ? catalog.map(item => item.label)
+    : (D.strategies?.length ? D.strategies : STRATEGIES_DEFAULT);
   const count = (s) => D.rows.filter((r) => r.market === mk && inStrat(r, s)).length;
   stratBox.innerHTML = `<button class="${strat ? "" : "on"}" data-strategy="">전체 종목<span>${D.rows.filter((r) => r.market === mk).length}종목</span></button>` +
     names.map((s) => `<button class="${strat === s ? "on" : count(s) ? "" : "none"}" data-strategy="${esc(s)}">${esc(s)}<span>${count(s)}종목</span></button>`).join("");
@@ -649,6 +650,10 @@ function tabs() {
     history.replaceState(null, "", address);
     init();
   });
+  const strategy = catalog?.find(item => item.label === strat);
+  const paper = $("strategyPaper");
+  paper.hidden = !strategy;
+  paper.innerHTML = strategy ? `<a href="app/?${new URLSearchParams({market:mk,strategy:strategy.id})}#accounts">이 전략의 모의투자 수익률 보기 ›</a>` : "";
 }
 const sgn = (v) => (v > 0 ? "+" : "") + Math.round(v) + "%";
 function focusHtml() {
@@ -1468,24 +1473,23 @@ function ixCard(x, q) {
     when: day + " " + (window.Desk?.status(x.code,date,used && q) || "기준"), short: line(20),
     mid: x.code === "KOSDAQ" ? line(50) : null, long: line(x.code === "KOSPI" ? 50 : x.long) };
 }
-function ixStageLine(stage, price, code, expanded) {
+function ixStageLine(stage, price) {
   if (!stage || ![1, 2, 3, 4].includes(stage.stage) || !(stage.ma > 0) || !(price > 0)) return "";
   const name = ["", "바닥", "상승", "천장", "하락"][stage.stage];
   const gap = (price / stage.ma - 1) * 100, distance = Math.abs(gap).toFixed(1);
   const position = distance === "0.0" ? "30주선 부근" : `30주선 ${gap > 0 ? "위" : "아래"} ${distance}%`;
   const week = stage.week ? ` · ${stage.week.slice(5)} 주봉 확정` : "";
-  const goal = stage.target;
+  const reclaim = stage.reclaim ?? stage.target?.reclaim;
   let target = "";
-  if (goal && [1, 2].includes(goal.stage) && goal.close > 0 && goal.reclaim > 0) {
+  if (reclaim > 0 && [3, 4].includes(stage.stage)) {
     const points = value => value.toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2}) + "p";
     const gap = level => (Math.round(level * 100) - Math.round(price * 100)) / 100;
     const away = remaining => remaining > 0 ? `표시값 대비 +${points(remaining)} (${pct(100 * remaining / price)})` : "표시값 도달 · 주봉 마감 대기";
     const condition = stage.stage === 4
       ? "1단계 조건 · 30주선 위 2주 연속 마감 또는 30주선의 4주 변화율 −1% 이상"
       : "2단계 조건 · 30주선 위 마감과 30주선의 4주 변화율 +1% 초과";
-    target = `<div class="ixStageTarget"><span>30주선 회복 관찰가 <strong>${points(goal.reclaim)}</strong></span><span>${away(gap(goal.reclaim))}</span>
-      <span>${condition}</span><details data-stage-detail="${esc(code)}"${expanded?' open=""':""}><summary>한 주 만에 ${goal.stage}단계가 되는 종가</summary>
-      <div class="stageOneWeek"><strong>${points(goal.close)}</strong> · ${away(gap(goal.close))}</div></details></div>`;
+    target = `<div class="ixStageTarget"><span>30주선 회복 관찰가 <strong>${points(reclaim)}</strong></span><span>${away(gap(reclaim))}</span>
+      <span>${condition}</span></div>`;
   }
   return `<div class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span>${target}</div>`;
 }
@@ -1495,7 +1499,7 @@ function ixRow(c, link = "", extra = "") {
   const tag = link ? "a" : "div";
   return `<${tag} class="ix-row"${link ? ` href="${esc(link)}"${SECTOR_EMBED ? ' target="_top"' : ""}` : ""}${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ixStageLine(c.stage, c.price, c.code, c.stageDetailsOpen) + ftdLine(c.ftd, c.ftdBase, c.price)
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ixStageLine(c.stage, c.price) + ftdLine(c.ftd, c.ftdBase, c.price)
     + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
     + (c.warning ? `<span class="f divider"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + extra + `</${tag}>`;
 }
@@ -1822,16 +1826,11 @@ function drawIndices() {
   if ((!HOME_PAGE && !THEME_PAGE) || !D || !D.indices) return;
   ixTabs();
   drawSectorViews();
-  const expanded = new Set([...$("ix").querySelectorAll("details[data-stage-detail][open]")].map(el=>el.dataset.stageDetail));
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
     const us = x.code.startsWith("^");
-    if (HOME_PAGE) {
-      c.stage = x.stage;
-      c.code = x.code;
-      c.stageDetailsOpen = expanded.has(x.code);
-    }
+    if (HOME_PAGE) c.stage = x.stage;
     c.warning = ixBuyWarning(x, c.ftd);
     c.ftdPending = !c.ftd?.label;
     c.ftdBase = { date: x.last_close_date, close: x.last_close,
