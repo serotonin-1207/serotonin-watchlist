@@ -61,6 +61,10 @@
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
   .ix-row .f.divider { border-top:1px solid var(--line); padding-top:4px; }
+  .ix-signal-dot { display:inline-block; width:7px; height:7px; margin-inline-end:7px; border-radius:50%; vertical-align:.08em; background:var(--signal-color); }
+  .ix-signal-dot.good { --signal-color:var(--s2); }
+  .ix-signal-dot.neutral { --signal-color:var(--s3); }
+  .ix-signal-dot.bad { --signal-color:var(--s4); }
   .ix-row .ixStage { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
   .ixStageTarget { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 8px; }
   .ixStageTarget strong { color:var(--text); }
@@ -1478,6 +1482,10 @@ function ixCard(x, q) {
     when: day + " " + (window.Desk?.status(x.code,date,used && q) || "기준"), short: line(20),
     mid: x.code === "KOSDAQ" ? line(50) : null, long: line(x.code === "KOSPI" ? 50 : x.long) };
 }
+function ixSignalDot(tone) {
+  const label = { good: "양호", neutral: "중립", bad: "주의" }[tone];
+  return `<span class="ix-signal-dot ${tone}" role="img" aria-label="${label}" title="${label}"></span>`;
+}
 function ixStageLine(stage, price) {
   if (!stage || ![1, 2, 3, 4].includes(stage.stage) || !(stage.ma > 0) || !(price > 0)) return "";
   const name = ["", "바닥", "상승", "천장", "하락"][stage.stage];
@@ -1496,7 +1504,8 @@ function ixStageLine(stage, price) {
     target = `<div class="ixStageTarget"><span>30주선 회복 관찰가 <strong>${points(reclaim)}</strong></span><span>${away(gap(reclaim))}</span>
       <span>${condition}</span></div>`;
   }
-  return `<div class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span>${target}</div>`;
+  const stageTone = stage.stage === 2 ? "good" : stage.stage === 4 ? "bad" : "neutral";
+  return `<div class="f ixStage" title="${esc("완료 주봉 기준 · 이격률은 표시 지수값 기준"+week)}"><span>${ixSignalDot(stageTone)}와인스타인 <em class="s${stage.stage}">${stage.stage}단계 ${name}</em></span><span>${position}</span>${target}</div>`;
 }
 function ixRow(c, link = "", extra = "") {
   const mark = (l) => `<b class="${l.ok === true ? "y" : l.ok === false ? "x" : ""}">${l.period}일 ${l.ok === true ? "↑" : l.ok === false ? "↓" : "?"}`
@@ -1505,8 +1514,8 @@ function ixRow(c, link = "", extra = "") {
   return `<${tag} class="ix-row"${link ? ` href="${esc(link)}"${SECTOR_EMBED ? ' target="_top"' : ""}` : ""}${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
     + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ixStageLine(c.stage, c.price) + ftdLine(c.ftd, c.ftdBase, c.price)
-    + (c.ftdPending ? '<span class="f">[IBD 방식] FTD 판정 자료 대기</span>' : "")
-    + (c.warning ? `<span class="f divider"><b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + extra + `</${tag}>`;
+    + (c.ftdPending ? `<span class="f">${ixSignalDot("neutral")}[IBD 방식] FTD 판정 자료 대기</span>` : "")
+    + (c.warning ? `<span class="f divider">${ixSignalDot("bad")}<b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + extra + `</${tag}>`;
 }
 function ixBuyWarning(x, ftd) {
   const reasons = [];
@@ -1545,10 +1554,14 @@ function ftdLine(f, base, price) {
     rows.push(`조정 저점 <b>${num(f.low.price)}p</b> <small>(${md(f.low.date)} · 참고)</small> · ${ixLowDistance(f.low.price, price, false)}`);
   }
   if (f.state === "correction" && base) rows.push(...ftdTargets(f, base, price));
+  const ftdTone = f.broken || (f.state === "correction" && !(f.rally_day > 0)) ? "bad"
+    : f.state === "uptrend" && f.ftd ? "good" : "neutral";
+  rows[0] = ixSignalDot(ftdTone) + rows[0];
   let html = rows.map((r) => `<span class="f">${r}</span>`).join("");
   if (f.state === "uptrend") {
     const dates = f.dist || [];
-    html += `<span class="f divider">분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small></span>`;
+    const distributionTone = dates.length >= 4 ? "bad" : dates.length ? "neutral" : "good";
+    html += `<span class="f divider">${ixSignalDot(distributionTone)}분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small></span>`;
     if (dates.length) {
       const items = dates.map((d) => `<span role="listitem">${md(d.date)} <span class="down">${pc(d.change)}</span></span>`);
       html += `<span class="f dist-days" role="list" aria-label="분산일 기록">${items.join("")}</span>`;
@@ -1556,9 +1569,10 @@ function ftdLine(f, base, price) {
   }
   const crashScope = f.state === "uptrend" ? "FTD 확정 이후" : "반등 1일째 이후";
   if (f.crash) {
-    html += `<span class="f divider">최근 급락일 · <b>${md(f.crash.date)}</b> <span class="down">${pc(f.crash.change)}</span> <small>(${crashScope} · 종가 기준)</small></span>`;
+    const crashTone = f.crash.date === (base?.date || f.date) ? "bad" : "neutral";
+    html += `<span class="f divider">${ixSignalDot(crashTone)}최근 급락일 · <b>${md(f.crash.date)}</b> <span class="down">${pc(f.crash.change)}</span> <small>(${crashScope} · 종가 기준)</small></span>`;
   } else if (!f.broken && (f.state === "uptrend" || f.rally_day > 0)) {
-    html += `<span class="f divider">최근 급락일 · 기록 없음 <small>(${crashScope})</small></span>`;
+    html += `<span class="f divider">${ixSignalDot("good")}최근 급락일 · 기록 없음 <small>(${crashScope})</small></span>`;
   }
   return html;
 }
