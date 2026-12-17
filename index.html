@@ -310,7 +310,7 @@
 <button class="reload" id="reload" type="button">🔄 새로고침</button>
 <script src="krw.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=sector-live"></script>
+<script src="desk.js?v=recent-drop"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -1503,8 +1503,7 @@ function ftdLine(f, base, price) {
     }
   }
   if (f.crash) {
-    const hint = f.state === "uptrend" ? "" : " <small>(반등 힘이 약해졌다는 신호)</small>";
-    html += `<span class="f divider"><b class="warnb">⚠ 폭락 경고 ${md(f.crash.date)} ${pc(f.crash.change)}</b>${hint}</span>`;
+    html += `<span class="f divider">최근 급락일 · <b>${md(f.crash.date)}</b> <span class="down">${pc(f.crash.change)}</span> <small>(종가 기준)</small></span>`;
   }
   return html;
 }

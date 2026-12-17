@@ -337,7 +337,8 @@
   .ftd-check li i { font-style: normal; font-weight: 800; }
   .ftd-check li i.y { color: var(--ok); } .ftd-check li i.n { color: var(--up); } .ftd-check li i.w { color: var(--warn); }
   .ftd-crash { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-    color: #fff; background: var(--up); }
+    color: var(--text); border: 1px solid var(--line); }
+  .ftd-crash.intraday { border-color: var(--up); }
   .ftd-crash span { display: block; font-size: 12px; font-weight: 500; opacity: .92; margin-top: 2px; }
   .ftd-low.ref .t { color: var(--sub); }
   .ftd-chart { height: 190px; margin-top: 8px; position: relative; }
@@ -2064,12 +2065,14 @@
     return `<div class="ftd-low ${cls}"><span class="t">${esc(ref.title)} (${esc(ref.date.slice(5))})</span><span class="v">${num(ref.price)}</span>
       <span class="r">${esc(ref.role)}</span><span class="g">${line}</span></div>`;
   }
-  // 폭락 경고: a day down 3% or more during a rally attempt or an uptrend (today's, live, comes first).
+  const ftdRecordText = (text, intraday = false) => esc((text || "").replaceAll("폭락 경고", intraday ? "장중 급락" : "종가 급락"));
+  // A loss of at least 3% during a rally attempt or confirmed uptrend. Prefer the current observation.
   function ftdCrash(i) {
     const lc = i.live && i.live.crash, c = lc || i.crash;
     if (!c) return "";
-    const when = lc ? `오늘 장중 ${esc(i.live.at.slice(11, 16))}` : c.days_ago ? `${esc(c.date.slice(5))} (${c.days_ago}거래일 전)` : `${esc(c.date.slice(5))} 마감`;
-    return `<div class="ftd-crash">⚠ 폭락 경고 · ${when} ${pct(c.change)}<span>규칙상 실패는 아니지만 반등 힘이 약해졌다는 신호입니다. 1일째 저점을 꼭 보세요.</span></div>`;
+    const when = lc ? esc(i.live.at.slice(11, 16)) : esc(c.date.slice(5));
+    const basis = lc ? "장중 잠정" : c.days_ago > 0 ? `종가 기준 · ${c.days_ago}거래일 전` : "종가 기준";
+    return `<div class="ftd-crash${lc ? " intraday" : ""}">${lc ? "오늘 장중 급락" : "최근 급락일"} · ${when} <strong class="down">${pct(c.change)}</strong><span>${basis}</span></div>`;
   }
   // Bitcoin's reference gauges (50일선, 메이어 배수, 200주선): not part of the FTD rules.
   function ftdGauge(g) {
@@ -2199,7 +2202,7 @@
           <b>돌파 매수 실패 누적</b> <span class="muted">· 모의 계좌 최근 10건 중 7건 이상 손실이면 셀 시그널</span>
           ${r.fail_signal.map((f) => `<div style="margin-top:4px" class="${f.on ? "down" : ""}">${f.on ? "🚨 " : ""}${esc(f.text)}${f.since ? ` <span class="muted">(${esc(f.since.slice(5))}부터)</span>` : ""}</div>`).join("")}
         </div></div>` : "";
-      $("ftdRules").innerHTML = (r.rules || []).map((t) => `<div style="margin-top:4px">${esc(t)}</div>`).join("");
+      $("ftdRules").innerHTML = (r.rules || []).map((t) => `<div style="margin-top:4px">${ftdRecordText(t)}</div>`).join("");
       ftdCharts.forEach((c) => c.remove());
       ftdCharts = [];
       $("ftdList").innerHTML = r.indices.map(ftdCard).join("");
@@ -2224,20 +2227,20 @@
         const price = i.close != null ? `${num(i.close)} <span class="${tone(i.change)}">${pct(i.change)}</span>` : "";
         const lv = i.live;
         const live = lv ? `<div class="live"><b>장중 ${esc(lv.at.slice(11, 16))}</b> ${num(lv.close)} <span class="${tone(lv.change)}">${pct(lv.change)}</span>
-            → <b>${esc(lv.label)}</b>${lv.today ? ` · ${esc(lv.today)}` : ""}</div>${ftdCheck(lv)}`
+            → <b>${esc(lv.label)}</b>${lv.today ? ` · ${ftdRecordText(lv.today, true)}` : ""}</div>${ftdCheck(lv)}`
           : i.live_status ? `<div class="note">${esc(i.live_status)}</div>` : "";
         const sm = i.sim, pos = sm && sm.position;
         const simline = sm ? `<div class="simline">1억 → <b>${man(sm.equity)}</b> <span class="${tone(sm.ret)}">${pct(sm.ret)}</span>
             · ${pos ? `보유 중 <span class="${tone(pos.ret)}">${pct(pos.ret)}</span>` : "현금"}<br><span class="muted">▶ ${esc(sm.action)}</span></div>` : "";
-        const events = (i.events || []).slice(0, 40).map((e) => `<span>${esc(e.date)}</span><b>${esc(e.text)}</b>`).join("");
+        const events = (i.events || []).slice(0, 40).map((e) => `<span>${esc(e.date)}</span><b>${ftdRecordText(e.text)}</b>`).join("");
         const trades = sm && (sm.trades.length || pos) ? `<div class="ftd-trades"><span>매수 (다음날 시가)</span><span>매도 (다음날 시가)</span><span>수익률</span>
             ${pos ? `<b>${esc(pos.date.slice(2))} ${num(pos.price)}</b><b>보유 중</b><b class="${tone(pos.ret)}">${pct(pos.ret)}</b>` : ""}
             ${sm.trades.map((t) => `<b>${esc(t.buy_date.slice(2))} ${num(t.buy_price)}</b><b>${esc(t.sell_date.slice(2))} ${num(t.sell_price)}</b><b class="${tone(t.ret)}">${pct(t.ret)}</b>`).join("")}
             </div>` : "";
         const more = `<details class="ftd-more" data-ftd="${esc(i.key)}"${FTD_OPEN.has(i.key) ? " open" : ""}><summary>설명 보기</summary>
-            ${i.today ? `<div class="today">마감 기준 오늘: ${esc(i.today)}</div>` : ""}
-            <div class="note">${esc(i.note || "")}${i.volume_note ? " · " + esc(i.volume_note) : ""}</div>
-            ${lv && lv.note ? `<div class="note">장중 잠정: ${esc(lv.note)}</div>` : ""}
+            ${i.today ? `<div class="today">마감 기준 오늘: ${ftdRecordText(i.today)}</div>` : ""}
+            <div class="note">${ftdRecordText(i.note)}${i.volume_note ? " · " + esc(i.volume_note) : ""}</div>
+            ${lv && lv.note ? `<div class="note">장중 잠정: ${ftdRecordText(lv.note, true)}</div>` : ""}
             ${i.error ? `<div class="note">갱신 실패 · 저장된 자료로 판정: ${esc(i.error.slice(0, 120))}</div>` : ""}
             ${i.live_error ? `<div class="note">장중 판정 실패: ${esc(i.live_error.slice(0, 120))}</div>` : ""}
             ${sm ? `<div class="note">1억 모의 매매 ${esc(sm.start)}부터 · 계속 보유했다면 ${pct(sm.hold_ret)} · ${sm.count}번 매매${sm.win_rate != null ? ` · 승률 ${sm.win_rate}%` : ""} · 최대 낙폭 ${sm.mdd.toFixed(1)}%</div>` : ""}
@@ -2245,7 +2248,7 @@
         return `<div class="ftd-ix" data-card="${esc(i.key)}">
             <div class="pos-top"><span>${esc(i.name)}${i.date ? ` <span class="muted">${esc(i.date.slice(5))}</span>` : ""}</span><span>${price}</span></div>
             <span class="chip ${ftdTone(i)}">${esc(i.label)}</span>
-            <div class="short">${esc(i.short || i.note || "")}</div>
+            <div class="short">${ftdRecordText(i.short || i.note)}</div>
             ${ftdCrash(i)}
             ${ftdLow(i)}
             ${ftdGauge(i.gauges)}
