@@ -17,7 +17,59 @@
       ],
       "eps": 4479,
       "report": "미래에셋증권 11.06",
-      "url": "https://securities.miraeasset.com/bbs/download/2148361.pdf?attachmentId=2148361#page=8"
+      "url": "https://securities.miraeasset.com/bbs/download/2148361.pdf?attachmentId=2148361#page=8",
+      "cash": [
+        285.3,
+        35.0,
+        250.3
+      ],
+      "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000587"
+    },
+    {
+      "market": "KR",
+      "research": true,
+      "code": "092730",
+      "name": "네오팜",
+      "source": "자체 선별 · 더마 브랜드",
+      "note": "2026년 3분기 영업이익률은 25.5%였습니다. 고마진 브랜드 매출이 늘고 설비투자 부담이 작아 영업현금이 남았습니다.",
+      "riskNote": "3분기 수출은 전년 대비 4.6% 줄었습니다. 해외 재주문과 광고비를 확인합니다. 연간 현금은 LS증권의 영업현금과 유형·무형자산 순취득액으로 계산한 근삿값입니다.",
+      "eps": 2718,
+      "fcf": [
+        270,
+        360,
+        460
+      ],
+      "report": "LS증권 11.10",
+      "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=653991#page=3",
+      "cash": [
+        221.3,
+        13.4,
+        207.9
+      ],
+      "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000886"
+    },
+    {
+      "market": "KR",
+      "research": true,
+      "code": "161890",
+      "name": "한국콜마",
+      "source": "자체 선별 · 화장품 ODM",
+      "note": "2026년 3분기 영업이익이 전년 대비 약 236억 원 늘었습니다. 국내 제조 수요가 강했고 투자비를 차감한 누적 현금도 흑자입니다.",
+      "riskNote": "1~9월 영업현금이 전년 2,231억 원에서 1,684억 원으로 줄었습니다. 해외 법인과 자회사 실적을 국내 제조 사업과 분리해 봅니다.",
+      "eps": 10449,
+      "fcf": [
+        1275,
+        2329,
+        2982
+      ],
+      "report": "하나증권 11.09",
+      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/08/Kolmar_261109.pdf#page=4",
+      "cash": [
+        1683.8,
+        784.0,
+        899.8
+      ],
+      "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508"
     },
     {
       "market": "KR",
@@ -34,7 +86,13 @@
       ],
       "eps": 5675,
       "report": "하나증권 11.10",
-      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/09/Pumtech_261110_A.pdf#page=4"
+      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/09/Pumtech_261110_A.pdf#page=4",
+      "cash": [
+        490.8,
+        663.4,
+        -172.6
+      ],
+      "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001860"
     },
     {
       "market": "KR",
@@ -51,7 +109,13 @@
       ],
       "eps": 23970,
       "report": "하나증권 11.12",
-      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/11/COSMAX_261112_.pdf#page=4"
+      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/11/COSMAX_261112_.pdf#page=4",
+      "cash": [
+        638.6,
+        2599.6,
+        -1961.0
+      ],
+      "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208"
     },
     {
       "market": "KR",

@@ -3,7 +3,7 @@
   "title": "송근용 전략 · 뷰티 산업",
   "items": [
     {"market":"KR","code":"192820","name":"코스맥스","estimate":{"year":2027,"eps":23970,"date":"2026-11-12","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/11/COSMAX_261112_.pdf#page=4"},"sector":"화장품 ODM","note":"해외로 진출하는 브랜드의 생산 주문과 국내 공장 가동률을 확인합니다."},
-    {"market":"KR","code":"161890","name":"한국콜마","sector":"화장품 ODM","note":"기초·선케어 제품의 수주 증가와 생산 법인별 이익률을 확인합니다."},
+    {"market":"KR","code":"161890","name":"한국콜마","estimate":{"year":2027,"eps":10449,"date":"2026-11-09","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/08/Kolmar_261109.pdf#page=4"},"sector":"화장품 ODM","note":"기초·선케어 제품의 수주 증가와 생산 법인별 이익률을 확인합니다."},
     {"market":"KR","code":"241710","name":"코스메카코리아","sector":"화장품 ODM","note":"글로벌 ODM 매출 비교표 5위입니다. 한국·미국 법인 주문과 수익성을 따로 확인합니다."},
     {"market":"KR","code":"950140","name":"잉글우드랩","sector":"화장품 ODM","note":"코스메카코리아 연결 실적과 중복 집계하지 않도록 미국 현지 생산과 고객 주문을 별도로 봅니다."},
     {"market":"KR","code":"352480","name":"씨앤씨인터내셔널","sector":"화장품 ODM","note":"색조 제품의 고객별 발주와 가동률을 확인합니다. 기초화장품 수출과 구분합니다."},
@@ -44,7 +44,7 @@
     {"market":"KR","code":"214450","name":"파마리서치","sector":"약국·더마 화장품","note":"리쥬비 약국 판매와 리쥬란 화장품 수출을 분리해 봅니다. 화장품 매출이 늘 때 전사 이익률도 확인합니다.","estimate":{"year":2027,"eps":21464,"date":"2026-11-09","firm":"유진투자증권","url":"https://consensus.hankyung.com/analysis/downpdf?report_idx=653883#page=7"},"related":true},
     {"market":"KR","code":"086450","name":"DK센텔리안","sector":"약국·더마 화장품","note":"구 동국제약. 약국 전용 마데카파마시아와 센텔리안24 해외 매출이 영업이익으로 이어지는지 봅니다.","estimate":{"year":2027,"eps":2208,"date":"2026-11-17","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/16/Dongkook_261117.pdf#page=4"},"related":true},
     {"market":"KR","code":"000640","name":"동아쏘시오홀딩스","sector":"약국·더마 화장품","note":"자회사 동아제약의 피부외용제와 더마화장품을 추적합니다. 지주사를 통한 간접 노출입니다.","related":true},
-    {"market":"KR","code":"092730","name":"네오팜","sector":"약국·더마 화장품","note":"피부 관리 제품의 판매 채널과 반복 구매를 봅니다. 약국 판매 비중은 따로 검증합니다."},
+    {"market":"KR","code":"092730","name":"네오팜","estimate":{"year":2027,"eps":2718,"date":"2026-11-10","firm":"LS증권","url":"https://consensus.hankyung.com/analysis/downpdf?report_idx=653991#page=3"},"sector":"약국·더마 화장품","note":"피부 관리 제품의 판매 채널과 반복 구매를 봅니다. 약국 판매 비중은 따로 검증합니다."},
     {"market":"KR","code":"159580","name":"제로투세븐","sector":"약국·더마 화장품","note":"피부 관리 제품의 판매 채널과 반복 구매를 봅니다. 약국 판매 비중은 따로 검증합니다."},
     {"market":"KR","code":"214260","name":"라파스","sector":"약국·더마 화장품","note":"피부 관리 제품의 판매 채널과 반복 구매를 봅니다. 약국 판매 비중은 따로 검증합니다."},
     {"market":"KR","code":"252500","name":"세화피앤씨","sector":"헤어·바디","note":"두피·헤어 제품의 판매 채널별 성장과 재구매를 확인합니다."},
