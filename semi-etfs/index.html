@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko" data-sero="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반도체 ETF · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css?v=semi-etfs">
+<script defer src="../shell.js?v=semi-etfs"></script>
+<script defer src="../krw.js"></script>
+<script defer src="table.js"></script>
+<style>
+.funds{max-width:1280px;margin:auto;padding:24px 20px 56px;line-height:1.5;overflow-wrap:anywhere}
+.funds *{box-sizing:border-box}
+.funds h1,.funds h2,.funds p{margin:0}
+.funds h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.04em}
+.funds h2{font-size:18px}
+.funds small,.funds .muted{font-size:13px;color:var(--sub)}
+.funds a{color:var(--accent);text-underline-offset:3px}
+.funds .bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.funds #leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.funds .panel,.funds .filters{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.funds .panel a{display:block;color:var(--text);font-weight:700;text-decoration:none;margin-top:7px}
+.funds .panel a:hover{text-decoration:underline}
+.funds .panel strong{font-size:19px}
+.funds .filters{display:flex;flex-wrap:wrap;align-items:end;gap:8px; margin:12px 0}
+.funds label{display:grid;gap:4px;flex:1 1 140px;font-size:13px;min-width:0}
+.funds label.search{flex-grow:2}
+.funds :is(select,input){background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-height:42px;min-width:0;font:inherit}
+.funds :is(select,input):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.funds .table{font-variant-numeric:tabular-nums;margin-top:8px}
+.funds .row{display:grid;grid-template-columns:minmax(175px,2.3fr) repeat(6,minmax(47px,1fr)) minmax(64px,1fr);align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+.funds .row>*{min-width:0}
+.funds .row>:first-child{text-align:left}
+.funds .row a{color:var(--text);text-decoration:none;font-weight:700}
+.funds .row a:hover{text-decoration:underline}
+.funds .row small{display:block}
+.funds .row .mobile-label{display:none}
+.funds .heading{background:var(--card);font-size:12px;color:var(--sub)}
+.funds .num{font-size:13px;white-space:nowrap}
+.funds .pos{color:var(--up)}.funds .neg{color:var(--down)}
+.funds .stage{font-weight:700}
+.funds details{margin:14px 0}
+.funds summary{cursor:pointer;color:var(--accent)}
+.funds details p{margin-top:8px}
+@media(max-width:1080px){.funds #leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .funds{padding:16px 12px 40px}.funds .heading{display:none}
+  .funds .row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);text-align:left}
+  .funds .row>:first-child{grid-column:span 3}.funds .row>:last-child{grid-column:4;grid-row:1;text-align:right}.funds .row .mobile-label{display:block;font-size:11px;color:var(--sub)}
+}
+@media(max-width:370px){.funds .num{font-size:12px}.funds .panel{padding:9px}.funds .row{padding:8px}}
+</style>
+</head>
+<body>
+<main class="funds">
+<div class="bar"><h1>반도체 ETF</h1><a href="../semi/">반도체 종목 →</a></div>
+<p id="updated" class="muted" aria-live="polite">한국 상장 ETF 자료를 확인 중입니다.</p>
+<div id="leaders" aria-label="일반형 ETF 수익률 상위"></div>
+<div class="bar"><h2>국내 상장 상품</h2><small id="count" aria-live="polite"></small></div>
+<div class="filters">
+  <label class="search">종목명 또는 코드 <input type="search" id="query" placeholder="전공정, HBM, 475300"></label>
+  <label>투자 시장 <select id="region"><option value="">전체 시장</option></select></label>
+  <label>상품 유형 <select id="kind"><option value="">모든 유형</option></select></label>
+  <label>비교 기준 <select id="order">
+    <option value="r20">20거래일 수익률</option><option value="r5">5거래일 수익률</option>
+    <option value="r1">오늘 등락률</option><option value="r60">60거래일 수익률</option>
+    <option value="gap50">50일선 대비</option><option value="cap">시가총액</option>
+  </select></label>
+</div>
+<div class="table" role="table" aria-label="반도체 ETF 시세와 추세">
+  <div class="row heading" role="row"><span role="columnheader">ETF · 시장 · 유형</span><span role="columnheader">현재가</span><span role="columnheader">오늘</span><span role="columnheader">5일</span><span role="columnheader">20일</span><span role="columnheader">60일</span><span role="columnheader">50일선 대비</span><span role="columnheader">와인스타인</span></div>
+  <div id="rows" role="rowgroup"></div>
+</div>
+<details>
+  <summary>분류와 계산 기준</summary>
+  <p>네이버페이 증권의 한국 상장 ETF 목록에서 상품명에 반도체·공정·메모리 키워드 또는 주요 반도체 기업명이 들어간 상품을 집계합니다. 국내·해외 투자 상품, 레버리지·인버스·커버드콜·혼합형을 포함합니다. 상단 순위는 일반형 기준입니다.</p>
+  <p>수익률은 시장 가격 기준입니다. 오늘은 전일 종가 대비, 5·20·60일은 각각 해당 거래일 전 종가 대비입니다. 50일선은 확정된 일봉, 와인스타인 단계는 확정 주봉을 사용합니다. 상장 기간과 시세 기록이 부족하면 해당 항목을 비워 둡니다. 해외 자산에 투자하는 국내 ETF에는 환율과 거래 시간 차이가 반영됩니다.</p>
+</details>
+</main>
+</body>
+</html>

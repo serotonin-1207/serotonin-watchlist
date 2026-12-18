@@ -37,6 +37,8 @@ jobs:
       - run: python opening.py
       - run: python us_rates.py || echo '{}' > us-rates.json
       - run: python build.py semi/watchlist.json semi/data.json --bars
+      - name: Build semiconductor ETF comparison
+        run: python semi_etfs.py semi-etfs/data.json semi-etfs/snapshot.json
       - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
       - run: python build.py scalp/watchlist.json scalp/data.json --bars
       - run: |
@@ -66,6 +68,8 @@ jobs:
           cp app/index.html app/data.json app/charts.json _site/app/
           cp app/lib/lightweight-charts.js app/lib/lightweight-charts.LICENSE.txt _site/app/lib/
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
+          mkdir -p _site/semi-etfs
+          cp semi-etfs/index.html semi-etfs/table.js semi-etfs/data.json _site/semi-etfs/
           for route in robot chip-ip chip-security; do
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"
