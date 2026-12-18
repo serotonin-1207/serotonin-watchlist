@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T23:46:13+09:00",
+ "at": "2026-12-19T05:59:38+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -761,30 +761,12 @@
   },
   {
    "market": "US",
-   "code": "VSTS",
-   "name": "Vestis",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Consumer Specialties",
-   "shares": 132167648,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CARL",
-   "name": "Carlsmed",
+   "code": "RCEL",
+   "name": "Avita Medical",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
-   "shares": 27404088,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 27.1,
-    "state": "wait",
-    "market": false
-   },
+   "shares": 31687752,
    "tabs": [
     "하락장 축소"
    ]
@@ -828,12 +810,50 @@
   },
   {
    "market": "US",
-   "code": "RCEL",
-   "name": "Avita Medical",
+   "code": "ZETA",
+   "name": "Zeta Global",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 265658977,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 38.8,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VRDN",
+   "name": "Viridian Therapeutics",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 113558449,
+   "tabs": [
+    "하락장 축소",
+    "다바스 니콜라스",
+    "다바스 V3"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CARL",
+   "name": "Carlsmed",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
-   "shares": 31687752,
+   "shares": 27404088,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 27.1,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소"
    ]
@@ -894,38 +914,6 @@
   },
   {
    "market": "US",
-   "code": "HAE",
-   "name": "Haemonetics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 45537511,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 132.0,
-    "state": "market",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "VRDN",
-   "name": "Viridian Therapeutics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 113558449,
-   "tabs": [
-    "하락장 축소",
-    "다바스 니콜라스",
-    "다바스 V3"
-   ]
-  },
-  {
-   "market": "US",
    "code": "ALEC",
    "name": "Alector",
    "group": "하락장 축소",
@@ -940,60 +928,6 @@
   },
   {
    "market": "US",
-   "code": "MICC",
-   "name": "The Magnum Ice Cream",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 612259739,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 20.685,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "LMRI",
-   "name": "Lumexa Imaging",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 96122987,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 16.62,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ZETA",
-   "name": "Zeta Global",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 265658977,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 38.8,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "AMC",
    "name": "AMC Entertainment",
    "group": "하락장 축소",
@@ -1003,43 +937,6 @@
    "kk": {
     "date": "2026-12-17",
     "pivot": 3.77,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ARDT",
-   "name": "Ardent Health",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "병원",
-   "shares": 140936393,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 18.57,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CTAS",
-   "name": "Cintas",
-   "group": "하락장 축소",
-   "sector": "기타",
-   "industry": "Garments and Clothing",
-   "shares": 397075093,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 233.46,
     "state": "wait",
     "market": false
    },
@@ -1076,6 +973,109 @@
    "kk": {
     "date": "2026-12-17",
     "pivot": 442.23,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CTAS",
+   "name": "Cintas",
+   "group": "하락장 축소",
+   "sector": "기타",
+   "industry": "Garments and Clothing",
+   "shares": 397075093,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 233.46,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ARDT",
+   "name": "Ardent Health",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "병원",
+   "shares": 140936393,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 18.57,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "LMRI",
+   "name": "Lumexa Imaging",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 서비스",
+   "shares": 96122987,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 16.62,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "HAE",
+   "name": "Haemonetics",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 45537511,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 132.0,
+    "state": "market",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VSTS",
+   "name": "Vestis",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "Consumer Specialties",
+   "shares": 132167648,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MICC",
+   "name": "The Magnum Ice Cream",
+   "group": "하락장 축소",
+   "sector": "소비재·식품",
+   "industry": "Specialty Foods",
+   "shares": 612259739,
+   "kk": {
+    "date": "2026-12-17",
+    "pivot": 20.685,
     "state": "wait",
     "market": false
    },
@@ -1153,18 +1153,6 @@
   },
   {
    "market": "US",
-   "code": "LBRX",
-   "name": "LB Pharmaceuticals",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 32363040,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "CON",
    "name": "Concentra Group Holdings Parent",
    "group": "다바스 V4",
@@ -1195,6 +1183,42 @@
    "sector": "소프트웨어·IT",
    "industry": "IT 서비스",
    "shares": 48975000,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TEM",
+   "name": "Tempus AI",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "데이터 처리",
+   "shares": 196772977,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PUBM",
+   "name": "PubMatic",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "데이터 처리",
+   "shares": 45838751,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "LBRX",
+   "name": "LB Pharmaceuticals",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 32363040,
    "tabs": [
     "다바스 V4"
    ]
@@ -1243,18 +1267,6 @@
    "sector": "바이오·헬스케어",
    "industry": "의료 서비스",
    "shares": 110019073,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TEM",
-   "name": "Tempus AI",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "데이터 처리",
-   "shares": 196772977,
    "tabs": [
     "다바스 V4"
    ]
@@ -1321,18 +1333,6 @@
   },
   {
    "market": "US",
-   "code": "PUBM",
-   "name": "PubMatic",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "데이터 처리",
-   "shares": 45838751,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "DMRA",
    "name": "Damora Therapeutics",
    "group": "다바스 V4",
@@ -1369,6 +1369,18 @@
   },
   {
    "market": "US",
+   "code": "DLTR",
+   "name": "Dollar Tree",
+   "group": "VCP",
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 185919516,
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
    "code": "IQV",
    "name": "IQVIA",
    "group": "VCP",
@@ -1381,15 +1393,15 @@
   },
   {
    "market": "US",
-   "code": "DCTH",
-   "name": "Delcath Systems",
+   "code": "TBBB",
+   "name": "BBB Foods",
    "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 34788068,
+   "sector": "소비재·식품",
+   "industry": "Food Chains",
+   "shares": 117857149,
    "kk": {
     "date": "2026-12-17",
-    "pivot": 22.51,
+    "pivot": 70.26,
     "state": "wait",
     "market": false
    },
@@ -1405,18 +1417,6 @@
    "sector": "바이오·헬스케어",
    "industry": "의료 서비스",
    "shares": 120103250,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DLTR",
-   "name": "Dollar Tree",
-   "group": "VCP",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 185919516,
    "tabs": [
     "VCP"
    ]
@@ -1441,15 +1441,15 @@
   },
   {
    "market": "US",
-   "code": "TBBB",
-   "name": "BBB Foods",
+   "code": "DCTH",
+   "name": "Delcath Systems",
    "group": "VCP",
-   "sector": "소비재·식품",
-   "industry": "Food Chains",
-   "shares": 117857149,
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 34788068,
    "kk": {
     "date": "2026-12-17",
-    "pivot": 70.26,
+    "pivot": 22.51,
     "state": "wait",
     "market": false
    },
@@ -2482,7 +2482,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-18 23:50",
+   "at": "2026-12-19 07:00",
    "date": "2026-12-18",
    "leaders": 79,
    "uptrend": true,
@@ -2871,7 +2871,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-18 23:51",
+   "at": "2026-12-19 07:00",
    "date": "2026-12-17",
    "leaders": 513,
    "uptrend": false,
