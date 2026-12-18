@@ -470,24 +470,51 @@ def kr_volume_curve(rows, dates, now):
     return curves
 
 
+def us_volume_curve(raw, dates, now):
+    """US regular-session minute volume, in shares. Do not fill holes with zeros."""
+    data = raw["chart"]["result"][0]
+    amounts = data["indicators"]["quote"][0]["volume"]
+    curves, totals = {}, {}
+    for epoch, amount in zip(data["timestamp"], amounts):
+        stamp = datetime.fromtimestamp(epoch, US_EASTERN)
+        day, hm = stamp.date().isoformat(), stamp.strftime("%H:%M")
+        if day not in dates or not "09:30" <= hm < "16:00" or stamp >= now.replace(second=0, microsecond=0):
+            continue
+        if amount is None or amount < 0:
+            continue
+        curve = curves.setdefault(day, {})
+        if stamp.hour * 60 + stamp.minute != 570 + len(curve):
+            continue
+        totals[day] = totals.get(day, 0) + int(amount)
+        curve[hm] = totals[day]
+    return curves
+
+
 def index_volume(code, days, now, us, minutes):
     """Keep the share count separate from FTD inputs and use its own session dates."""
     domestic = not code.startswith("^")
     if code == "^SOX":
         days = us("SOXX")
-    recent = days[-3:]
+    # Current session, 20 completed days, plus the prior baseline of the first bar.
+    recent = days[-22:]
     dates = [d["time"][:10] for d in recent]
     cut = (15, 32) if domestic else (16, 0)
     daily = {day: int(d["volume"]) * (1000 if domestic else 1)
              for day, d in zip(dates, recent) if (d.get("volume") or 0) > 0}
     result = dict(daily=daily, dates=dates, partial=str(now.date()) if (now.hour, now.minute) < cut else "",
                   stamp=now.strftime("%H:%M"), source="SOXX" if code == "^SOX" else code)
-    if domestic and len(dates) >= 2 and minutes:
-        start, end = [day.replace("-", "") for day in dates[-2:]]
+    if len(dates) >= 2 and minutes:
         try:
-            raw = get(f"https://api.stock.naver.com/chart/domestic/index/{code}/minute",
-                      dict(startDateTime=start+"0900", endDateTime=end+"1600"), tries=1, timeout=6)
-            result["curves"] = kr_volume_curve(json.loads(raw), dates, now)
+            if domestic:
+                start, end = [day.replace("-", "") for day in dates[-2:]]
+                raw = get(f"https://api.stock.naver.com/chart/domestic/index/{code}/minute",
+                          dict(startDateTime=start+"0900", endDateTime=end+"1600"), tries=1, timeout=6)
+                result["curves"] = kr_volume_curve(json.loads(raw), dates[-2:], now)
+            else:
+                symbol = urllib.parse.quote(result["source"])
+                raw = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
+                          dict(range="5d", interval="1m"), tries=1, timeout=7)
+                result["curves"] = us_volume_curve(json.loads(raw), dates[-2:], now)
         except Exception as exc:
             print(f"{code} minute volume unavailable: {type(exc).__name__}")
     return result
@@ -496,7 +523,7 @@ def index_volume(code, days, now, us, minutes):
 def indices(kr=None, us=None):
     """Recent closes for the 20- and 50-day lines, plus the 120-day line for KOSDAQ.
     An index that cannot be read is left out."""
-    minutes = kr is None
+    minutes = {"KR": kr is None, "US": us is None}
     kr, us = kr or kr_days, us or us_days
     out = []
     for code, name, long_days in INDEXES:
@@ -515,7 +542,7 @@ def indices(kr=None, us=None):
                 stage["reclaim"] = index_weekly_reclaim(weeks)
             last = final[-1] if final else {}
             try:
-                volume = index_volume(code, days, now, us, minutes)
+                volume = index_volume(code, days, now, us, minutes[market])
             except Exception as exc:
                 print(f"{code} volume unavailable: {type(exc).__name__}")
                 volume = None
