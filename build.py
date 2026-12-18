@@ -495,8 +495,9 @@ def index_volume(code, days, now, us, minutes):
     domestic = not code.startswith("^")
     if code == "^SOX":
         days = us("SOXX")
-    # Current session, 20 completed days, plus the prior baseline of the first bar.
-    recent = days[-22:]
+    # The UI selects a calendar year through the latest close. Keep the prior
+    # session for comparison and leave room for the live, incomplete bar.
+    recent = days[-270:]
     dates = [d["time"][:10] for d in recent]
     cut = (15, 32) if domestic else (16, 0)
     daily = {day: int(d["volume"]) * (1000 if domestic else 1)

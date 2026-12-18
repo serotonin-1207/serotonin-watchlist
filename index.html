@@ -294,6 +294,25 @@
   #volumeDesk .volAxis em { font-style:normal; position:absolute; white-space:nowrap; left:50%; transform:translateX(-50%); }
   #volumeDesk .volAxis span:first-child em { left:0; transform:none; }
   #volumeDesk .volAxis span:last-child em { right:0; left:auto; transform:none; }
+  #volumeDesk .volRange { display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; margin:10px 0; }
+  #volumeDesk .volRange .volSwitch { flex:0 1 310px; }
+  #volumeDesk .volRange button { flex:1; padding:6px; }
+  #volumeDesk .volYear .volCards { grid-template-columns:minmax(0,1fr); gap:14px; }
+  #volumeDesk .volYear .volName { font-size:16px; }
+  #volumeDesk .volStep { display:flex; align-items:center; gap:6px; font-variant-numeric:tabular-nums; }
+  #volumeDesk .volStep button { width:35px; height:34px; border:1px solid var(--line); border-radius:8px; color:var(--text); font-size:20px; }
+  #volumeDesk .volStep button:disabled { opacity:.35; cursor:default; }
+  #volumeDesk .volYear .volSummary { font-size:13px; }
+  #volumeDesk .volYear .volSummary strong { font-size:19px; }
+  #volumeDesk .volStats { display:flex; flex-wrap:wrap; gap:2px 12px; font-size:12px; color:var(--sub); margin:0 0 10px; }
+  #volumeDesk .volYear .volPlot { height:clamp(180px,22vw,280px); touch-action:pan-y pinch-zoom; user-select:none;
+    background-size:100% 25%; }
+  #volumeDesk .volYear .volPlot button { padding:0; border-radius:0; position:relative; }
+  #volumeDesk .volYear .volPlot i { width:100%; border-radius:0; opacity:.76; pointer-events:none; }
+  #volumeDesk .volYear .volPlot button.picked { z-index:1; }
+  #volumeDesk .volYear .volPlot button.picked i { opacity:1; background:var(--text); min-width:3px; }
+  @media(min-width:820px) { #volumeDesk .volYear .volPlot i { width:80%; } }
+  #volumeDesk .volYear .volAxis { font-size:12px; }
   @media(max-width:440px) {
     #volumeDesk .volHead [role=tablist] { flex-basis:100%; }
     #volumeDesk [role=tablist] button { flex:1; }
@@ -1279,15 +1298,22 @@ function volumeLine(x, day, q, flowTime = "") {
   if (liveLine) return liveLine + `<span class="volumePair"><span>${esc(time)} 누적 ${shareCount(amount)}</span>${comparison}</span>`;
   return `<span>${label}${stamp} <strong title="${amount.toLocaleString("ko-KR")}주">${shareCount(amount)}</strong></span>${comparison}`;
 }
-function volumeBars(v, period) {
+function volumeBars(v, period, months=12) {
   if (!v?.dates?.length) return [];
   if (period === "daily") {
     const out = [];
+    const end = v.dates.filter(d=>d!==v.partial).at(-1);
+    if (!end) return [];
+    const [year,month,day] = end.split("-").map(Number);
+    // Clamp to month end (e.g. Feb 29 or March 31) before taking the open left boundary.
+    const boundary = new Date(Date.UTC(year,month-months,0));
+    boundary.setUTCDate(Math.min(day,boundary.getUTCDate()));
+    const cutoff = boundary.toISOString().slice(0,10);
     v.dates.forEach((date,i) => {
-      if (date === v.partial) return;
-      out.push({key:date, label:date.slice(5), axis:date.slice(5), value:v.daily[date], prior:v.daily[v.dates[i-1]]});
+      if (date === v.partial || date <= cutoff) return;
+      out.push({key:date, label:date, axis:date.slice(5), value:v.daily[date], prior:v.daily[v.dates[i-1]]});
     });
-    return out.slice(-20);
+    return out;
   }
   const [prev,day] = v.dates.slice(-2), current = v.curves?.[day], prior = v.curves?.[prev];
   if (!current) return [];
@@ -1328,11 +1354,11 @@ function volumePanel() {
     </div></div>
     <div id="volumeCharts" role="tabpanel"></div>`;
   $("flowsDesk").before(panel);
-  let region="KR", period="time", snapshot;
+  let region="KR", period="time", months=12, snapshot;
   const picked = new Map();
   const switches=Array.from(panel.querySelectorAll("[role=tab]"));
   function chart(x) {
-    const bars = volumeBars(x.volume,period);
+    const bars = volumeBars(x.volume,period,months);
     const name = x.code==="^SOX" ? "필라델피아 반도체 · SOXX 대용" : x.name;
     const card=document.createElement("article");
     card.innerHTML=`<div class="volName"><b>${esc(name)}</b><span></span></div>
@@ -1343,26 +1369,56 @@ function volumePanel() {
       return card;
     }
     const key=x.code+period, compare=period==="time";
+    let active=-1, step;
+    if (!compare) {
+      const stamp=card.querySelector(".volName span");
+      step=document.createElement("div");
+      step.className="volStep";
+      stamp.replaceWith(step);
+      step.innerHTML='<button type="button" aria-label="이전 거래일">‹</button><button type="button" aria-label="다음 거래일">›</button>';
+      step.lastChild.before(stamp);
+      step.firstChild.onclick=()=>select(active-1,true);
+      step.lastChild.onclick=()=>select(active+1,true);
+      const valid=bars.filter(b=>b.value>0);
+      const peak=valid.reduce((p,b)=>b.value>p.value?b:p);
+      const avg=Math.round(valid.reduce((s,b)=>s+b.value,0)/valid.length);
+      const stats=document.createElement("div");
+      stats.className="volStats";
+      for (const text of [bars[0].key+" ~ "+bars.at(-1).key, valid.length+"거래일 평균 "+shareCount(avg), "최대 "+shareCount(peak.value)+" ("+peak.axis+")"]) {
+        const item=document.createElement("span"); item.textContent=text; stats.append(item);
+      }
+      card.append(stats);
+    }
     const max=Math.max(...bars.map(b=>Math.max(b.value||0, compare ? b.prior||0 : 0)));
     const plot=document.createElement("div"), axis=document.createElement("div");
     plot.className="volPlot"; axis.className="volAxis"; axis.setAttribute("aria-hidden","true");
     const height=n=>n>0 ? Math.max(1,100*n/max) : 0;
     const indices=new Set([0,1,2,3,4].map(i=>Math.round(i*(bars.length-1)/4)));
     function select(i, persist) {
+      if (!bars[i] || i===active) return;
       const b=bars[i];
       const change=b.prior>0 && b.value!=null ? pct(100*(b.value/b.prior-1)) : "";
       card.querySelector(".volName span").textContent=b.label;
       detail.innerHTML=`<strong>${volumeAmount(b.value)}</strong><span>전일${compare?" 동시간":""} ${b.prior==null?"자료 없음":volumeAmount(b.prior)}</span><b>${change}</b>`;
-      Array.from(plot.children).forEach((el,j)=>{
+      for (const j of [active,i]) {
+        if (j<0) continue;
+        const el=plot.children[j];
         el.classList.toggle("picked",j===i);
         el.tabIndex=j===i?0:-1;
         el.setAttribute("aria-pressed",String(i===j));
-      });
+      }
+      active=i;
+      if (step) {
+        step.firstChild.disabled=i===0;
+        step.lastChild.disabled=i===bars.length-1;
+      }
       if (persist) picked.set(key,b.key);
     }
     bars.forEach((b,i)=>{
       const btn=document.createElement("button");
       btn.type="button";
+      btn.tabIndex=-1;
+      btn.setAttribute("aria-pressed","false");
       btn.title=btn.ariaLabel=`${name} ${b.label} · ${b.value==null?"자료 없음":b.value.toLocaleString("ko-KR")+"주"}`+
         (b.prior==null?"":` · 전일${compare?" 동시간":""} ${b.prior.toLocaleString("ko-KR")}주`);
       btn.innerHTML=`<i class="volMain" style="height:${height(b.value)}%"></i>`+
@@ -1376,9 +1432,25 @@ function volumePanel() {
       };
       plot.append(btn);
       const tick=document.createElement("span");
-      if(indices.has(i)) tick.innerHTML=`<em>${esc(b.axis)}</em>`;
+      if(indices.has(i)) {
+        const label=!compare && months===12 ? b.key.slice(2,7).replace("-",".") : b.axis;
+        tick.innerHTML=`<em>${esc(label)}</em>`;
+      }
       axis.append(tick);
     });
+    if (!compare) {
+      const scrub=e=>{
+        const box=plot.getBoundingClientRect();
+        const i=Math.floor((e.clientX-box.left)*bars.length/box.width);
+        select(Math.max(0,Math.min(i,bars.length-1)),true);
+      };
+      plot.onpointerdown=e=>{
+        if (!e.isPrimary || e.button!==0) return;
+        plot.setPointerCapture(e.pointerId);
+        scrub(e);
+      };
+      plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId)) scrub(e);};
+    }
     card.append(plot,axis);
     const idx=bars.findIndex(b=>b.key===picked.get(key));
     select(idx<0?bars.length-1:idx,false);
@@ -1393,9 +1465,28 @@ function volumePanel() {
       if(on) body.setAttribute("aria-labelledby",b.id);
     });
     const indexes=snapshot.filter(x=>x.code.startsWith("^")===us);
-    body.innerHTML=`<div class="volHint">${daily?"최근 20거래일 · 마감 기준":
+    body.classList.toggle("volYear",daily);
+    body.innerHTML=`<div class="volHint">${daily?"마감 기준 · 차트를 누르거나 좌우로 드래그해 거래일을 선택하세요.":
       '<span><i class="volMain"></i>최근 거래일</span><span><i class="volPrior"></i>전 거래일</span><span>30분 구간별 · '+(us?"미국 동부시간":"KRX 한국시간")+"</span>"}
-      <span>막대를 누르면 거래량과 증감률을 볼 수 있습니다.</span></div><div class="volCards"></div>`;
+      ${daily?"":"<span>막대를 누르면 거래량과 증감률을 볼 수 있습니다.</span>"}</div><div class="volCards"></div>`;
+    if (daily) {
+      const row=document.createElement("div");
+      row.className="volRange";
+      row.innerHTML='<div class="volSwitch" role="group" aria-label="일별 거래량 조회 기간"></div>';
+      for (const m of [1,3,6,12]) {
+        const b=document.createElement("button");
+        b.type="button"; b.textContent=m===12?"1년":m+"개월";
+        b.setAttribute("aria-pressed",String(m===months));
+        b.onclick=()=>{
+          months=m;
+          for(const btn of row.firstChild.children) btn.setAttribute("aria-pressed",String(btn===b));
+          body.querySelector(".volCards").replaceChildren(...indexes.map(chart));
+        };
+        row.firstChild.append(b);
+      }
+      row.append(body.querySelector(".volHint"));
+      body.prepend(row);
+    }
     body.querySelector(".volCards").append(...indexes.map(chart));
     if (!daily && us) body.insertAdjacentHTML("beforeend",'<div class="volHint">미국 정규장 분봉 합계는 일봉 거래량과 다를 수 있습니다.</div>');
   }
