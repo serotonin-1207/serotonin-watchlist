@@ -450,9 +450,53 @@ def index_weekly_reclaim(weeks):
     return reclaim_ticks / 100
 
 
+def kr_volume_curve(rows, dates, now):
+    """KRX index bars are per-minute thousands despite the upstream field name."""
+    curves, totals, last = {}, {}, {}
+    for row in sorted(rows, key=lambda r: r["localDateTime"]):
+        stamp = datetime.strptime(row["localDateTime"], "%Y%m%d%H%M%S").replace(tzinfo=KST)
+        day, hm = stamp.date().isoformat(), stamp.strftime("%H:%M")
+        if day not in dates or stamp >= now.replace(second=0, microsecond=0):
+            continue
+        # Do not compare a truncated series or bridge missing minutes.
+        minute = stamp.hour * 60 + stamp.minute
+        previous = last.get(day, minute - 1 if hm in ("09:00", "10:00") else -1)
+        if minute != previous + 1 or row.get("accumulatedTradingVolume") is None:
+            last[day] = -1
+            continue
+        last[day] = minute
+        totals[day] = totals.get(day, 0) + int(row["accumulatedTradingVolume"]) * 1000
+        curves.setdefault(day, {})[hm] = totals[day]
+    return curves
+
+
+def index_volume(code, days, now, us, minutes):
+    """Keep the share count separate from FTD inputs and use its own session dates."""
+    domestic = not code.startswith("^")
+    if code == "^SOX":
+        days = us("SOXX")
+    recent = days[-3:]
+    dates = [d["time"][:10] for d in recent]
+    cut = (15, 32) if domestic else (16, 0)
+    daily = {day: int(d["volume"]) * (1000 if domestic else 1)
+             for day, d in zip(dates, recent) if (d.get("volume") or 0) > 0}
+    result = dict(daily=daily, dates=dates, partial=str(now.date()) if (now.hour, now.minute) < cut else "",
+                  stamp=now.strftime("%H:%M"), source="SOXX" if code == "^SOX" else code)
+    if domestic and len(dates) >= 2 and minutes:
+        start, end = [day.replace("-", "") for day in dates[-2:]]
+        try:
+            raw = get(f"https://api.stock.naver.com/chart/domestic/index/{code}/minute",
+                      dict(startDateTime=start+"0900", endDateTime=end+"1600"), tries=1, timeout=6)
+            result["curves"] = kr_volume_curve(json.loads(raw), dates, now)
+        except Exception as exc:
+            print(f"{code} minute volume unavailable: {type(exc).__name__}")
+    return result
+
+
 def indices(kr=None, us=None):
     """Recent closes for the 20- and 50-day lines, plus the 120-day line for KOSDAQ.
     An index that cannot be read is left out."""
+    minutes = kr is None
     kr, us = kr or kr_days, us or us_days
     out = []
     for code, name, long_days in INDEXES:
@@ -470,7 +514,13 @@ def indices(kr=None, us=None):
                 weeks = weinstein.completed(weinstein.weeks_of(days, market), market, now.timestamp())
                 stage["reclaim"] = index_weekly_reclaim(weeks)
             last = final[-1] if final else {}
+            try:
+                volume = index_volume(code, days, now, us, minutes)
+            except Exception as exc:
+                print(f"{code} volume unavailable: {type(exc).__name__}")
+                volume = None
             out.append(dict(code=code, name=name, long=long_days, stage=stage,
+                            volume=volume,
                             risk=weinstein.index_risk(final, market, now.timestamp()),
                             last_close=last.get("close"), last_close_date=last.get("time", "")[:10],
                             ma50=sum(d["close"] for d in final[-50:])/50 if len(final)>=50 else None,

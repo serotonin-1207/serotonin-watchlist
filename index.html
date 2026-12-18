@@ -264,6 +264,10 @@
   .flowMarketHead { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; gap:6px; min-height:58px; margin-bottom:5px; }
   .flowMarketHead h3 { margin:3px 0 0; line-height:1.3; }
   .flowMarketHead h3 small { display:inline-block; }
+  .volumeLine { display:flex; flex-wrap:wrap; gap:3px 10px; align-items:baseline; font-variant-numeric:tabular-nums; }
+  .volumeLine strong { color:var(--text); white-space:nowrap; }
+  .flowVolume { color:var(--sub); font-size:12px; margin:0 0 9px; padding:6px 0; border-block:1px solid var(--line); }
+  .flowVolume .volumePair { display:flex; flex-wrap:wrap; gap:2px 8px; flex-basis:100%; }
   .flowStreak { display:grid; justify-self:end; justify-items:end; text-align:right; word-break:keep-all; min-width:0; gap:1px; padding:3px 7px; border-radius:6px; font-size:12px;
     line-height:1.35; border-right:2px solid var(--down); background:color-mix(in srgb,var(--down) 10%,transparent); }
   .flowStreak span { color:var(--sub); font-size:11px; }
@@ -1209,6 +1213,41 @@ function previousFlow(f, minuteDays) {
   return {date:previous, net:point?.slice(1)};
 
 }
+function shareCount(n) {
+  if (!(n > 0)) return "집계 대기";
+  const unit = n >= 1e8 ? 1e8 : n >= 1e4 ? 1e4 : 1;
+  return (n / unit).toLocaleString("ko-KR", {maximumFractionDigits:unit === 1e8 ? 3 : 1}) +
+    (unit === 1e8 ? "억 주" : unit === 1e4 ? "만 주" : "주");
+}
+function volumeLine(x, day, q, flowTime = "") {
+  const v = x?.volume, kr = x?.code?.startsWith("KOS");
+  const label = (kr ? "KRX " : x?.code === "^SOX" ? "SOXX 대용 " : "") + "거래량";
+  const pos = v?.dates?.indexOf(day) ?? -1;
+  const prev = pos > 0 ? v.dates[pos - 1] : "";
+  const live = q?.date === day && q.open && q.shares > 0;
+  let amount = live ? q.shares : v?.daily?.[day];
+  let partial = live || v?.partial === day;
+  let time = live ? q.time : partial ? v?.stamp : "";
+  let prior = partial ? null : v?.daily?.[prev];
+  let basis = "전일", liveLine = "";
+  if (flowTime && (flowTime < "15:32" || partial)) {
+    // Use the last complete, matched minute at or before the flow snapshot.
+    const a = v?.curves?.[day], b = v?.curves?.[prev];
+    const matched = Object.keys(a || {}).filter(t => t <= flowTime && a[t] > 0 && b?.[t] > 0).sort().pop();
+    if (matched && partial && time && time > matched && amount > 0) {
+      liveLine = `<span>${label} ${esc(time)} 누적 <strong title="${amount.toLocaleString("ko-KR")}주">${shareCount(amount)}</strong></span>`;
+    }
+    if (matched) {
+      amount = a[matched]; prior = b[matched]; time = matched; basis = "전일 동시각";
+    } else if (!partial) return label + " · 동시각 자료 없음";
+  }
+  if (!(amount > 0)) return label + " · 집계 대기";
+  const stamp = time ? " " + esc(time) + (kr ? "" : " ET") + " 누적" : " 마감";
+  const comparison = prior > 0
+    ? `<span>${basis} ${shareCount(prior)} <strong>${pct(100 * (amount / prior - 1))}</strong></span>` : "";
+  if (liveLine) return liveLine + `<span class="volumePair"><span>${esc(time)} 누적 ${shareCount(amount)}</span>${comparison}</span>`;
+  return `<span>${label}${stamp} <strong title="${amount.toLocaleString("ko-KR")}주">${shareCount(amount)}</strong></span>${comparison}`;
+}
 function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}) {
   const have = [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].filter(([k]) => F && F[k]);
   if (!have.length) return "";
@@ -1247,7 +1286,8 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
     const selling = dayView ? foreignSelling(f, past?.[k], today) : "";
     const detail = flowBreakdown(f, past, k, displayed.map(d => d[0]));
     const heading = `<h3>${name}${stamp}</h3>`;
-    const content = `${marketFlowValues(g.total)}${previousRow}${detail}${g.chart}`;
+    const volume = dayView ? `<div class="volumeLine flowVolume" data-volume="${k}">${volumeLine(D?.indices?.find(x=>x.code===k) || {code:k}, f.date, quotes[k], f.time)}</div>` : "";
+    const content = `${volume}${marketFlowValues(g.total)}${previousRow}${detail}${g.chart}`;
     return dayView ? `<div><div class="flowMarketHead">${heading}${selling}</div><div>${content}</div></div>`
       : `<div>${heading}${content}</div>`;
   };
@@ -1521,7 +1561,7 @@ function ixRow(c, link = "", extra = "") {
   const tag = link ? "a" : "div";
   return `<${tag} class="ix-row"${link ? ` href="${esc(link)}"${SECTOR_EMBED ? ' target="_top"' : ""}` : ""}${c.mid ? ' style="--nl:3"' : ""}><span class="n">${esc(c.name)}<small>${c.when}</small></span>`
     + `<span class="p">${c.price.toLocaleString(undefined, { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 })}<small class="${tone(c.change)}">${pct(c.change)}</small></span>`
-    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + ixStageLine(c.stage, c.price) + ixRisk(c) + ftdLine(c.ftd, c.ftdBase, c.price)
+    + mark(c.short) + (c.mid ? mark(c.mid) : "") + mark(c.long) + (c.volumeLine || "") + ixStageLine(c.stage, c.price) + ixRisk(c) + ftdLine(c.ftd, c.ftdBase, c.price)
     + (c.ftdPending ? `<span class="f">${ixSignalDot("neutral")}[IBD 방식] FTD 판정 자료 대기</span>` : "")
     + (c.warning ? `<span class="f divider">${ixSignalDot("bad")}<b class="warnb">신규 매수 주의</b> · ${esc(c.warning)}</span>` : "") + extra + `</${tag}>`;
 }
@@ -1876,6 +1916,9 @@ function drawIndices() {
   // 한국 지수(와 밤에는 야간 선물)가 윗줄, 미국 지수가 아랫줄 (user 2026-12-15)
   const row = (x) => {
     const c = ixCard(x, ixQuote[x.code]);
+    const day = c.quote?.date || x.days.at(-1)?.[0];
+    const volumeQuote = x.code === "^SOX" ? ixQuote.SOXX : c.quote;
+    c.volumeLine = `<div class="f volumeLine">${volumeLine(x, day, volumeQuote)}</div>`;
     const us = x.code.startsWith("^");
     if (HOME_PAGE) { c.stage = x.stage; c.risk = x.risk; }
     c.warning = ixBuyWarning(x, c.ftd);
@@ -1889,6 +1932,13 @@ function drawIndices() {
   if ($("ix").innerHTML !== html) $("ix").innerHTML = html;
   if (shown && Date.now() - capAt > 5000) {  // 항복 점과 알림 띠도 지금 지수로
     capAt = Date.now();
+    for (const el of $("flows").querySelectorAll("[data-volume]")) {
+      const k = el.dataset.volume, f = shown[k], x = D.indices.find(i=>i.code===k);
+      if (f && x) {
+        const line = volumeLine(x, f.date, ixQuote[k], f.time);
+        if (line !== el.innerHTML) el.innerHTML = line;
+      }
+    }
     if (fmode === "cap") drawFlows(); else paintCapStrip();
   }
 }
@@ -1917,7 +1967,7 @@ function ixTick() {  // 국내 지수: 네이버 (JSONP), 장중 5초마다
         if (!x || !d.nv) return;
         open = open || d.ms === "OPEN";
         ixQuote[d.cd] = { price: d.nv / 100, change: d.cr, date: weekday ? kst.slice(0, 10) : x.days[x.days.length - 1][0],
-          time: kst.slice(11, 16), open: d.ms === "OPEN", seen: Date.now() };
+          time: kst.slice(11, 16), open: d.ms === "OPEN", seen: Date.now(), shares: d.aq * 1000 };
       });
       drawIndices();
     } finally { delete window[cb]; }
@@ -1945,7 +1995,7 @@ function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
   const secs = ((D.sectors && D.sectors.US) || []).map((x) => x.code);
   const codes = SECTOR_EMBED ? secs : (D.indices || []).map((x) => x.code).filter((c) => c[0] === "^").concat(secs);
   const stocks = new Set((HOME_PAGE || SECTOR_EMBED) ? D.rows.filter(r=>r.market==="US" && r.ok).map(r=>r.code) : []);
-  const subscribed = [...new Set([...codes,...stocks])];
+  const subscribed = [...new Set([...codes,...stocks,...(codes.includes("^SOX") ? ["SOXX"] : [])])];
   if (!subscribed.length) return;
   ixWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
   ixWs.onopen = () => { ixRetry = 2000; ixWs.send(JSON.stringify({ subscribe: subscribed })); };
@@ -1954,13 +2004,14 @@ function ixStream() {  // 미국 지수: Yahoo 실시간 스트림
       const d = pbDecode(Uint8Array.from(atob(JSON.parse(ev.data).message || ""), (c) => c.charCodeAt(0)));
       if (!d[2] || d[7] !== 1) return;  // 정규장 값만
       if (stocks.has(d[1])) queueSectorUs(d);
-      if (!codes.includes(d[1])) return;
+      if (!codes.includes(d[1]) && d[1] !== "SOXX") return;
       const at = new Date(d[3] ? d[3] / 2 : Date.now()), ny = { timeZone: "America/New_York" };
       const time = new Intl.DateTimeFormat("en-GB", { ...ny, hour: "2-digit", minute: "2-digit" }).format(at);
       // 마감 뒤에도 지수 값이 한 번씩 옵니다 (17:15 나스닥): 09:30~16:00 의 것만 '장중'
       if (at.getTime() < secQuote[d[1]]?.seen) return;
       (secs.includes(d[1]) ? secQuote : ixQuote)[d[1]] = { price: d[2], change: d[8] || 0, date: new Intl.DateTimeFormat("en-CA", ny).format(at),
-        time, open: time >= "09:30" && time < "16:00", seen: at.getTime() };
+        time, open: time >= "09:30" && time < "16:00", seen: at.getTime(), shares: d[9] / 2 };
+      if (d[1] === "SOXX" && secQuote.SOXX) ixQuote.SOXX = secQuote.SOXX;
       if (Date.now() - ixPaint > 500) { ixPaint = Date.now(); drawIndices(); }
     } catch (e) { /* one bad message is skipped */ }
   };
