@@ -303,14 +303,40 @@
   #volumeDesk .volStep button { width:35px; height:34px; border:1px solid var(--line); border-radius:8px; color:var(--text); font-size:20px; }
   #volumeDesk .volStep button:disabled { opacity:.35; cursor:default; }
   #volumeDesk .volYear .volSummary { font-size:13px; }
-  #volumeDesk .volYear .volSummary strong { font-size:19px; }
+  #volumeDesk .volYear .volSummary strong { font-size:18px; }
+  #volumeDesk .volYear { --price-ink:#a44609; --low-ink:#a72d56; }
+  html[data-sero=dark] #volumeDesk .volYear { --price-ink:#ffbf66; --low-ink:#ff94ae; }
+  #volumeDesk .volYear .volSummary { gap:3px 24px; margin-bottom:4px; }
+  #volumeDesk .volMetric { display:flex; align-items:center; flex-wrap:wrap; gap:2px 7px; }
+  #volumeDesk .volMetric::before { content:""; width:10px; height:10px; background:var(--accent); }
+  #volumeDesk .volPrice::before { background:var(--price-ink); height:3px; }
+  #volumeDesk .volPrice strong { color:var(--price-ink); }
+  #volumeDesk .volLowLink { display:inline-flex; align-items:center; gap:6px; border-radius:6px; padding:5px 8px;
+    color:var(--low-ink); background:color-mix(in srgb,var(--low-ink) 9%,transparent); font-size:13px; font-weight:650; }
+  #volumeDesk .volLowLink::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+  #volumeDesk .volLowLink:hover { text-decoration:underline; }
+  #volumeDesk .volFrame { position:relative; margin:16px 53px 0 0; }
+  #volumeDesk .volFrame + .volAxis { margin-right:53px; }
+  #volumeDesk .volOverlay { position:absolute; inset:0; z-index:2; pointer-events:none; color:var(--price-ink); }
+  #volumeDesk .volOverlay svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  #volumeDesk .volOverlay path { vector-effect:non-scaling-stroke; stroke:currentColor; stroke-width:2;
+    stroke-linejoin:round; stroke-linecap:round; fill:none; }
+  #volumeDesk .volTick { position:absolute; left:calc(100% + 6px); transform:translateY(-50%); font-size:11px; white-space:nowrap; }
+  #volumeDesk .volPoint, #volumeDesk .volBottom { position:absolute; width:9px; height:9px; border-radius:50%;
+    background:currentColor; box-shadow:0 0 0 2px var(--card); transform:translate(-50%,-50%); }
+  #volumeDesk .volBottom { color:var(--low-ink); width:11px; height:11px; }
+  #volumeDesk .volLeader { position:absolute; border-left:1px dashed var(--low-ink); }
+  #volumeDesk .volBottomLabel { position:absolute; background:var(--card); color:var(--low-ink); font-weight:700;
+    transform:translateX(-50%); border:1px solid currentColor; padding:1px 5px; border-radius:5px; font-size:11px; white-space:nowrap; }
+  #volumeDesk .volFrame .volPlot button.picked::after { content:""; position:absolute; top:0; bottom:0;
+    left:50%; border-left:1px dashed var(--sub); }
   #volumeDesk .volStats { display:flex; flex-wrap:wrap; gap:2px 12px; font-size:12px; color:var(--sub); margin:0 0 10px; }
   #volumeDesk .volYear .volPlot { height:clamp(180px,22vw,280px); touch-action:pan-y pinch-zoom; user-select:none;
     background-size:100% 25%; }
   #volumeDesk .volYear .volPlot button { padding:0; border-radius:0; position:relative; }
-  #volumeDesk .volYear .volPlot i { width:100%; border-radius:0; opacity:.76; pointer-events:none; }
+  #volumeDesk .volYear .volPlot i { width:100%; border-radius:0; opacity:.42; pointer-events:none; }
   #volumeDesk .volYear .volPlot button.picked { z-index:1; }
-  #volumeDesk .volYear .volPlot button.picked i { opacity:1; background:var(--text); min-width:3px; }
+  #volumeDesk .volYear .volPlot button.picked i { opacity:1; background:var(--accent); min-width:3px; }
   @media(min-width:820px) { #volumeDesk .volYear .volPlot i { width:80%; } }
   #volumeDesk .volYear .volAxis { font-size:12px; }
   @media(max-width:440px) {
@@ -1299,22 +1325,27 @@ function volumeLine(x, day, q, flowTime = "") {
   return `<span>${label}${stamp} <strong title="${amount.toLocaleString("ko-KR")}주">${shareCount(amount)}</strong></span>${comparison}`;
 }
 function volumeBars(v, period, months=12) {
-  if (!v?.dates?.length) return [];
+  if (!v) return [];
   if (period === "daily") {
     const out = [];
-    const end = v.dates.filter(d=>d!==v.partial).at(-1);
+    const indexDates = Object.keys(v.closes||{}).sort();
+    const dates = indexDates.length ? indexDates : (v.dates||[]);
+    const end = dates.filter(d=>d!==v.partial).at(-1);
     if (!end) return [];
     const [year,month,day] = end.split("-").map(Number);
     // Clamp to month end (e.g. Feb 29 or March 31) before taking the open left boundary.
     const boundary = new Date(Date.UTC(year,month-months,0));
     boundary.setUTCDate(Math.min(day,boundary.getUTCDate()));
     const cutoff = boundary.toISOString().slice(0,10);
-    v.dates.forEach((date,i) => {
+    dates.forEach((date,i) => {
       if (date === v.partial || date <= cutoff) return;
-      out.push({key:date, label:date, axis:date.slice(5), value:v.daily[date], prior:v.daily[v.dates[i-1]]});
+      const prev=dates[i-1];
+      out.push({key:date, label:date, axis:date.slice(5), value:v.daily[date], prior:v.daily[prev],
+                close:v.closes?.[date], priorClose:v.closes?.[prev]});
     });
     return out;
   }
+  if (!v.dates?.length) return [];
   const [prev,day] = v.dates.slice(-2), current = v.curves?.[day], prior = v.curves?.[prev];
   if (!current) return [];
   const clock = m => [Math.floor(m/60), m%60].map(n=>String(n).padStart(2,"0")).join(":");
@@ -1338,6 +1369,49 @@ function volumeBars(v, period, months=12) {
 function volumeAmount(n) {
   return n === 0 ? "0주" : shareCount(n);
 }
+function volumePoints(n) {
+  return n>0 ? n.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"p" : "집계 대기";
+}
+function volumeIndexLine(frame,bars,low) {
+  const prices=bars.map(b=>b.close).filter(n=>n>0);
+  if (!prices.length) return null;
+  const at=bars.findIndex(b=>b.key===low?.date);
+  if (at>=0) prices.push(low.price);
+  const min=Math.min(...prices), max=Math.max(...prices);
+  const range=max-min || max*.01;
+  const top=max+range*.07, span=range*(at>=0?1.29:1.14);
+  const x=i=>(i+.5)*100/bars.length, y=n=>(top-n)*100/span;
+  const overlay=document.createElement("div");
+  overlay.className="volOverlay";
+  overlay.setAttribute("aria-hidden","true");
+  const line=bars.map((b,i)=>b.close>0
+    ? (bars[i-1]?.close>0?"L":"M")+x(i).toFixed(4)+" "+y(b.close).toFixed(4) : "").join("");
+  overlay.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${line}"/></svg>`;
+  for (const tick of [0,25,50,75,100]) {
+    const n=top-span*tick/100;
+    const item=document.createElement("span");
+    item.className="volTick";
+    item.style.top=tick+"%";
+    item.textContent=n.toLocaleString("ko-KR",{maximumFractionDigits:range<10?1:0});
+    overlay.append(item);
+  }
+  const point=document.createElement("span");
+  point.className="volPoint";
+  overlay.append(point);
+  if(at>=0) {
+    const bottom=y(low.price), close=y(bars[at].close);
+    overlay.insertAdjacentHTML("beforeend",`
+      <span class="volLeader" style="left:${x(at)}%;top:${close}%;height:${Math.max(0,bottom-close)}%"></span>
+      <span class="volBottom" style="left:${x(at)}%;top:${bottom}%"></span>
+      <span class="volBottomLabel" style="left:clamp(52px,${x(at)}%,100% - 52px);top:calc(${bottom}% + 8px)">연중 최저 ${esc(low.date.slice(5))}</span>`);
+  }
+  frame.append(overlay);
+  return i=>{
+    point.hidden=!(bars[i].close>0);
+    point.style.left=x(i)+"%";
+    point.style.top=y(bars[i].close)+"%";
+  };
+}
 function volumePanel() {
   const panel = document.createElement("section");
   panel.id = "volumeDesk";
@@ -1359,17 +1433,18 @@ function volumePanel() {
   const switches=Array.from(panel.querySelectorAll("[role=tab]"));
   function chart(x) {
     const bars = volumeBars(x.volume,period,months);
-    const name = x.code==="^SOX" ? "필라델피아 반도체 · SOXX 대용" : x.name;
+    const name = x.code==="^SOX" ? (period==="daily" ? "필라델피아 반도체 (SOX)" : "필라델피아 반도체 · SOXX 대용") : x.name;
     const card=document.createElement("article");
     card.innerHTML=`<div class="volName"><b>${esc(name)}</b><span></span></div>
       <div class="volSummary" aria-live="polite"></div>`;
     const detail = card.querySelector(".volSummary");
-    if (!bars.some(b=>b.value>0)) {
+    if (!bars.some(b=>b.value>0 || b.close>0)) {
       detail.textContent=period==="daily" ? "마감 거래량 집계 대기" : "정규장 분봉 집계 대기";
       return card;
     }
     const key=x.code+period, compare=period==="time";
-    let active=-1, step;
+    let active=-1, step, mark;
+    const low=x.volume.yearLow;
     if (!compare) {
       const stamp=card.querySelector(".volName span");
       step=document.createElement("div");
@@ -1380,14 +1455,38 @@ function volumePanel() {
       step.firstChild.onclick=()=>select(active-1,true);
       step.lastChild.onclick=()=>select(active+1,true);
       const valid=bars.filter(b=>b.value>0);
-      const peak=valid.reduce((p,b)=>b.value>p.value?b:p);
-      const avg=Math.round(valid.reduce((s,b)=>s+b.value,0)/valid.length);
       const stats=document.createElement("div");
       stats.className="volStats";
-      for (const text of [bars[0].key+" ~ "+bars.at(-1).key, valid.length+"거래일 평균 "+shareCount(avg), "최대 "+shareCount(peak.value)+" ("+peak.axis+")"]) {
+      const lines=[bars[0].key+" ~ "+bars.at(-1).key];
+      if (valid.length) {
+        const peak=valid.reduce((p,b)=>b.value>p.value?b:p);
+        const avg=Math.round(valid.reduce((s,b)=>s+b.value,0)/valid.length);
+        lines.push(valid.length+"거래일 평균 "+shareCount(avg), "최대 "+shareCount(peak.value)+" ("+peak.axis+")");
+      }
+      for (const text of lines) {
         const item=document.createElement("span"); item.textContent=text; stats.append(item);
       }
       card.append(stats);
+      if (low) {
+        const jump=document.createElement("button");
+        const at=bars.findIndex(b=>b.key===low.date);
+        jump.type="button"; jump.className="volLowLink";
+        jump.textContent="연중 최저 "+volumePoints(low.price)+" · "+low.date.slice(5)+(at<0?" · 1년 보기":"");
+        jump.title="올해 마감한 거래일 중 장중 최저가를 기록한 날로 이동";
+        jump.onclick=()=>{
+          if(at>=0) {select(at,true);return;}
+          picked.set(key,low.date);
+          const offset=card.getBoundingClientRect().top;
+          months=12;
+          paint();
+          const next=panel.querySelectorAll("article")[snapshot.filter(t=>t.code.startsWith("^")===(region==="US")).indexOf(x)];
+          if(next) {
+            window.scrollBy({top:next.getBoundingClientRect().top-offset,behavior:"instant"});
+            next.querySelector(".volLowLink")?.focus({preventScroll:true});
+          }
+        };
+        card.append(jump);
+      }
     }
     const max=Math.max(...bars.map(b=>Math.max(b.value||0, compare ? b.prior||0 : 0)));
     const plot=document.createElement("div"), axis=document.createElement("div");
@@ -1399,7 +1498,12 @@ function volumePanel() {
       const b=bars[i];
       const change=b.prior>0 && b.value!=null ? pct(100*(b.value/b.prior-1)) : "";
       card.querySelector(".volName span").textContent=b.label;
-      detail.innerHTML=`<strong>${volumeAmount(b.value)}</strong><span>전일${compare?" 동시간":""} ${b.prior==null?"자료 없음":volumeAmount(b.prior)}</span><b>${change}</b>`;
+      const amount=`<strong>${volumeAmount(b.value)}</strong><span>전일${compare?" 동시간":""} ${b.prior==null?"자료 없음":volumeAmount(b.prior)}</span><b>${change}</b>`;
+      const move=b.close>0 && b.priorClose>0 ? pct(100*(b.close/b.priorClose-1)) : "";
+      detail.innerHTML=compare ? amount : `
+        <span class="volMetric volPrice">지수 종가 <strong>${volumePoints(b.close)}</strong><b>${move}</b></span>
+        <span class="volMetric">${x.code==="^SOX"?"SOXX ":""}거래량 ${amount}</span>`;
+      mark?.(i);
       for (const j of [active,i]) {
         if (j<0) continue;
         const el=plot.children[j];
@@ -1419,7 +1523,9 @@ function volumePanel() {
       btn.type="button";
       btn.tabIndex=-1;
       btn.setAttribute("aria-pressed","false");
-      btn.title=btn.ariaLabel=`${name} ${b.label} · ${b.value==null?"자료 없음":b.value.toLocaleString("ko-KR")+"주"}`+
+      btn.title=btn.ariaLabel=`${name} ${b.label} · `+(compare?"":"종가 "+volumePoints(b.close)+" · ")+
+        (b.key===low?.date?"연중 최저 "+volumePoints(low.price)+" · ":"")+
+        (x.code==="^SOX"?"SOXX ":"")+"거래량 "+(b.value==null?"자료 없음":b.value.toLocaleString("ko-KR")+"주")+
         (b.prior==null?"":` · 전일${compare?" 동시간":""} ${b.prior.toLocaleString("ko-KR")}주`);
       btn.innerHTML=`<i class="volMain" style="height:${height(b.value)}%"></i>`+
         (compare?`<i class="volPrior" style="height:${height(b.prior)}%"></i>`:"");
@@ -1451,7 +1557,14 @@ function volumePanel() {
       };
       plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId)) scrub(e);};
     }
-    card.append(plot,axis);
+    if(compare) card.append(plot,axis);
+    else {
+      const frame=document.createElement("div");
+      frame.className="volFrame";
+      frame.append(plot);
+      mark=volumeIndexLine(frame,bars,low);
+      card.append(frame,axis);
+    }
     const idx=bars.findIndex(b=>b.key===picked.get(key));
     select(idx<0?bars.length-1:idx,false);
     return card;
@@ -1466,7 +1579,7 @@ function volumePanel() {
     });
     const indexes=snapshot.filter(x=>x.code.startsWith("^")===us);
     body.classList.toggle("volYear",daily);
-    body.innerHTML=`<div class="volHint">${daily?"마감 기준 · 차트를 누르거나 좌우로 드래그해 거래일을 선택하세요.":
+    body.innerHTML=`<div class="volHint">${daily?"선은 지수 종가(오른쪽), 막대는 거래량입니다. 연중 최저는 올해 마감한 거래일의 장중 저점입니다.":
       '<span><i class="volMain"></i>최근 거래일</span><span><i class="volPrior"></i>전 거래일</span><span>30분 구간별 · '+(us?"미국 동부시간":"KRX 한국시간")+"</span>"}
       ${daily?"":"<span>막대를 누르면 거래량과 증감률을 볼 수 있습니다.</span>"}</div><div class="volCards"></div>`;
     if (daily) {

@@ -493,16 +493,29 @@ def us_volume_curve(raw, dates, now):
 def index_volume(code, days, now, us, minutes):
     """Keep the share count separate from FTD inputs and use its own session dates."""
     domestic = not code.startswith("^")
+    cut = (15, 32) if domestic else (16, 0)
+    today = now.date().isoformat()
+    # Always take points from the index itself, even when SOXX supplies volume.
+    completed = [d for d in days[-270:] if d["time"][:10] < today or
+                 (d["time"][:10] == today and (now.hour, now.minute) >= cut)]
+    closes = {d["time"][:10]: round(d["close"], 2) for d in completed if (d.get("close") or 0) > 0}
+    low = min((d for d in completed if d["time"][:4] == today[:4] and (d.get("low") or 0) > 0),
+              key=lambda d: d["low"], default=None)
+    year_low = dict(date=low["time"][:10], price=round(low["low"], 2)) if low else None
     if code == "^SOX":
-        days = us("SOXX")
+        try:
+            days = us("SOXX")
+        except Exception as exc:
+            print(f"SOXX volume unavailable: {type(exc).__name__}")
+            days = []
     # The UI selects a calendar year through the latest close. Keep the prior
     # session for comparison and leave room for the live, incomplete bar.
     recent = days[-270:]
     dates = [d["time"][:10] for d in recent]
-    cut = (15, 32) if domestic else (16, 0)
     daily = {day: int(d["volume"]) * (1000 if domestic else 1)
              for day, d in zip(dates, recent) if (d.get("volume") or 0) > 0}
-    result = dict(daily=daily, dates=dates, partial=str(now.date()) if (now.hour, now.minute) < cut else "",
+    result = dict(daily=daily, dates=dates, closes=closes, yearLow=year_low,
+                  partial=today if (now.hour, now.minute) < cut else "",
                   stamp=now.strftime("%H:%M"), source="SOXX" if code == "^SOX" else code)
     if len(dates) >= 2 and minutes:
         try:
