@@ -1,14 +1,17 @@
 {
- "at": "2026-12-18T09:56:32+09:00",
+ "at": "2026-12-18T15:29:35+09:00",
  "title": "감시 종목",
  "items": [
   {
    "market": "KR",
-   "code": "053300",
-   "name": "한국정보인증",
+   "code": "272450",
+   "name": "진에어",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "사이버 보안",
-   "industry": "IT서비스",
+   "sector": "운송",
+   "industry": "항공사",
+   "tabs": [
+    "다바스 V4"
+   ],
    "ext": "krx"
   },
   {
@@ -18,30 +21,6 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "반도체",
    "industry": "반도체·장비",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "150900",
-   "name": "파수AI",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 11300.0,
-    "state": "wait",
-    "market": false
-   },
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "411080",
-   "name": "샌즈랩",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "사이버 보안",
-   "industry": "소프트웨어",
    "ext": "krx"
   },
   {
@@ -78,9 +57,27 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "사이버 보안",
    "industry": "소프트웨어",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "356680",
+   "name": "엑스게이트",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "150900",
+   "name": "파수AI",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
    "kk": {
-    "date": "2026-12-17",
-    "pivot": 71900.0,
+    "date": "2026-12-18",
+    "pivot": 11300.0,
     "state": "wait",
     "market": false
    },
@@ -88,31 +85,21 @@
   },
   {
    "market": "KR",
-   "code": "089590",
-   "name": "제주항공",
+   "code": "411080",
+   "name": "샌즈랩",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "운송",
-   "industry": "항공사",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
    "ext": "krx"
   },
   {
    "market": "KR",
-   "code": "077500",
-   "name": "유니퀘스트",
+   "code": "236200",
+   "name": "슈프리마",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "반도체",
-   "industry": "반도체·장비",
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 14250.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
-   ],
-   "ext": "krx"
+   "sector": "산업재·기계",
+   "industry": "전자 장비",
+   "ext": "nxt"
   },
   {
    "market": "KR",
@@ -131,7 +118,7 @@
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 180300.0,
     "state": "wait",
     "market": false
@@ -176,6 +163,15 @@
    "group": "★ 다음 장에 볼 주도주",
    "sector": "운송",
    "industry": "육상 운송",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "006120",
+   "name": "SK디스커버리",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "에너지·소재",
+   "industry": "석유와가스",
    "ext": "nxt"
   },
   {
@@ -363,13 +359,32 @@
   },
   {
    "market": "KR",
+   "code": "077500",
+   "name": "유니퀘스트",
+   "group": "하락장 축소",
+   "sector": "반도체",
+   "industry": "반도체·장비",
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 14250.0,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "다바스 V4"
+   ],
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
    "code": "030190",
    "name": "NICE평가정보",
    "group": "하락장 축소",
    "sector": "산업재·기계",
    "industry": "상업서비스와공급품",
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 18500.0,
     "state": "wait",
     "market": false
@@ -379,6 +394,25 @@
     "다바스 V4"
    ],
    "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "044820",
+   "name": "코스맥스비티아이",
+   "group": "하락장 축소",
+   "sector": "지주·간접 노출",
+   "industry": "의료 서비스",
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 29150.0,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "다바스 V4"
+   ],
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -396,25 +430,6 @@
   },
   {
    "market": "KR",
-   "code": "044820",
-   "name": "코스맥스비티아이",
-   "group": "하락장 축소",
-   "sector": "지주·간접 노출",
-   "industry": "의료 서비스",
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 29150.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
-   ],
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
    "code": "261780",
    "name": "아리바이오랩",
    "group": "다바스 V4",
@@ -422,7 +437,8 @@
    "industry": "제약",
    "tabs": [
     "다바스 V4"
-   ]
+   ],
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -432,7 +448,7 @@
    "sector": "반도체",
    "industry": "반도체·장비",
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 8220.0,
     "state": "wait",
     "market": false
@@ -485,6 +501,12 @@
    "group": "다바스 V4",
    "sector": "로봇",
    "industry": "자동차부품",
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 84800.0,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "다바스 V4"
    ],
@@ -522,7 +544,7 @@
    "sector": "금융·결제",
    "industry": "손해보험",
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 2835.0,
     "state": "wait",
     "market": false
@@ -565,7 +587,8 @@
    "industry": "생명보험",
    "tabs": [
     "다바스 V4"
-   ]
+   ],
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -600,7 +623,8 @@
    "industry": "디스플레이패널",
    "tabs": [
     "다바스 V4"
-   ]
+   ],
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -613,17 +637,6 @@
     "다바스 V4"
    ],
    "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "272450",
-   "name": "진에어",
-   "group": "다바스 V4",
-   "sector": "운송",
-   "industry": "항공사",
-   "tabs": [
-    "다바스 V4"
-   ]
   },
   {
    "market": "KR",
@@ -659,7 +672,8 @@
    "industry": "건축자재",
    "tabs": [
     "다바스 V4"
-   ]
+   ],
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -1224,21 +1238,36 @@
   },
   {
    "market": "KR",
-   "code": "041460",
-   "name": "한국전자인증",
-   "group": "강세주 · IT서비스",
-   "sector": "사이버 보안",
-   "industry": "IT서비스",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
    "code": "294570",
    "name": "쿠콘",
    "group": "강세주 · IT서비스",
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
    "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "041460",
+   "name": "한국전자인증",
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스",
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 5760.0,
+    "state": "wait",
+    "market": false
+   },
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "053300",
+   "name": "한국정보인증",
+   "group": "강세주 · IT서비스",
+   "sector": "사이버 보안",
+   "industry": "IT서비스",
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -1251,8 +1280,8 @@
   },
   {
    "market": "KR",
-   "code": "025770",
-   "name": "한국정보통신",
+   "code": "443670",
+   "name": "에스피소프트",
    "group": "강세주 · IT서비스",
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
@@ -1269,8 +1298,8 @@
   },
   {
    "market": "KR",
-   "code": "443670",
-   "name": "에스피소프트",
+   "code": "025770",
+   "name": "한국정보통신",
    "group": "강세주 · IT서비스",
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
@@ -1287,28 +1316,19 @@
   },
   {
    "market": "KR",
-   "code": "356890",
-   "name": "싸이버원",
+   "code": "042000",
+   "name": "카페24",
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "232830",
+   "name": "아이티센피엔에스",
    "group": "강세주 · IT서비스",
    "sector": "사이버 보안",
-   "industry": "IT서비스",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "064400",
-   "name": "LG씨엔에스",
-   "group": "강세주 · IT서비스",
-   "sector": "소프트웨어·IT",
-   "industry": "IT서비스",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "304100",
-   "name": "솔트룩스",
-   "group": "강세주 · IT서비스",
-   "sector": "소프트웨어·IT",
    "industry": "IT서비스",
    "ext": "krx"
   },
@@ -1323,12 +1343,12 @@
   },
   {
    "market": "KR",
-   "code": "042000",
-   "name": "카페24",
+   "code": "304100",
+   "name": "솔트룩스",
    "group": "강세주 · IT서비스",
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
-   "ext": "nxt"
+   "ext": "krx"
   },
   {
    "market": "KR",
@@ -1368,14 +1388,6 @@
   },
   {
    "market": "KR",
-   "code": "054220",
-   "name": "비츠로시스",
-   "group": "강세주 · IT서비스",
-   "sector": "소프트웨어·IT",
-   "industry": "IT서비스"
-  },
-  {
-   "market": "KR",
    "code": "053800",
    "name": "안랩",
    "group": "강세주 · 소프트웨어",
@@ -1398,15 +1410,6 @@
    "name": "웹케시",
    "group": "강세주 · 소프트웨어",
    "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "356680",
-   "name": "엑스게이트",
-   "group": "강세주 · 소프트웨어",
-   "sector": "사이버 보안",
    "industry": "소프트웨어",
    "ext": "krx"
   },
@@ -1439,21 +1442,21 @@
   },
   {
    "market": "KR",
-   "code": "402030",
-   "name": "코난테크놀로지",
-   "group": "강세주 · 소프트웨어",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
    "code": "158430",
    "name": "아톤",
    "group": "강세주 · 소프트웨어",
    "sector": "사이버 보안",
    "industry": "소프트웨어",
    "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "402030",
+   "name": "코난테크놀로지",
+   "group": "강세주 · 소프트웨어",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "ext": "nxt"
   },
   {
    "market": "KR",
@@ -1466,8 +1469,8 @@
   },
   {
    "market": "KR",
-   "code": "088340",
-   "name": "유라클",
+   "code": "438700",
+   "name": "버넥트",
    "group": "강세주 · 소프트웨어",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
@@ -1475,8 +1478,8 @@
   },
   {
    "market": "KR",
-   "code": "438700",
-   "name": "버넥트",
+   "code": "418620",
+   "name": "E8",
    "group": "강세주 · 소프트웨어",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
@@ -1520,8 +1523,8 @@
   },
   {
    "market": "KR",
-   "code": "011330",
-   "name": "유니켐",
+   "code": "354320",
+   "name": "알멕",
    "group": "강세주 · 자동차부품",
    "sector": "산업재·기계",
    "industry": "자동차부품",
@@ -1535,15 +1538,6 @@
    "sector": "산업재·기계",
    "industry": "자동차부품",
    "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "354320",
-   "name": "알멕",
-   "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
-   "industry": "자동차부품",
-   "ext": "krx"
   },
   {
    "market": "KR",
@@ -1592,80 +1586,11 @@
   },
   {
    "market": "KR",
-   "code": "129920",
-   "name": "대성하이텍",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "475400",
-   "name": "씨메스로보틱스",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "389500",
-   "name": "에스비비테크",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "160190",
-   "name": "하이젠알앤엠",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "466100",
-   "name": "클로봇",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "nxt"
-  },
-  {
-   "market": "KR",
-   "code": "090710",
-   "name": "휴림로봇",
-   "group": "강세주 · 기계",
-   "sector": "로봇",
-   "industry": "기계",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
-   "code": "059270",
-   "name": "해성에어로보틱스",
-   "group": "강세주 · 기계",
-   "sector": "산업재·기계",
-   "industry": "기계",
-   "ext": "krx"
-  },
-  {
-   "market": "KR",
    "code": "170790",
    "name": "파이오링크",
    "group": "강세주 · 통신장비",
    "sector": "사이버 보안",
    "industry": "통신장비",
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 21350.0,
-    "state": "market",
-    "market": false
-   },
    "ext": "krx"
   },
   {
@@ -1674,6 +1599,15 @@
    "name": "아이씨티케이",
    "group": "강세주 · 통신장비",
    "sector": "사이버 보안",
+   "industry": "통신장비",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "115440",
+   "name": "우리넷",
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
    "industry": "통신장비",
    "ext": "krx"
   },
@@ -1688,8 +1622,8 @@
   },
   {
    "market": "KR",
-   "code": "115440",
-   "name": "우리넷",
+   "code": "056360",
+   "name": "코위버",
    "group": "강세주 · 통신장비",
    "sector": "통신 장비",
    "industry": "통신장비",
@@ -1697,12 +1631,12 @@
   },
   {
    "market": "KR",
-   "code": "056360",
-   "name": "코위버",
+   "code": "489790",
+   "name": "한화비전",
    "group": "강세주 · 통신장비",
    "sector": "통신 장비",
    "industry": "통신장비",
-   "ext": "krx"
+   "ext": "nxt"
   },
   {
    "market": "KR",
@@ -1720,6 +1654,78 @@
    "group": "강세주 · 통신장비",
    "sector": "통신 장비",
    "industry": "통신장비",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "189300",
+   "name": "인텔리안테크",
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "062970",
+   "name": "한국첨단소재",
+   "group": "강세주 · 통신장비",
+   "sector": "통신 장비",
+   "industry": "통신장비",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "310210",
+   "name": "보로노이",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "456160",
+   "name": "지투지바이오",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "115180",
+   "name": "큐리언트",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "456070",
+   "name": "이엔셀",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "179530",
+   "name": "애드바이오텍",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
+   "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "397030",
+   "name": "에이프릴바이오",
+   "group": "강세주 · 제약",
+   "sector": "바이오·헬스케어",
+   "industry": "제약",
    "ext": "nxt"
   },
   {
@@ -2014,7 +2020,7 @@
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 18385055
+   "shares": 18385054
   },
   {
    "market": "US",
@@ -2050,7 +2056,7 @@
    "group": "강세주 · Computer Software",
    "sector": "사이버 보안",
    "industry": "소프트웨어",
-   "shares": 23579359
+   "shares": 23579361
   },
   {
    "market": "US",
@@ -2263,16 +2269,16 @@
    "group": "강세주 · Semiconductors",
    "sector": "반도체",
    "industry": "반도체",
-   "shares": 145013417
+   "shares": 145013415
   }
  ],
  "focus": {
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-18 10:01",
-   "date": "2026-12-17",
-   "leaders": 80,
+   "at": "2026-12-18 16:40",
+   "date": "2026-12-18",
+   "leaders": 79,
    "uptrend": true,
    "timing": [
     {
@@ -2291,42 +2297,42 @@
     {
      "name": "반도체·장비",
      "count": 15,
-     "ret20": 5.1,
-     "near": 3,
+     "ret20": 13.5,
+     "near": 2,
      "hot": false,
      "names": [
-      "엑시콘",
       "유니퀘스트",
       "케이씨",
-      "케이씨텍"
+      "심텍홀딩스",
+      "엑시콘"
      ],
      "range": [
-      -23.1,
-      36.4
+      -16.1,
+      39.6
      ]
     },
     {
      "name": "IT서비스",
-     "count": 10,
-     "ret20": 24.8,
+     "count": 9,
+     "ret20": 36.9,
      "near": 2,
      "hot": false,
      "names": [
       "아이크래프트",
       "케이아이엔엑스",
       "오파스넷",
-      "이글루"
+      "한국정보인증"
      ],
      "range": [
-      -11.4,
-      65.1
+      -13.1,
+      85.1
      ]
     },
     {
      "name": "소프트웨어",
      "count": 7,
-     "ret20": 91.7,
-     "near": 2,
+     "ret20": 106.3,
+     "near": 3,
      "hot": true,
      "names": [
       "안랩",
@@ -2335,58 +2341,58 @@
       "지니언스"
      ],
      "range": [
-      47.5,
-      161.2
+      59.2,
+      192.5
      ]
     },
     {
      "name": "항공사",
      "count": 6,
-     "ret20": -1.3,
-     "near": 1,
+     "ret20": -6.2,
+     "near": 0,
      "hot": false,
      "names": [
       "제주항공",
-      "에어부산",
       "대한항공",
+      "에어부산",
       "진에어"
      ],
      "range": [
-      -21.2,
-      24.0
+      -35.7,
+      20.0
      ]
     },
     {
      "name": "전자 장비",
      "count": 4,
-     "ret20": 8.7,
-     "near": 1,
+     "ret20": 15.5,
+     "near": 2,
      "hot": false,
      "names": [
-      "에스텍",
       "슈프리마",
+      "에스텍",
       "심텍",
       "HT로보틱스"
      ],
      "range": [
-      -3.5,
-      21.6
+      2.8,
+      28.2
      ]
     },
     {
      "name": "자동차부품",
      "count": 3,
-     "ret20": 45.2,
+     "ret20": 48.6,
      "near": 0,
      "hot": false,
      "names": [
       "삼현",
-      "네오오토",
-      "태양금속"
+      "태양금속",
+      "네오오토"
      ],
      "range": [
-      23.3,
-      58.9
+      32.3,
+      57.9
      ]
     }
    ],
@@ -2395,7 +2401,18 @@
      "key": "entry",
      "title": "눌림 매수 조건에 새로 들어온 주도주",
      "hint": "60일 고점 −15~25%에 처음 들어온 주도주",
-     "items": [],
+     "items": [
+      {
+       "code": "272450",
+       "name": "진에어",
+       "market": "KR",
+       "ind": "항공사",
+       "drop": -15.4,
+       "ret20": 1.6,
+       "close": 8130.0,
+       "why": ""
+      }
+     ],
      "more": 0
     },
     {
@@ -2404,43 +2421,13 @@
      "hint": "60일 고점 −12~25%",
      "items": [
       {
-       "code": "053300",
-       "name": "한국정보인증",
-       "market": "KR",
-       "ind": "IT서비스",
-       "drop": -16.1,
-       "ret20": 65.1,
-       "close": 9230.0,
-       "why": ""
-      },
-      {
        "code": "036540",
        "name": "SFA반도체",
        "market": "KR",
        "ind": "반도체·장비",
-       "drop": -15.9,
-       "ret20": 10.0,
-       "close": 9870.0,
-       "why": ""
-      },
-      {
-       "code": "150900",
-       "name": "파수AI",
-       "market": "KR",
-       "ind": "소프트웨어",
-       "drop": -15.4,
-       "ret20": 71.6,
-       "close": 10640.0,
-       "why": ""
-      },
-      {
-       "code": "411080",
-       "name": "샌즈랩",
-       "market": "KR",
-       "ind": "소프트웨어",
-       "drop": -17.0,
-       "ret20": 47.5,
-       "close": 8350.0,
+       "drop": -18.4,
+       "ret20": 18.0,
+       "close": 9570.0,
        "why": ""
       },
       {
@@ -2448,9 +2435,9 @@
        "name": "이글루",
        "market": "KR",
        "ind": "IT서비스",
-       "drop": -15.3,
-       "ret20": 65.0,
-       "close": 11220.0,
+       "drop": -19.6,
+       "ret20": 60.4,
+       "close": 10650.0,
        "why": ""
       },
       {
@@ -2458,9 +2445,9 @@
        "name": "NHN",
        "market": "KR",
        "ind": "IT서비스",
-       "drop": -15.6,
-       "ret20": 5.8,
-       "close": 67800.0,
+       "drop": -18.6,
+       "ret20": 6.9,
+       "close": 65400.0,
        "why": ""
       },
       {
@@ -2468,9 +2455,9 @@
        "name": "DB",
        "market": "KR",
        "ind": "IT서비스",
-       "drop": -21.0,
-       "ret20": -11.4,
-       "close": 2140.0,
+       "drop": -24.0,
+       "ret20": -13.1,
+       "close": 2060.0,
        "why": ""
       },
       {
@@ -2478,13 +2465,43 @@
        "name": "지니언스",
        "market": "KR",
        "ind": "소프트웨어",
-       "drop": -12.8,
-       "ret20": 69.6,
-       "close": 64700.0,
+       "drop": -12.5,
+       "ret20": 78.3,
+       "close": 64900.0,
+       "why": ""
+      },
+      {
+       "code": "356680",
+       "name": "엑스게이트",
+       "market": "KR",
+       "ind": "소프트웨어",
+       "drop": -12.6,
+       "ret20": 139.1,
+       "close": 29700.0,
+       "why": ""
+      },
+      {
+       "code": "150900",
+       "name": "파수AI",
+       "market": "KR",
+       "ind": "소프트웨어",
+       "drop": -12.6,
+       "ret20": 65.9,
+       "close": 11000.0,
+       "why": ""
+      },
+      {
+       "code": "411080",
+       "name": "샌즈랩",
+       "market": "KR",
+       "ind": "소프트웨어",
+       "drop": -13.1,
+       "ret20": 59.2,
+       "close": 8740.0,
        "why": ""
       }
      ],
-     "more": 2
+     "more": 1
     },
     {
      "key": "near",
@@ -2492,23 +2509,13 @@
      "hint": "60일 고점 −3% 안 · 20일 +30% 미만",
      "items": [
       {
-       "code": "089590",
-       "name": "제주항공",
+       "code": "236200",
+       "name": "슈프리마",
        "market": "KR",
-       "ind": "항공사",
-       "drop": -2.7,
-       "ret20": 24.0,
-       "close": 10370.0,
-       "why": ""
-      },
-      {
-       "code": "077500",
-       "name": "유니퀘스트",
-       "market": "KR",
-       "ind": "반도체·장비",
+       "ind": "전자 장비",
        "drop": 0.0,
-       "ret20": 25.8,
-       "close": 13780.0,
+       "ret20": 28.2,
+       "close": 69600.0,
        "why": ""
       },
       {
@@ -2516,9 +2523,9 @@
        "name": "에스텍",
        "market": "KR",
        "ind": "전자 장비",
-       "drop": -0.7,
-       "ret20": 19.3,
-       "close": 28450.0,
+       "drop": 0.0,
+       "ret20": 21.1,
+       "close": 29000.0,
        "why": ""
       },
       {
@@ -2526,9 +2533,9 @@
        "name": "케이아이엔엑스",
        "market": "KR",
        "ind": "IT서비스",
-       "drop": -1.4,
+       "drop": -2.1,
        "ret20": 0.3,
-       "close": 175000.0,
+       "close": 173600.0,
        "why": ""
       },
       {
@@ -2536,9 +2543,9 @@
        "name": "삼성E&A",
        "market": "KR",
        "ind": "건설",
-       "drop": -0.6,
-       "ret20": 7.9,
-       "close": 68400.0,
+       "drop": 0.0,
+       "ret20": 19.1,
+       "close": 71800.0,
        "why": ""
       },
       {
@@ -2546,9 +2553,9 @@
        "name": "코스맥스",
        "market": "KR",
        "ind": "화장품",
-       "drop": -0.7,
-       "ret20": 21.3,
-       "close": 352500.0,
+       "drop": -2.0,
+       "ret20": 22.3,
+       "close": 348000.0,
        "why": ""
       },
       {
@@ -2556,9 +2563,9 @@
        "name": "한미사이언스",
        "market": "KR",
        "ind": "제약",
-       "drop": 0.0,
-       "ret20": 22.3,
-       "close": 62600.0,
+       "drop": -0.2,
+       "ret20": 20.9,
+       "close": 62500.0,
        "why": ""
       },
       {
@@ -2566,13 +2573,23 @@
        "name": "롯데렌탈",
        "market": "KR",
        "ind": "육상 운송",
-       "drop": -0.5,
+       "drop": -0.7,
        "ret20": -0.3,
-       "close": 58500.0,
+       "close": 58400.0,
+       "why": ""
+      },
+      {
+       "code": "006120",
+       "name": "SK디스커버리",
+       "market": "KR",
+       "ind": "석유와가스",
+       "drop": 0.0,
+       "ret20": 17.3,
+       "close": 73900.0,
        "why": ""
       }
      ],
-     "more": 6
+     "more": 3
     },
     {
      "key": "off",
@@ -2584,9 +2601,9 @@
        "name": "디케이티",
        "market": "KR",
        "ind": "핸드셋",
-       "drop": -17.9,
-       "ret20": -5.6,
-       "close": 29550.0,
+       "drop": -20.1,
+       "ret20": -2.4,
+       "close": 28750.0,
        "why": ""
       },
       {
@@ -2594,9 +2611,9 @@
        "name": "아리바이오랩",
        "market": "KR",
        "ind": "제약",
-       "drop": -19.2,
-       "ret20": -19.2,
-       "close": 4700.0,
+       "drop": -20.1,
+       "ret20": -9.7,
+       "close": 4650.0,
        "why": ""
       },
       {
@@ -2604,9 +2621,9 @@
        "name": "한국화장품제조",
        "market": "KR",
        "ind": "화장품",
-       "drop": -20.6,
-       "ret20": 5.9,
-       "close": 13450.0,
+       "drop": -22.6,
+       "ret20": 6.6,
+       "close": 13110.0,
        "why": ""
       },
       {
@@ -2614,19 +2631,19 @@
        "name": "코미팜",
        "market": "KR",
        "ind": "제약",
-       "drop": -23.0,
-       "ret20": 4.6,
-       "close": 8890.0,
+       "drop": -20.8,
+       "ret20": 9.8,
+       "close": 9150.0,
        "why": ""
       },
       {
-       "code": "013580",
-       "name": "계룡건설",
+       "code": "053260",
+       "name": "금강철강",
        "market": "KR",
-       "ind": "건설",
-       "drop": -13.9,
-       "ret20": 1.5,
-       "close": 26350.0,
+       "ind": "철강",
+       "drop": -22.6,
+       "ret20": 18.7,
+       "close": 6280.0,
        "why": ""
       }
      ],
@@ -2636,10 +2653,10 @@
    "hot": [
     {
      "name": "소프트웨어",
-     "ret20": 91.7,
+     "ret20": 106.3,
      "range": [
-      47.5,
-      161.2
+      59.2,
+      192.5
      ],
      "count": 7
     }
@@ -2648,7 +2665,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-18 10:02",
+   "at": "2026-12-18 16:40",
    "date": "2026-12-17",
    "leaders": 513,
    "uptrend": false,

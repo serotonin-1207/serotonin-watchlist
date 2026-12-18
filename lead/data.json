@@ -1,8 +1,8 @@
 {
- "at": "2026-12-18 10:02",
+ "at": "2026-12-18 16:40",
  "markets": {
   "KR": {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 1,
-     "close": 5153.66
+     "close": 5150.48
     },
     {
      "index": "코스닥",
@@ -28,32 +28,22 @@
      "line": 618.74,
      "rally_day": 0,
      "dist": 3,
-     "close": 743.46
+     "close": 746.92
     }
    ],
    "sectors": [
     {
      "name": "사이버 보안",
      "count": 19,
-     "excess": 77.3,
+     "excess": 80.9,
      "stocks": [
-      {
-       "code": "041460",
-       "name": "한국전자인증",
-       "what": "IT서비스",
-       "close": 6180.0,
-       "high": 6180.0,
-       "month": 106,
-       "stage": 1,
-       "news": []
-      },
       {
        "code": "053800",
        "name": "안랩",
        "what": "소프트웨어",
-       "close": 308000.0,
-       "high": 309500.0,
-       "month": 161,
+       "close": 325000.0,
+       "high": 337500.0,
+       "month": 193,
        "stage": 2,
        "news": [
         {
@@ -80,26 +70,55 @@
        "code": "136540",
        "name": "윈스테크넷",
        "what": "소프트웨어",
-       "close": 23700.0,
-       "high": 24300.0,
-       "month": 89,
+       "close": 25150.0,
+       "high": 27550.0,
+       "month": 109,
        "stage": 2,
        "news": []
+      },
+      {
+       "code": "042510",
+       "name": "라온시큐어",
+       "what": "소프트웨어",
+       "close": 27800.0,
+       "high": 30950.0,
+       "month": 101,
+       "stage": 2,
+       "news": [
+        {
+         "title": "라온시큐어, AX CEO상 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338537",
+         "source": "뉴스1",
+         "date": "12-10"
+        },
+        {
+         "title": "라온시큐어, AI·로봇으로 신원인증 영역 확장…'AX CEO상' 수상",
+         "url": "https://n.news.naver.com/mnews/article/421/0009338443",
+         "source": "뉴스1",
+         "date": "12-10"
+        },
+        {
+         "title": "라온시큐어 '원해커·원태그', AI 제품·서비스 확인서 획득",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448688",
+         "source": "지디넷코리아",
+         "date": "12-08"
+        }
+       ]
       }
      ]
     },
     {
      "name": "IT서비스",
-     "count": 16,
-     "excess": 46.2,
+     "count": 13,
+     "excess": 51.0,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
-       "close": 8920.0,
-       "high": 9120.0,
-       "month": 39,
+       "close": 10040.0,
+       "high": 10420.0,
+       "month": 65,
        "stage": 2,
        "news": []
       },
@@ -107,10 +126,10 @@
        "code": "294570",
        "name": "쿠콘",
        "what": "IT서비스",
-       "close": 37100.0,
+       "close": 35300.0,
        "high": 39850.0,
-       "month": 81,
-       "stage": 4,
+       "month": 80,
+       "stage": 1,
        "news": [
         {
          "title": "쿠콘, 내년 역대 최대 실적 넘본다…“매출 820억·영업익 220억 전망”",
@@ -133,30 +152,49 @@
        ]
       },
       {
-       "code": "018260",
-       "name": "삼성에스디에스",
+       "code": "038680",
+       "name": "에스넷",
        "what": "IT서비스",
-       "close": 291500.0,
-       "high": 388500.0,
-       "month": 36,
-       "stage": 2,
-       "news": []
+       "close": 4625.0,
+       "high": 6280.0,
+       "month": 54,
+       "stage": 1,
+       "news": [
+        {
+         "title": "박효대 에스넷 회장 “GPU·AI 인프라 수주 1600억원 돌파...AI 운영·관...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495211",
+         "source": "전자신문",
+         "date": "12-09"
+        },
+        {
+         "title": "에스넷시스템, 주당 200원 현금배당⋯2년 연속 배당 총액 '두 배'",
+         "url": "https://n.news.naver.com/mnews/article/031/0001085042",
+         "source": "아이뉴스24",
+         "date": "12-17"
+        },
+        {
+         "title": "스마트 팩토리 초연결 시대, 에스넷시스템 “산업 데이터 신뢰와 OT 보...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495918",
+         "source": "전자신문",
+         "date": "12-11"
+        }
+       ]
       }
      ]
     },
     {
      "name": "자동차부품",
-     "count": 12,
-     "excess": 54.1,
+     "count": 11,
+     "excess": 57.4,
      "stocks": [
       {
        "code": "122350",
        "name": "삼기",
        "what": "자동차부품",
-       "close": 2165.0,
+       "close": 2180.0,
        "high": 2345.0,
-       "month": 46,
-       "stage": 1,
+       "month": 60,
+       "stage": 2,
        "news": [
         {
          "title": "[ET특징주]삼기, 휴머노이드 로봇 부품 추가 수주에 상승세",
@@ -170,9 +208,9 @@
        "code": "212560",
        "name": "네오오토",
        "what": "자동차부품",
-       "close": 14790.0,
+       "close": 14290.0,
        "high": 16100.0,
-       "month": 59,
+       "month": 58,
        "stage": 2,
        "news": [
         {
@@ -199,9 +237,9 @@
        "code": "005850",
        "name": "에스엘",
        "what": "자동차부품",
-       "close": 51200.0,
+       "close": 50100.0,
        "high": 79500.0,
-       "month": 35,
+       "month": 41,
        "stage": 4,
        "news": [
         {
@@ -227,63 +265,44 @@
      ]
     },
     {
-     "name": "로봇",
+     "name": "통신장비",
      "count": 8,
-     "excess": 66.8,
+     "excess": 53.5,
      "stocks": [
       {
-       "code": "437730",
-       "name": "삼현",
-       "what": "자동차부품",
-       "close": 81700.0,
-       "high": 91500.0,
-       "month": 53,
-       "stage": 2,
+       "code": "115440",
+       "name": "우리넷",
+       "what": "통신장비",
+       "close": 13880.0,
+       "high": 21350.0,
+       "month": 116,
+       "stage": 1,
        "news": []
       },
       {
-       "code": "129920",
-       "name": "대성하이텍",
-       "what": "기계",
-       "close": 12810.0,
-       "high": 15350.0,
-       "month": 183,
+       "code": "218410",
+       "name": "RFHIC",
+       "what": "통신장비",
+       "close": 81200.0,
+       "high": 126900.0,
+       "month": 56,
+       "stage": 1,
+       "news": []
+      },
+      {
+       "code": "056360",
+       "name": "코위버",
+       "what": "통신장비",
+       "close": 9000.0,
+       "high": 14550.0,
+       "month": 95,
        "stage": 1,
        "news": [
         {
-         "title": "대성하이텍, AIDC 액체냉각 제조장비 77억 추가 수주",
-         "url": "https://n.news.naver.com/mnews/article/008/0005455024",
-         "source": "머니투데이",
-         "date": "12-14"
-        },
-        {
-         "title": "'국산화 성과'...대성하이텍, 반도체 테스트 부품 가공장비 공급",
-         "url": "https://n.news.naver.com/mnews/article/014/0005614405",
-         "source": "파이낸셜뉴스",
-         "date": "12-04"
-        },
-        {
-         "title": "대성하이텍, 'K-DEX' 참가…군용 드론 국산화 협력 논의",
-         "url": "https://n.news.naver.com/mnews/article/018/0006424219",
-         "source": "이데일리",
-         "date": "12-11"
-        }
-       ]
-      },
-      {
-       "code": "058610",
-       "name": "에스피지",
-       "what": "전기 제품",
-       "close": 109900.0,
-       "high": 165700.0,
-       "month": 40,
-       "stage": 4,
-       "news": [
-        {
-         "title": "에스피지·에스비비테크 한 주 새 20%대 급등…美 공급망 재편 기대에...",
-         "url": "https://n.news.naver.com/mnews/article/011/0004692356",
-         "source": "서울경제",
-         "date": "12-13"
+         "title": "코위버, 양자보안·6G 광전송·800G AIDC 기술 공개",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495413",
+         "source": "전자신문",
+         "date": "12-10"
         }
        ]
       }
@@ -306,7 +325,7 @@
      "line": 22632.400390625,
      "rally_day": 16,
      "dist": 0,
-     "close": 24420.17578125
+     "close": 24420.1796875
     },
     {
      "index": "S&P 500",
