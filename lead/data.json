@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18 07:00",
+ "at": "2026-12-18 10:02",
  "markets": {
   "KR": {
    "date": "2026-12-17",
@@ -57,6 +57,12 @@
        "stage": 2,
        "news": [
         {
+         "title": "안랩, 보안 수요 확대 기대에 급등 [애프터마켓 리뷰]",
+         "url": "https://n.news.naver.com/mnews/article/374/0000550102",
+         "source": "SBS Biz",
+         "date": "12-18"
+        },
+        {
          "title": "[ET특징주]안랩, 해킹 사고에 따른 보안 수요 확대 기대감에 상승세",
          "url": "https://n.news.naver.com/mnews/article/030/0003498074",
          "source": "전자신문",
@@ -66,12 +72,6 @@
          "title": "\"해킹 공포에 보안주 들썩\"…안랩 19%·엔키화이트햇 11%↑[특징주]",
          "url": "https://n.news.naver.com/mnews/article/119/0003167522",
          "source": "데일리안",
-         "date": "12-17"
-        },
-        {
-         "title": "잇단 해킹 사고에 보안株 급등…안랩 14%↑[코주부]",
-         "url": "https://n.news.naver.com/mnews/article/011/0004693807",
-         "source": "서울경제",
          "date": "12-17"
         }
        ]
@@ -90,8 +90,8 @@
     },
     {
      "name": "IT서비스",
-     "count": 15,
-     "excess": 47.0,
+     "count": 16,
+     "excess": 46.2,
      "stocks": [
       {
        "code": "052460",
@@ -146,8 +146,8 @@
     },
     {
      "name": "자동차부품",
-     "count": 13,
-     "excess": 52.2,
+     "count": 12,
+     "excess": 54.1,
      "stocks": [
       {
        "code": "122350",
@@ -292,21 +292,21 @@
    ]
   },
   "US": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "up": false,
-   "timing": "나스닥 종합 반등 시도 15일째 · S&P 500 반등 시도 2일째",
+   "timing": "나스닥 종합 반등 시도 16일째 · S&P 500 반등 시도 2일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "correction",
-     "label": "반등 시도 15일째",
-     "text": "반등 시도 15일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 16일째",
+     "text": "반등 시도 16일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 22632.400390625,
-     "rally_day": 15,
+     "rally_day": 16,
      "dist": 0,
-     "close": 23448.5
+     "close": 24420.17578125
     },
     {
      "index": "S&P 500",
@@ -324,99 +324,36 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 38,
-     "excess": 57.4,
+     "count": 40,
+     "excess": 55.1,
      "stocks": [
       {
-       "code": "PVLA",
-       "name": "팔벨라 테라퓨틱스",
-       "what": "바이오·제약",
-       "close": 181.2,
-       "high": 181.58,
-       "month": 26,
-       "stage": 2,
-       "news": [
-        {
-         "title": "[속보] 팔벨라 테라퓨틱스, 피부 정맥 기형 치료를 위한 QTORIN 라파마이신 제3상 VIRTA 임상시험에서 첫 환자 투여 시작",
-         "url": "https://m.stock.naver.com/worldstock/stock/PVLA.O/localNews",
-         "source": "로이터",
-         "date": "12-15"
-        }
-       ]
-      },
-      {
-       "code": "RLAY",
-       "name": "릴레이 테라퓨틱스",
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
        "what": "바이오 신약",
-       "close": 23.56,
-       "high": 23.68,
-       "month": 43,
+       "close": 17.72,
+       "high": 17.81,
+       "month": 33,
        "stage": 2,
        "news": []
       },
       {
-       "code": "SEPN",
-       "name": "셉테르나",
+       "code": "ALKS",
+       "name": "앨커미스",
        "what": "바이오·제약",
-       "close": 52.77,
-       "high": 53.34,
-       "month": 32,
-       "stage": 2,
-       "news": []
-      }
-     ]
-    },
-    {
-     "name": "사이버 보안",
-     "count": 12,
-     "excess": 47.4,
-     "stocks": [
-      {
-       "code": "TLS",
-       "name": "텔로스",
-       "what": "IT 서비스",
-       "close": 10.69,
-       "high": 10.8,
-       "month": 54,
+       "close": 69.01,
+       "high": 69.49,
+       "month": 47,
        "stage": 2,
        "news": []
       },
       {
-       "code": "ATEN",
-       "name": "A10 네트웍스",
-       "what": "통신 장비",
-       "close": 39.71,
-       "high": 40.85,
-       "month": 36,
-       "stage": 2,
-       "news": [
-        {
-         "title": "[속보] A10 네트웍스, 1억 달러 규모 보통주 공모 가격 확정 발표",
-         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        },
-        {
-         "title": "A10 Networks, 1억 5,250만 달러 규모의 주식 공모 후 주가 상승",
-         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
-         "source": "로이터",
-         "date": "12-04"
-        },
-        {
-         "title": "A10 네트웍스, 1억 달러 규모의 직접 주식 거래로 사상 최고치에서 하락",
-         "url": "https://m.stock.naver.com/worldstock/stock/ATEN.K/localNews",
-         "source": "로이터",
-         "date": "12-10"
-        }
-       ]
-      },
-      {
-       "code": "NTSK",
-       "name": "넷스코프",
-       "what": "소프트웨어",
-       "close": 35.68,
-       "high": 37.7,
-       "month": 71,
+       "code": "SGHT",
+       "name": "사이트 사이언시스",
+       "what": "의료 기기",
+       "close": 13.89,
+       "high": 14.04,
+       "month": 29,
        "stage": 2,
        "news": []
       }
@@ -424,57 +361,88 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 9,
-     "excess": 82.5,
+     "count": 13,
+     "excess": 90.6,
      "stocks": [
-      {
-       "code": "NAVN",
-       "name": "나반",
-       "what": "소프트웨어",
-       "close": 32.36,
-       "high": 34.93,
-       "month": 29,
-       "stage": 2,
-       "news": [
-        {
-         "title": "나반, 2027 회계연도 실적 전망 상향 조정 및 3분기 매출 예상치 상회로 주가 급등",
-         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        },
-        {
-         "title": "나반, 2027년 매출 9억 6,300만~9억 6,500만 달러 전망…IBES 추정치는 9억 3,110만 달러",
-         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        },
-        {
-         "title": "나반, 꾸준한 기업 출장 수요에 힘입어 2027 회계연도 전망치 상향 조정",
-         "url": "https://m.stock.naver.com/worldstock/stock/NAVN.O/localNews",
-         "source": "로이터",
-         "date": "12-09"
-        }
-       ]
-      },
       {
        "code": "OOMA",
        "name": "우마",
        "what": "IT 서비스",
-       "close": 22.53,
+       "close": 24.04,
        "high": 26.19,
-       "month": 28,
-       "stage": 3,
+       "month": 36,
+       "stage": null,
+       "news": []
+      },
+      {
+       "code": "IQMX",
+       "name": "IQM 퀀텀 컴퓨터스 ADR",
+       "what": "소프트웨어",
+       "close": 13.43,
+       "high": 15.1,
+       "month": 97,
+       "stage": 4,
        "news": []
       },
       {
        "code": "PAYS",
        "name": "페이사인",
        "what": "IT 서비스",
-       "close": 13.8,
+       "close": 14.27,
        "high": 16.15,
-       "month": 41,
+       "month": 42,
        "stage": 2,
        "news": []
+      }
+     ]
+    },
+    {
+     "name": "산업재·기계",
+     "count": 11,
+     "excess": 63.3,
+     "stocks": [
+      {
+       "code": "FEIM",
+       "name": "프리컨시 일렉트로닉스",
+       "what": "전기 장비",
+       "close": 95.67,
+       "high": 97.73,
+       "month": 55,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "EGG",
+       "name": "에니그매티그",
+       "what": "Professional Services",
+       "close": 12.25,
+       "high": 14.69,
+       "month": 65,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "MOD",
+       "name": "모덱서스 솔루션스",
+       "what": "자동차 부품",
+       "close": 253.21,
+       "high": 323.25,
+       "month": 84,
+       "stage": 4,
+       "news": [
+        {
+         "title": "삼성전자, 모덱서스 솔루션즈를 145억 달러에 인수할 예정",
+         "url": "https://m.stock.naver.com/worldstock/stock/MOD/localNews",
+         "source": "로이터",
+         "date": "12-09"
+        },
+        {
+         "title": "미국 증시 동향-모덱서스, 도어대시, 일라이 릴리",
+         "url": "https://m.stock.naver.com/worldstock/stock/MOD/localNews",
+         "source": "로이터",
+         "date": "12-07"
+        }
+       ]
       }
      ]
     }
