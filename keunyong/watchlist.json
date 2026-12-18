@@ -1,6 +1,16 @@
 {
   "at": "2026-12-17",
   "title": "송근용 전략 · 뷰티 산업",
+  "focus": {
+    "date":"2026-12-18",
+    "picks":[
+      {"code":"192820","reason":"ODM 수출 · 이익 증가액 1위","shared":true},
+      {"code":"161890","reason":"국내 ODM 발주 · 현금 회수","shared":true},
+      {"code":"251970","reason":"용기 · 이익률 개선 폭 1위","shared":true},
+      {"code":"044820","reason":"지주사 · 자회사 이익 기여"},
+      {"code":"092730","reason":"더마 · 현금흐름과 가격 주목","shared":true}
+    ]
+  },
   "items": [
     {"market":"KR","code":"192820","name":"코스맥스","estimate":{"year":2027,"eps":23970,"date":"2026-11-12","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/11/COSMAX_261112_.pdf#page=4"},"sector":"화장품 ODM","note":"해외로 진출하는 브랜드의 생산 주문과 국내 공장 가동률을 확인합니다."},
     {"market":"KR","code":"161890","name":"한국콜마","estimate":{"year":2027,"eps":10449,"date":"2026-11-09","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/08/Kolmar_261109.pdf#page=4"},"sector":"화장품 ODM","note":"기초·선케어 제품의 수주 증가와 생산 법인별 이익률을 확인합니다."},

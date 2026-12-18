@@ -35,17 +35,24 @@ main dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;paddi
 main dd{font-weight:700;font-size:15px}
 main .check{padding:10px 12px;background:var(--soft);border-radius:9px}
 main .source{margin-top:auto;padding-top:6px}
+#focus{margin:14px 0;scroll-margin-top:calc(var(--serobar-height,72px) + 12px)}
+#picks{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+#picks a{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:14px;text-decoration:none;color:var(--text)}
+#picks a:is(:first-child,:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+main article{scroll-margin-top:calc(var(--serobar-height,72px) + 12px)}
+main article:target{outline:2px solid var(--accent)}
 @media(max-width:800px){#cards{grid-template-columns:1fr}main{padding:16px 12px 40px;font-size:14px}main article,main section{padding:13px}main dd{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
-<div class="row"><div><div class="tag">가치투자 전략 · 현금흐름</div><h1>박성진 전략</h1></div><a href="../keunyong/#20261218-screen">송근용 뷰티 비교 →</a></div>
+<div class="row"><div><div class="tag">가치투자 전략 · 현금흐름</div><h1>박성진 전략</h1></div><a href="../keunyong/#focus">송근용 관심종목 →</a></div>
+<div id="focus"><h2>박성진 전략 관심종목</h2><div id="picks"></div></div>
 <section>
 <div class="row"><h2>앞으로 얼마의 현금이 남을까?</h2><small><a href="https://greened.kr/news/articleView.html?idxno=356956" target="_blank" rel="noopener">2026.12.09 녹색경제신문 인터뷰 ↗</a></small></div>
 <p>사업이 벌어들일 현금을 현재 가치로 환산해 주가와 비교합니다. 이익이 정체되거나 자산을 현금화해 주주에게 돌려줄 계획이 없으면 낮은 PER·PBR만으로 저평가를 판단하기 어렵습니다.</p>
 <details><summary>인터뷰에서 확인한 내용과 선별 기준</summary>
-<p>박성진 대표가 과거 편입을 직접 밝힌 기업은 인바디입니다. 한올바이오파마는 익명 H사의 단서로 추정했고, 펌텍코리아와 코스맥스는 주도주 레이더가 추가했습니다. 현재 보유 여부는 확인되지 않았습니다.</p>
+<p>박성진 대표가 과거 편입을 직접 밝힌 기업은 인바디입니다. 한올바이오파마는 익명 H사의 단서로 추정했고, 네오팜·한국콜마·펌텍코리아·코스맥스는 주도주 레이더가 추가했습니다. 현재 보유 여부는 확인되지 않았습니다.</p>
 <p>인터뷰 실명 사례를 먼저 검토했습니다. 추가 후보는 송근용 뷰티 목록에서 실적이 개선된 2단계 사업회사로 좁혔습니다. 지주사를 제외하고 1~9월 투자 후 현금이 흑자인 회사, 전년 대비 개선된 회사, 전년도 연간 흑자인 회사 순으로 우선했습니다. 임상 결과를 기다리는 기업은 따로 봅니다.</p>
 <p>잉여현금흐름은 영업에서 번 돈 중 설비투자 등을 빼고 남은 금액입니다. 공시는 영업활동 현금흐름에서 유형·무형자산 취득액을 차감한 자체 계산입니다. 네오팜은 별도, 나머지는 연결 기준입니다. 연간 전망은 증권사별 투자비 가정과 계산 방식이 다릅니다. 2027년 예상 PER은 표시 주가를 해당 보고서의 예상 EPS로 나눕니다. 추정치와 순위는 검토일 기준으로 고정하고 시세와 주봉은 웹 갱신 때 다시 계산합니다.</p>
 </details>
@@ -61,7 +68,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(url,label)=>/^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>':esc(label);
 const won=n=>Number.isFinite(n)?KrwAmount.won(Math.round(n)):'—';
 const load=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
-function card(r,i){
+function card(r,i,shared){
   const q=r.ok&&r.price>0, s=r.stage, l=r.levels||{};
   const fcf=r.fcf?.map((n,k)=>`<div><dt>${2025+k} ${k?'예상':'실적'}</dt><dd>${KrwAmount.eok(n,{unit:true})}</dd></div>`).join('');
   const per=q&&r.eps>0?(r.price/r.eps).toFixed(2)+'배':'—';
@@ -69,6 +76,7 @@ function card(r,i){
    <div class="row"><span class="tag">${fcf?(i+1)+'순위 · ':''}${esc(r.source)}</span>
    ${s?`<b style="color:var(--s${Number(s.stage)})">${Number(s.stage)}단계 ${esc(s.name)}</b>`:'단계 미확인'}</div>
    <div class="row"><h3>${link(r.link,r.name)} <small>${esc(r.code)}</small></h3><strong>${q?won(r.price):'시세 미확인'}</strong></div>
+   ${shared?`<small><a href="../keunyong/#s${esc(r.code)}">송근용 전략에서도 보기 →</a></small>`:''}
    ${StockValuation.row('KR',r.code,r.cap)}
    ${q?`<small>${esc(r.date)} ${l.pending?'장중':'기준'} · 20일선 ${won(l.ma20)} · 30주선 ${won(l.ma30w)}</small>`:''}
    ${window.StockRisk?.html(r.risk,'KR',{stage:s?.stage})||''}
@@ -82,8 +90,11 @@ function card(r,i){
   </article>`;
 }
 load('data.json').then(d=>{
-  byId('cards').innerHTML=d.rows.map(card).join('');
+  const shared=new Set(d.focus?.shared||[]);
+  byId('picks').innerHTML=d.rows.map((r,i)=>`<a href="#s${esc(r.code)}"><small>${r.fcf?(i+1)+'순위':'별도 관찰'}</small><b>${esc(r.name)}</b></a>`).join('');
+  byId('cards').innerHTML=d.rows.map((r,i)=>card(r,i,shared.has(r.code))).join('');
   byId('asof').textContent='연구 '+d.listed+' · 시세 갱신 '+d.built_at.slice(5,16).replace('T',' ')+' KST';
+  if(location.hash)byId(location.hash.slice(1))?.scrollIntoView();
 }).catch(()=>{byId('asof').textContent='자료 조회 실패 · 잠시 후 다시 확인해 주세요.'});
 load('../data.json').then(d=>{
   const indices=['KOSPI','KOSDAQ'].map(c=>d.indices.find(x=>x.code===c));

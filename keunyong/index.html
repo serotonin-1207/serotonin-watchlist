@@ -77,6 +77,13 @@ main li+li{margin-top:5px}
 .stock .estimate{padding:10px 12px;margin-top:10px;border-radius:9px;background:var(--soft);font-size:14px}
 .stock .estimate a{font-size:12px}
 .stock .estimate b{font-size:18px}
+#picks a.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center;gap:3px 12px;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-variant-numeric:tabular-nums}
+#picks a.pick:is(:hover,:focus-visible){background:var(--soft);color:var(--accent)}
+#picks .pick span{text-align:right;font-size:14px}
+#picks .pick:first-child b{color:var(--accent)}
+.stock[id]{scroll-margin-top:calc(var(--serobar-height,72px) + 12px)}
+.stock:target,.stock.selected{border-color:var(--accent)}
+@media(max-width:600px){#picks a.pick{grid-template-columns:1fr auto}#picks .pick small{grid-area:2/1/3/3}}
 main .rules{font-size:13px;color:var(--sub);margin:10px 0}
 main .rules summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}
 @media(max-width:740px){main{padding:16px 12px 32px;font-size:14px}.grid{grid-template-columns:1fr}.entry,.box{padding:13px}.filters button{font-size:13px;padding:7px 9px}.stock dl{gap:7px}.entry summary time{display:block}.jump{gap:12px}}
@@ -86,7 +93,12 @@ main .rules summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6
 <main>
 <div class="headline"><div><div class="kicker">가치투자 전략 · 국내 기업 연구</div><h1>송근용 전략</h1></div><a href="../bongsoo/">김봉수 전략 보기</a></div>
 <p class="muted">송근용의 글에서 투자 가설을 찾고 공시와 주가로 점검합니다. 종목 선정과 기술적 기준은 주도주 레이더의 자체 분석입니다.</p>
-<div class="jump"><a href="#tracker">지표 추적</a><a href="#notes">연구 노트</a><a href="#beauty">뷰티 산업 한눈에</a><a href="#criteria">판정 기준</a></div>
+<div class="jump"><a href="#focus">관심종목</a><a href="#tracker">지표 추적</a><a href="#notes">연구 노트</a><a href="#beauty">뷰티 산업 한눈에</a><a href="#criteria">판정 기준</a></div>
+<section class="box" id="focus" hidden>
+<div class="headline"><h2>송근용 전략 관심종목</h2><a href="#20261218-screen">선정 근거 보기</a></div>
+<small id="pickDate"></small><div id="picks"></div>
+<p class="muted">종목을 누르면 돌파·눌림 관찰가와 실적을 확인할 수 있습니다.</p>
+</section>
 <section id="tracker"><div class="headline"><h2>뷰티 지표 추적</h2><small id="tracked"></small></div>
 <p id="reading" class="hyp" aria-live="polite">지표를 확인하고 있습니다.</p>
 <div class="filters" role="group" aria-label="지표 선택" id="views"></div><div id="metrics"></div>
@@ -132,17 +144,18 @@ function notes(rows){
     <p><a href="#beauty">뷰티 업종별 종목 비교 ↓</a></p>
    </details>`).join('');
 }
-function stock(r){
+function stock(r,pick){
   const s=r.stage,l=r.levels||{},p=r.pull||{},e=r.estimate;
   if(r.reference)return `<article class="box stock reference"><div class="kicker">${esc(r.sector)} · 집계 제외</div><h3>${link(r.link,r.name)} <small>${esc(r.code)}</small></h3><p>${esc(r.note)}</p></article>`;
   const field=(key,value,cls='')=>`<div class="${cls}"><dt>${key}</dt><dd>${value}</dd></div>`;
   const title=`<div class="kicker">${esc(r.sector)}${r.related?' · 관련주 추가':''}</div><div class="lineup"><h3>${link(r.link,r.name)} <small>${esc(r.code)}</small></h3>${s?`<b style="color:var(--s${s.stage})">${s.stage}단계 ${esc(s.name)} · ${s.weeks}주째</b>`:'단계 미확인'}</div>`;
-  if(!r.ok)return `<article class="box stock">${title}<p>시세 미수신</p><p>${esc(r.note)}</p></article>`;
+  const badge=pick?`<p class="kicker">관심종목 · ${esc(pick.reason)} ${pick.shared?`<a href="../seongjin/#s${esc(r.code)}">박성진 전략에서도 보기 →</a>`:''}</p>`:'';
+  if(!r.ok)return `<article class="box stock" id="s${esc(r.code)}">${title}${badge}<p>시세 미수신</p><p>${esc(r.note)}</p></article>`;
   const band=l.peak?money(l.peak*.75)+' 초과 ~ '+money(l.peak*.85)+' 이하':'—';
   const drop=l.peak?(r.price/l.peak-1)*100:null;
   const zone=drop==null?'미확인':r.price<=l.peak*.75?'하단 이탈':r.price<=l.peak*.85?'범위 안':'범위 위';
   const lead=p.leader==null?'미확인':p.leader?'충족':'미충족';
-  return `<article class="box stock">${title}
+  return `<article class="box stock" id="s${esc(r.code)}">${title}${badge}
     <div class="lineup"><span class="quote">${money(r.price)} <small class="${r.day>0?'up':r.day<0?'down':''}">${pct(r.day)}</small></span><small>${esc(r.date)} ${l.pending?'장중':'종가'}</small></div>
     ${StockValuation.row('KR',r.code,r.cap)}
     ${window.StockRisk?.html(r.risk,'KR',{stage:s?.stage})||''}
@@ -161,12 +174,19 @@ function stock(r){
   </article>`;
 }
 function beauty(data){
- const groups=['전체',...new Set(data.rows.map(r=>r.sector))];
+ const picks=new Map((data.focus?.picks||[]).map(p=>[p.code,p]));
+ const chosen=[...picks.keys()].map(code=>data.rows.find(r=>r.code===code)).filter(Boolean);
+ const groups=['전체',...(chosen.length?['관심종목']:[]),...new Set(data.rows.map(r=>r.sector))];
+ if(chosen.length){
+  $('focus').hidden=false;
+  $('pickDate').textContent=chosen.length+'종목 · 3분기 영업이익 증가액 순 · '+data.focus.date+' 선정 · 시세 '+data.built_at.slice(5,16).replace('T',' ')+' KST';
+  $('picks').innerHTML=chosen.map(r=>`<a class="pick" href="#s${esc(r.code)}"><b>${esc(r.name)}</b><small>${esc(picks.get(r.code).reason)}</small><span>${r.ok?money(r.price):'시세 미확인'} · ${r.stage?Number(r.stage.stage)+'단계':'단계 미확인'} ›</span></a>`).join('');
+ }
  const extra=data.rows.filter(r=>r.related).length;
  $('scope').innerHTML='목록 기준 '+esc(data.listed?.slice(0,10))+' · '+link('https://finance.naver.com/sise/sise_group_detail.naver?type=upjong&no=266','네이버 화장품 업종')+' '+(data.rows.length-extra)+'종목과 별도 관련주 '+extra+'종목입니다. 각 종목은 한 분야에만 배정했습니다. 시세는 네이버 정규장 기준입니다.';
  $('asof').textContent='자료 갱신 '+data.built_at.slice(0,16).replace('T',' ')+' KST';
  const filters=document.querySelector('#beauty .filters');
- const subset=group=>data.rows.filter(r=>group==='전체'||r.sector===group);
+ const subset=group=>group==='관심종목'?chosen:data.rows.filter(r=>group==='전체'||r.sector===group);
  const rated=r=>!r.reference&&r.ok&&r.stage;
  const second=r=>rated(r)&&r.stage.stage===2;
  let group='전체';
@@ -177,7 +197,8 @@ function beauty(data){
   for(const btn of filters.children)btn.setAttribute('aria-pressed',String(btn.dataset.label===group));
   const valid=rows.filter(rated), two=rows.filter(second);
   $('stats').textContent=group+' · '+rows.length+'종목 표시'+(valid.length?' · 2단계 '+two.length+'/'+valid.length+'종목':'')+' · 관찰 가격은 매수 신호와 구분하세요.';
-  $('cards').innerHTML=rows.map(stock).join('')||'<p class="muted">일치하는 종목이 없습니다. 검색어나 2단계 필터를 확인하세요.</p>';
+  $('cards').innerHTML=rows.map(r=>stock(r,picks.get(r.code))).join('')||'<p class="muted">일치하는 종목이 없습니다. 검색어나 2단계 필터를 확인하세요.</p>';
+  if(location.hash.startsWith('#s')&&picks.has(location.hash.slice(2)))$(location.hash.slice(1))?.classList.add('selected');
  }
  for(const label of groups){
   const rows=subset(label), n=rows.filter(rated).length,two=rows.filter(second).length;
@@ -187,10 +208,19 @@ function beauty(data){
   b.onclick=()=>{group=label;draw()};filters.append(b);
  }
  $('query').oninput=draw;$('twoOnly').onchange=draw;
+ function showPick(){
+  document.querySelector('#cards .selected')?.classList.remove('selected');
+  if(!location.hash.startsWith('#s')||!picks.has(location.hash.slice(2)))return;
+  group='관심종목';$('query').value='';$('twoOnly').checked=false;draw();
+  $(location.hash.slice(1))?.scrollIntoView();
+ }
+ window.addEventListener('hashchange',showPick);
+ $('picks').onclick=e=>{if(e.target.closest('a')?.hash===location.hash)showPick()};
  draw();
+ showPick();
 }
 function locate(){
- const key=location.hash.slice(1)||'tracker', target=$(key);
+ const key=location.hash.slice(1)||'focus', target=$(key);
  document.querySelectorAll('.jump a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
  if(target && location.hash){
   if(target.matches('details.entry'))document.querySelectorAll('details.entry').forEach(el=>el.open=el===target);
