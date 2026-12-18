@@ -31,7 +31,7 @@ THEME_PAGES = {
     "chip-ip": ("반도체 IP", "US"),
     "chip-security": ("보안반도체", "US"),
 }
-LIST_PATHS = ("watchlist.json", "keunyong/watchlist.json", "semi/watchlist.json", *(f"{page}/watchlist.json" for page in THEME_PAGES))
+LIST_PATHS = ("watchlist.json", "keunyong/watchlist.json", "seongjin/watchlist.json", "semi/watchlist.json", *(f"{page}/watchlist.json" for page in THEME_PAGES))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
 SPARK_DAYS = 130  # about half a year of sessions
 MA_DAYS = 150     # about the 30-week average, on daily bars

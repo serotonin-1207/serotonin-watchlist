@@ -31,6 +31,7 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python -c "from build import add_leader_risk; add_leader_risk('lead/data.json', 'data.json')"
+      - run: python build.py seongjin/watchlist.json seongjin/data.json
       - run: python build.py keunyong/watchlist.json keunyong/data.json
       - run: python bongsoo.py || python bongsoo.py --filings-only || echo "::warning::김봉수 전략 자료를 만들지 못했습니다."
       - run: python opening.py
@@ -49,6 +50,8 @@ jobs:
           python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
           mkdir -p _site/bongsoo
+          mkdir -p _site/seongjin
+          cp seongjin/index.html seongjin/data.json _site/seongjin/
           mkdir -p _site/keunyong
           cp keunyong/index.html keunyong/data.json keunyong/notes.json _site/keunyong/
           cp keunyong/indicators.js keunyong/observations.json keunyong/history.json _site/keunyong/
@@ -70,7 +73,7 @@ jobs:
           for route in rules cycle find lead scalp app semi; do
             sed -i 's|</head>|<link rel="stylesheet" href="../desk.css?v=us-index"><script defer src="../shell.js?v=us-index"></script></head>|' "_site/$route/index.html"
           done
-          for route in guide opening bongsoo keunyong; do
+          for route in guide opening bongsoo keunyong seongjin; do
             sed -i 's|src="../shell.js"|src="../shell.js?v=us-index"|' "_site/$route/index.html"
           done
       - uses: actions/upload-pages-artifact@v3

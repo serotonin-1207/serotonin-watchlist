@@ -2,7 +2,7 @@
   "at": "2026-12-17",
   "title": "송근용 전략 · 뷰티 산업",
   "items": [
-    {"market":"KR","code":"192820","name":"코스맥스","sector":"화장품 ODM","note":"해외로 진출하는 브랜드의 생산 주문과 국내 공장 가동률을 확인합니다."},
+    {"market":"KR","code":"192820","name":"코스맥스","estimate":{"year":2027,"eps":23970,"date":"2026-11-12","firm":"하나증권","url":"https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/11/11/COSMAX_261112_.pdf#page=4"},"sector":"화장품 ODM","note":"해외로 진출하는 브랜드의 생산 주문과 국내 공장 가동률을 확인합니다."},
     {"market":"KR","code":"161890","name":"한국콜마","sector":"화장품 ODM","note":"기초·선케어 제품의 수주 증가와 생산 법인별 이익률을 확인합니다."},
     {"market":"KR","code":"241710","name":"코스메카코리아","sector":"화장품 ODM","note":"글로벌 ODM 매출 비교표 5위입니다. 한국·미국 법인 주문과 수익성을 따로 확인합니다."},
     {"market":"KR","code":"950140","name":"잉글우드랩","sector":"화장품 ODM","note":"코스메카코리아 연결 실적과 중복 집계하지 않도록 미국 현지 생산과 고객 주문을 별도로 봅니다."},

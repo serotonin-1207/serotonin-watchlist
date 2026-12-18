@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko" data-sero="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박성진 전략 · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css">
+<link rel="stylesheet" href="../valuation.css">
+<script defer src="../shell.js"></script>
+<script src="../krw.js"></script>
+<script src="../valuation.js"></script>
+<script src="../stock-risk.js"></script>
+<style>
+main{max-width:1160px;margin:auto;padding:24px 20px 60px;font-size:15px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+main *{box-sizing:border-box}
+main h1,main h2,main h3,main p,main dl,main dd{margin:0}
+main h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+main h2{font-size:19px}
+main a{color:var(--accent);text-underline-offset:3px}
+main small,main dt,.muted{color:var(--sub);font-size:13px}
+main .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center}
+main .tag{color:var(--accent);font-weight:700;font-size:13px}
+main section,main article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}
+main section{margin:16px 0 20px}
+main details{margin-top:10px}
+main summary{color:var(--accent);cursor:pointer;font-weight:bold}
+main p{margin-top:7px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+main h3{font-size:20px}
+main h3 a{color:var(--text);text-decoration:none}
+main article{font-size:14px;display:flex;flex-direction:column;gap:7px}
+main article:first-child{border-color:var(--accent)}
+main article p{margin:0}
+main dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+main dd{font-weight:700;font-size:15px}
+main .check{padding:10px 12px;background:var(--soft);border-radius:9px}
+main .source{margin-top:auto;padding-top:6px}
+@media(max-width:800px){#cards{grid-template-columns:1fr}main{padding:16px 12px 40px;font-size:14px}main article,main section{padding:13px}main dd{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="row"><div><div class="tag">가치투자 전략 · 현금흐름</div><h1>박성진 전략</h1></div><a href="../keunyong/#20261218-screen">송근용 뷰티 비교 →</a></div>
+<section>
+<div class="row"><h2>앞으로 얼마의 현금이 남을까?</h2><small><a href="https://greened.kr/news/articleView.html?idxno=356956" target="_blank" rel="noopener">2026.12.09 녹색경제신문 인터뷰 ↗</a></small></div>
+<p>사업이 벌어들일 현금을 현재 가치로 환산해 주가와 비교합니다. 이익이 정체되거나 자산을 현금화해 주주에게 돌려줄 계획이 없으면 낮은 PER·PBR만으로 저평가를 판단하기 어렵습니다.</p>
+<details><summary>인터뷰에서 확인한 내용과 선별 기준</summary>
+<p>박성진 대표가 과거 편입을 직접 밝힌 기업은 인바디입니다. 한올바이오파마는 익명 H사의 단서로 추정했고, 펌텍코리아와 코스맥스는 주도주 레이더가 추가했습니다. 현재 보유 여부는 확인되지 않았습니다.</p>
+<p>자체 연구 순위는 2025년 실제 잉여현금흐름이 양수이고 2026~27년에도 흑자가 예상되는 기업을 먼저 봅니다. 그중 현금 증가가 설비투자 감소 가정에 덜 의존하는 기업을 우선합니다. 임상 결과를 기다리는 기업은 따로 봅니다.</p>
+<p>잉여현금흐름은 영업에서 번 돈 중 설비투자 등을 빼고 남은 금액입니다. 보고서별 정의에 차이가 있습니다. 2027년 예상 PER은 표시 주가를 해당 보고서의 예상 EPS로 나눕니다. 추정치와 순위는 검토일 기준으로 고정하고 시세와 주봉은 웹 갱신 때 다시 계산합니다.</p>
+</details>
+</section>
+<div class="row"><h2>연구 우선순위</h2><small id="asof" aria-live="polite">시세 확인 중</small></div>
+<p class="muted" id="market">시장 추세 확인 중</p>
+<div id="cards"></div>
+<small>순위는 현금흐름 근거의 강도를 나타냅니다. 매수 신호나 검증된 상승 확률로 해석하지 마세요. 단계는 와인스타인 확정 주봉 기준입니다.</small>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(url,label)=>/^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>':esc(label);
+const won=n=>Number.isFinite(n)?KrwAmount.won(Math.round(n)):'—';
+const load=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
+function card(r,i){
+  const q=r.ok&&r.price>0, s=r.stage, l=r.levels||{};
+  const fcf=r.fcf?.map((n,k)=>`<div><dt>${2025+k} ${k?'예상':'실적'}</dt><dd>${KrwAmount.eok(n,{unit:true})}</dd></div>`).join('');
+  const per=q&&r.eps>0?(r.price/r.eps).toFixed(2)+'배':'—';
+  return `<article id="s${esc(r.code)}">
+   <div class="row"><span class="tag">${fcf?(i+1)+'순위 · ':''}${esc(r.source)}</span>
+   ${s?`<b style="color:var(--s${Number(s.stage)})">${Number(s.stage)}단계 ${esc(s.name)}</b>`:'단계 미확인'}</div>
+   <div class="row"><h3>${link(r.link,r.name)} <small>${esc(r.code)}</small></h3><strong>${q?won(r.price):'시세 미확인'}</strong></div>
+   ${StockValuation.row('KR',r.code,r.cap)}
+   ${q?`<small>${esc(r.date)} ${l.pending?'장중':'기준'} · 20일선 ${won(l.ma20)} · 30주선 ${won(l.ma30w)}</small>`:''}
+   ${window.StockRisk?.html(r.risk,'KR',{stage:s?.stage})||''}
+   <p>${esc(r.note)}</p>
+   ${fcf?`<b>잉여현금흐름</b><dl>${fcf}</dl>
+   <div class="row"><span>2027년 예상 PER <b>${per}</b></span><small>예상 EPS ${won(r.eps)}</small></div>`:'<b>임상 결과 대기 · 현금흐름 순위 제외</b>'}
+   <p class="check"><b>확인할 점</b> · ${esc(r.riskNote)}</p>
+   <small class="source">2026년 자료 · ${link(r.url,r.report)}${r.relatedUrl?' · '+link(r.relatedUrl,'기술이전 근거'):''}</small>
+  </article>`;
+}
+load('data.json').then(d=>{
+  byId('cards').innerHTML=d.rows.map(card).join('');
+  byId('asof').textContent='연구 '+d.listed+' · 시세 갱신 '+d.built_at.slice(5,16).replace('T',' ')+' KST';
+}).catch(()=>{byId('asof').textContent='자료 조회 실패 · 잠시 후 다시 확인해 주세요.'});
+load('../data.json').then(d=>{
+  const indices=['KOSPI','KOSDAQ'].map(c=>d.indices.find(x=>x.code===c));
+  const label=indices.map(x=>x?.stage?x.code+' '+x.stage.stage+'단계 ('+x.stage.week+')':'지수 미확인');
+  if(indices.some(x=>x?.stage?.close<x?.stage?.ma))label.push('30주선 아래인 시장은 신규 진입 보류 [와인스타인]');
+  byId('market').textContent=label.join(' · ');
+}).catch(()=>{byId('market').textContent='지수 미확인 · 지수·수급에서 시장 추세를 확인하세요.'});
+</script>
+</body>
+</html>
