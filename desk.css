@@ -411,7 +411,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #serobar .mobileGuide svg{width:16px;height:16px}
   #serobar #scheme{margin-left:0}
   #serobar .logo{font-size:18px}
-  #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;width:100%;border-top:1px solid var(--nav-line,#304464)}
+  #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;width:100%;border-top:1px solid var(--nav-line,#304464)}
   #serobar nav a,#serobar nav button{font-size:10.5px;flex-direction:column;gap:5px;padding:5px 1px;min-height:50px;width:100%;border-radius:9px;white-space:normal;text-align:center;line-height:1.15}
   #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));padding:4px;border:1px solid var(--nav-line,#304464);border-radius:12px;box-shadow:0 12px 32px #030c2133;z-index:111}
   .serosite{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
@@ -446,7 +446,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   .watchdesk .hold .card .nums,.watchdesk .hold .card .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-@media(max-width:1520px){
+@media(max-width:1630px){
   #serobar .wideLabel{display:none}
 }
 @media(min-width:1401px){
@@ -468,7 +468,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #serobar #scheme span{display:none}
   #schemeDialog{padding:14px}
 }
-@media(min-width:921px) and (max-width:1460px){#serobar nav svg{display:none}}
+@media(min-width:921px) and (max-width:1630px){#serobar nav svg{display:none}}
 @media(min-width:921px) and (max-width:1110px){
   #serobar nav a,#serobar nav button{padding-inline:3px;font-size:12px}
   #serobar #scheme span{display:none}
@@ -491,3 +491,18 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .stock-risk-row:is(.risk-exit,.risk-reduce) strong{color:var(--s4,#dc5961)}
 .stock-risk-row:is(.risk-pending,.risk-watch) strong{color:var(--s3,#b58229)}
 .stock-risk-row.risk-recovered strong{color:var(--s2,#39a27e)}
+
+@media(min-width:921px) and (max-width:1310px){
+ #serobar .wideLabel,#serobar #scheme span{display:none}
+ #serobar nav a,#serobar nav button{padding-inline:3px;font-size:12px}
+}
+@media(min-width:921px) and (max-width:1080px){
+ #serobar .logo{font-size:16px}
+ #serobar nav{gap:0}
+ #serobar nav a,#serobar nav button{font-size:11px}
+}
+
+@media(max-width:460px){
+ #serobar nav a,#serobar nav button{word-break:keep-all;overflow-wrap:anywhere;font-size:10px}
+ #serobar nav a span{max-width:100%}
+}

@@ -51,6 +51,8 @@ jobs:
           cp index.html data.json us-rates.json krw.js stock-risk.js valuation.json valuation.js valuation.css _site/
           python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
+          mkdir -p _site/discover
+          cp discover/index.html discover/board.js discover/data.json _site/discover/
           mkdir -p _site/macro
           cp macro/index.html _site/macro/
           mkdir -p _site/bongsoo
@@ -82,6 +84,7 @@ jobs:
           for route in guide opening bongsoo keunyong seongjin; do
             sed -i 's|src="../shell.js"|src="../shell.js?v=macro-1"|' "_site/$route/index.html"
           done
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=discover-1@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

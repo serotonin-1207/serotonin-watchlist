@@ -66,6 +66,7 @@
   const titles={
     "":"지수·수급",
     watch:"감시종목",
+    discover:"차기 주도주 발굴",
     macro:"매크로",
     opening:"미국 개장",
     find:"종목 검색",
@@ -102,6 +103,7 @@
   const groups=[
     ["지수·수급","", "M2 12h5l3-7 4 14 3-7h5",[]],
     ["감시종목","watch/", "M3 5h18v14H3z M7 15l3-4 3 2 4-5",[]],
+    ["차기 주도주 발굴","discover/", "M4 20L19 5 M9 5h10v10 M4 5v4 M2 7h4",[]],
     ["매크로","macro/", "M2 12h20 M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 2q-9 10 0 20q9-10 0-20",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["반등 확인일(FTD) 기록","app/#ftd"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
     ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 ETF","semi-etfs/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"],["화장품 세부 업종","keunyong/#beauty"]]],
@@ -121,6 +123,7 @@
     const current=links.length?links.some(([,p])=>p===(route==="app"?appPath():route+"/")):
       path.includes("#")?route==="app"&&path===appPath():route===path.split("/")[0];
     const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':
+      path==="discover/"?'<span>차기 주도주<span class="wideLabel"> 발굴</span></span>':
       path==="app/#usindex"?'<span>미국 지수<span class="wideLabel"> 투자</span></span>':
       label==="가치투자 전략"?'<span>가치투자<span class="wideLabel"> 전략</span></span>':label);
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}"${path.includes("#")?` data-app-route="${path}" aria-label="${label}"`:""} class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
