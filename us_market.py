@@ -14,6 +14,8 @@ NY = ZoneInfo("America/New_York")
 INDICES = {"SOX": ("^SOX", "SOXX", "SOXL"), "NDX": ("^NDX", "QQQ", "TQQQ"),
            "SPX": ("^GSPC", "SPY", "SPY"), "NASDAQ": ("^IXIC", "QQQ", "TQQQ")}
 HORIZONS = (5, 20, 60)
+# Use the same benchmarks as the five paper funds, including the Nasdaq Composite.
+FTD_FUNDS = {"SOX": ("SOXX", "SOXL"), "NASDAQ": ("QQQ", "QLD", "TQQQ")}
 
 
 def groups():
@@ -199,14 +201,37 @@ def alerts(s, breadth):
     return flags
 
 
+def ftd_returns(index, signal, sessions, series):
+    """Passive, adjusted USD returns. Never fill on the signal close or skip a missing open."""
+    if not sessions or signal not in sessions:
+        return None
+    start = sessions.index(signal) + 1
+    entry = sessions[start] if start < len(sessions) else None
+    result = dict(signal=signal, entry=entry, day=sessions[-1], sessions=len(sessions)-start, funds={})
+    for symbol in FTD_FUNDS[index]:
+        prices = series.get(symbol, {})
+        opening = prices.get(entry, {}).get("open") if entry else None
+        close = prices.get(sessions[-1], {}).get("close")
+        result["funds"][symbol] = (
+            dict(entry=round(opening, 4), close=round(close, 4), pct=round((close/opening-1)*100, 2))
+            if (opening or 0) > 0 and (close or 0) > 0 else None)
+    return result
+
+
 def generate(pool, now, cache=None, spec=None):
     spec = spec or groups()
     symbols = sorted({s for triple in INDICES.values() for s in triple})
     with ThreadPoolExecutor(4) as workers:
         series = dict(zip(symbols, workers.map(lambda sym: read_series(sym, now, cache), symbols)))
+    # QLD is the only additional series. A missing QLD bar must not suppress all market data.
     day = max(series["^GSPC"])
     if any(max(prices) != day for prices in series.values()):
         raise ValueError("US session dates differ")
+    for extra in sorted({etf for group in FTD_FUNDS.values() for etf in group} - set(series)):
+        try:
+            series[extra] = read_series(extra, now, cache)
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            print(f"FTD return unavailable for {extra}: {exc}")
     if spec.get("ndx_date", "") > day:
         spec = groups()
     cards = {}
@@ -226,6 +251,8 @@ def generate(pool, now, cache=None, spec=None):
             b["asof"] = spec.get("ndx_date", spec["asof"]) if name == "NDX" else spec["asof"]
         item.update(breadth=b, alerts=alerts(item, b), etf=etf, volume=volume if proxy else None,
                     history=history(timeline, series[etf]))
+        if name in FTD_FUNDS:
+            item["ftdReturns"] = ftd_returns(name, item["ftd"], [r["time"] for r in rows], series)
         cards[name] = item
     def ret(code, n):
         vals = list(series[code].values())

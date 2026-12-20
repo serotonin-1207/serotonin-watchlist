@@ -106,12 +106,12 @@ html[data-sero=dark][data-sero-palette]{
 [data-mark="observe"]{--mark:var(--line)}
 [data-mark="observe"] .interestOpen span{color:var(--sub)}
 .watchdesk .interestList{display:grid;gap:6px;margin:5px 0 14px}
-.dnSignals,#dnResearch{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-align:left;min-width:0}
+.dnSignals{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-align:left;min-width:0}
 .dnSignals a{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-height:36px;font-size:13px;color:inherit;text-decoration:none}
 .dnSignals a+a{border-top:1px solid var(--line)}
 .dnSignals b,#dnResearch summary span{color:var(--accent)}
 .dnSignals a:hover{text-decoration:underline}
-#dnResearch{margin:10px 0;font-size:14px;line-height:1.55;width:100%;grid-column:1/-1}
+#dnResearch{color:var(--text);min-width:0;text-align:left;margin:10px 0;font-size:14px;line-height:1.55;width:100%;grid-column:1/-1}
 #dnResearch h2{margin:0;font-size:17px}
 #dnResearch p{color:var(--sub);font-size:13px;margin:4px 0}
 #dnResearch details{border-top:1px solid var(--line)}
@@ -120,8 +120,7 @@ html[data-sero=dark][data-sero-palette]{
 #dnResearch .card:focus-visible{outline:2px solid var(--accent)}
 .dnEvidence{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;color:var(--sub);font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums}
 .dnEvidence b{color:var(--text);font-size:13px}
-@media(max-width:550px){.watchdesk #dnResearch{background:none;border:0;padding:0}}
-#dnResearch strong{color:var(--up)}
+#dnResearch strong:not([data-state]){color:var(--up)}
 .watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
 .watchdesk .side .sectorRanks>.ix-line{margin-top:6px}
 .sectorTop,.sectorRanks{display:contents}
@@ -511,10 +510,8 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 #dnResearch h3{font-size:16px;margin:12px 0 5px}
 .dbFilters,.dbLine{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;margin:8px 0}
 .dbFilters>*{flex:1 1 160px;padding:10px;min-width:0;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;font:inherit}
-.dbGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.dbGrid .dbCard{display:block;min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;font-size:13px;line-height:1.7}
-.dbCard:hover,.dbCard:focus-visible{border-color:var(--accent)}
-.dbCard .dbLine:first-child{font-size:16px;margin-top:0}
+.dbCard,.dnLineCard{font-size:13px;line-height:1.65}
+.dbCard .dbFacts{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
 .dbCard .dbLine:nth-child(2) b{color:var(--accent)}
 .dbCard small{font-size:12px;color:var(--sub)}
 .dbCard svg{width:100%;display:block}

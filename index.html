@@ -60,6 +60,8 @@
   .hold .card { margin:0; }
   .ix-sum i { font-style:normal; white-space:nowrap; } .ix-sum .up { color:var(--up); font-weight:700; } .ix-sum .down { color:var(--down); font-weight:700; }
   .ix-row .f { grid-column:1 / -1; font-size:11px; color:var(--sub); line-height:1.35; }
+  .ix-row .ixFund a { display:block;background:color-mix(in srgb,var(--accent) 7%,var(--card));padding:6px 8px;text-decoration:none;border-radius:7px;color:var(--text);font-variant-numeric:tabular-nums }
+  .ix-row .ixFund a:hover { text-decoration:underline }
   .ix-row .f.divider { border-top:1px solid var(--line); padding-top:4px; }
   .ix-signal-dot { display:inline-block; width:7px; height:7px; margin-inline-end:7px; border-radius:50%; vertical-align:.08em; background:var(--signal-color); }
   .ix-signal-dot.good { --signal-color:var(--s2); }
@@ -109,15 +111,15 @@
   .tabs.strats button { flex:0 1 auto; border:1px solid var(--accent); border-radius:10px; padding:8px 11px; font-size:14px; }
   .tabs.strats button.none { opacity:.55; }
   body[data-davars]:not([data-stock-search]) :is(#list,#sum,#focus,#grp,#view,#boxes,#xnote,#sort,#when) {display:none!important}
-  .dnLines{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;margin:12px 0;font-size:14px;line-height:1.6}
+  .dnLines{margin:12px 0;font-size:14px;line-height:1.6}
   .dnLines summary{cursor:pointer;padding:4px 0}
   .dnLines p,.dnNum,.dnLineCard small{color:var(--sub)}
   .dnChoices{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
   .dnLines :is(button,input,select){background:var(--card);color:var(--text);border-radius:9px;border:1px solid var(--line);padding:9px;min-width:0;max-width:100%;font:inherit;cursor:pointer}
   .dnLines input{flex:1 1 170px}
   .dnLines button[aria-pressed=true]{background:var(--accent);color:white}
-  .dnResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin:8px 0}
-  .dnLineCard{display:block;min-width:0;border:1px solid var(--line);padding:12px;border-radius:11px;color:inherit;text-decoration:none;font-variant-numeric:tabular-nums}
+  .dnResults{margin:10px 0 14px}
+  .dnLineCard{font-variant-numeric:tabular-nums}
   .dnLineCard:hover{border-color:var(--accent)}
   .dnLineCard svg{display:block;width:100%;margin:6px 0}
   .dnLines summary strong,.dnLineCard [data-state=fail]{color:#e75a55}
@@ -391,7 +393,7 @@
   .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
             background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
-</style><link rel="stylesheet" href="desk.css?v=macro-1"><script defer src="shell.js?v=macro-1"></script></head>
+</style><link rel="stylesheet" href="desk.css?v=davars-2"><script defer src="shell.js?v=macro-1"></script></head>
 <body>
 <header>
   <nav class="pages"><a href="./">지수·수급</a><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
@@ -432,7 +434,7 @@
 <script src="krw.js"></script>
 <script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=macro-1"></script>
+<script src="desk.js?v=davars-2"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -495,22 +497,21 @@ function mountLines(m, detector){
     <p>${esc(data.date)} 종가 · ${data.total.toLocaleString()}종목 점검 · 양대 지수 FTD ${ftd}/2 · <b>${scan.ready?"시장 조건 통과":"모의 신규 진입 보류"}</b></p>
     <p>당일 동반 돌파　${data.waves.map(g=>esc(g.name)+" "+g.count).join(" · ")||"없음"}</p>
     <details><summary>수평선과 첫 눌림 읽는 법</summary>
-    <p>최대 126거래일 안에서 10거래일 이상 떨어진 고점 두 개가 1.5% 이내이고 사이에 5% 이상 조정했을 때 높은 쪽에 점선을 긋습니다. 고점은 양쪽 두 거래일로 확인합니다. 실선은 종가입니다.</p>
+    <p>최대 126거래일 안에서 10거래일 이상 떨어진 고점 두 개가 1.5% 이내이고 사이에 5% 이상 조정했을 때 높은 쪽에 점선을 긋습니다. 고점은 양쪽 두 거래일로 확인합니다. 실선은 종가, 회색 점선은 150일선, 가로 점선은 저항선입니다.</p>
     <p>8주 고가와 수평선은 기준이 달라 서로 다른 가격이 표시될 수 있습니다. 저항 아래 5%부터 접근, 종가가 선을 넘고 직전 50일 평균 거래량의 1.3배 이상이면 첫 돌파입니다. 이후 15거래일 안에 저가가 전일 종가보다 낮고 선의 +2% 이내로 내려온 첫날, 종가로 지키고 돌파일보다 거래량이 줄면 첫 눌림 지지입니다. 종가가 선 아래면 그날 실패로 표시합니다.</p>
     <p>같은 섹터 두 종목 이상이 당일 처음 돌파하면 동반 돌파입니다. 장기 매집 겹침은 ${data.week?esc(data.week)+" 마감 주봉 기준":"주봉 자료 대기 중"}입니다. 수치는 프로그램 기본값입니다. 종가 연구 목록이며 아래 모의 감시와 구분됩니다.</p></details>
     <div class="dnChoices">${tabs.map(([k,v,n])=>`<button type="button" data-phase="${k}">${esc(v)} ${n}</button>`).join("")}</div>
     <div class="dnChoices"><select aria-label="수평선 섹터"><option value="">전체 섹터</option>${Array.from(new Set(items.map(x=>x.group))).sort().map(g=>`<option>${esc(g)}</option>`).join("")}</select>
     <input type="search" placeholder="종목명·코드 검색" aria-label="수평선 종목 검색"></div>
-    <div class="dnNum" aria-live="polite"></div><div class="dnResults"></div><button type="button" class="dnMore">12개 더 보기</button></details>`;
+    <div class="dnNum" aria-live="polite"></div><div class="grid dnResults"></div><button type="button" class="dnMore">12개 더 보기</button></details>`;
   const query=root.querySelector("input"),group=root.querySelector("select"),more=root.querySelector(".dnMore");
   let phase="all", limit=6;
   function draw(x){
-    const a=x.spark, mn=Math.min(...a,x.pivot), mx=Math.max(...a,x.pivot),y=v=>5+61*(mx-v)/(mx-mn||1);
     const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
-    return `<a class="dnLineCard" href="${url}" target="_blank" rel="noopener">
-      <b>${esc(x.name)} · ${price(x.close)}</b><div>${esc(x.group)} · <strong data-state="${x.status}">${esc(data.labels[x.status])}</strong></div>
+    return `<a class="card dnLineCard" href="${url}" target="_blank" rel="noopener">
+      ${dnHeading(x,m)}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${x.status}">${esc(data.labels[x.status])}</strong></div>
       <div>${x.overlap?"<b>장기 매집 겹침</b>　":""}${x.sectorBreaks>=2?"섹터 동반 돌파 "+x.sectorBreaks:""}</div>
-      <svg viewBox="0 0 300 72" role="img" aria-label="일별 종가와 수평 저항선"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${a.map((v,i)=>(i*298/(a.length-1)+1).toFixed(1)+","+y(v).toFixed(1)).join(" ")}"/><path stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" d="M0 ${y(x.pivot)}h300"/></svg>
+      <div role="img" aria-label="일별 종가와 수평 저항선">${spark({spark:x.spark,ma:x.ma,referencePivot:x.pivot})}</div>
       <div>저항 <b>${price(x.pivot)}</b> · 선 대비 ${pct(x.gap)} · 거래량 ${x.ratio}배</div>
       <small>고점 ${x.tests.map(d=>esc(d.slice(5))).join(" · ")}${x.breakDay?"　돌파 "+esc(x.breakDay.slice(5))+" "+x.breakRatio+"배":""}</small>
       ${x.testDay?`<div>첫 눌림 ${esc(x.testDay.slice(5))} · 저가 ${price(x.testLow)} · 거래량 ${x.dry?"감소":"미감소"}</div>`:""}</a>`
@@ -597,6 +598,10 @@ function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${p
       <div class="dnAxis"><small>${esc(c.start.slice(5))}</small><small>${c.ma?.at(-1)==null?"150일선 자료 부족":n+"거래일"}</small><small>${esc(c.date.slice(5))}</small></div>
       <div class="dnStage">${st?`<b class="st st${Number(st.stage)}">${Number(st.stage)}단계 ${esc(st.name)}</b><small>${st.weeks}주째 · 30주선 ${st.dist>=0?"위":"아래"} ${Math.abs(st.dist).toFixed(1)}%</small>`:"주봉 단계 자료 부족"}</div>`;
   }
+function dnHeading(x,market) {
+  return `<div class="top"><div class="nm">${esc(x.name)}<span class="cd">${esc(x.code)}${market==="US"?" · 미국":""}</span></div>
+    <div class="px"><b>${money({market,price:x.close})}</b></div></div>`;
+}
 function spark(r) {
   const s = r.spark || [], m = r.ma || [];
   if (s.length < 2) return "";
@@ -1056,7 +1061,7 @@ function tabs() {
   });
   const strategy = catalog?.find(item => item.label === strat);
   document.body.toggleAttribute("data-davars",strat===DN5||strat===DETECTOR);
-  window.Desk?.showAccumulation?.(mk, strat===DETECTOR, davarsCard);
+  window.Desk?.showAccumulation?.(mk, strat===DETECTOR, davarsCard, {spark,dnHeading});
   if(strat===DN5) showV5();
   if(strat===DN5||strat===DETECTOR) mountLines(mk,strat===DETECTOR);
   const paper = $("strategyPaper");
@@ -1148,6 +1153,8 @@ async function boot() {
   else if (HOME_PAGE) {
     window.Desk?.sync();
     drawIndices();
+    loadFtdFunds();
+    setInterval(loadFtdFunds, 900000);
     if (location.hash) requestAnimationFrame(() => window.Desk?.homeSection(location.hash));
   } else {
     init();
@@ -2287,6 +2294,33 @@ function ixBuyWarning(x, ftd) {
   return reasons.length ? `${reasons.join(" · ")} [IBD 방식]` : "";
 }
 // FTD 상태와 반등 경과를 첫 두 줄에 표시한다. 판정 출처는 trading/ftd.py (app/data.json → build.py ftd_notes).
+let ftdFundModel;
+async function loadFtdFunds() {
+  if (!HOME_PAGE || document.hidden) return;
+  const sources=["app/us-market.json","https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/us-market.json"];
+  await Promise.allSettled(sources.map(async url=>{
+    const res=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout?.(8000)});
+    if(!res.ok)return;
+    const m=await res.json();
+    if (!m?.cards || !m.day || !("ftdReturns" in (m.cards.SOX||{})) || (ftdFundModel && m.day<ftdFundModel.day)) return;
+    if (ftdFundModel?.day===m.day && !url.startsWith("https:")) return;
+    ftdFundModel=m;
+    drawIndices();
+  }));
+}
+function ftdFundLine(base,signal) {
+  const symbols=base?.code==="^SOX"?["SOXX","SOXL"]:base?.code==="^IXIC"?["QQQ","QLD","TQQQ"]:null;
+  if (!symbols || !HOME_PAGE) return "";
+  const calc=ftdFundModel?.cards?.[base.code==="^SOX"?"SOX":"NASDAQ"]?.ftdReturns;
+  const synced=calc && calc.signal===signal && calc.day===base.date;
+  const note=!synced?"수익률 집계 대기":!calc.entry?"다음 거래일 시가 진입 대기":
+    `${calc.entry.slice(5)} 시가 → ${calc.day.slice(5)} 종가 · 가정 수익률`;
+  const rows=symbols.map(symbol=>{
+    const v=synced && calc.entry ? calc.funds?.[symbol]?.pct:null;
+    return Number.isFinite(v)?`${symbol} <b style="color:var(${v>0?"--up":v<0?"--down":"--text"})">${pct(v)}</b>`:symbol+(synced && calc.entry?" 대기":"");
+  });
+  return `<span class="f ixFund"><a href="app/#usindex">${rows.join(" · ")} ↗<br><small>${esc(note)}</small></a></span>`;
+}
 function ftdLine(f, base, price) {
   if (!f || !f.label) return "";
   const md = (d) => String(d || "").slice(5), pc = (v) => `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
@@ -2317,6 +2351,7 @@ function ftdLine(f, base, price) {
   rows[0] = ixSignalDot(ftdTone) + rows[0];
   let html = rows.map((r) => `<span class="f">${r}</span>`).join("");
   if (f.state === "uptrend") {
+    if(!f.broken && f.ftd?.date) html += ftdFundLine(base,f.ftd.date);
     const dates = f.dist || [];
     const distributionTone = dates.length >= 4 ? "bad" : dates.length ? "neutral" : "good";
     html += `<span class="f divider">${ixSignalDot(distributionTone)}분산일 <b class="${dates.length >= 4 ? "warnb" : ""}">${dates.length}회</b> <small>· 쌓일수록 상승세 약화 신호</small></span>`;
@@ -2627,7 +2662,7 @@ function drawIndices() {
     if (HOME_PAGE) { c.stage = x.stage; c.risk = x.risk; }
     c.warning = ixBuyWarning(x, c.ftd);
     c.ftdPending = !c.ftd?.label;
-    c.ftdBase = { date: x.last_close_date, close: x.last_close,
+    c.ftdBase = { code:x.code, date: x.last_close_date, close: x.last_close,
       unit: us ? "주" : "천 주", volumeName: x.code === "^SOX" ? "SOXX " : "" };
     return ixRow(c);
   };

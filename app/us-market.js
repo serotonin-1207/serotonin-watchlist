@@ -77,6 +77,24 @@
       <div class="umRel"><b>반도체 상대강도</b><small>SOXX − QQQ</small>${model.relative.map((v,i)=>`<span>${[1,5,20][i]}일 <b>${pct(v)}p</b></span>`).join("")}</div>
       <article class="umHistory"><h3>과거 유사 사례 <small>${names[active]} → ${s.etf} · ${s.history.n}건</small></h3>${cases(s)}</article>`;
   }
+  function ftdFunds(){
+    const groups=[["SOX",["SOXX","SOXL"]],["NASDAQ",["QQQ","QLD","TQQQ"]]];
+    return `<article class="umFTD"><h3>FTD 이후 ETF 누적 수익률 <small>미국 ${model.day} 종가</small></h3>
+      <p>각 지수의 유효 FTD 확정 다음 거래일 시가에 매수해 계속 보유한 경우입니다. 달러 기준 수정주가로 계산하며 수수료·세금·환율은 제외합니다. 실제 모의계좌 성과는 아래에서 확인하세요.</p>
+      <div class="umCols">${groups.map(([key,symbols])=>{
+        const card=model.cards[key], data=card.ftdReturns;
+        const ready=card.ftd && data?.signal===card.ftd && data?.day===model.day;
+        const note=!card.ftd?"FTD 미완성":!ready?"자료 대기":!data.entry?"진입 대기":"";
+        const when=note || `${data.entry.slice(5)} 시가 → ${model.day.slice(5)} 종가 · ${data.sessions}거래일`;
+        return `<section><b>${names[key]}</b> <small>${card.ftd?card.ftd+" FTD":"FTD 미완성"}</small>
+         <div class="umPeriod">${when==="진입 대기"?"다음 거래일 시가 기준 · 마감 후 집계":when}</div>
+         ${symbols.map(symbol=>{
+           const r=ready && data.funds?.[symbol], valid=!note && Number.isFinite(r?.pct);
+           return `<div class="umEtf"><b>${symbol}</b><small>${valid?"$"+num(r.entry)+" → $"+num(r.close):""}</small>
+             <strong class="${valid && r.pct>0?"umGain":valid && r.pct<0?"umLoss":""}">${valid?pct(r.pct):note||"자료 대기"}</strong></div>`;
+         }).join("")}</section>`;
+      }).join("")}</div></article>`;
+  }
   function funds(){
     const target = root.querySelector(".umFunds");
     if (!target) return;
@@ -97,6 +115,7 @@
       <p>재진입은 유효 FTD, 50일선 회복, 30주선 상승을 함께 확인하고 계획 비중의 1/3부터 검토합니다. 레버리지는 2단계도 확인합니다. 모의전략과 별도인 관찰 기준입니다. [와인스타인·클로드·프로그램 기본값]</p>
       <p>미국 정규장 마감 후 전 종목 검색 때 갱신 · Yahoo Finance 일봉 · Nasdaq 및 S&P 500 구성 목록 · SOXQ 보유 주식. 금요일 휴장 주의 주봉은 다음 주 첫 종가부터 반영합니다.</p></details>
       <details class="umOpening"><summary>미국 개장 상세 · SOXX 첫 30분과 거래량, 금리·발표 일정</summary></details>
+      ${ftdFunds()}
       <article><h3>ETF 모의전략 현황</h3><p>나스닥100은 비교용입니다. QQQ·QLD·TQQQ 모의매매는 나스닥 종합을 따릅니다.</p><div class="umFunds"></div></article>`;
     detail();
     funds();
@@ -140,7 +159,7 @@
       const results=await Promise.allSettled(["us-market.json","https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/us-market.json"].map(read));
       const best=results.map(r=>r.value).filter(Boolean).sort((a,b)=>b.day.localeCompare(a.day))[0];
       if(!best)throw Error();
-      if(!model || best.day>model.day){model=best;render()}
+      if(!model || best.day>model.day || (best.day===model.day && JSON.stringify(best.cards)!==JSON.stringify(model.cards))){model=best;render()}
       last=Date.now();
     }catch{
       if(!model)root.innerHTML='미국 종가 자료를 불러올 수 없습니다. <button data-retry>다시 시도</button>';

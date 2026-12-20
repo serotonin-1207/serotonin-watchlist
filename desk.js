@@ -190,31 +190,35 @@ window.Desk = (() => {
       <small>조건 충족 / 분석 종목 · 기관 매수 미확인</small></section>`;
   }
   const baseCache=new Map();
-  function basePlot(x){
-    const a=x.weekly, n=a.length, lo=Math.min(...a),hi=Math.max(...a), dx=300/n;
-    const path=a.map((v,i)=>((i+.5)*dx).toFixed(1)+","+(64-58*(v-lo)/(hi-lo||1)).toFixed(1)).join(" ");
-    const bars=x.volumes.map((v,i)=>`<rect x="${(i*dx).toFixed(1)}" y="${104-v*.32}" width="${Math.max(1,dx-1)}" height="${Math.max(.6,v*.32)}" fill="${i===n-1-x.age?"var(--accent)":"var(--sub)"}" opacity="${i===n-1-x.age?1:.45}"/>`).join("");
-    return `<svg viewBox="0 0 300 106" role="img" aria-label="${n}주 종가와 거래량"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${path}"/>${bars}</svg>`;
+  function basePlot(x,spark){
+    const a=x.weekly, n=a.length, dx=300/n;
+    const ma=a.map((v,i)=>i<29?null:a.slice(i-29,i+1).reduce((s,x)=>s+x,0)/30);
+    const bars=x.volumes.map((v,i)=>{
+      const h=Math.min(26,Math.max(1,v*.26)),hot=i===n-1-x.age;
+      return `<rect x="${(i*dx+1).toFixed(1)}" y="${(27-h).toFixed(1)}" width="${Math.max(1,dx-2)}" height="${h.toFixed(1)}" rx="1" fill="${hot?"var(--accent)":"var(--sub)"}" opacity="${hot?1:.42}"/>`;
+    }).join("");
+    return `<div class="dnPlot" role="img" aria-label="${n}주 종가와 거래량">
+      ${spark({spark:a,ma,referencePivot:x.pivot})}
+      <svg class="dnVol" viewBox="0 0 300 28" preserveAspectRatio="none">${bars}</svg></div>`;
   }
-  function baseCard(x,m,labels){
-    const price=v=>m==="KR"?v.toLocaleString("ko-KR")+"원":"$"+v.toLocaleString("en-US",{maximumFractionDigits:4});
+  function baseCard(x,m,labels,{spark,dnHeading}){
     const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
     const benchmark=({KOSPI:"코스피",KOSDAQ:"코스닥",US:"나스닥 종합"})[x.board];
-    return `<a class="dbCard" href="${url}" target="_blank" rel="noopener">
-      <div class="dbLine"><b>${esc(x.name)}${m==="KR"?" · "+esc(x.code):""}</b><b>${price(x.close)}</b></div>
+    return `<a class="card dbCard" href="${url}" target="_blank" rel="noopener">
+      ${dnHeading(x,m)}
       <div class="dbLine"><span>${esc(x.group)}</span><b>${esc(labels[x.phase-1])}</b></div>
-      ${basePlot(x)}
-      <div class="dbLine"><small>${x.weekly.length}주 종가 · 주간 거래량</small><small>와인스타인 ${x.stage?x.stage+"단계":"자료 부족"}</small></div>
-      <div>${x.burst} 거래량 <b>${x.multiple}배</b> · ${x.age}주 전</div>
+      ${basePlot(x,spark)}
+      <div class="dbLine"><small>${x.weekly.length}주 종가 · 주간 거래량</small><span class="st st${Number(x.stage)||0}">와인스타인 ${x.stage?x.stage+"단계":"자료 부족"}</span></div>
+      <div class="dbFacts">${x.burst} 거래량 <b>${x.multiple}배</b> · ${x.age}주 전</div>
       ${x.dry?`<div>${x.dry} 4주 평균 거래량 ${x.shrink}% 감소</div>`:""}
       ${x.held?`<div>${x.ref.slice(5)} → ${x.held.slice(5)} 저점 방어<br>${benchmark} ${pct(x.market)} · 종목 ${pct(x.stock)}</div>`:""}
       ${x.qualified?`<div>매집 유력 첫 관측 ${x.qualified}</div>`:""}
       ${x.again?`<div>상승 거래량 재급증 ${x.again} · ${x.againRatio}배</div>`:""}
       <div>4주 ${benchmark} 대비 ${pct(x.rs)}p · 이번 주 ${x.volume}배</div>
-      <div>직전 8주 고가 ${price(x.pivot)} · ${x.over?"상회":"미돌파"}</div>
+      <div>직전 8주 고가 ${money({market:m,price:x.pivot})} · ${x.over?"상회":"미돌파"}</div>
       <small>${!x.gate?"시장 조건 미충족":x.stage===4?"4단계 매수 제한":!x.stage?"주봉 자료 부족":"시장 조건 충족"} · 연구용</small></a>`;
   }
-  async function mountBase(el,m,scan,requested){
+  async function mountBase(el,m,scan,requested,charts){
     const key=m+scan.week;
     try{
       if(!baseCache.has(key))baseCache.set(key,fetch("davars-"+m+".json?w="+scan.week).then(r=>r.json()));
@@ -225,7 +229,7 @@ window.Desk = (() => {
       const rows=groups.flatMap(g=>g.items.map(x=>({...x,group:g.name}))).sort((a,b)=>b.phase-a.phase||b.rs-a.rs);
       const opts=groups.map(g=>`<option value="${esc(g.name)}">${esc(g.name)} · ${g.hits}/${g.n}${g.active?" 동반":""}</option>`);
       const option=(v,l)=>`<option value="${v}">${l}</option>`;
-      el.innerHTML=`<h3>52주 매집 과정</h3>
+      el.innerHTML=`<h3>52주 매집 과정</h3><p>실선은 주봉 종가, 회색 점선은 30주선, 가로 점선은 직전 8주 고가입니다. 아래 막대는 주간 거래량입니다.</p>
         <p>${scan.date} 마감 · ${model.listed.toLocaleString()}종목 중 ${model.total.toLocaleString()}종목 분석 · 매수 주체 미확인 · 자동 주문 없음</p>
         <div class="dbFilters"><input aria-label="장기 매집 후보 검색" placeholder="종목명·코드" type="search">
         <select aria-label="장기 매집 구간">${option(0,"매집 유력 이상")}${option(-1,"전 구간")}${labels.map((s,i)=>option(i+1,esc(s))).join("")}</select>
@@ -242,7 +246,7 @@ window.Desk = (() => {
         <div class="dbStudy"><b>구간 이상</b><b>표본</b><b>상승</b><b>중앙값</b><b>−8% 도달</b>
         ${study.map(t=>`<span>${esc(labels[t.phase-1])}</span><span>${t.n}${t.n<20?"*":""}</span><span>${Math.round(100*t.wins/t.n)}%</span><span>${pct(t.median)}</span><span>${Math.round(100*t.stop/t.n)}%</span>`).join("")}</div>
         <p>* 20건 미만 주의 · 현재 상장 목록과 보유 시세만 사용해 생존 편향이 있습니다. 구간 간 중복 가능 · 비용과 손절 미반영 · V5 체결 성과와 별도입니다.</p></details>
-        <div class="dbGrid"></div><button type="button" class="dbMore">12개 더 보기</button>`;
+        <div class="grid dbGrid"></div><button type="button" class="dbMore">12개 더 보기</button>`;
       const [phase,sector]=el.querySelectorAll("select"),query=el.querySelector("input"), more=el.querySelector("button");
       if(requested && groups.some(g=>g.name===requested)){sector.value=requested;phase.value="-1"}
       let limit=12;
@@ -250,7 +254,7 @@ window.Desk = (() => {
         const text=query.value.trim().toLowerCase(),p=Number(phase.value);
         const list=rows.filter(x=>(!sector.value||sector.value===x.group)&&(!text||(x.name+" "+x.code).toLowerCase().includes(text))&&(p<0||(p===0?x.phase>=4:x.phase===p)));
         el.querySelector(".dbCount").textContent=`${list.length}종목 · 구간순, 같은 구간은 4주 상대강도순`;
-        el.querySelector(".dbGrid").innerHTML=list.slice(0,limit).map(x=>baseCard(x,m,labels)).join("")||"<p>조건에 맞는 후보가 없습니다.</p>";
+        el.querySelector(".dbGrid").innerHTML=list.slice(0,limit).map(x=>baseCard(x,m,labels,charts)).join("")||"<p>조건에 맞는 후보가 없습니다.</p>";
         more.hidden=limit>=list.length;
       }
       query.oninput=()=>{if(query.value)phase.value="-1";limit=12;paint()};
@@ -259,7 +263,7 @@ window.Desk = (() => {
       paint();
     }catch{baseCache.delete(key);el.textContent="장기 매집 주봉 자료 대기 · 기존 단기 탐지는 아래에서 확인하세요."}
   }
-  function showAccumulation(m,visible,renderCard){
+  function showAccumulation(m,visible,renderCard,charts){
     const panel=$("dnResearch");
     if(!panel)return;
     panel.hidden=!visible;
@@ -282,7 +286,7 @@ window.Desk = (() => {
       ${scan.groups.filter(g=>g.active).map(group).join("")||"<p>동반 신호 없음</p>"}
       <details ${scan.groups.some(g=>g.name===selected&&!g.active)?"open":""}><summary>확산 전 섹터 보기</summary>${scan.groups.filter(g=>!g.active).map(group).join("")}</details>
       <p>실제 돌파에 가까운 후보는 다바스 V5 탭에서 확인하세요.</p>`;
-    if(scan.baseInfo)mountBase(panel.querySelector(".dbBase"),m,scan,requested);
+    if(scan.baseInfo)mountBase(panel.querySelector(".dbBase"),m,scan,requested,charts);
   }
   function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];
