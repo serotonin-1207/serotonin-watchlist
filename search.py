@@ -2,7 +2,7 @@
 
 GitHub Actions(.github/workflows/search.yml)에서 표준 라이브러리와 옆의 build.py·weinstein.py 만으로 돈다. 결과는
 `search` 브랜치(커밋 하나, 덮어씀)에 올라간다: index.json(검색 목록) + s/<시장>_<코드>.json(종목 하나의 숫자).
-판정 문장은 find/index.html 이 이 숫자로 만든다. 목록과 가격은 네이버, 미국 일봉은 Yahoo. 키·계정 없음.
+목록은 네이버·KIND·Nasdaq Trader, 일봉은 네이버·Yahoo. 키·계정 없음.
 
     python search.py --out DIR                        # 전 종목
     python search.py --out DIR --only KR:005930,US:NET  # 시험용
@@ -112,6 +112,27 @@ def konex(fetch=get):
             yield dict(m="KR", code=cells[2], name=cells[0], en="", ex="KONEX", etf=False, cap=0)
 
 
+def konex_list(log=print, path=HERE / "konex.json", refresh=False):
+    """KIND can reject overseas CI requests. Refresh the backup from the domestic publisher."""
+    try:
+        live = {x["code"]: x["name"] for x in konex() if x["name"]}
+    except (OSError, ValueError):
+        live = {}
+    if live:
+        if refresh:
+            backup = dict(as_of=datetime.now(build.KST).date().isoformat(), companies=live)
+            temp = path.with_suffix(".tmp")
+            temp.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            temp.replace(path)
+        companies = live
+    else:
+        backup = json.loads(path.read_text(encoding="utf-8"))
+        log(f"KONEX: using KIND snapshot {backup['as_of']}")
+        companies = backup["companies"]
+    return [dict(m="KR", code=code, name=name, en="", ex="KONEX", etf=False, cap=0)
+            for code, name in companies.items() if re.fullmatch(r"[A-Z0-9]{6}", code) and name]
+
+
 def us_directory(filename, fetch=get):
     """Include exchange-listed funds and stocks missing from the market-cap feed."""
     raw = fetch("https://www.nasdaqtrader.com/dynamic/SymDir/" + filename)
@@ -131,7 +152,7 @@ def all_listings(log=print):
     by_key = {(r["m"], r["code"]): r for r in listing_kr() + listing_us()}
     for src in ("KONEX", "nasdaqlisted.txt", "otherlisted.txt"):
         try:
-            rows = list(konex() if src == "KONEX" else us_directory(src))
+            rows = konex_list(log) if src == "KONEX" else list(us_directory(src))
         except (OSError, ValueError) as exc:
             log(f"listing unavailable: {src} ({type(exc).__name__})")
             continue
@@ -385,6 +406,9 @@ def push(folder, repo, token):
 
 def main(argv=None):
     argv = list(argv if argv is not None else sys.argv[1:])
+    if "--refresh-konex" in argv:
+        print(f"KONEX: {len(konex_list(refresh=True))}")
+        return 0
     opt = lambda name: argv[argv.index(name) + 1] if name in argv else None  # noqa: E731
     only = set(opt("--only").split(",")) if opt("--only") else None
     out = Path(opt("--out") or tempfile.mkdtemp(prefix="search_"))
