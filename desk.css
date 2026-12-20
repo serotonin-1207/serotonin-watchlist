@@ -506,3 +506,21 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
  #serobar nav a,#serobar nav button{word-break:keep-all;overflow-wrap:anywhere;font-size:10px}
  #serobar nav a span{max-width:100%}
 }
+
+.dbBase{padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+#dnResearch h3{font-size:16px;margin:12px 0 5px}
+.dbFilters,.dbLine{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;margin:8px 0}
+.dbFilters>*{flex:1 1 160px;padding:10px;min-width:0;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;font:inherit}
+.dbGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.dbGrid .dbCard{display:block;min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;font-size:13px;line-height:1.7}
+.dbCard:hover,.dbCard:focus-visible{border-color:var(--accent)}
+.dbCard .dbLine:first-child{font-size:16px;margin-top:0}
+.dbCard .dbLine:nth-child(2) b{color:var(--accent)}
+.dbCard small{font-size:12px;color:var(--sub)}
+.dbCard svg{width:100%;display:block}
+.dbStudy{display:grid;grid-template-columns:1.7fr .8fr 1fr 1.1fr 1.2fr;text-align:right;font-size:13px}
+.dbStudy>*{padding:5px 0;border-bottom:1px solid var(--line)}
+.dbStudy>*:nth-child(5n+1){text-align:left}
+.dbMore{display:block;margin:15px auto;padding:9px 16px;border-radius:10px;border:1px solid var(--line);color:var(--accent);background:var(--card);cursor:pointer}
+.dbMore[hidden]{display:none}
+@media(max-width:500px){.dbStudy{font-size:11px}.dbFilters>*{flex-basis:116px}.dbFilters input{flex-basis:100%}}

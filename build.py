@@ -712,6 +712,25 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def split_base(data, folder):
+    """Only the selected market downloads the long weekly charts. Small preview for the phone."""
+    for market in ("KR", "US"):
+        scan = data.get("accumulation", {}).get(market, {})
+        base = scan.pop("base", None)
+        target = folder / f"davars-{market}.json"
+        if not base:
+            target.write_text("{}", encoding="utf-8")
+            continue
+        base["week"] = scan["week"]
+        target.write_text(json.dumps(base, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        picks = [dict(code=s["code"],name=s["name"],phase=s["phase"],group=g["name"],burst=s["burst"],
+                      multiple=s["multiple"],rs=s["rs"],held=s.get("held"),stock=s.get("stock"),market=s.get("market"))
+                 for g in base["groups"] for s in g["items"] if s["phase"]>=4]
+        picks.sort(key=lambda x:(-x["phase"],-x["rs"]))
+        scan["baseInfo"] = dict(labels=base["labels"],total=base["total"],count=len(picks),preview=picks[:10],
+                                sectors=[g["name"] for g in base["groups"] if g["active"]])
+
+
 def davars_rows(data):
     """Supplement chart data without adding research picks to watchlist counts."""
     known = {(r["market"], r["code"]) for r in data["rows"] if r.get("ok")}
@@ -806,6 +825,7 @@ def main(argv=None):
             data["davars5"] = json.loads((HERE / "davars5.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data["davars5"] = {}
+        split_base(data, HERE)
         data["davarsRows"] = davars_rows(data)
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()

@@ -184,9 +184,80 @@ window.Desk = (() => {
     const href=name=>"watch/?"+new URLSearchParams({market:m,acc:name})+"#s="+encodeURIComponent("다바스 매집 탐지");
     return `<section class="dnSignals">
       <a href="${href("")}"><b>다바스 매집 후보</b><small>${esc(scan.date)} 주봉 ›</small></a>
+      ${scan.baseInfo?`<a href="${href("")}"><b>장기 매집 유력 이상 ${scan.baseInfo.count}종목</b><small>52주 ›</small></a>${scan.baseInfo.sectors.map(name=>`<a href="${esc(href(name))}">${esc(name)}<small>장기 동반 ›</small></a>`).join("")}`:""}
       ${groups.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} <b>${g.hits}/${g.n}</b></span><small>${esc(g.since.slice(5))}부터 ›</small></a>`).join("") || "<small>동반 신호 없음</small>"}
       ${tracking.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} ${g.hits}/${g.n}</span><small>개별 후보 · 확산 전 ›</small></a>`).join("")}
       <small>조건 충족 / 분석 종목 · 기관 매수 미확인</small></section>`;
+  }
+  const baseCache=new Map();
+  function basePlot(x){
+    const a=x.weekly, n=a.length, lo=Math.min(...a),hi=Math.max(...a), dx=300/n;
+    const path=a.map((v,i)=>((i+.5)*dx).toFixed(1)+","+(64-58*(v-lo)/(hi-lo||1)).toFixed(1)).join(" ");
+    const bars=x.volumes.map((v,i)=>`<rect x="${(i*dx).toFixed(1)}" y="${104-v*.32}" width="${Math.max(1,dx-1)}" height="${Math.max(.6,v*.32)}" fill="${i===n-1-x.age?"var(--accent)":"var(--sub)"}" opacity="${i===n-1-x.age?1:.45}"/>`).join("");
+    return `<svg viewBox="0 0 300 106" role="img" aria-label="${n}주 종가와 거래량"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${path}"/>${bars}</svg>`;
+  }
+  function baseCard(x,m,labels){
+    const price=v=>m==="KR"?v.toLocaleString("ko-KR")+"원":"$"+v.toLocaleString("en-US",{maximumFractionDigits:4});
+    const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
+    const benchmark=({KOSPI:"코스피",KOSDAQ:"코스닥",US:"나스닥 종합"})[x.board];
+    return `<a class="dbCard" href="${url}" target="_blank" rel="noopener">
+      <div class="dbLine"><b>${esc(x.name)}${m==="KR"?" · "+esc(x.code):""}</b><b>${price(x.close)}</b></div>
+      <div class="dbLine"><span>${esc(x.group)}</span><b>${esc(labels[x.phase-1])}</b></div>
+      ${basePlot(x)}
+      <div class="dbLine"><small>${x.weekly.length}주 종가 · 주간 거래량</small><small>와인스타인 ${x.stage?x.stage+"단계":"자료 부족"}</small></div>
+      <div>${x.burst} 거래량 <b>${x.multiple}배</b> · ${x.age}주 전</div>
+      ${x.dry?`<div>${x.dry} 4주 평균 거래량 ${x.shrink}% 감소</div>`:""}
+      ${x.held?`<div>${x.ref.slice(5)} → ${x.held.slice(5)} 저점 방어<br>${benchmark} ${pct(x.market)} · 종목 ${pct(x.stock)}</div>`:""}
+      ${x.qualified?`<div>매집 유력 첫 관측 ${x.qualified}</div>`:""}
+      ${x.again?`<div>상승 거래량 재급증 ${x.again} · ${x.againRatio}배</div>`:""}
+      <div>4주 ${benchmark} 대비 ${pct(x.rs)}p · 이번 주 ${x.volume}배</div>
+      <div>직전 8주 고가 ${price(x.pivot)} · ${x.over?"상회":"미돌파"}</div>
+      <small>${!x.gate?"시장 조건 미충족":x.stage===4?"4단계 매수 제한":!x.stage?"주봉 자료 부족":"시장 조건 충족"} · 연구용</small></a>`;
+  }
+  async function mountBase(el,m,scan,requested){
+    const key=m+scan.week;
+    try{
+      if(!baseCache.has(key))baseCache.set(key,fetch("davars-"+m+".json?w="+scan.week).then(r=>r.json()));
+      const model=await baseCache.get(key);
+      if(!el.isConnected)return;
+      if(!model.groups||model.week!==scan.week)throw Error();
+      const {groups,labels,study}=model;
+      const rows=groups.flatMap(g=>g.items.map(x=>({...x,group:g.name}))).sort((a,b)=>b.phase-a.phase||b.rs-a.rs);
+      const opts=groups.map(g=>`<option value="${esc(g.name)}">${esc(g.name)} · ${g.hits}/${g.n}${g.active?" 동반":""}</option>`);
+      const option=(v,l)=>`<option value="${v}">${l}</option>`;
+      el.innerHTML=`<h3>52주 매집 과정</h3>
+        <p>${scan.date} 마감 · ${model.listed.toLocaleString()}종목 중 ${model.total.toLocaleString()}종목 분석 · 매수 주체 미확인 · 자동 주문 없음</p>
+        <div class="dbFilters"><input aria-label="장기 매집 후보 검색" placeholder="종목명·코드" type="search">
+        <select aria-label="장기 매집 구간">${option(0,"매집 유력 이상")}${option(-1,"전 구간")}${labels.map((s,i)=>option(i+1,esc(s))).join("")}</select>
+        <select aria-label="장기 매집 섹터"><option value="">모든 섹터</option>${opts.join("")}</select></div>
+        <p class="dbCount"></p>
+        <details><summary>6개 구간 판정 기준</summary>
+        <p>① 상승 주 거래량이 직전 10주 평균의 3배 이상이면 최대 52주 기억합니다. ② 이후 4주 평균 거래량이 최초의 30% 이하면 고갈로 기록합니다. 최소 거래대금 제한은 없습니다.</p>
+        <p>③ 최초 급증 이후 4~8주 전 구간에서 종목 저점이 가장 낮았던 주와 비교합니다. ${m==="KR"?"상장 시장의 코스피 또는 코스닥":"나스닥 종합"} 주간 저점이 10% 이상 내려가고 종목은 그동안 기준 저점의 97% 이상을 지켜야 합니다. 이후 97%를 깨면 해당 기록은 폐기합니다.</p>
+        <p>④ 급증 7주 후부터 저점 방어 이력이 있고 직전 6주 종가 범위 35% 이내, 4주 지수 대비 수익률이 양수면 매집 유력입니다. ⑤ 여기에 상승 주 거래량이 1.3배 이상이고 직전 8주 고가 아래 5% 이내면 돌파 임박입니다.</p>
+        <p>⑥ 같은 거래량으로 주봉 종가가 고가를 넘고 종목이 와인스타인 4단계가 아니며 지수의 유효 FTD·분산일 4회 미만·50일선 및 상승하는 30주선 위를 확인합니다. 가격만 넘은 경우 시장 조건을 따로 확인하세요.</p>
+        <p>현재 충족한 가장 높은 구간을 표시합니다. 섹터 옆 숫자는 매집 유력 이상 / 분석 종목입니다. 기타를 제외한 5종목 이상 섹터에서 3개 이상이면서 15% 이상이면 동반으로 봅니다. [프로그램 연구 기준]</p></details>
+        <details><summary>과거 신호 이후 20거래일 성과와 하락 위험</summary>
+        <p>2026년부터 종목마다 각 구간 이상이 처음 관측되고 20거래일이 있는 경우만 집계했습니다. 다음 거래일 시가 진입 후 20일 종가까지 보유하며, −8% 도달은 장중 저가 기준입니다.</p>
+        <div class="dbStudy"><b>구간 이상</b><b>표본</b><b>상승</b><b>중앙값</b><b>−8% 도달</b>
+        ${study.map(t=>`<span>${esc(labels[t.phase-1])}</span><span>${t.n}${t.n<20?"*":""}</span><span>${Math.round(100*t.wins/t.n)}%</span><span>${pct(t.median)}</span><span>${Math.round(100*t.stop/t.n)}%</span>`).join("")}</div>
+        <p>* 20건 미만 주의 · 현재 상장 목록과 보유 시세만 사용해 생존 편향이 있습니다. 구간 간 중복 가능 · 비용과 손절 미반영 · V5 체결 성과와 별도입니다.</p></details>
+        <div class="dbGrid"></div><button type="button" class="dbMore">12개 더 보기</button>`;
+      const [phase,sector]=el.querySelectorAll("select"),query=el.querySelector("input"), more=el.querySelector("button");
+      if(requested && groups.some(g=>g.name===requested)){sector.value=requested;phase.value="-1"}
+      let limit=12;
+      function paint(){
+        const text=query.value.trim().toLowerCase(),p=Number(phase.value);
+        const list=rows.filter(x=>(!sector.value||sector.value===x.group)&&(!text||(x.name+" "+x.code).toLowerCase().includes(text))&&(p<0||(p===0?x.phase>=4:x.phase===p)));
+        el.querySelector(".dbCount").textContent=`${list.length}종목 · 구간순, 같은 구간은 4주 상대강도순`;
+        el.querySelector(".dbGrid").innerHTML=list.slice(0,limit).map(x=>baseCard(x,m,labels)).join("")||"<p>조건에 맞는 후보가 없습니다.</p>";
+        more.hidden=limit>=list.length;
+      }
+      query.oninput=()=>{if(query.value)phase.value="-1";limit=12;paint()};
+      sector.onchange=phase.onchange=()=>{limit=12;paint()};
+      more.onclick=()=>{limit+=12;paint()};
+      paint();
+    }catch{baseCache.delete(key);el.textContent="장기 매집 주봉 자료 대기 · 기존 단기 탐지는 아래에서 확인하세요."}
   }
   function showAccumulation(m,visible,renderCard){
     const panel=$("dnResearch");
@@ -202,6 +273,7 @@ window.Desk = (() => {
       <p>4주 중앙값 ${pct(g.r4)} · 12주 ${pct(g.r12)} · 20일선 대비 +20% 이상 ${g.hits-g.early}종목</p>
       <div class="grid dnCards">${g.picks.map(x=>renderCard(x)).join("")||"<span>해당 종목 없음</span>"}</div></details>`;
     panel.innerHTML=`<h2>다바스 매집 탐지</h2>
+      ${scan.baseInfo?'<section class="dbBase">장기 매집 과정 확인 중…</section><h3>8주 반복 급증</h3>':""}
       <p>${esc(scan.date)} 마감 기준 · ${scan.total.toLocaleString()}종목 분석 · 매수 신호와 별도</p>
       <p>실선은 종가, 점선은 150일선입니다. 눌림 가격대는 참고용이며 매집 탐지만으로 돌파 기준가는 정하지 않습니다. 아래 막대는 주간 거래량이며 <b style="color:var(--accent)">강조색</b>은 최근 8주 중 상승 거래량이 급증한 주입니다. 종목을 누르면 상세 차트가 열립니다.</p>
       <details class="dnHelp"><summary>판정 기준과 한계</summary>
@@ -210,6 +282,7 @@ window.Desk = (() => {
       ${scan.groups.filter(g=>g.active).map(group).join("")||"<p>동반 신호 없음</p>"}
       <details ${scan.groups.some(g=>g.name===selected&&!g.active)?"open":""}><summary>확산 전 섹터 보기</summary>${scan.groups.filter(g=>!g.active).map(group).join("")}</details>
       <p>실제 돌파에 가까운 후보는 다바스 V5 탭에서 확인하세요.</p>`;
+    if(scan.baseInfo)mountBase(panel.querySelector(".dbBase"),m,scan,requested);
   }
   function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];

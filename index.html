@@ -465,7 +465,7 @@ const DN5="다바스 V5", DETECTOR="다바스 매집 탐지", oldDN=["다바스 
 if(oldDN.includes(strat)) strat=new URLSearchParams(location.search).has("acc")?DETECTOR:DN5;
 function dnaCount(m,s){
   if(s===DN5) return D.davars5?.[m]?.picks?.length||0;
-  if(s===DETECTOR) return D.accumulation?.[m]?.groups?.reduce((n,g)=>n+g.hits,0)||0;
+  if(s===DETECTOR) return D.accumulation?.[m]?.baseInfo?.count ?? (D.accumulation?.[m]?.groups?.reduce((n,g)=>n+g.hits,0)||0);
   return null;
 }
 function showV5(){
