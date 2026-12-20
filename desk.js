@@ -279,7 +279,7 @@ window.Desk = (() => {
     const intro=themes.length ? `ETF 강세는 당일·5거래일 코스피 대비 우위, 상승 확산은 구성종목 60% 이상 상승입니다. ${stageLink()} 2단계는 완료 주봉 기준입니다.`
       : `‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.`;
     const html=`<section class="interestList" aria-label="관심 섹터">
-      <small class="interestTime">${esc(stamp)}</small>
+      <div><b>관심 섹터</b><small class="interestTime">${esc(stamp)}</small></div>
       <p class="interestIntro">${intro}</p>
       ${accumulationLinks(m)}
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
@@ -359,16 +359,14 @@ window.Desk = (() => {
   }
   // Keep the form mounted across quote refreshes, including during Korean IME composition.
   function mountStockSearch(host) {
-    host.innerHTML = `<div class="sectorTop"></div>
-      <div class="interestHead"><b>관심 섹터</b>
-        <form class="stockSearch" role="search" action="watch/" method="get" target="_top">
+    host.innerHTML = `<form class="stockSearch" role="search" action="watch/" method="get" target="_top">
           <input type="search" name="q" aria-label="국내·미국 감시종목 검색" placeholder="종목명·코드 검색"
                  enterkeyhint="search" maxlength="80" autocomplete="off" required>
           <button type="submit" aria-label="감시종목 검색" title="감시종목 검색">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           </button>
         </form>
-      </div><div class="sectorRanks"></div>`;
+      <div class="sectorTop"></div><div class="sectorRanks"></div>`;
     const form = host.querySelector("form"), input = form.elements.q;
     // Other pages use the GET form. Only the watch page supports in-place filtering.
     let watch;
