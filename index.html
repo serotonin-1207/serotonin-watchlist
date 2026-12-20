@@ -108,7 +108,7 @@
   .tabs.strats { flex-wrap:wrap; max-width:none; border:0; gap:6px; overflow:visible; }
   .tabs.strats button { flex:0 1 auto; border:1px solid var(--accent); border-radius:10px; padding:8px 11px; font-size:14px; }
   .tabs.strats button.none { opacity:.55; }
-  body[data-davars] :is(#list,#sum,#focus,#theme-tools,#grp,#view,#boxes,#xnote,#sort,#when) {display:none!important}
+  body[data-davars]:not([data-stock-search]) :is(#list,#sum,#focus,#grp,#view,#boxes,#xnote,#sort,#when) {display:none!important}
   body[data-davars] #dnResearch {overflow-wrap:anywhere}
   .dnQuote,.dnStage,.dnAxis { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
   .dnQuote { margin:3px 0 7px;font-size:15px; }
@@ -386,7 +386,7 @@
   .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
             background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
-</style><link rel="stylesheet" href="desk.css?v=dn-volume"><script defer src="shell.js?v=us-index"></script></head>
+</style><link rel="stylesheet" href="desk.css?v=side-search-1"><script defer src="shell.js?v=us-index"></script></head>
 <body>
 <header>
   <nav class="pages"><a href="./">지수·수급</a><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
@@ -427,7 +427,7 @@
 <script src="krw.js"></script>
 <script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=dn-chart-1"></script>
+<script src="desk.js?v=side-search-1"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -729,7 +729,44 @@ setInterval(() => {
   if (box === "rt" && now !== rtShown) draw();
   rtShown = now;
 }, 3000);
+// Search both watch markets without losing the current strategy or ETF.
+function drawStockSearch(query) {
+  const found = [], seen = new Set();
+  for (const market of ["KR","US"]) {
+    const add = (r, source) => {
+      const key = market + ":" + r.code;
+      if (seen.has(key)) return;
+      const code = foldName(r.code), name = foldName(r.name);
+      if (!code.includes(query) && !name.includes(query)) return;
+      seen.add(key);
+      const rank = code === query || name === query ? 0 : code.startsWith(query) || name.startsWith(query) ? 1 : 2;
+      found.push({market, r, source, rank});
+    };
+    for (const r of D.rows) if (r.market === market) add(r, "");
+    for (const group of D.accumulation?.[market]?.groups || []) {
+      for (const r of group.picks || []) add(r, DETECTOR);
+    }
+    for (const r of D.davars5?.[market]?.picks || []) add(r, DN5);
+  }
+  const label = $("theme-search").value.trim();
+  $("theme-count").textContent = `‘${label}’ 검색 결과 ${found.length}종목`;
+  const result = ({market, r, source}) => {
+    if (!source) return card(r);
+    const link = market === "KR" ? "https://stock.naver.com/domestic/stock/"+encodeURIComponent(r.code)+"/chart"
+      : "https://finance.yahoo.com/quote/"+encodeURIComponent(r.code)+"/chart/";
+    const detail = source === DETECTOR ? accumulationChart(r.chart) + `<p>상승 거래량 급증 ${esc(r.bursts)}회</p>`
+      : `<p>${esc(r.setup)} · 돌파 기준 ${market === "KR" ? Number(r.pivot).toLocaleString("ko-KR")+"원" : "$"+Number(r.pivot).toFixed(2)}</p>`;
+    return `<a class="card" href="${link}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}
+      <span class="cd">${esc(r.code)} · ${market === "KR"?"국내":"미국"}</span></div><p>${source}</p>${detail}</a>`;
+  };
+  $("list").innerHTML = found.length
+    ? `<div class="grid">${found.sort((a,b)=>a.rank-b.rank).map(result).join("")}</div>`
+    : '<div class="empty">국내·미국 감시종목에 일치하는 종목이 없습니다. 종목명이나 코드를 확인해 주세요.</div>';
+}
 function draw() {
+  const search = !THEME_PAGE && foldName($("theme-search").value);
+  document.body.toggleAttribute("data-stock-search", Boolean(search));
+  if (search) { drawStockSearch(search); return; }
   if (watchFund) { drawWatchFund(); return; }
   let rows = mine().filter((r) => (grp === "all" || bucket(r) === grp) && (!box || inBox(r, box)));
   if (THEME_PAGE || window.Desk) {
@@ -2151,6 +2188,8 @@ function redrawHoldings() {
   if (watchFund) drawWatchFund();
 }
 function drawWatchFund() {
+  if (document.body.hasAttribute("data-stock-search")) return;
+  $("theme-count").textContent = "";
   const fund = (D.sectors?.[mk] || []).find(x => x.code === watchFund);
   const header = `<div class="fundHead"><h2>${esc(fund?.name || watchFund)} <small>${esc(watchFund)} · ETF 구성종목</small></h2>
     <a class="fundReturn" href="watch/?market=${mk}">전체 감시종목</a></div>`;
@@ -2232,7 +2271,16 @@ function sectorHtml(market, tabs="") {
     return `<div class="sec" data-sec="${market}:${esc(x.code)}"${mark ? ` data-mark="${mark.color}"` : ""}>${flag}${row}${window.Desk?.breadth(x.breadth)||""}</div>`;
   }).join("");
   const heading = `<h3 class="rankTitle"><span>🌡️ 섹터 등락 순위</span>${rankTime(list, market)}</h3>`;
-  return `${heading}${tabs}${interest?.html||""}<h4 class="rankLabel">ETF 등락률 · 와인스타인 단계</h4>${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF · ${market === "KR" ? "네이버 1분마다" : "Yahoo 정규장 실시간"} · 단계는 30주선 <i class="src">와인스타인</i></div>`;
+  return [heading + tabs, `${interest?.html||""}<h4 class="rankLabel">ETF 등락률 · 와인스타인 단계</h4>${summary}<div class="ix-line">${cards}</div><div class="ix-note">오늘 등락순 · 섹터 지수 대신 섹터 ETF · ${market === "KR" ? "네이버 1분마다" : "Yahoo 정규장 실시간"} · 단계는 30주선 <i class="src">와인스타인</i></div>`];
+}
+function renderSectorRows(host, [top, ranks]) {
+  if (!host.querySelector(".stockSearch")) window.Desk.mountStockSearch(host);
+  const offset = host.scrollTop;
+  for (const [selector, html] of [[".sectorTop",top],[".sectorRanks",ranks]]) {
+    const node = host.querySelector(selector);
+    if (node.lastHtml !== html) { node.innerHTML = html; node.lastHtml = html; }
+  }
+  host.scrollTop = offset;
 }
 // 🌡️ 섹터 등락 순위 사이드바 + 섹터 ETF 실시간 값 (한국: 네이버 1분마다, 미국: Yahoo 스트림 정규장)
 const secQuote = {};  // code -> {price, change, date, time, open, seen} (ixQuote 와 같은 모양)
@@ -2259,19 +2307,17 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#side .tabs button");
   if (!b) return;
-  sideTab = b.dataset.side; localStorage.setItem("sideTab", sideTab); sideHtml = ""; drawSide();
+  sideTab = b.dataset.side; localStorage.setItem("sideTab", sideTab); drawSide();
 });
-let sideHtml = "";
 function drawSide() {
   const on = sideOn();
   if (!SECTOR_EMBED) document.body.classList.toggle("has-side", on);
-  if (!on) { if (sideHtml) { $("side").innerHTML = sideHtml = ""; } return; }
+  if (!on) return;
   const m = sideTab === "US" ? "US" : "KR";
   const tabs = `<div class="tabs">${[["KR", "한국"], ["US", "미국"]].map(([v, label]) =>
     `<button type="button" data-side="${v}" class="${m === v ? "on" : ""}">${label}</button>`).join("")}</div>`;
   // 지수·FTD 카드는 맨 위 지수 줄(주요 지수 탭)에 있어 사이드바에서는 뺀다 (user 2026-12-16): 사이드바는 섹터 등락 순위만
-  const html = sectorHtml(m, tabs);
-  if (html !== sideHtml) { const top = $("side").scrollTop; $("side").innerHTML = sideHtml = html; $("side").scrollTop = top; }
+  renderSectorRows($("side"), sectorHtml(m, tabs));
 }
 let secTimer = null, secSeq = 0, secPending = false;
 function sectorBatch(query) {
@@ -2387,8 +2433,7 @@ function drawSectorViews() {
   drawSide();
   if (!$("sectorDialog")?.open) return;
   window.Desk?.showWaves(ixTab);
-  const h = sectorHtml(ixTab);
-  if ($("sectorRows").innerHTML !== h) $("sectorRows").innerHTML = h;
+  renderSectorRows($("sectorRows"), sectorHtml(ixTab));
 }
 let capAt = 0;
 let ixTimer = null, ixSeq = 0;

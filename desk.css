@@ -105,7 +105,7 @@ html[data-sero=dark][data-sero-palette]{
 [data-mark="spread"]{--mark:var(--band)}
 [data-mark="observe"]{--mark:var(--line)}
 [data-mark="observe"] .interestOpen span{color:var(--sub)}
-.watchdesk .interestList{display:grid;gap:6px;margin:12px 0 14px}
+.watchdesk .interestList{display:grid;gap:6px;margin:5px 0 14px}
 .dnSignals,#dnResearch{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-align:left;min-width:0}
 .dnSignals a{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-height:36px;font-size:13px;color:inherit;text-decoration:none}
 .dnSignals a+a{border-top:1px solid var(--line)}
@@ -121,7 +121,32 @@ html[data-sero=dark][data-sero-palette]{
 #dnResearch a span{display:block}
 #dnResearch strong{color:var(--up)}
 .watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
-.watchdesk .side>.ix-line{margin-top:6px}
+.watchdesk .side .sectorRanks>.ix-line{margin-top:6px}
+.sectorTop,.sectorRanks{display:contents}
+.watchdesk .interestHead{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;color:var(--text)}
+.interestHead>b{flex:none}
+.watchdesk .stockSearch{min-width:0;flex:1;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stockSearch:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.watchdesk .stockSearch input{flex:1;width:0;min-width:0;padding:8px 0 8px 10px;background:none;border:0;color:var(--text);font:inherit;outline:none}
+.stockSearch input::placeholder{color:var(--sub);opacity:.85}
+.stockSearch button svg{width:18px;height:18px;margin:0}
+.watchdesk .stockSearch button,.watchdesk #sectorDialog .stockSearch button{min-height:36px;display:grid;place-items:center;padding:0;border:none;min-width:36px;height:36px;background:none;color:var(--accent);cursor:pointer}
+.stockSearch button:hover,.stockSearch button:focus-visible{background:var(--soft)}
+.interestTime{text-align:right}
+.watchdesk:not([data-stock-search]) #exitSearch,
+.watchdesk.with-sector-sidebar.searchConnected #theme-search,
+.watchdesk[data-stock-search] :is(#mk,#deskTools+.deskHead,#when),
+.watchdesk[data-davars]:not([data-stock-search]) #theme-count{display:none}
+.watchdesk[data-stock-search] #deskTools #theme-tools{display:flex}
+.watchdesk[data-stock-search] #theme-count{overflow-wrap:anywhere;font-size:14px;color:var(--text)}
+.watchdesk[data-stock-search] #list{padding-top:12px}
+@media(max-width:1199px){
+  .watchdesk .stockSearch input{font-size:16px}
+  .watchdesk[data-watch-fund] #deskTools #theme-tools{display:flex}
+  .watchdesk[data-stock-search] #deskTools #theme-tools{order:0;flex:1 0 100%;flex-wrap:wrap}
+  .watchdesk[data-stock-search] #theme-search{flex-basis:100%;max-width:none}
+  .watchdesk[data-stock-search] #exitSearch{margin-left:auto}
+}
 .interestList>div,.interestFlag{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .interestList>div{font-size:14px;color:var(--text);margin-bottom:2px}
 .interestList small,.interestFlag span{font-size:11.5px;color:var(--sub);font-weight:500}

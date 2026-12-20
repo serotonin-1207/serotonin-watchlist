@@ -279,7 +279,7 @@ window.Desk = (() => {
     const intro=themes.length ? `ETF 강세는 당일·5거래일 코스피 대비 우위, 상승 확산은 구성종목 60% 이상 상승입니다. ${stageLink()} 2단계는 완료 주봉 기준입니다.`
       : `‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.`;
     const html=`<section class="interestList" aria-label="관심 섹터">
-      <div><b>관심 섹터</b><small>${esc(stamp)}</small></div>
+      <small class="interestTime">${esc(stamp)}</small>
       <p class="interestIntro">${intro}</p>
       ${accumulationLinks(m)}
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
@@ -356,6 +356,29 @@ window.Desk = (() => {
       if (button) openSectorWatch(ixTab, {sector:button.dataset.wave});
     };
     mountSectorLinks();
+  }
+  // Keep the form mounted across quote refreshes, including during Korean IME composition.
+  function mountStockSearch(host) {
+    host.innerHTML = `<div class="sectorTop"></div>
+      <div class="interestHead"><b>관심 섹터</b>
+        <form class="stockSearch" role="search" action="watch/" method="get" target="_top">
+          <input type="search" name="q" aria-label="국내·미국 감시종목 검색" placeholder="종목명·코드 검색"
+                 enterkeyhint="search" maxlength="80" autocomplete="off" required>
+          <button type="submit" aria-label="감시종목 검색" title="감시종목 검색">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          </button>
+        </form>
+      </div><div class="sectorRanks"></div>`;
+    const form = host.querySelector("form"), input = form.elements.q;
+    // Other pages use the GET form. Only the watch page supports in-place filtering.
+    let watch;
+    try { if (SECTOR_EMBED && window.parent !== window) watch = window.parent.Desk?.watchSearch; }
+    catch { return; } // Cross-origin embed
+    if (!watch) return;
+    watch.connect(input);
+    input.oninput = e => { if (!e.isComposing) watch.set(input.value); };
+    input.oncompositionend = () => watch.set(input.value);
+    form.onsubmit = e => { e.preventDefault(); watch.set(input.value); };
   }
   function mountSectorLinks() {
     document.addEventListener("click", event => {
@@ -529,7 +552,34 @@ window.Desk = (() => {
     const tools=$("deskTools");
     tools.append($("mk"),$("theme-tools"),$("reload"));
     $("theme-tools").hidden=false;$("theme-priority").hidden=!THEME_PAGE;
-    $("theme-search").oninput=()=>{if(D)draw()};
+    const input = $("theme-search");
+    if (THEME_PAGE) {
+      input.placeholder = "이 테마에서 검색";
+      input.oninput = () => { if (D) draw(); };
+    } else {
+      input.value = (pageParams.get("q") || "").slice(0,80);
+      input.maxLength = 80;
+      const sidebar = () => $("sectorSidebarFrame")?.contentDocument?.querySelector(".stockSearch input");
+      const set = value => {
+        if (input.value !== value) input.value = value;
+        const sidebarInput = sidebar();
+        if (sidebarInput && sidebarInput.value !== value) sidebarInput.value = value;
+        const address = new URL(location.href);
+        if (value.trim()) address.searchParams.set("q", value.trim());
+        else address.searchParams.delete("q");
+        if (address.href !== location.href) history.replaceState(history.state, "", address);
+        if (D) draw();
+        window.scrollTo(0,0);
+      };
+      window.Desk.watchSearch = {set, connect(side) {
+        side.value = input.value;
+        document.body.classList.add("searchConnected");
+      }};
+      input.oninput = e => { if (!e.isComposing) set(input.value); };
+      input.oncompositionend = () => set(input.value);
+      tools.insertAdjacentHTML("beforeend", '<button type="button" class="chip" id="exitSearch">검색 종료</button>');
+      $("exitSearch").onclick = () => set("");
+    }
     $("reload").textContent="새로고침";$("reload").title="시세와 차트 다시 불러오기";
     $("sort").setAttribute("aria-label","정렬 방식");
     const sort=$("sort").parentNode;
@@ -553,5 +603,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
+  return {mount,mountStockSearch,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
 })();
