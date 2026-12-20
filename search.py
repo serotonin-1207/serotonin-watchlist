@@ -10,7 +10,10 @@ GitHub Actions(.github/workflows/search.yml)에서 표준 라이브러리와 옆
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
+from html import unescape
 import os
 import re
 import shutil
@@ -31,7 +34,6 @@ import build  # noqa: E402
 import valuation  # noqa: E402
 import weinstein  # noqa: E402
 
-US_MIN_CAP = 20e6       # 이보다 작은 미국 회사는 목록에서 뺀다 (달러)
 WORKERS = 8
 MIN_OK = 0.7            # 한 시장에서 이만큼도 못 받으면 올리지 않고 지난 자료를 둔다
 SPARK = build.SPARK_DAYS
@@ -92,13 +94,53 @@ def listing_us(fetch=get):
                 code = code.replace(" ", "-")
             cap = num(s.get("marketValueRaw"))
             etf = s.get("stockEndType") == "etf"
-            if not re.fullmatch(r"[A-Z][A-Z0-9-]{0,9}", code) or code in seen or (cap < US_MIN_CAP and not etf):
+            if not re.fullmatch(r"[A-Z][A-Z0-9-]{0,9}", code) or code in seen:
                 continue
             seen.add(code)
             en = s.get("stockNameEng") or ""
             out.append(dict(m="US", code=code, name=s.get("stockName") or en or code, en=en, ex=ex, etf=etf, cap=cap,
                             reuters=s.get("reutersCode") or ""))
     return out
+
+
+def konex(fetch=get):
+    raw = fetch("https://kind.krx.co.kr/corpgeneral/corpList.do",
+                dict(method="download", marketType="konexMkt", searchType="13"))
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", raw.decode("cp949", "replace"), re.I | re.S):
+        cells = [unescape(s.strip()) for s in re.findall(r"<td[^>]*>(.*?)</td>", row, re.I | re.S)]
+        if len(cells) >= 3 and cells[1] == "코넥스" and re.fullmatch(r"[A-Z0-9]{6}", cells[2]):
+            yield dict(m="KR", code=cells[2], name=cells[0], en="", ex="KONEX", etf=False, cap=0)
+
+
+def us_directory(filename, fetch=get):
+    """Include exchange-listed funds and stocks missing from the market-cap feed."""
+    raw = fetch("https://www.nasdaqtrader.com/dynamic/SymDir/" + filename)
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", "replace"), newline=None), delimiter="|"):
+        if row.get("Test Issue") != "N":
+            continue
+        code = (row.get("Symbol") or row.get("ACT Symbol") or "").strip().replace(".", "-").replace("$", "-P")
+        name = (row.get("Security Name") or "").strip()
+        if not re.fullmatch(r"[A-Z][A-Z0-9-]{0,11}", code) or not name:
+            continue
+        ex = row.get("Exchange", "NASDAQ")
+        yield dict(m="US", code=code, name=name, en=name, etf=row.get("ETF") == "Y", cap=0,
+                   ex={"N":"NYSE", "A":"AMEX", "P":"NYSE Arca", "Z":"Cboe", "V":"IEX"}.get(ex, ex))
+
+
+def all_listings(log=print):
+    by_key = {(r["m"], r["code"]): r for r in listing_kr() + listing_us()}
+    for src in ("KONEX", "nasdaqlisted.txt", "otherlisted.txt"):
+        try:
+            rows = list(konex() if src == "KONEX" else us_directory(src))
+        except (OSError, ValueError) as exc:
+            log(f"listing unavailable: {src} ({type(exc).__name__})")
+            continue
+        log(f"{src}: {len(rows)}")
+        for r in rows:
+            item = by_key.setdefault((r["m"], r["code"]), r)
+            if r["etf"]:
+                item["etf"] = True
+    return list(by_key.values())
 
 
 def kr_bars(symbol, count=330, fetch=get):
@@ -242,10 +284,13 @@ def judge(item, bars, bench, now):
     st = weinstein.of_days(days, region, now)
     if f.get("stage") and st:
         f["stage"]["ma"] = round(st["ma"], 4)
-    digits = 0 if region == "KR" else 2
+    # Fallback when no base is identifiable. Exclude the evaluated day itself.
+    if len(bars) >= 21:
+        f["high20"] = max(b["high"] for b in bars[-21:-1])
+    digits = 0 if region == "KR" else (4 if f["price"] < 1 else 2)
     short = lambda a: [None if v is None else round(v, digits) if digits else int(round(v)) for v in a]  # noqa: E731
     f["spark"], f["ma"] = short(f["spark"]), short(f["ma"])
-    f["price"] = round(f["price"], 2)
+    f["price"] = round(f["price"], max(2, digits))
     recent = bars[-20:]
     f.update(m=region, ex=item["ex"], en=item["en"], etf=item["etf"], n=len(bars), value=round(mean([b["close"] * b["volume"] for b in recent])),
              template=template_numbers(bars), kk=kkangto(bars, bench) if len(bars) >= 66 else None)
@@ -281,7 +326,7 @@ def run(out, only=None, now=None, log=print):
     now = now or time.time()
     out = Path(out)
     (out / "s").mkdir(parents=True, exist_ok=True)
-    items = listing_kr() + listing_us()
+    items = all_listings(log)
     if only:
         items = [i for i in items if f"{i['m']}:{i['code']}" in only]
     log(f"listed {sum(i['m'] == 'KR' for i in items)} KR, {sum(i['m'] == 'US' for i in items)} US")
@@ -298,7 +343,7 @@ def run(out, only=None, now=None, log=print):
             bars = finished(kr_bars(item["code"]) if region == "KR" else us_bars(item["code"]), region, now)
             if not bars:
                 return None
-            f = judge(item, bars, bench[item["ex"] if region == "KR" else "US"], now)
+            f = judge(item, bars, bench.get(item["ex"] if region == "KR" else "US", []), now)
             f["cap"] = round(item["cap"] * (1 if region == "KR" else fx or 0)) or None
             f["_wr"] = weighted_return(bars)
             f["valuation"] = valuation.lookup(region, item["code"], valuation_fetch,
@@ -317,7 +362,10 @@ def run(out, only=None, now=None, log=print):
     rows.sort(key=lambda r: -(r.get("cap") or 0))
     # The market condition: 깡토 reads the KOSPI for every Korean stock, the S&P 500 for the US.
     market = {g: dict(name=INDEXES[k], ok=index_ok(bench[k]), date=bench[k][-1]["date"]) for g, k in (("KR", "KOSPI"), ("US", "US"))}
-    index = dict(at=datetime.fromtimestamp(now, build.KST).isoformat(timespec="seconds"), market=market,
+    # Keep otherwise searchable listings even when the price source has no usable bars.
+    missing = [item for item, result in zip(items, results) if not result]
+    index = dict(unavailable=[[r["m"], r["code"], r["name"], r["en"]] for r in missing],
+                 at=datetime.fromtimestamp(now, build.KST).isoformat(timespec="seconds"), market=market,
                  items=[[r["m"], r["code"], r["name"], r["en"]] for r in rows])
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     counts = {g: (sum(r["m"] == g for r in rows), sum(i["m"] == g for i in items)) for g in ("KR", "US")}

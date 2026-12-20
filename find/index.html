@@ -334,7 +334,7 @@ function render() {
   const link = d.m === "US" ? `https://finance.yahoo.com/quote/${encodeURIComponent(d.code)}` : `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(d.code)}/total`;
   $("result").innerHTML = `
     <div class="card"><div class="top">
-      <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : "코스닥") : "미국"}</div></div>
+      <div><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.code)} · ${d.m === "KR" ? (d.ex === "KOSPI" ? "코스피" : d.ex === "KONEX" ? "코넥스" : "코스닥") : "미국"}</div></div>
       <div class="px"><b>${money(d.m, price)}</b><br><span class="${tone(day)}">${pct(day, 2)}</span></div></div>
       ${StockValuation.row(d.m, d.code, d.cap, d.valuation)}
       <div class="sub">${esc(when)}${NOW && NOW.extra ? ` · ${esc(NOW.extra)}` : ""}${NOW && NOW.price !== d.price ? ` · ${d.date.slice(5)} 종가 ${money(d.m, d.price)}` : ""}</div></div>
