@@ -47,10 +47,11 @@ window.Desk = (() => {
     document.querySelectorAll("[data-fund]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fund===m)));
   }
   function levels(r) {
-    const pivot=r.canslim?.pivot || r.kk?.pivot || r.high20, peak=r.pull?.hi60;
-    if(!pivot && !peak)return "";
+    const resistance=r.canslim?.pivot || r.kk?.pivot || r.referencePivot;
+    const pivot=resistance || r.high20, peak=r.pull?.hi60;
+    if(!pivot && !peak && !r.searchLabel)return "";
     const val=x=>x?money({...r,price:r.market==="KR"?Math.round(x):x}):"—";
-    return `<div class="levels"><span>${r.high20&&!r.kk?"20일 고가":"돌파 기준가"}<b>${val(pivot)}</b></span><span>눌림 가격대<b>${peak?val(peak*.75)+"~"+val(peak*.85):"—"}</b></span><span>기준가 −8%<b>${val(pivot*.92)}</b></span></div>`;
+    return `<div class="levels"><span>${r.high20&&!resistance?(r.searchLabel?"직전 20일 고가":"20일 고가"):"돌파 기준가"}<b>${val(pivot)}</b></span><span>눌림 가격대<b>${peak?val(peak*.75)+"~"+val(peak*.85):"—"}</b></span><span>기준가 −8%<b>${val(pivot*.92)}</b></span></div>`;
   }
   const waves={};
   let accumulation={};
@@ -360,9 +361,9 @@ window.Desk = (() => {
   // Keep the form mounted across quote refreshes, including during Korean IME composition.
   function mountStockSearch(host) {
     host.innerHTML = `<form class="stockSearch" role="search" action="watch/" method="get" target="_top">
-          <input type="search" name="q" aria-label="국내·미국 감시종목 검색" placeholder="종목명·코드 검색"
+          <input type="search" name="q" aria-label="국내·미국 전체 종목 검색" placeholder="전체 종목명·코드 검색"
                  enterkeyhint="search" maxlength="80" autocomplete="off" required>
-          <button type="submit" aria-label="감시종목 검색" title="감시종목 검색">
+          <button type="submit" aria-label="전체 종목 검색" title="전체 종목 검색">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           </button>
         </form>
@@ -553,6 +554,7 @@ window.Desk = (() => {
     const input = $("theme-search");
     if (THEME_PAGE) {
       input.placeholder = "이 테마에서 검색";
+      input.setAttribute("aria-label",input.placeholder);
       input.oninput = () => { if (D) draw(); };
     } else {
       input.value = (pageParams.get("q") || "").slice(0,80);

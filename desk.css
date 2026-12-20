@@ -138,6 +138,15 @@ html[data-sero=dark][data-sero-palette]{
 .watchdesk[data-stock-search] #deskTools #theme-tools{display:flex}
 .watchdesk[data-stock-search] #theme-count{overflow-wrap:anywhere;font-size:14px;color:var(--text)}
 .watchdesk[data-stock-search] #list{padding-top:12px}
+.searchSlot{min-width:0;overflow-wrap:anywhere}
+.searchSlot>.card:only-child{height:100%;box-sizing:border-box}
+.searchHelp a,.searchResearch summary,.searchSlot>.card>a{cursor:pointer;color:var(--accent)}
+.searchResearch{padding:9px;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:6px}
+.searchSource,.searchHelp,.searchPending small,.searchStatus{display:block;font-size:13px;line-height:1.55;color:var(--sub);margin:0 0 10px}
+.searchSource{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:6px}
+.searchPending small{margin-top:8px}
+.watchdesk .searchMore{display:block;margin:18px auto;min-height:42px}
+.watchdesk[data-stock-search] .top .nm{overflow-wrap:anywhere}
 @media(max-width:1199px){
   .watchdesk .stockSearch input{font-size:16px}
   .watchdesk[data-watch-fund] #deskTools #theme-tools{display:flex}

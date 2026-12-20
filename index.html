@@ -386,7 +386,7 @@
   .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
             background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
-</style><link rel="stylesheet" href="desk.css?v=side-search-2"><script defer src="shell.js?v=us-index"></script></head>
+</style><link rel="stylesheet" href="desk.css?v=all-stocks-1"><script defer src="shell.js?v=us-index"></script></head>
 <body>
 <header>
   <nav class="pages"><a href="./">지수·수급</a><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
@@ -402,7 +402,7 @@
   <section class="focus" id="focus"></section>
   <div class="sum" id="sum"></div>
   <div class="bar" id="theme-tools" hidden>
-    <input id="theme-search" type="search" aria-label="감시목록에서 종목 검색" placeholder="종목명·코드 검색" autocomplete="off">
+    <input id="theme-search" type="search" aria-label="국내·미국 전체 종목 검색" placeholder="전체 종목명·코드 검색" autocomplete="off">
     <button id="theme-priority" class="chip" type="button" aria-pressed="false">우선 감시</button>
     <span id="theme-count" class="sub" aria-live="polite"></span>
   </div>
@@ -427,7 +427,7 @@
 <script src="krw.js"></script>
 <script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=side-search-2"></script>
+<script src="desk.js?v=all-stocks-1"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -507,7 +507,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%");
 const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
-const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: 2 })
+const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: r.price<1 ? 4 : 2 })
                                         : Math.round(r.price).toLocaleString() + "원";
 function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span>`; }
   function accumulationChart(c) {
@@ -529,7 +529,7 @@ function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${p
 function spark(r) {
   const s = r.spark || [], m = r.ma || [];
   if (s.length < 2) return "";
-  const pivot = r.canslim?.pivot || r.kk?.pivot || r.high20;
+  const pivot = r.canslim?.pivot || r.kk?.pivot || r.referencePivot || r.high20;
   const peak = r.pull?.hi60;
   const all = s.concat(m.filter((v) => v != null));
   if(pivot) all.push(pivot);
@@ -647,26 +647,29 @@ function card(r) {
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
     ${detail}<div class="row2">시세를 읽지 못했습니다</div></a>`;
   const st = r.stage;
-  const badge = st ? `<span class="st st${st.stage}">${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">단계 없음</span>`;
+  const badge = st ? `<span class="st st${st.stage}">${r.searchLabel?"와인스타인 ":""}${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">${r.searchLabel?"와인스타인 · 주봉 자료 부족":"단계 없음"}</span>`;
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
   const star = !setup && r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
   const v = setup ? null : pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
   const b = setup ? [] : buys(r);
-  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!r.snapshot && !setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+    ${r.searchLabel ? `<div class="searchSource">${esc(r.searchLabel)}</div>` : ""}
     ${b.length ? `<span class="btag">✅ 종가 조건 충족 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
       <div class="px">${pxHtml(r)}</div></div>
-    ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${KrwAmount.compactWon(r.cap, {unit:true})}</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap)}
+    ${typeof StockValuation === "undefined" ? (r.cap ? `<div class="sub">시총 <b>${KrwAmount.compactWon(r.cap, {unit:true})}</b></div>` : "") : StockValuation.row(r.market, r.code, r.cap, r.valuation)}
     ${THEME_PAGE ? `<div class="theme-level">${themeLevel(r)}</div>${r.note ? `<div class="theme-note">${esc(r.note)}</div>` : ""}` : ""}
     ${detail}
-    ${spark(r)}
+    ${spark(r) || (r.snapshot ? '<div class="searchHelp">차트용 일봉 부족</div>' : "")}
     ${window.Desk?.levels(r) || ""}
+    ${r.snapshot && r.kk?.pivot && r.kk.pause===false ? '<div class="searchHelp">건전한 조정 조건 미충족 · 저항가만 참고</div>' : ""}
+    ${r.snapshot && r.n<60 ? `<div class="searchHelp">일봉 ${Number(r.n)}개 · ${r.n<21?"돌파 기준은 21개, ":""}눌림 가격대는 60개부터 표시합니다.</div>` : ""}
     <div class="row2">${badge}<span>${stText}</span></div>
     <div class="risk-slot">${stockRiskHtml(r)}</div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
-    ${setup ? "" : `<div class="rtline">${liveInner(r)}</div><div class="watch">${watchInner(r)}</div>`}
+    ${setup || r.snapshot ? "" : `<div class="rtline">${liveInner(r)}</div><div class="watch">${watchInner(r)}</div>`}
   </a>`;
 }
 function stockRiskHtml(r) {
@@ -729,44 +732,175 @@ setInterval(() => {
   if (box === "rt" && now !== rtShown) draw();
   rtShown = now;
 }, 3000);
-// Search both watch markets without losing the current strategy or ETF.
-function drawStockSearch(query) {
-  const found = [], seen = new Set();
-  for (const market of ["KR","US"]) {
-    const add = (r, source) => {
-      const key = market + ":" + r.code;
-      if (seen.has(key)) return;
-      const code = foldName(r.code), name = foldName(r.name);
-      if (!code.includes(query) && !name.includes(query)) return;
-      seen.add(key);
-      const rank = code === query || name === query ? 0 : code.startsWith(query) || name.startsWith(query) ? 1 : 2;
-      found.push({market, r, source, rank});
-    };
-    for (const r of D.rows) if (r.market === market) add(r, "");
-    for (const group of D.accumulation?.[market]?.groups || []) {
-      for (const r of group.picks || []) add(r, DETECTOR);
+
+const stockSearch = (() => {
+  // Same public feed as 종목 분석. Only fetch daily bars for the cards on screen.
+  const base = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/";
+  const batch = 6, details = new Map();
+  let directory, loading, period, active, timer;
+  const flat = value => foldName(value).replace(/[.\-&,']/g,"");
+  async function read(path, stamp, signal) {
+    const controller=new AbortController(), cancel=()=>controller.abort();
+    const timeout=setTimeout(cancel,15000);
+    signal?.addEventListener("abort",cancel,{once:true});
+    try {
+      const response=await fetch(base+path+".json?t="+encodeURIComponent(stamp), {
+        signal:controller.signal, credentials:"omit", referrerPolicy:"no-referrer"
+      });
+      if (!response.ok) throw Error(response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timeout);
+      signal?.removeEventListener("abort",cancel);
     }
-    for (const r of D.davars5?.[market]?.picks || []) add(r, DN5);
   }
-  const label = $("theme-search").value.trim();
-  $("theme-count").textContent = `‘${label}’ 검색 결과 ${found.length}종목`;
-  const result = ({market, r, source}) => {
-    if (!source) return card(r);
-    const link = market === "KR" ? "https://stock.naver.com/domestic/stock/"+encodeURIComponent(r.code)+"/chart"
-      : "https://finance.yahoo.com/quote/"+encodeURIComponent(r.code)+"/chart/";
-    const detail = source === DETECTOR ? accumulationChart(r.chart) + `<p>상승 거래량 급증 ${esc(r.bursts)}회</p>`
-      : `<p>${esc(r.setup)} · 돌파 기준 ${market === "KR" ? Number(r.pivot).toLocaleString("ko-KR")+"원" : "$"+Number(r.pivot).toFixed(2)}</p>`;
-    return `<a class="card" href="${link}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}
-      <span class="cd">${esc(r.code)} · ${market === "KR"?"국내":"미국"}</span></div><p>${source}</p>${detail}</a>`;
-  };
-  $("list").innerHTML = found.length
-    ? `<div class="grid">${found.sort((a,b)=>a.rank-b.rank).map(result).join("")}</div>`
-    : '<div class="empty">국내·미국 감시종목에 일치하는 종목이 없습니다. 종목명이나 코드를 확인해 주세요.</div>';
-}
+  function listing() {
+    const now = Math.floor(Date.now()/600000);
+    if (period === now && directory) return Promise.resolve(directory);
+    if (!loading) {
+      loading = read("index",now).then(index => {
+        if (!index.items?.length || !index.at) throw Error("검색 목록 없음");
+        const entries = [];
+        for (const missing of [false,true]) {
+          for (const [market,code,name,en] of (missing ? index.unavailable || [] : index.items)) {
+            if (!["KR","US"].includes(market) || !/^[A-Z0-9-]{1,12}$/.test(code)) continue;
+            entries.push({market,code,name,keys:[code,name,en].map(flat),missing});
+          }
+        }
+        if (directory?.at !== index.at) details.clear();
+        period = now;
+        return directory = {entries, at:index.at};
+      }).finally(()=>{loading=null});
+    }
+    return loading;
+  }
+  function matches(query, index) {
+    const q=flat(query), found=new Map(), locals=new Map();
+    function add(item, row, source) {
+      const {market,code,name} = item;
+      const key=market+":"+code;
+      if (row && !locals.has(key)) locals.set(key,{row,source});
+      const [c,n,e] = item.keys || [code,name,item.en].map(flat);
+      if (!q) return;
+      const rank = c===q ? 0 : n===q || e===q ? 1 : c.startsWith(q) || n.startsWith(q) ? 2
+        : e.startsWith(q) ? 3 : n.includes(q) || c.includes(q) ? 4 : e.includes(q) ? 5 : -1;
+      if (rank<0) return;
+      const old=found.get(key);
+      if (old) {
+        old.rank=Math.min(old.rank,rank);
+        if (item.keys) Object.assign(old,item);
+      } else found.set(key, {...item,rank,...locals.get(key),key});
+    }
+    for (const r of D.rows) add(r,r,"감시종목");
+    for (const market of ["KR","US"]) {
+      for (const group of D.accumulation?.[market]?.groups || [])
+        for (const r of group.picks || []) add({...r,market},r,DETECTOR);
+      for (const r of D.davars5?.[market]?.picks || []) add({...r,market},r,DN5);
+    }
+    for (const item of index?.entries || []) add(item);
+    return [...found.values()].sort((a,b)=>a.rank-b.rank);
+  }
+  function resultCard(item, data) {
+    const {market,code,row,source}=item;
+    if (row?.ok) {
+      // Preserve live watch prices and strategy pivots. Enrich missing levels only.
+      const fallback=data && !row.canslim?.pivot && !row.kk?.pivot && !row.high20;
+      const extra=fallback && (data.kk?.pivot || data.high20);
+      return card({...row,searchLabel:extra ? `${source} · 돌파 기준일 ${data.date}` : source,
+        high20:fallback ? data.high20 : row.high20, referencePivot:fallback ? data.kk?.pivot : null});
+    }
+    const link = market==="KR" ? "https://m.stock.naver.com/domestic/stock/"+code+"/total"
+      : "https://finance.yahoo.com/quote/"+code;
+    const research=source===DETECTOR ? `<details class="searchResearch"><summary>매집 탐지 · 상승 거래량 급증 ${esc(row.bursts)}회</summary>${accumulationChart(row.chart)}</details>`
+      : source===DN5 ? `<div class="searchResearch">다바스 V5 · ${esc(row.setup)} · 돌파 기준 ${money({market,price:row.pivot})}</div>` : "";
+    if (!data) return research ? `<div class="card"><a href="${link}" target="_blank" rel="noopener">${esc(row.name)} · ${esc(code)} ↗</a>${research}</div>` : "";
+    const tag = [source, data.etf?"ETF":"", data.ex, data.date+" 종가"].filter(Boolean).join(" · ");
+    return card({...data,market,link,searchLabel:tag,snapshot:true,
+      pull:data.n>=60 ? data.pull : null}) + research;
+  }
+  function placeholder(item, message, retry=false) {
+    const {name,code,market}=item;
+    return `<div class="card searchPending"><b>${esc(name)} · ${esc(code)}</b>
+      <small>${market==="KR"?"국내":"미국"} · ${message}</small>
+      ${retry?'<button type="button" class="chip">다시 불러오기</button>':""}</div>`;
+  }
+  function stop() {
+    clearTimeout(timer);
+    active?.abort();
+    active=null;
+  }
+  function show(query) {
+    stop();
+    active = new AbortController();
+    const {signal}=active, label=$("theme-search").value.trim(), list=$("list");
+    const count=$("theme-count");
+    const local = matches(query,null);
+    count.textContent=`‘${label}’ · 전 종목 검색 중`;
+    list.innerHTML=`<div class="grid">${local.slice(0,batch).map(item=>resultCard(item)).join("")}</div>
+      <div class="searchStatus" role="status">국내·미국 전체 종목을 확인하고 있습니다.</div>`;
+    timer=setTimeout(async()=>{
+      let index, failed=false;
+      try { index=await listing(); }
+      catch { failed=true; index=directory; }
+      if (signal.aborted) return;
+      const hits=matches(query,index);
+      count.textContent=`‘${label}’ · ${failed ? "저장된 목록" : "국내·미국"} ${hits.length.toLocaleString()}종목`;
+      list.innerHTML=`${failed ? '<div class="searchStatus" role="status">전체 목록 갱신 실패 · 일부 결과만 표시됩니다. <button class="chip" type="button" data-retry>다시 검색</button></div>' : ""}
+        ${hits.length ? '<div class="searchHelp">돌파 기준은 전략별 저항가, 눌림은 60거래일 최고 종가 대비 −15~25%입니다. 매수 조건 충족 여부는 별도로 확인하세요. <a href="guide/#signals">카드 읽는 법</a></div><div class="grid"></div><button type="button" class="chip searchMore"></button>'
+          : failed ? "" : '<div class="empty">일치하는 종목이 없습니다. 종목명이나 코드를 확인해 주세요.</div>'}`;
+      const retry=list.querySelector("[data-retry]");
+      if (retry) retry.onclick=()=>show(query);
+      if (!hits.length) return;
+      const grid=list.querySelector(".grid"), more=list.querySelector(".searchMore");
+      async function fill(item,slot) {
+        const {market,code,row,key}=item;
+        const ready=resultCard(item,details.get(key));
+        if (ready) slot.innerHTML=ready;
+        if (details.has(key) || (row?.ok && (row.canslim?.pivot || row.kk?.pivot || row.high20))) return;
+        if (!index || item.missing) {
+          if (!ready) slot.innerHTML=placeholder(item,"마감 일봉 자료 없음");
+          else if (!row?.ok) slot.insertAdjacentHTML("beforeend",'<small>마감 일봉 자료 없음</small>');
+          return;
+        }
+        if (!ready) slot.innerHTML=placeholder(item,"차트와 기준가 불러오는 중…");
+        try {
+          const data=await read("s/"+market+"_"+code, index.at, signal);
+          if (signal.aborted) return;
+          if (!data.ok || data.m!==market || data.code!==code || !data.spark?.length) throw Error("일봉 불일치");
+          slot.innerHTML=resultCard(item,data);
+          if (details.size>=120) details.delete(details.keys().next().value);
+          details.set(key,data);
+        } catch {
+          if (signal.aborted) return;
+          slot.innerHTML=ready ? ready + '<button type="button" class="chip">기준가 자료 다시 불러오기</button>'
+            : placeholder(item,"일봉을 불러오지 못했습니다.",true);
+          slot.querySelector("button").onclick=()=>fill(item,slot);
+        }
+      }
+      let shown=0;
+      function append() {
+        const next=hits.slice(shown,shown+batch);
+        for (const item of next) {
+          const slot=document.createElement("div");
+          slot.className="searchSlot";
+          grid.append(slot);
+          fill(item,slot);
+        }
+        shown+=next.length;
+        more.hidden=shown>=hits.length;
+        more.textContent=`결과 더 보기 · ${shown} / ${hits.length.toLocaleString()}`;
+      }
+      more.onclick=append;
+      append();
+    },220);
+  }
+  return {show,stop};
+})();
 function draw() {
   const search = !THEME_PAGE && foldName($("theme-search").value);
   document.body.toggleAttribute("data-stock-search", Boolean(search));
-  if (search) { drawStockSearch(search); return; }
+  if (search) { stockSearch.show(search); return; }
+  stockSearch.stop();
   if (watchFund) { drawWatchFund(); return; }
   let rows = mine().filter((r) => (grp === "all" || bucket(r) === grp) && (!box || inBox(r, box)));
   if (THEME_PAGE || window.Desk) {
