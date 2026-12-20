@@ -67,6 +67,7 @@ def kr_days(code):
     return out
 
 
+EXT_SESSIONS = {}  # Evidence from the same KR quotes as market cap
 CAPS = {}  # {code: market value in won}, filled by kr_live from the same answer
 
 
@@ -99,11 +100,16 @@ def kr_live(codes):
     out = {}
     for i in range(0, len(codes), 20):
         j = json.loads(get("https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(codes[i:i + 20])))
-        for d in j.get("datas") or []:
+        quotes = j.get("datas") or []
+        # Missing after-market information across the batch can mean an inactive feed.
+        has_nxt = any(q.get("overMarketPriceInfo") for q in quotes)
+        for d in quotes:
             try:
                 price = float(str(d["closePriceRaw"]).replace(",", ""))
                 diff = float(str(d.get("compareToPreviousClosePriceRaw") or 0).replace(",", ""))
                 out[d["itemCode"]] = (price, price - diff, float(d.get("fluctuationsRatioRaw") or 0), str(d.get("localTradedAt") or "")[:10])
+                if has_nxt and "overMarketPriceInfo" in d:
+                    EXT_SESSIONS[d["itemCode"]] = "nxt" if d["overMarketPriceInfo"] else "krx"
                 CAPS[d["itemCode"]] = int(float(str(d.get("marketValueFullRaw") or 0)))
             except (KeyError, TypeError, ValueError):
                 continue
@@ -706,6 +712,27 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def davars_rows(data):
+    """Supplement chart data without adding research picks to watchlist counts."""
+    known = {(r["market"], r["code"]) for r in data["rows"] if r.get("ok")}
+    extra = {}
+    for market in ("KR", "US"):
+        groups = data.get("accumulation", {}).get(market, {}).get("groups", [])
+        for group in [data.get("davars5", {}).get(market, {}), *groups]:
+            for pick in group.get("picks", []):
+                code = pick.get("code")
+                if code and (market, code) not in known:
+                    extra.setdefault((market, code), dict(market=market, code=code, name=pick.get("name") or code))
+    if not extra:
+        return []
+    rows = build(list(extra.values()))["rows"]
+    for row in rows:
+        row.pop("_history", None)
+        if row["market"] == "KR" and row["code"] in EXT_SESSIONS:
+            row["ext"] = EXT_SESSIONS[row["code"]]
+    return rows
+
+
 def watch_page(template):
     """The watchlist uses the same assets and snapshot as home."""
     return template.replace('<head>', '<head><base href="../">', 1).replace(
@@ -779,6 +806,7 @@ def main(argv=None):
             data["davars5"] = json.loads((HERE / "davars5.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data["davars5"] = {}
+        data["davarsRows"] = davars_rows(data)
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:

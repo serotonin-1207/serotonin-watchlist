@@ -3,8 +3,10 @@ import json
 import math
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
@@ -100,6 +102,50 @@ def collect():
     return evaluate(rows, time.time())
 
 
+def treasury_history(year):
+    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+           f"?data=daily_treasury_yield_curve&field_tdr_date_value={year}")
+    with urllib.request.urlopen(url, timeout=10) as response:
+        root = ET.fromstring(response.read())
+    result = {}
+    for node in root.findall(".//{*}properties"):
+        day = (node.findtext("{*}NEW_DATE") or "")[:10]
+        try:
+            curve = {k: float(node.findtext("{*}BC_" + k + "YEAR")) for k in ("10", "2")}
+        except (ValueError, TypeError):
+            continue
+        if day.startswith(str(year) + "-") and all(math.isfinite(v) for v in curve.values()):
+            result[day] = curve
+    return result
+
+
+def history(indices, fetch=treasury_history):
+    """Only compare common US session dates. Never fill a bond holiday with a stale quote."""
+    closes = {x["code"]: x.get("volume", {}).get("closes", {}) for x in indices}
+    equity = {key: closes.get(code.replace("%5E", "^"), {}) for key, code in INDICES.items()}
+    dates = sorted(set.intersection(*(set(prices) for prices in equity.values())), reverse=True)
+    curves, out = {}, []
+    for day in dates:
+        year = int(day[:4])
+        if year not in curves:
+            try:
+                curves[year] = fetch(year)
+            except (OSError, ValueError, ET.ParseError):
+                break
+        row = curves[year].get(day)
+        if row and all((prices[day] or 0) > 0 for prices in equity.values()):
+            out.append(dict(date=day, **row, **{k: v[day] for k, v in equity.items()}))
+        if len(out) == 61:
+            break
+    return out[::-1]
+
+
 if __name__ == "__main__":
+    snapshot = collect()
+    # Only the public site build needs the daily comparison, never the minute collector.
+    try:
+        snapshot["history"] = history(json.loads(Path("data.json").read_text(encoding="utf-8"))["indices"])
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        print("Daily comparison unavailable", type(exc).__name__)
     with open("us-rates.json", "w", encoding="utf-8") as file:
-        json.dump(collect(), file, ensure_ascii=False, allow_nan=False)
+        json.dump(snapshot, file, ensure_ascii=False, allow_nan=False)

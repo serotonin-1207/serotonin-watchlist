@@ -110,15 +110,17 @@ html[data-sero=dark][data-sero-palette]{
 .dnSignals a{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-height:36px;font-size:13px;color:inherit;text-decoration:none}
 .dnSignals a+a{border-top:1px solid var(--line)}
 .dnSignals b,#dnResearch summary span{color:var(--accent)}
-.dnSignals a:hover,#dnResearch a:hover{text-decoration:underline}
+.dnSignals a:hover{text-decoration:underline}
 #dnResearch{margin:10px 0;font-size:14px;line-height:1.55;width:100%;grid-column:1/-1}
 #dnResearch h2{margin:0;font-size:17px}
-#dnResearch p,#dnResearch a span{color:var(--sub);font-size:13px;margin:4px 0}
+#dnResearch p{color:var(--sub);font-size:13px;margin:4px 0}
 #dnResearch details{border-top:1px solid var(--line)}
 #dnResearch summary{padding:10px 0;cursor:pointer}
-#dnResearch .dnGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin:8px 0}
-#dnResearch .dnGrid a{border:1px solid var(--line);padding:10px;border-radius:8px;color:inherit;text-decoration:none}
-#dnResearch a span{display:block}
+#dnResearch .dnCards{margin:10px 0 14px;line-height:1.4}
+#dnResearch .card:focus-visible{outline:2px solid var(--accent)}
+.dnEvidence{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;color:var(--sub);font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums}
+.dnEvidence b{color:var(--text);font-size:13px}
+@media(max-width:550px){.watchdesk #dnResearch{background:none;border:0;padding:0}}
 #dnResearch strong{color:var(--up)}
 .watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
 .watchdesk .side .sectorRanks>.ix-line{margin-top:6px}
@@ -230,24 +232,71 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk .drawer summary{font-size:13px;padding:10px 6px;cursor:pointer;color:var(--sub);font-weight:600}
 .watchdesk .drawer[open]{width:100%;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #marketDesk,#flowsDesk{scroll-margin-top:72px;margin:12px 0}
-#usRates{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 15px;color:var(--sub);font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;container-type:inline-size}
-#usRates .rateTitle{display:flex;align-items:center;justify-content:space-between;gap:2px 12px;flex-wrap:wrap}
-#usRates .rateBody{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin:11px 0}
-#usRates .rateTerm b{font-size:20px;color:var(--text)}
-#usRates .rateTerm strong{display:inline-block;font-size:13px;color:var(--text)}
-#usRates small,#usRates .rateVerdict{display:block}
-#usRates small,#usRates .rateTime{font-size:12px}
-#usRates .rateCall{border-left:3px solid var(--line);padding-left:14px;align-content:center}
-#usRates[data-tone=good] .rateCall{border-color:var(--s2)}
-#usRates[data-tone=risk] .rateCall{border-color:var(--up)}
-#usRates[data-tone=warn] .rateCall{border-color:var(--s3)}
-#usRates .rateVerdict{color:var(--text);font-size:16px}
-#usRates summary{cursor:pointer;min-height:24px;display:list-item}
-#usRates p{margin:5px 0}
-@container (max-width:660px){
-  #usRates .rateBody{grid-template-columns:1fr 1fr}
-  #usRates .rateCall{grid-column:1/-1;padding-left:10px}
-  #usRates .rateTerm b{font-size:17px}
+#usRates{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;color:var(--sub);font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;container-type:inline-size;--signal:var(--sub)}
+#usRates .rateTitle,#usRates .rateControls{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+#usRates .rateTitle h2{margin:0}
+#usRates .rateTime{font-size:12px;font-weight:600}
+#usRates[data-tone=good]{--signal:var(--s2)}
+#usRates[data-tone=risk]{--signal:var(--up)}
+#usRates[data-tone=warn]{--signal:var(--s3)}
+#usRates .rateCall{margin:10px 0 14px;display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap;background:var(--bg);padding:9px 12px;border-radius:8px;color:var(--text)}
+#usRates .rateVerdict,#usRates .rateFoot,#usRates small{word-break:keep-all;overflow-wrap:anywhere}
+#usRates .rateSummary{display:flex;align-items:center;gap:8px;font-size:15px}
+#usRates .rateSummary:before{content:"";background:var(--signal);border-radius:50%;width:9px;height:9px}
+#usRates .rateBody{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
+#usRates .rateTerms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#usRates .rateTerm{min-width:0}
+#usRates .rateTerm div{display:flex;align-items:baseline;gap:0 7px;flex-wrap:wrap}
+#usRates .rateTerm b{font-size:clamp(17px,2cqw,22px);color:var(--text)}
+#usRates .rateTerm strong{font-size:13px}
+#usRates small,#usRates .rateFoot,#usRates .rateRange{font-size:12px;display:block}
+#usRates .rateFoot{margin:12px 0 8px}
+#usRates .rateStocks{display:grid;gap:7px;border-left:1px solid var(--line);padding-left:18px}
+#usRates .rateStock{display:grid;grid-template-columns:110px minmax(36px,1fr) 62px;gap:6px;align-items:center;color:var(--text)}
+#usRates .rateStock b{text-align:right;font-size:14px}
+#usRates .rateStock div{position:relative;height:8px;background:var(--bg);border-radius:3px}
+#usRates .rateStock div:before{content:"";position:absolute;top:-3px;bottom:-3px;left:50%;border-left:1px solid var(--sub)}
+#usRates .rateStock i{position:absolute;left:50%;height:100%;background:var(--move);border-radius:2px}
+#usRates .rateStock.neg i{left:auto;right:50%}
+#usRates .pos{--move:var(--up)}
+#usRates .neg{--move:var(--down)}
+#usRates .rateStock b,#usRates .rateTerm strong{color:var(--move,var(--sub))}
+#usRates details{border-top:1px solid var(--line);padding-top:5px}
+#usRates details+details{margin-top:4px}
+#usRates summary{cursor:pointer;min-height:28px;display:list-item;padding:4px 0;font-weight:600;color:var(--accent)}
+#usRates p{margin:6px 0}
+#usRates .rateHistory{padding:8px 0}
+#usRates .rateControls div{display:flex;gap:4px}
+#usRates .rateControls :is(select,button){padding:5px 10px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;font:inherit;min-height:34px;cursor:pointer}
+#usRates .rateControls button[aria-pressed=true]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+#usRates .rateControls button:disabled{opacity:.45;cursor:default}
+#usRates .rateRange{margin:8px 0 4px}
+#usRates .rateLegend{display:flex;align-items:center;gap:3px 14px;flex-wrap:wrap;font-weight:650;color:var(--text)}
+#usRates .ten{color:var(--accent)}
+#usRates .two{color:var(--s3)}
+#usRates .eq{color:var(--s2)}
+#usRates .rateLines{display:flex;margin:5px 0;gap:6px;align-items:stretch}
+#usRates .rateScales{display:grid;grid-template-rows:88px 88px;gap:4px;font-size:11px;width:60px}
+#usRates .rateScales span{display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+#usRates .rateScales i{font-style:normal;line-height:16px}
+#usRates .rateStats{display:flex;flex-wrap:wrap;gap:3px 14px;padding:7px 10px;background:var(--bg);border-radius:7px;margin:6px 0 9px}
+#usRates .rateStats b{color:var(--text)}
+#usRates .ratePlot{flex:1;min-width:0;position:relative;cursor:crosshair;touch-action:pan-y}
+#usRates .ratePlot svg{height:180px;margin:0;width:100%;display:block}
+#usRates .ratePlot polyline{stroke:currentColor;stroke-width:2.3;stroke-linejoin:round}
+#usRates .rateCursor{position:absolute;inset:0 auto 0 100%;border-left:1px dashed var(--sub);pointer-events:none}
+#usRates input[type=range]{width:calc(100% - 66px);margin:0 0 6px 66px;accent-color:var(--accent);cursor:pointer}
+@container (max-width:790px){
+  #usRates .rateBody{grid-template-columns:1fr;gap:12px}
+  #usRates .rateStocks{border-left:none;border-top:1px solid var(--line);padding:10px 0 0}
+}
+@container (max-width:465px){
+  #usRates .rateTerms{grid-template-columns:1fr 1fr}
+  #usRates .rateTerm:last-child{grid-column:1/-1;display:flex;align-items:center;gap:0 10px;flex-wrap:wrap}
+  #usRates .rateTerm:last-child b{font-size:15px}
+  #usRates .rateCall{padding:9px}
+  #usRates .rateStock{grid-template-columns:110px minmax(24px,1fr) 58px}
+  #usRates .rateControls :is(select,button){min-height:40px;padding-inline:7px}
 }
 .marketTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .marketTitle h2#marketHeading{margin:0}

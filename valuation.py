@@ -116,9 +116,14 @@ def main():
         market, code = symbol
         return f"{market}:{code}", lookup(market, code, fetch, cap=symbol in caps)
 
-    caps = leaders | theme_stocks
+    snapshot = base / "data.json"
+    extra = set()
+    if snapshot.exists():
+        data = json.loads(snapshot.read_text(encoding="utf-8"))
+        extra = {(r["market"], r["code"]) for r in data.get("davarsRows", [])}
+    caps = leaders | theme_stocks | extra
     with ThreadPoolExecutor(max_workers=8) as pool:
-        rows = dict(pool.map(one, sorted(items | leaders)))
+        rows = dict(pool.map(one, sorted(items | leaders | extra)))
     result = dict(at=datetime.now(build.KST).isoformat(timespec="seconds"), rows=rows)
     Path(sys.argv[1]).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{sum(bool(v) for v in rows.values())}/{len(rows)} stocks with valuation data")

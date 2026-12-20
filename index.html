@@ -119,14 +119,6 @@
   .dnAxis { margin-top:2px;font-size:13px; }
   .dnStage { margin:8px 0 6px;font-size:14px; }
   .dnStage small { font-size:12px; }
-  #dnResearch .dnGrid.dnPicks { grid-template-columns:repeat(auto-fill,minmax(min(100%,286px),1fr)); gap:12px }
-  #dnResearch .dnPicks a { min-width:0;padding:14px; }
-  #dnResearch .dnPicks a:hover { border-color:var(--accent);text-decoration:none }
-  #dnResearch .dnPicks a:focus-visible { outline:2px solid var(--accent) }
-  #dnResearch .dnPicks .dnName {font-size:16px}
-  #dnResearch .dnPicks .dnName small {font-weight:400;color:var(--sub)}
-  #dnResearch .dnPicks .dnStage {padding-bottom:8px;border-bottom:1px solid var(--line)}
-  #dnResearch .dnPicks .dnStage b {color:#fff}
   #strategyPaper a { color:var(--accent); }
   h2 small { font-weight:400; font-size:12px; color:var(--sub); margin-left:6px; white-space:nowrap; }
   /* 눌림: 보라 = 눌림 구간, 하늘색 점선 = 눌림으로 가는 중. 금색(★) 테두리보다 앞선다. */
@@ -386,7 +378,7 @@
   .reload { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; border:0; border-radius:999px;
             background:var(--accent); color:#fff; font-size:15px; font-weight:700; padding:13px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); cursor:pointer; }
   footer { max-width:1280px; margin:0 auto; padding:0 18px 84px; color:var(--sub); font-size:12px; }
-</style><link rel="stylesheet" href="desk.css?v=logo-left-1"><script defer src="shell.js?v=us-index"></script></head>
+</style><link rel="stylesheet" href="desk.css?v=rates-3"><script defer src="shell.js?v=us-index"></script></head>
 <body>
 <header>
   <nav class="pages"><a href="./">지수·수급</a><b>📈 감시 종목</b><a href="app/">📱 모의운용</a><a href="app/#ftd">📊 FTD</a><a href="app/#btc">₿ 비트코인</a><a href="app/#fear">😨 공포·변동성</a><a href="scalp/">⚡ 스캘핑</a><a href="lead/">🔥 주도주</a><a href="find/">🔍 종목 판단</a><a href="rules/">📋 매매 기준</a><a href="cycle/">⏳ 상승 주기</a><a href="semi/">반도체</a><a href="chip-ip/">반도체 IP</a><a href="chip-security/">보안반도체</a><a href="robot/">로봇</a></nav>
@@ -427,7 +419,7 @@
 <script src="krw.js"></script>
 <script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=all-stocks-1"></script>
+<script src="desk.js?v=rates-3"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -480,21 +472,35 @@ function showV5(){
   const el=$("dnResearch"), scan=D.davars5?.[mk];
   el.hidden=false;
   if(!scan?.picks){el.textContent="다바스 V5 · 완료 일봉 집계 대기";return}
-  const price=x=>mk==="KR"?Number(x).toLocaleString("ko-KR")+"원":"$"+Number(x).toFixed(2);
-  const link=c=>mk==="KR"?"https://stock.naver.com/domestic/stock/"+encodeURIComponent(c)+"/chart":"https://finance.yahoo.com/quote/"+encodeURIComponent(c)+"/chart/";
   el.innerHTML=`<h2>다바스 V5 · 돌파 대기 ${scan.picks.length}종목</h2>
     <p>${esc(scan.date)} 종가 기준 · <b>${scan.ready?"시장 조건 통과":"신규 진입 보류"}</b> · ${esc(scan.text)}</p>
-    <p>추세 템플릿 · 주봉 2단계 · 저항까지 5% 이내. 다음 장 감시 후보이며 모의 체결과 구분합니다.</p>
+    <p>추세 템플릿 · 주봉 2단계 · 저항까지 5% 이내. 돌파까지의 거리는 선별 종가 기준입니다. 눌림 가격대는 공통 참고 지표입니다.</p>
     <details><summary>선별 순서와 모의 진입 기준</summary>
     <p>업종 내 당일 돌파 수와 최근 3주 상승 거래량 급증 종목 수를 먼저 봅니다. 종목별 8주 급증 횟수와 조정 때 거래량 감소, 상대강도를 함께 봅니다. 하락 주 선방은 최근 12주 중 지수가 내린 주에 종목 수익률이 지수보다 높았던 횟수입니다. 매집 탐지 통과나 누적 RS 점수 제한은 없습니다.</p>
     <p>두 지수의 FTD·50일선·상승 30주선·분산일을 확인합니다. 저항 돌파 후 +0.5% 이내, 거래량 속도 1.3배 이상에서 소액 모의 진입을 검토합니다. 체결 가능 여부는 앱에서 다시 확인합니다. 수치와 주봉 제한은 프로그램 설정입니다.</p></details>
-    <div class="dnGrid">${scan.picks.map(x=>`<a href="${link(x.code)}" target="_blank" rel="noopener">
-    <b>${esc(mk==="US"?x.code:x.name)} ↗</b>
-    <span>4주 ${esc(x.benchmark)} 대비 ${x.rs>0?"+":""}${x.rs}%p · ${x.down?"하락 주 선방 "+x.held+"/"+x.down:"하락 주 없음"}</span>
-    <span>${esc(x.group)} · 급증 ${x.peers}종목 · 돌파 ${x.breaks}종목</span>
-    <span>${esc(x.setup)} · 종가 ${price(x.close)}</span>
-    <b>돌파 기준 ${price(x.pivot)}</b> · +${Math.max(0,100*(x.pivot/x.close-1)).toFixed(2)}%
-    <span>8주 중 거래량 급증 ${x.bursts}회 · 조정 거래량 ${x.quiet?"감소":"미확인"}</span></a>`).join("")||"<p>조건을 충족한 종목이 없습니다.</p>"}</div>`;
+    <div class="grid dnCards">${scan.picks.map(x=>davarsCard(x,true)).join("")||"<p>조건을 충족한 종목이 없습니다.</p>"}</div>`;
+}
+// Use the watchlist card, but never substitute another strategy's pivot or buy badge.
+function davarsCard(x, v5=false) {
+  const match=r=>r.market===mk && r.code===x.code && r.ok;
+  const row=D.rows.find(match) || D.davarsRows?.find(match);
+  const code=encodeURIComponent(x.code);
+  const link=mk==="KR"?"https://stock.naver.com/domestic/stock/"+code+"/chart":"https://finance.yahoo.com/quote/"+code+"/chart/";
+  const price=value=>money({market:mk,price:value});
+  const evidence=`<div class="dnEvidence">${v5 ? `
+    <b>${esc(x.setup)} · 돌파 기준 ${price(x.pivot)}</b>
+    <div>선별 종가 ${price(x.close)} · 돌파까지 ${pct(100*(x.pivot/x.close-1))}</div>
+    <div>${esc(x.group)} · 급증 ${x.peers}종목 · 돌파 ${x.breaks}종목</div>
+    <div>4주 ${esc(x.benchmark)} 대비 ${x.rs>0?"+":""}${x.rs}%p · ${x.down?"하락 주 선방 "+x.held+"/"+x.down:"하락 주 없음"}</div>
+    <div>8주 중 거래량 급증 ${x.bursts}회 · 조정 거래량 ${x.quiet?"감소":"미확인"}</div>` : `
+    <b>상승 거래량 급증 ${x.bursts}회 · 최근 ${x.multiple}배</b> ${x.extended?"<strong>과열</strong>":""}
+    <div>4주 지수 대비 ${x.rs}%p · 20일선 ${pct(x.gap)}</div>
+    ${row ? accumulationChart(x.chart,true) : ""}`}</div>`;
+  if(!row) return `<a class="card" href="${link}" target="_blank" rel="noopener">
+    <b>${esc(x.name)} · ${esc(x.code)}</b>${v5?"":accumulationChart(x.chart)}
+    <div class="searchHelp">상세 일봉 자료 대기</div>${evidence}</a>`;
+  return card({...row,link,group:x.group,canslim:null,kk:null,high20:null,
+    referencePivot:v5 ? x.pivot : null,snapshot:true,davarsExtra:evidence});
 }
 const inStrat = (r, s = strat) => !s || (r.tabs || []).includes(s) || (s === CANSLIM && Boolean(r.canslim));
 const mine = () => D.rows.filter((r) => r.market === mk && inStrat(r));
@@ -510,7 +516,7 @@ const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
 const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: r.price<1 ? 4 : 2 })
                                         : Math.round(r.price).toLocaleString() + "원";
 function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span>`; }
-  function accumulationChart(c) {
+  function accumulationChart(c,volumeOnly=false) {
     if (!c?.spark || c.spark.length < 2) return '<div class="muted">차트 자료 대기</div>';
     const prices=c.spark, n=prices.length, st=c.stage, last=prices[n-1], us=c.board==="US";
     const close=us?"$"+last.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4}):last.toLocaleString("ko-KR")+"원";
@@ -519,6 +525,8 @@ function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${p
       const h=Math.max(1,26*v/peak), x=300*first/n, width=Math.max(1,300*(end-first+1)/n-2);
       return `<rect x="${(x+1).toFixed(1)}" y="${(27-h).toFixed(1)}" width="${width.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${hot?"var(--accent)":"var(--sub)"}" opacity="${hot?1:.42}"><title>${hot?"상승 거래량 급증 · ":""}주간 ${v.toLocaleString("ko-KR")}주</title></rect>`;
     }).join("");
+    if(volumeOnly) return `<div class="dnPlot"><svg class="dnVol" viewBox="0 0 300 28" preserveAspectRatio="none" role="img" aria-label="주간 거래량">${bars}</svg></div>
+      <div class="dnAxis"><small>${esc(c.start.slice(5))}</small><small>주간 거래량</small><small>${esc(c.date.slice(5))}</small></div>`;
     return `<div class="dnQuote"><b>${close}</b> <b class="${tone(c.change)}">${pct(c.change)}</b><small style="margin-left:auto;color:var(--sub)">${esc(c.date.slice(5))} 종가</small></div>
       <div class="dnPlot" role="img" aria-label="${esc(c.start)}부터 ${esc(c.date)}까지 종가와 주간 거래량">
       ${spark(c)}
@@ -651,8 +659,8 @@ function card(r) {
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
   const star = !setup && r.group === FOCUS_GROUP, tag = star ? focusTag(r) : "";
   const v = setup ? null : pull(r), pc = v && v.state === "in" ? " pin" : v && v.state === "near" ? " pnear" : "";
-  const b = setup ? [] : buys(r);
-  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!r.snapshot && !setup && isLive(r) ? " rt" : ""}" id="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
+  const b = setup || r.davarsExtra ? [] : buys(r);
+  return `<a class="card${star ? " star" : ""}${pc}${b.length ? " buy" : ""}${!r.snapshot && !setup && isLive(r) ? " rt" : ""}" ${r.davarsExtra?"data-dn":"id"}="c-${r.market}-${esc(r.code)}" href="${esc(r.link)}" target="_blank" rel="noopener">
     ${r.searchLabel ? `<div class="searchSource">${esc(r.searchLabel)}</div>` : ""}
     ${b.length ? `<span class="btag">✅ 종가 조건 충족 · ${b.join(" · ")}</span>` : ""}${extTag(r)}${tag ? `<span class="tag">★ ${esc(tag)}</span>` : ""}<span class="ptag">${pullTag(v)}</span>
     <div class="top"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}${r.market === "US" ? " · 미국" : ""}</span></div>
@@ -669,6 +677,7 @@ function card(r) {
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
+    ${r.davarsExtra || ""}
     ${setup || r.snapshot ? "" : `<div class="rtline">${liveInner(r)}</div><div class="watch">${watchInner(r)}</div>`}
   </a>`;
 }
@@ -984,7 +993,7 @@ function tabs() {
   });
   const strategy = catalog?.find(item => item.label === strat);
   document.body.toggleAttribute("data-davars",strat===DN5||strat===DETECTOR);
-  window.Desk?.showAccumulation?.(mk, strat===DETECTOR, accumulationChart);
+  window.Desk?.showAccumulation?.(mk, strat===DETECTOR, davarsCard);
   if(strat===DN5) showV5();
   const paper = $("strategyPaper");
   paper.hidden = !strategy;
@@ -1103,8 +1112,8 @@ async function refreshSnapshot() {
     if (!(Date.parse(next.built_at)>Date.parse(D.built_at)) || !next.rows?.length ||
         !next.indices?.length || !next.sectors?.KR?.length || !next.sectors?.US?.length) return;
     window.Desk?.prepare?.(next);
-    const old = new Map(D.rows.map(r=>[r.market+":"+r.code,r]));
-    for (const row of next.rows) {
+    const old = new Map(quoteRows().filter(r=>r.ok).map(r=>[r.market+":"+r.code,r]));
+    for (const row of quoteRows(next)) {
       const prev = old.get(row.market+":"+row.code);
       if (!row.ok || !(prev?._quoteAt > Date.parse(next.built_at))) continue;
       for (const key of ["price","day","vol","reg","_quoteAt"]) if (key in prev) row[key]=prev[key];
@@ -1113,7 +1122,7 @@ async function refreshSnapshot() {
       if (D[label]) next[label]=D[label];
       if (D.liveText) next.liveText=D.liveText;
     }
-    const symbols = data => data.rows.filter(r=>r.market==="US" && r.ok).map(r=>r.code).sort().join(",");
+    const symbols = data => quoteRows(data).filter(r=>r.market==="US" && r.ok).map(r=>r.code).sort().join(",");
     const funds = data => (data.sectors?.US||[]).map(x=>x.code).sort().join(",");
     if (symbols(next)!==symbols(D)) usWs?.close();
     if (funds(next)!==funds(D) || ((HOME_PAGE || SECTOR_EMBED) && symbols(next)!==symbols(D))) ixWs?.close();
@@ -1154,14 +1163,14 @@ async function pollLive() {
     if (!L || !L.q || L.at === liveAt) return;
     liveAt = L.at;
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
-    D.rows.forEach((row) => {
+    quoteRows().forEach((row) => {
       const q = L.q[`${row.market}:${row.code}`];
       if (!q || !row.ok || (row.market === "KR" && D.krText) || (row.market === "US" && D.usText)) return;  // the live streams win
       row.price = q[0]; row.day = q[2]; row._quoteAt = Date.parse(L.at);
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
     D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (2분마다)" : "");
-    D.rows.forEach(patch);
+    quoteRows().forEach(patch);
     $("sum").innerHTML = sumHtml();
     whenText();
   } catch (e) { /* the page keeps what it has */ } finally { liveBusy = false; }
@@ -1996,14 +2005,20 @@ if (HOME_PAGE) {
 const KR_EVERY = fixedMarket === "KR" || HOME_PAGE || SECTOR_EMBED ? 7000 : 1000, KR_IDLE = 60000;
 let krSeq = 0, krTimer = null;
 function patch(row) {
-  const el = document.getElementById(`c-${row.market}-${row.code}`);
+  const key=`c-${row.market}-${row.code}`;
+  if (strat===DN5 || strat===DETECTOR) {
+    for(const dn of $("dnResearch").querySelectorAll(`[data-dn="${CSS.escape(key)}"]`)) patchCard(dn,row,true);
+  }
+  patchCard(document.getElementById(key),row,false);
+}
+function patchCard(el,row,research) {
   if (!el) return;
   const riskSlot = el.querySelector(".risk-slot");
   const riskHtml = stockRiskHtml(row);
   if (riskSlot && riskSlot.innerHTML !== riskHtml) riskSlot.innerHTML = riskHtml;
   const rt = el.querySelector(".rtline"), lines = liveInner(row);  // 거래량만 늘어도 판정이 바뀐다
   if (rt && rt.innerHTML !== lines) rt.innerHTML = lines;
-  el.classList.toggle("rt", isLive(row));
+  if(!research) el.classList.toggle("rt", isLive(row));
   const px = el.querySelector(".px");
   const html = pxHtml(row);
   if (px.innerHTML === html) return;
@@ -2017,14 +2032,18 @@ function patch(row) {
     el.classList.toggle("pin", v.state === "in");
     el.classList.toggle("pnear", v.state === "near");
     el.querySelector(".ptag").textContent = pullTag(v);
-    el.querySelector(".watch").innerHTML = watchInner(row);
+    const watch=el.querySelector(".watch");
+    if(watch) watch.innerHTML = watchInner(row);
   }
   px.classList.remove("tick-up", "tick-down");
   if (up || down) { void px.offsetWidth; px.classList.add(up ? "tick-up" : "tick-down"); }
 }
+function quoteRows(data=D) {
+  return !data || HOME_PAGE || SECTOR_EMBED ? data?.rows : data.rows.concat(data.davarsRows || []);
+}
 function krTick() {
   clearTimeout(krTimer);
-  const kr = D && D.rows.filter((r) => r.market === "KR" && r.ok);
+  const kr = quoteRows()?.filter((r) => r.market === "KR" && r.ok);
   if (!kr || !kr.length) return;
   if (document.hidden) { krTimer = setTimeout(krTick, KR_EVERY); return; }
   const cb = "__nv" + (++krSeq), tag = document.createElement("script");
@@ -2043,7 +2062,7 @@ function krTick() {
         return;
       }
       datas.forEach((d) => {
-        const row = D.rows.find((r) => r.market==="KR" && r.ok && r.code === d.cd);
+        const row = kr.find(r=>r.code===d.cd);
         if (!row || !d.nv || !d.sv) return;
         if (d.ms === "OPEN") open = true;
         row._prev = row.price;
@@ -2085,7 +2104,7 @@ function pbDecode(bytes) {
   return o;
 }
 function usStream() {
-  const us = D && D.rows.filter((r) => r.market === "US" && r.ok);
+  const us = quoteRows()?.filter((r) => r.market === "US" && r.ok);
   if (!us || !us.length || (usWs && usWs.readyState <= 1)) return;
   usWs = new WebSocket("wss://streamer.finance.yahoo.com/?version=2");
   usWs.onopen = () => { usRetry = 2000; usWs.send(JSON.stringify({ subscribe: us.map((r) => r.code) })); };
@@ -2094,7 +2113,7 @@ function usStream() {
       const m = JSON.parse(ev.data);
       const raw = atob(m.message || "");
       const d = pbDecode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
-      const row = D.rows.find((r) => r.market==="US" && r.ok && r.code === d[1]);
+      const row = quoteRows().find(r=>r.market==="US" && r.ok && r.code===d[1]);
       if (!row || !d[2]) return;
       row._prev = row.price;
       row.price = Math.round(d[2] * 100) / 100;

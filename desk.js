@@ -188,7 +188,7 @@ window.Desk = (() => {
       ${tracking.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} ${g.hits}/${g.n}</span><small>개별 후보 · 확산 전 ›</small></a>`).join("")}
       <small>조건 충족 / 분석 종목 · 기관 매수 미확인</small></section>`;
   }
-  function showAccumulation(m,visible,renderChart){
+  function showAccumulation(m,visible,renderCard){
     const panel=$("dnResearch");
     if(!panel)return;
     panel.hidden=!visible;
@@ -197,19 +197,13 @@ window.Desk = (() => {
     if(!scan?.groups){panel.textContent="매집 분석 자료 대기";return;}
     const requested=new URLSearchParams(location.search).get("acc");
     const selected=scan.groups.find(g=>g.name===requested)?.name || scan.groups.find(g=>g.picks.length)?.name;
-    const link=code=>m==="KR"?"https://stock.naver.com/domestic/stock/"+encodeURIComponent(code)+"/chart":"https://finance.yahoo.com/quote/"+encodeURIComponent(code)+"/chart/";
     const group=g=>`<details ${selected===g.name?"open":""}>
       <summary><b>${esc(g.name)}</b> · ${g.hits}/${g.n}종목 <span>${g.active?esc(g.since.slice(5))+"부터 동반 신호":"확산 전"}</span></summary>
       <p>4주 중앙값 ${pct(g.r4)} · 12주 ${pct(g.r12)} · 20일선 대비 +20% 이상 ${g.hits-g.early}종목</p>
-      <div class="dnGrid dnPicks">${g.picks.map(x=>`<a target="_blank" rel="noopener" href="${link(x.code)}">
-        <div class="dnName"><b>${esc(x.name)}</b> <small>${m==="KR"?esc(x.code)+" ":""}↗</small> ${x.extended?"<strong>과열</strong>":""}</div>
-        ${renderChart?.(x.chart)||""}
-        <span>상승 거래량 급증 ${x.bursts}회 · 최근 ${x.multiple}배</span>
-        <span>4주 지수 대비 ${x.rs}%p · 20일선 ${pct(x.gap)}</span>
-      </a>`).join("")||"<span>해당 종목 없음</span>"}</div></details>`;
+      <div class="grid dnCards">${g.picks.map(x=>renderCard(x)).join("")||"<span>해당 종목 없음</span>"}</div></details>`;
     panel.innerHTML=`<h2>다바스 매집 탐지</h2>
       <p>${esc(scan.date)} 마감 기준 · ${scan.total.toLocaleString()}종목 분석 · 매수 신호와 별도</p>
-      <p>실선은 종가, 점선은 150일선입니다. 아래 막대는 주간 거래량이며 <b style="color:var(--accent)">강조색</b>은 최근 8주 중 상승 거래량이 급증한 주입니다. 종목을 누르면 상세 차트가 열립니다.</p>
+      <p>실선은 종가, 점선은 150일선입니다. 눌림 가격대는 참고용이며 매집 탐지만으로 돌파 기준가는 정하지 않습니다. 아래 막대는 주간 거래량이며 <b style="color:var(--accent)">강조색</b>은 최근 8주 중 상승 거래량이 급증한 주입니다. 종목을 누르면 상세 차트가 열립니다.</p>
       <details class="dnHelp"><summary>판정 기준과 한계</summary>
       <p>최근 4주 직전 8주 종가 범위 35% 이내. 최근 8주 중 전주보다 종가가 오르고 거래량이 직전 10주 평균의 1.3배 이상인 주가 2회 이상이며 최근 3주에도 발생. 하락 주 평균 거래량은 상승 주의 80% 이하입니다.</p>
       <p>4주 수익률이 양수이고 ${m==="KR"?"코스닥":"나스닥 종합"}보다 강한 종목을 셉니다. 20일 평균 거래대금 ${m==="KR"?"5억원":"500만 달러"} 이상, 분석 가능 5종목 이상인 업종에서 3종목 이상이면서 15% 이상이면 동반 신호입니다. 프로그램 연구 기준이며 매수 주체는 확인할 수 없습니다.</p></details>
@@ -470,31 +464,148 @@ window.Desk = (() => {
     return guide;
   }
   let rateSnapshot;
+  const rateIndices={SPX:"S&P 500", IXIC:"나스닥 종합", SOX:"필라델피아 반도체"};
+  const rateKeys=["10","2",...Object.keys(rateIndices)];
+  const signedRate=(n,d=1)=>(n>0?"+":"")+n.toFixed(d);
+  const rateClock=t=>new Date(t*1000+32400000).toISOString().slice(5,16).replace("T"," ");
+  const nyDay=t=>new Date(t*1000).toLocaleDateString("sv-SE",{timeZone:"America/New_York"});
+  const rateSign=n=>n>0?"pos":n<0?"neg":"";
+  function rateView(snap,now) {
+    const {at,status,rows}=snap;
+    const have=rateKeys.filter(k=>{
+      const x=rows[k];
+      return x && Number.isFinite(x.at) && x.at>0 && x.at<=now+30 &&
+        (k in rateIndices ? Number.isFinite(x.pct) : Number.isFinite(x.value) && Number.isFinite(x.bp));
+    });
+    if (have.length!==5) return {mode:"수신 대기",why:"금리와 지수 자료가 모두 도착하면 비교합니다."};
+    const t=have.map(k=>rows[k].at), day=nyDay(t[0]);
+    if (!t.every(x=>nyDay(x)===day)) return {mode:"시점 불일치",why:"서로 다른 미국 거래일의 자료가 섞여 있어 비교를 보류합니다."};
+    const end=Math.min(...Object.keys(rateIndices).map(k=>rows[k].end));
+    const live=status==="live" && now<end && nyDay(now)===day && now-Math.min(at,...t)<=300 && at<=now+30;
+    const closed=Number.isFinite(end) && nyDay(end)===day && now>=end &&
+      Object.keys(rateIndices).every(k=>rows[k].at>=end) && Math.min(...t)>=end-300;
+    const ref=status==="reference" && now-at<3600 && now>=end && nyDay(end)===day && Math.min(...t)>=end-300;
+    if (!live && !ref && !closed) return {mode:"판정 대기",why:"정규장 중 5분 넘게 지연되거나 종가가 미확정이면 판정을 보류합니다."};
+    const rates=["10","2"].map(k=>rows[k].bp);
+    const up=rates.some(n=>n>=2), down=rates.some(n=>n<=-2);
+    const direction=up&&down?"혼조":up?"상승":down?"하락":"안정";
+    const pct=Object.keys(rateIndices).map(k=>rows[k].pct);
+    const rising=pct.filter(n=>n>=.2).length, falling=pct.filter(n=>n<=-.2).length;
+    const market=rising>=2?"상승":falling>=2?"하락":"혼조";
+    const reason=market==="혼조"?"세 지수의 방향이 엇갈리거나 변동 폭이 작습니다."
+      :`세 지수 중 ${Math.max(rising,falling)}개가 0.2% 이상 ${market}했습니다.`;
+    const diff=+(rows.SOX.pct-rows.IXIC.pct).toFixed(2);
+    const sox=diff===0?"반도체와 나스닥의 등락률이 같습니다.":
+      `반도체는 나스닥보다 ${Math.abs(diff).toFixed(2)}%p ${diff>0?"강했습니다":"약했습니다"}.`;
+    const mode=live?"정규장":ref?"장후 참고":"지난 장 참고";
+    return {mode,day,live,tone:live?snap.tone:"neutral",summary:`금리 ${direction} · 증시 ${market}`,
+      why:[live?snap.label:"",reason,sox].filter(Boolean).join(" "),spread:true};
+  }
   function showRates(next) {
     const panel=$("usRates");
     if (!panel) return;
-    if (next?.rows && next.at > (rateSnapshot?.at || 0)) rateSnapshot=next;
+    if (next?.rows && Number.isFinite(next.at) && next.at>(rateSnapshot?.at||0)) rateSnapshot=next;
     if (!rateSnapshot) return;
-    const {at,rows,status,tone,summary,label}=rateSnapshot;
-    const clock=t=>new Date(t*1000+32400000).toISOString().slice(5,16).replace("T"," ");
-    const signed=(n,d)=>(n>0?"+":"")+n.toFixed(d);
-    const now=Date.now()/1000;
-    const live=status==="live" && now-Math.min(at,...Object.values(rows).map(x=>x.at))<=300
-      && Object.values(rows).every(x=>!x.end || now<x.end);
-    const ref=status==="reference" && now-at<3600;
-    const valid=live||ref;
-    panel.dataset.tone=valid?tone:"neutral";
-    panel.querySelector(".rateTime").textContent=(live?"정규장":ref?"장후 · 지수 종가 비교":"최근 조회")+" · "+clock(at)+" KST";
-    panel.querySelector(".rateSummary").textContent=valid?summary:"판정 대기";
-    panel.querySelector(".rateVerdict").textContent=valid?label:"정규장에 최신 금리와 지수가 모두 들어오면 판정합니다.";
+    const {rows}=rateSnapshot, state=rateView(rateSnapshot,Date.now()/1000);
+    const put=(sel,value)=>{ const el=panel.querySelector(sel); if(el.textContent!==value) el.textContent=value; };
+    panel.dataset.tone=state.tone||"neutral";
+    put(".rateTime",state.day?`${state.mode} · 미국 ${state.day.slice(5)}`:state.mode);
+    put(".rateSummary",state.summary||"비교 대기");
+    put(".rateVerdict",state.why);
+    const term=(key,value,delta,stamp)=>{
+      const sel='[data-term="'+key+'"] ';
+      put(sel+"b",value);
+      put(sel+"strong",delta==null?"—":signedRate(delta)+"bp");
+      panel.querySelector(sel+"strong").className=rateSign(delta);
+      put(sel+"small",stamp);
+    };
     for (const key of ["10","2"]) {
-      const item=panel.querySelector('[data-term="'+key+'"]'), x=rows[key];
-      item.querySelector("b").textContent=x?x.value.toFixed(3)+"%":"—";
-      item.querySelector("strong").textContent=x?signed(x.bp,1)+"bp":"수신 대기";
-      item.querySelector("small").textContent=x?clock(x.at)+" KST":"";
+      const x=rows[key];
+      if (Number.isFinite(x?.value) && Number.isFinite(x.bp) && x.at>0)
+        term(key,x.value.toFixed(3)+"%",x.bp,rateClock(x.at)+" KST");
+      else term(key,"—",null,"수신 대기");
     }
-    panel.querySelector(".rateStocks").textContent=[["SPX","S&P 500"],["IXIC","나스닥"],["SOX","SOX"]]
-      .map(([key,name])=>name+" "+(rows[key]?signed(rows[key].pct,2)+"%":"—")).join("  ·  ");
+    if(state.spread) {
+      const curve=+((rows["10"].value-rows["2"].value)*100).toFixed(1);
+      const delta=+(rows["10"].bp-rows["2"].bp).toFixed(1);
+      term("spread",signedRate(curve)+"bp",delta,curve<0?"장단기 금리 역전":curve===0?"두 금리 동일":"10년물이 더 높음");
+    } else term("spread","—",null,"비교 대기");
+    const max=Math.max(.2,...Object.keys(rateIndices).map(k=>Math.abs(rows[k]?.pct)||0));
+    for(const key of Object.keys(rateIndices)) {
+      const row=panel.querySelector('[data-index="'+key+'"]'), x=rows[key];
+      const ok=Number.isFinite(x?.pct), n=ok?x.pct:0;
+      row.className="rateStock "+rateSign(n);
+      row.querySelector("i").style.width=(Math.abs(n)*50/max)+"%";
+      row.querySelector("b").textContent=ok?signedRate(n,2)+"%":"—";
+      put(".rateSources [data-stamp="+key+"]",x?.at?rateClock(x.at):"대기");
+    }
+  }
+  function rateHistory(panel,history) {
+    const host=panel.querySelector(".rateHistory");
+    const rows=(history||[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d?.date) && rateKeys.every(k=>Number.isFinite(d[k]) && (!(k in rateIndices)||d[k]>0)));
+    if (rows.length<6) {
+      host.innerHTML="<p>금리와 지수를 함께 비교할 수 있는 일별 자료가 부족합니다.</p>";
+      return;
+    }
+    const equity=host.querySelector("select"), slider=host.querySelector("input");
+    const buttons=Array.from(host.querySelectorAll("button"));
+    let period=rows.length>=21?20:5, days;
+    function draw() {
+      days=rows.slice(-period-1);
+      for (const b of buttons) {
+        b.disabled=+b.value>=rows.length;
+        b.setAttribute("aria-pressed",String(period===+b.value));
+      }
+      const first=days[0], last=days.at(-1);
+      const series=key=>days.map(d=>key in rateIndices?(d[key]/first[key]-1)*100:(d[key]-first[key])*100);
+      const ten=series("10"),two=series("2"),eq=series(equity.value);
+      const bound=(...values)=>Math.max(.01,...values.flat().map(Math.abs));
+      const top=bound(ten,two), bottom=bound(eq);
+      function path(values,base,mx,cls) {
+        const points=values.map((n,i)=>`${i*1000/period},${base-n*36/mx}`).join(" ");
+        return `<polyline class="${cls}" points="${points}" fill="none" vector-effect="non-scaling-stroke"/>`;
+      }
+      host.querySelector("svg").innerHTML=`<path d="M0 44H1000M0 136H1000" stroke="var(--line)" stroke-dasharray="5 4"/>
+        ${path(ten,44,top,"ten")}${path(two,44,top,"two")}${path(eq,136,bottom,"eq")}`;
+      host.querySelector(".rateRange").textContent=first.date+" ~ "+last.date+" · 미국 거래일";
+      const scale=limit=>`<span><i>+${limit}</i><i>0</i><i>−${limit}</i></span>`;
+      host.querySelector(".rateScales").innerHTML=scale(top.toFixed(1)+"bp")+scale(bottom.toFixed(2)+"%");
+      // The daily feed is published to two decimals. Use integer bp at the threshold.
+      let higher=0, rose=0, fell=0;
+      for(let i=1;i<days.length;i++){
+        const prev=days[i-1], curr=days[i];
+        if(Math.round((curr["10"]-prev["10"])*100)<2) continue;
+        higher++;
+        if(curr[equity.value]>prev[equity.value]) rose++;
+        if(curr[equity.value]<prev[equity.value]) fell++;
+      }
+      const counts=higher ? `${rateIndices[equity.value]} 상승 ${rose}일 · 하락 ${fell}일 · 보합 ${higher-rose-fell}일` : "비교할 날이 없습니다.";
+      host.querySelector(".rateStats").innerHTML=`<b>10년물 2bp 이상 상승 ${higher}일</b><span>${counts}</span>`;
+      slider.max=period;
+      slider.value=period;
+      showDay();
+    }
+    function showDay() {
+      const i=+slider.value, d=days[i], first=days[0], key=equity.value;
+      const fmt=k=>signedRate(+((d[k]-first[k])*100).toFixed(1))+"bp";
+      const ret=signedRate((d[key]/first[key]-1)*100,2)+"%";
+      host.querySelector(".rateCursor").style.left=(100*i/period)+"%";
+      const legend=host.querySelector(".rateLegend");
+      legend.innerHTML=`<b>${d.date.slice(5)}</b><span class="ten">10년 ${fmt("10")}</span><span class="two">2년 ${fmt("2")}</span><span class="eq">${rateIndices[key]} ${ret}</span>`;
+      slider.setAttribute("aria-valuetext",d.date+" "+Array.from(legend.querySelectorAll("span"),s=>s.textContent).join(" "));
+    }
+    for(const b of buttons) b.onclick=()=>{period=+b.value;draw()};
+    equity.onchange=draw;
+    slider.oninput=showDay;
+    const plot=host.querySelector(".ratePlot");
+    function point(e) {
+      const rect=plot.getBoundingClientRect();
+      slider.value=Math.round((e.clientX-rect.left)*period/rect.width);
+      showDay();
+    }
+    plot.onpointerdown=point;
+    plot.onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)point(e)};
+    draw();
   }
   function ratePanel() {
     const panel=document.createElement("section");
@@ -502,16 +613,42 @@ window.Desk = (() => {
     panel.setAttribute("aria-label","미국 국채와 증시");
     panel.innerHTML=`
       <div class="rateTitle"><h2>미국 국채와 증시</h2><span class="rateTime">자료 확인 중</span></div>
+      <div class="rateCall" aria-live="polite"><b class="rateSummary">비교 대기</b><span class="rateVerdict"></span></div>
       <div class="rateBody">
-        ${["10","2"].map(k=>`<div class="rateTerm" data-term="${k}"><span>미국 ${k}년물</span><div><b>—</b> <strong></strong></div><small></small></div>`).join("")}
-        <div class="rateCall" aria-live="polite"><span class="rateSummary">판정 대기</span><b class="rateVerdict"></b><small class="rateStocks"></small></div>
+        <div class="rateTerms">${[["10","미국 10년물"],["2","미국 2년물"],["spread","금리 차 · 10년−2년"]].map(([k,name])=>
+          `<div class="rateTerm" data-term="${k}"><span>${name}</span><div><b>—</b> <strong></strong></div><small></small></div>`).join("")}
+        </div>
+        <div class="rateStocks">${Object.entries(rateIndices).map(([k,name])=>
+          `<div class="rateStock" data-index="${k}"><span>${name}</span><div><i></i></div><b>—</b></div>`).join("")}</div>
       </div>
-      <details><summary>전일 대비 · 판정 기준</summary>
-        <p>금리는 전일 대비 ±2bp 이상이면 해당 방향으로 봅니다. 두 금리가 반대로 움직이면 혼조, 둘 다 2bp 미만이면 안정입니다. 1bp는 0.01%p입니다.</p>
-        <p>미국 3개 지수 중 2개 이상이 전일 종가보다 0.2% 이상 같은 방향으로 움직이면 상승 또는 하락으로 봅니다. 나머지는 혼조입니다.</p>
-        <p>TradingView 국채 금리 · Yahoo Finance 지수. 정규장 중 5분 넘게 지연되면 판정을 보류합니다. 장후에는 종가와 이후 금리를 비교합니다. 프로그램 참고 신호이며 매매 조건은 별도로 확인하세요.</p>
+      <div class="rateFoot">전일 대비 · 1bp = 0.01%p · 장후에는 지수 종가와 이후 금리의 시점이 다를 수 있습니다.</div>
+      <details class="rateTrend"><summary>금리와 지수 추이 비교</summary>
+        <div class="rateHistory">
+          <div class="rateControls"><select aria-label="비교할 미국 지수">${Object.entries(rateIndices).map(([k,name])=>`<option value="${k}" ${k==="SOX"?"selected":""}>${name}</option>`).join("")}</select>
+            <div role="group" aria-label="비교 기간">${[5,20,60].map(n=>`<button type="button" disabled value="${n}">${n}일</button>`).join("")}</div>
+          </div>
+          <span class="rateRange">일별 자료 확인 중</span>
+          <div class="rateStats"></div><div class="rateLegend"></div>
+          <div class="rateLines"><div class="rateScales"></div>
+            <div class="ratePlot"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"></svg><i class="rateCursor"></i></div>
+          </div>
+          <input type="range" min="0" aria-label="비교 날짜">
+          <small>위쪽은 첫날 대비 금리 변화(bp), 아래쪽은 지수 수익률(%)입니다. 날짜를 움직여 비교하세요.</small>
+          <small>상승·하락 일수는 직전 공통 관측일과 비교합니다. 같은 날의 움직임을 집계한 값으로, 이후 상승 확률을 뜻하지 않습니다.</small>
+          <small>미 재무부 일별 금리와 지수 종가가 모두 있는 날만 셉니다. 위의 장중 금리와는 출처와 기준 시각이 다릅니다.</small>
+        </div>
+      </details>
+      <details><summary>판정 기준과 시세 시각</summary>
+        <p>금리는 전일 대비 ±2bp 이상일 때 방향을 반영합니다. 두 금리가 반대 방향으로 기준을 넘으면 혼조, 둘 다 2bp 미만이면 안정입니다.</p>
+        <p>세 지수 중 두 개 이상이 전일 종가 대비 0.2% 이상 같은 방향으로 움직이면 상승 또는 하락, 나머지는 혼조입니다.</p>
+        <p>정규장 중 5분 넘게 지연되면 판정을 보류합니다. 지난 장은 마감 이후 자료를 요약한 참고용입니다. 금리와 주가의 동반 움직임만으로 원인을 확정할 수 없습니다.</p>
+        <p class="rateSources">지수 시세 시각(KST) · ${Object.entries(rateIndices).map(([k,name])=>`${name} <span data-stamp="${k}">대기</span>`).join(" · ")}</p>
+        <small>TradingView 국채 금리 · Yahoo Finance 지수 · <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener">미 재무부 일별 금리</a></small>
       </details>`;
-    fetch("us-rates.json",{cache:"no-store"}).then(r=>r.json()).then(showRates).catch(()=>{}).finally(()=>{
+    fetch("us-rates.json",{cache:"no-store"}).then(r=>r.json()).then(snap=>{
+      showRates(snap);
+      rateHistory(panel,snap?.history);
+    }).catch(()=>{panel.querySelector(".rateHistory").textContent="일별 자료를 불러오지 못했습니다."}).finally(()=>{
       if (!rateSnapshot) panel.querySelector(".rateTime").textContent="시세 수신 대기";
     });
     setInterval(()=>showRates(),30000);
@@ -603,5 +740,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,mountStockSearch,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
+  return {mount,mountStockSearch,rateView,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
 })();
