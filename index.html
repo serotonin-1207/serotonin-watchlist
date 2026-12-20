@@ -533,12 +533,14 @@ function showV5(){
   const el=$("dnResearch"), scan=D.davars5?.[mk];
   el.hidden=false;
   if(!scan?.picks){el.textContent="다바스 V5 · 완료 일봉 집계 대기";return}
-  el.innerHTML=`<h2>다바스 V5</h2><h3>모의 감시 · 돌파 대기 ${scan.picks.length}종목</h3>
+  el.innerHTML=`<h2>다바스 V5 · 원문형</h2><h3>모의 감시 · 돌파 대기 ${scan.picks.length}종목</h3>
     <p>${esc(scan.date)} 종가 기준 · <b>${scan.ready?"시장 조건 통과":"신규 진입 보류"}</b> · ${esc(scan.text)}</p>
     <p>추세 템플릿 · 주봉 2단계 · 저항까지 5% 이내. 돌파까지의 거리는 선별 종가 기준입니다. 눌림 가격대는 공통 참고 지표입니다.</p>
     <details><summary>선별 순서와 모의 진입 기준</summary>
     <p>장기 매집과 수평 저항 접근이 겹친 종목에 우선순위를 둡니다. 이어서 업종 내 당일 돌파 수와 최근 3주 상승 거래량 급증 종목 수를 먼저 봅니다. 종목별 8주 급증 횟수와 조정 때 거래량 감소, 상대강도를 함께 봅니다. 하락 주 선방은 최근 12주 중 지수가 내린 주에 종목 수익률이 지수보다 높았던 횟수입니다. 매집 탐지 통과나 누적 RS 점수 제한은 없습니다.</p>
-    <p>두 지수의 FTD·50일선·상승 30주선·분산일을 확인합니다. 저항 돌파 후 +0.5% 이내, 거래량 속도 1.3배 이상에서 소액 모의 진입을 검토합니다. 체결 가능 여부는 앱에서 다시 확인합니다. 수치와 주봉 제한은 프로그램 설정입니다.</p></details>
+    <p>양대 지수 모두 종가 기준 FTD가 유효하면 다음 거래일부터 돌파를 봅니다. 지수 이동평균선과 분산일은 참고용입니다. 종목이 저항 돌파 후 +0.5% 이내이고 거래량 속도가 1.3배 이상이면 앱에서 모의 진입을 검토합니다.</p>
+    <p>기본 3%로 시작합니다. 같은 업종 2종목 이상 돌파, 최근 10건 승률 40% 이상, 28일 순실현이익에서 보유 위험을 뺀 여유가 있고 매도 경고가 없으면 증액을 검토합니다. 수익 중 더 높은 저항을 돌파하면 다음 거래일부터 1회 추가 가능합니다.</p>
+    <p>고정 익절 없이 종목이 50일선 아래 마감하면 다음 거래일에 정리합니다. 손절은 −4% 절반, −8% 잔량입니다. 주봉 필터와 비중·추세 청산 수치는 프로그램 설정입니다. 기존 보유분에는 진입 당시 규칙을 적용합니다.</p></details>
     <div class="grid dnCards">${scan.picks.map(x=>davarsCard(x,true)).join("")||"<p>조건을 충족한 종목이 없습니다.</p>"}</div>`;
 }
 // Use the watchlist card, but never substitute another strategy's pivot or buy badge.
@@ -1042,7 +1044,7 @@ function tabs() {
   names.splice(pos<0?names.length:pos,0,DN5,DETECTOR);
   const count = (s) => dnaCount(mk,s) ?? D.rows.filter((r) => r.market === mk && inStrat(r, s)).length;
   stratBox.innerHTML = `<button class="${strat ? "" : "on"}" data-strategy="">전체 종목<span>${D.rows.filter((r) => r.market === mk).length}종목</span></button>` +
-    names.map((s) => `<button class="${strat === s ? "on" : count(s) ? "" : "none"}" data-strategy="${esc(s)}">${esc(s)}<span>${count(s)}종목</span></button>`).join("");
+    names.map((s) => `<button class="${strat === s ? "on" : count(s) ? "" : "none"}" data-strategy="${esc(s)}">${s===DN5?"다바스 V5 원문형":esc(s)}<span>${count(s)}종목</span></button>`).join("");
   stratBox.querySelectorAll("button").forEach((b) => b.onclick = () => {
     strat = b.dataset.strategy; grp = "all"; box = "";
     const address = new URL(location.href);
