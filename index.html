@@ -109,6 +109,19 @@
   .tabs.strats button { flex:0 1 auto; border:1px solid var(--accent); border-radius:10px; padding:8px 11px; font-size:14px; }
   .tabs.strats button.none { opacity:.55; }
   body[data-davars]:not([data-stock-search]) :is(#list,#sum,#focus,#grp,#view,#boxes,#xnote,#sort,#when) {display:none!important}
+  .dnLines{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;margin:12px 0;font-size:14px;line-height:1.6}
+  .dnLines summary{cursor:pointer;padding:4px 0}
+  .dnLines p,.dnNum,.dnLineCard small{color:var(--sub)}
+  .dnChoices{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .dnLines :is(button,input,select){background:var(--card);color:var(--text);border-radius:9px;border:1px solid var(--line);padding:9px;min-width:0;max-width:100%;font:inherit;cursor:pointer}
+  .dnLines input{flex:1 1 170px}
+  .dnLines button[aria-pressed=true]{background:var(--accent);color:white}
+  .dnResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin:8px 0}
+  .dnLineCard{display:block;min-width:0;border:1px solid var(--line);padding:12px;border-radius:11px;color:inherit;text-decoration:none;font-variant-numeric:tabular-nums}
+  .dnLineCard:hover{border-color:var(--accent)}
+  .dnLineCard svg{display:block;width:100%;margin:6px 0}
+  .dnLines summary strong,.dnLineCard [data-state=fail]{color:#e75a55}
+  .dnLineCard [data-state=break],.dnLineCard [data-state=test]{color:#149d80}
   body[data-davars] #dnResearch {overflow-wrap:anywhere}
   .dnQuote,.dnStage,.dnAxis { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
   .dnQuote { margin:3px 0 7px;font-size:15px; }
@@ -468,15 +481,63 @@ function dnaCount(m,s){
   if(s===DETECTOR) return D.accumulation?.[m]?.baseInfo?.count ?? (D.accumulation?.[m]?.groups?.reduce((n,g)=>n+g.hits,0)||0);
   return null;
 }
+function mountLines(m, detector){
+  const scan=D.davars5?.[m], data=scan?.lines, host=$("dnResearch");
+  if(!data?.items || !host || host.hidden)return;
+  const root=document.createElement("section"), items=data.items;
+  root.className="dnLines";
+  const count=k=>items.filter(x=>x.status===k).length;
+  const tabs=[["all","전체",items.length],["both","장기 매집 겹침",items.filter(x=>x.overlap).length],
+    ...Object.entries(data.labels).map(([k,v])=>[k,v,count(k)])];
+  const ftd=(scan.ftdDates||[]).filter(Boolean).length;
+  const price=v=>money({market:m,price:v});
+  root.innerHTML=`<details ${detector?"":"open"}><summary><b>수평 저항선 추적</b> · 첫 돌파 ${count("break")} · 첫 눌림 지지 ${count("test")} · <strong>실패 ${count("fail")}</strong></summary>
+    <p>${esc(data.date)} 종가 · ${data.total.toLocaleString()}종목 점검 · 양대 지수 FTD ${ftd}/2 · <b>${scan.ready?"시장 조건 통과":"모의 신규 진입 보류"}</b></p>
+    <p>당일 동반 돌파　${data.waves.map(g=>esc(g.name)+" "+g.count).join(" · ")||"없음"}</p>
+    <details><summary>수평선과 첫 눌림 읽는 법</summary>
+    <p>최대 126거래일 안에서 10거래일 이상 떨어진 고점 두 개가 1.5% 이내이고 사이에 5% 이상 조정했을 때 높은 쪽에 점선을 긋습니다. 고점은 양쪽 두 거래일로 확인합니다. 실선은 종가입니다.</p>
+    <p>8주 고가와 수평선은 기준이 달라 서로 다른 가격이 표시될 수 있습니다. 저항 아래 5%부터 접근, 종가가 선을 넘고 직전 50일 평균 거래량의 1.3배 이상이면 첫 돌파입니다. 이후 15거래일 안에 저가가 전일 종가보다 낮고 선의 +2% 이내로 내려온 첫날, 종가로 지키고 돌파일보다 거래량이 줄면 첫 눌림 지지입니다. 종가가 선 아래면 그날 실패로 표시합니다.</p>
+    <p>같은 섹터 두 종목 이상이 당일 처음 돌파하면 동반 돌파입니다. 장기 매집 겹침은 ${data.week?esc(data.week)+" 마감 주봉 기준":"주봉 자료 대기 중"}입니다. 수치는 프로그램 기본값입니다. 종가 연구 목록이며 아래 모의 감시와 구분됩니다.</p></details>
+    <div class="dnChoices">${tabs.map(([k,v,n])=>`<button type="button" data-phase="${k}">${esc(v)} ${n}</button>`).join("")}</div>
+    <div class="dnChoices"><select aria-label="수평선 섹터"><option value="">전체 섹터</option>${Array.from(new Set(items.map(x=>x.group))).sort().map(g=>`<option>${esc(g)}</option>`).join("")}</select>
+    <input type="search" placeholder="종목명·코드 검색" aria-label="수평선 종목 검색"></div>
+    <div class="dnNum" aria-live="polite"></div><div class="dnResults"></div><button type="button" class="dnMore">12개 더 보기</button></details>`;
+  const query=root.querySelector("input"),group=root.querySelector("select"),more=root.querySelector(".dnMore");
+  let phase="all", limit=6;
+  function draw(x){
+    const a=x.spark, mn=Math.min(...a,x.pivot), mx=Math.max(...a,x.pivot),y=v=>5+61*(mx-v)/(mx-mn||1);
+    const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
+    return `<a class="dnLineCard" href="${url}" target="_blank" rel="noopener">
+      <b>${esc(x.name)} · ${price(x.close)}</b><div>${esc(x.group)} · <strong data-state="${x.status}">${esc(data.labels[x.status])}</strong></div>
+      <div>${x.overlap?"<b>장기 매집 겹침</b>　":""}${x.sectorBreaks>=2?"섹터 동반 돌파 "+x.sectorBreaks:""}</div>
+      <svg viewBox="0 0 300 72" role="img" aria-label="일별 종가와 수평 저항선"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${a.map((v,i)=>(i*298/(a.length-1)+1).toFixed(1)+","+y(v).toFixed(1)).join(" ")}"/><path stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" d="M0 ${y(x.pivot)}h300"/></svg>
+      <div>저항 <b>${price(x.pivot)}</b> · 선 대비 ${pct(x.gap)} · 거래량 ${x.ratio}배</div>
+      <small>고점 ${x.tests.map(d=>esc(d.slice(5))).join(" · ")}${x.breakDay?"　돌파 "+esc(x.breakDay.slice(5))+" "+x.breakRatio+"배":""}</small>
+      ${x.testDay?`<div>첫 눌림 ${esc(x.testDay.slice(5))} · 저가 ${price(x.testLow)} · 거래량 ${x.dry?"감소":"미감소"}</div>`:""}</a>`
+  }
+  function paint(){
+    const q=query.value.trim().toUpperCase(), list=items.filter(x=>(phase==="all"||(phase==="both"?x.overlap:x.status===phase))&&(!group.value||group.value===x.group)&&(x.name+" "+x.code).toUpperCase().includes(q));
+    root.querySelectorAll("[data-phase]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.phase===phase)));
+    root.querySelector(".dnNum").textContent=list.length+"종목 · 장기 매집 겹침과 섹터 동반 돌파 우선";
+    root.querySelector(".dnResults").innerHTML=list.slice(0,limit).map(draw).join("");
+    more.hidden=limit>=list.length;
+  }
+  root.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{phase=b.dataset.phase;limit=6;paint()});
+  query.oninput=group.onchange=()=>{limit=6;paint()};
+  more.onclick=()=>{limit+=12;paint()};
+  host.querySelector(".dnLines")?.remove();
+  host.querySelector("h2")?.after(root);
+  paint();
+}
 function showV5(){
   const el=$("dnResearch"), scan=D.davars5?.[mk];
   el.hidden=false;
   if(!scan?.picks){el.textContent="다바스 V5 · 완료 일봉 집계 대기";return}
-  el.innerHTML=`<h2>다바스 V5 · 돌파 대기 ${scan.picks.length}종목</h2>
+  el.innerHTML=`<h2>다바스 V5</h2><h3>모의 감시 · 돌파 대기 ${scan.picks.length}종목</h3>
     <p>${esc(scan.date)} 종가 기준 · <b>${scan.ready?"시장 조건 통과":"신규 진입 보류"}</b> · ${esc(scan.text)}</p>
     <p>추세 템플릿 · 주봉 2단계 · 저항까지 5% 이내. 돌파까지의 거리는 선별 종가 기준입니다. 눌림 가격대는 공통 참고 지표입니다.</p>
     <details><summary>선별 순서와 모의 진입 기준</summary>
-    <p>업종 내 당일 돌파 수와 최근 3주 상승 거래량 급증 종목 수를 먼저 봅니다. 종목별 8주 급증 횟수와 조정 때 거래량 감소, 상대강도를 함께 봅니다. 하락 주 선방은 최근 12주 중 지수가 내린 주에 종목 수익률이 지수보다 높았던 횟수입니다. 매집 탐지 통과나 누적 RS 점수 제한은 없습니다.</p>
+    <p>장기 매집과 수평 저항 접근이 겹친 종목에 우선순위를 둡니다. 이어서 업종 내 당일 돌파 수와 최근 3주 상승 거래량 급증 종목 수를 먼저 봅니다. 종목별 8주 급증 횟수와 조정 때 거래량 감소, 상대강도를 함께 봅니다. 하락 주 선방은 최근 12주 중 지수가 내린 주에 종목 수익률이 지수보다 높았던 횟수입니다. 매집 탐지 통과나 누적 RS 점수 제한은 없습니다.</p>
     <p>두 지수의 FTD·50일선·상승 30주선·분산일을 확인합니다. 저항 돌파 후 +0.5% 이내, 거래량 속도 1.3배 이상에서 소액 모의 진입을 검토합니다. 체결 가능 여부는 앱에서 다시 확인합니다. 수치와 주봉 제한은 프로그램 설정입니다.</p></details>
     <div class="grid dnCards">${scan.picks.map(x=>davarsCard(x,true)).join("")||"<p>조건을 충족한 종목이 없습니다.</p>"}</div>`;
 }
@@ -488,7 +549,7 @@ function davarsCard(x, v5=false) {
   const link=mk==="KR"?"https://stock.naver.com/domestic/stock/"+code+"/chart":"https://finance.yahoo.com/quote/"+code+"/chart/";
   const price=value=>money({market:mk,price:value});
   const evidence=`<div class="dnEvidence">${v5 ? `
-    <b>${esc(x.setup)} · 돌파 기준 ${price(x.pivot)}</b>
+    ${x.longBase?"<b>장기 매집과 수평 저항 겹침</b><br>":""}<b>${esc(x.setup)} · 돌파 기준 ${price(x.pivot)}</b>
     <div>선별 종가 ${price(x.close)} · 돌파까지 ${pct(100*(x.pivot/x.close-1))}</div>
     <div>${esc(x.group)} · 급증 ${x.peers}종목 · 돌파 ${x.breaks}종목</div>
     <div>4주 ${esc(x.benchmark)} 대비 ${x.rs>0?"+":""}${x.rs}%p · ${x.down?"하락 주 선방 "+x.held+"/"+x.down:"하락 주 없음"}</div>
@@ -995,6 +1056,7 @@ function tabs() {
   document.body.toggleAttribute("data-davars",strat===DN5||strat===DETECTOR);
   window.Desk?.showAccumulation?.(mk, strat===DETECTOR, davarsCard);
   if(strat===DN5) showV5();
+  if(strat===DN5||strat===DETECTOR) mountLines(mk,strat===DETECTOR);
   const paper = $("strategyPaper");
   paper.hidden = !strategy;
   paper.innerHTML = strategy ? `<a href="app/?${new URLSearchParams({market:mk,strategy:strategy.id})}#accounts">이 전략의 모의투자 수익률 보기 ›</a>` : "";
