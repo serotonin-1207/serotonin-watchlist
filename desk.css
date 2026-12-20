@@ -47,7 +47,7 @@ html[data-sero=dark][data-sero-palette]{
 .serosite .pages,.serosite .web-pages{display:none!important}
 #serobar,#serobar *,.watchdesk *,.session *{box-sizing:border-box}
 #serobar{background:var(--nav-bg,#101e37);color:#fff;position:sticky;top:0;z-index:110;font:600 14px -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
-#serobar .serobarMain{display:flex;align-items:center;gap:18px;padding:0 max(18px,calc((100% - 1350px)/2));height:62px}
+#serobar .serobarMain{display:flex;align-items:center;gap:18px;padding:0 12px;height:62px}
 #serobar a,#serobar button{font:inherit;background:none;color:inherit;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap;min-height:40px;cursor:pointer;padding:0 10px;margin:0;border-radius:8px;width:auto}
 #serobar .logo{font-size:21px;letter-spacing:-.8px;padding:0;color:#fff}
 #serobar svg{width:20px;height:20px;margin:0;flex:none}
