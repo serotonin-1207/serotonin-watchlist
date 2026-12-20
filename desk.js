@@ -498,8 +498,62 @@ window.Desk = (() => {
     const sox=diff===0?"반도체와 나스닥의 등락률이 같습니다.":
       `반도체는 나스닥보다 ${Math.abs(diff).toFixed(2)}%p ${diff>0?"강했습니다":"약했습니다"}.`;
     const mode=live?"정규장":ref?"장후 참고":"지난 장 참고";
-    return {mode,day,live,tone:live?snap.tone:"neutral",summary:`금리 ${direction} · 증시 ${market}`,
-      why:[live?snap.label:"",reason,sox].filter(Boolean).join(" "),spread:true};
+    return {mode,day,live,market,tone:live?snap.tone:"neutral",summary:`금리 ${direction} · 증시 ${market}`,
+      why:reason+" "+sox,spread:true};
+  }
+  let dailyRates=[], fredHy=null, macroHy=null;
+  function freshDate(date,day) {
+    const gap=(Date.parse(day)-Date.parse(date))/86400000;
+    if(!(gap>=0 && gap<=5)) return false;
+    let weekdays=0;
+    for(let i=1;i<=gap;i++) if(![0,6].includes(new Date(Date.parse(date)+86400000*i).getUTCDay())) weekdays++;
+    return weekdays<=3;
+  }
+  function creditFor(day,fred,macro) {
+    const valid=x=>x?.usable===true && Number.isFinite(x.bp) && x.bp>0 && Number.isFinite(x.change)
+      && freshDate(x.date,day);
+    const f=valid(fred), m=valid(macro);
+    if(f && m && fred.date===macro.date && (Math.abs(fred.bp-macro.bp)>.5 || Math.abs(fred.change-macro.change)>1)) return {error:"출처 간 수치 불일치"};
+    if(f && (!m || fred.date>=macro.date)) return {...fred,source:"FRED"};
+    if(m) return {...macro,source:"매크로"};
+    return {error:"최근 하이일드 확인 대기"};
+  }
+  function pressure(state,rows,history,fred,macro,today) {
+    const day=state.day || today, hy=creditFor(day,fred,macro);
+    const data=history.filter(x=>x?.date<=day);
+    const last=data.at(-1), changes={};
+    for(const n of [5,20]){
+      const base=data.at(-1-n);
+      if(base && freshDate(last.date,day) && ["10","2"].every(k=>Number.isFinite(last[k])&&Number.isFinite(base[k]))){
+        changes[n]=["10","2"].map(k=>+((last[k]-base[k])*100).toFixed(1));
+      }
+    }
+    const rs=state.spread?+(rows.SOX.pct-rows.IXIC.pct).toFixed(2):null;
+    const result=(tone,label,reason)=>({tone,label,reason,rs,changes,hy,date:last?.date});
+    if(!state.spread || !freshDate(day,today)) return result("wait","판정 대기","같은 거래일의 최신 금리와 지수를 기다립니다.");
+    if(hy.error || !changes[20] || !changes[5]) return result("wait","판정 대기",hy.error||"5일·20일 비교 자료 대기");
+    const rates=[rows["10"].bp,rows["2"].bp];
+    const down=rates.every(n=>n<=-2), up=rates.every(n=>n>=2);
+    const rising=changes[5].every(n=>n>=5) || changes[20].every(n=>n>=10);
+    const easing=changes[5].every(n=>n<=-5) || changes[20].every(n=>n<=-10);
+    const conflicting=rising && easing;
+    const ahead=rs>=0 && rows.SOX.pct>0;
+    if(hy.bp>=500 || hy.change>=100)
+      return result("red","신용 위험 확대",hy.bp>=500?"하이일드가 500bp 이상입니다.":"하이일드가 20관측일간 100bp 이상 확대됐습니다.");
+    if(down && state.market==="하락")
+      return result("red","경기 둔화 우려","두 금리가 내리는데 주가도 하락했습니다. 경기와 신용 지표를 확인하세요.");
+    if(state.market==="하락" && (up || rising))
+      return result("red","금리 부담 확대","두 금리의 동반 상승과 증시 약세가 겹쳤습니다.");
+    if(hy.bp>=450 || hy.change>=50)
+      return result("orange","신용 부담 경계","하이일드 수준 또는 확대 폭이 주의 기준을 넘었습니다.");
+    if(up || (rising && !down && !conflicting))
+      return result("orange","금리 부담 경계",up?"두 금리가 전일보다 각각 2bp 이상 올랐습니다.":
+        (changes[5].every(n=>n>=5)?"5일간 두 금리가 각각 5bp 이상 올랐습니다.":"20일간 두 금리가 각각 10bp 이상 올랐습니다."));
+    if((down || (easing && rates.every(n=>n<2))) && !rising && state.market==="상승" && ahead)
+      return result("green","금리 부담 완화","두 금리가 하락하고 신용 경보 없이 반도체가 시장 상승에 동참했습니다.");
+    if(rising || easing || down || !ahead || state.market!=="상승" || rates.some(n=>Math.abs(n)>=2))
+      return result("yellow","신호 혼재",!ahead?"반도체가 하락했거나 나스닥 상승세에 못 미쳤습니다.":"금리 추세와 당일 증시 반응을 더 확인하세요.");
+    return result("yellow","금리 안정","두 금리의 일간 변화가 2bp 미만이며 신용 경보가 없습니다.");
   }
   function showRates(next) {
     const panel=$("usRates");
@@ -508,9 +562,23 @@ window.Desk = (() => {
     if (!rateSnapshot) return;
     const {rows}=rateSnapshot, state=rateView(rateSnapshot,Date.now()/1000);
     const put=(sel,value)=>{ const el=panel.querySelector(sel); if(el.textContent!==value) el.textContent=value; };
+    const signal=pressure(state,rows,dailyRates,fredHy,macroHy,nyDay(Date.now()/1000));
+    panel.dataset.pressure=signal.tone;
+    put(".pressureName","종합 · "+signal.label);
+    put(".pressureWhy",signal.reason);
+    for(const n of [5,20]){
+      const values=signal.changes[n];
+      put("[data-horizon='"+n+"'] b",values?values.map(v=>signedRate(v)+"bp").join(" / "):"—");
+      put("[data-horizon='"+n+"'] small",values?signal.date.slice(5)+" 기준 · 10년 / 2년":"비교 대기");
+    }
+    const {hy,rs}=signal;
+    put(".pressureHy b",hy.error?"—":hy.bp+"bp · "+signedRate(hy.change)+"bp");
+    put(".pressureHy small",hy.error||hy.date.slice(5)+" · 20관측일 변화 · "+hy.source);
+    put(".pressureRs b",rs==null?"—":signedRate(rs,2)+"%p");
+    put(".pressureRs small",rs==null?"비교 대기":"당일 · SOX − 나스닥");
     panel.dataset.tone=state.tone||"neutral";
     put(".rateTime",state.day?`${state.mode} · 미국 ${state.day.slice(5)}`:state.mode);
-    put(".rateSummary",state.summary||"비교 대기");
+    put(".rateSummary",state.summary?"당일 · "+state.summary:"비교 대기");
     put(".rateVerdict",state.why);
     const term=(key,value,delta,stamp)=>{
       const sel='[data-term="'+key+'"] ';
@@ -542,6 +610,8 @@ window.Desk = (() => {
   }
   function rateHistory(panel,history) {
     const host=panel.querySelector(".rateHistory");
+    if(!host._layout) host._layout=host.innerHTML;
+    if(!host.querySelector("select")) host.innerHTML=host._layout;
     const rows=(history||[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d?.date) && rateKeys.every(k=>Number.isFinite(d[k]) && (!(k in rateIndices)||d[k]>0)));
     if (rows.length<6) {
       host.innerHTML="<p>금리와 지수를 함께 비교할 수 있는 일별 자료가 부족합니다.</p>";
@@ -613,7 +683,17 @@ window.Desk = (() => {
     panel.setAttribute("aria-label","미국 국채와 증시");
     panel.innerHTML=`
       <div class="rateTitle"><h2>미국 국채와 증시</h2><span class="rateTime">자료 확인 중</span></div>
-      <div class="rateCall" aria-live="polite"><b class="rateSummary">비교 대기</b><span class="rateVerdict"></span></div>
+      <div class="pressureBanner" role="status">
+        <b class="pressureName">판정 대기</b><span class="pressureWhy">금리·신용·반도체 자료 확인 중</span>
+        <a href="macro/">매크로 대시보드 ›</a>
+      </div>
+      <div class="pressureFactors">
+        <div data-horizon="5">5일 금리 변화<b>—</b><small></small></div>
+        <div data-horizon="20">20일 금리 변화<b>—</b><small></small></div>
+        <div class="pressureHy">하이일드 스프레드<b>—</b><small></small></div>
+        <div class="pressureRs">반도체 상대강도<b>—</b><small></small></div>
+      </div>
+      <div class="rateCall"><b class="rateSummary">비교 대기</b><span class="rateVerdict"></span></div>
       <div class="rateBody">
         <div class="rateTerms">${[["10","미국 10년물"],["2","미국 2년물"],["spread","금리 차 · 10년−2년"]].map(([k,name])=>
           `<div class="rateTerm" data-term="${k}"><span>${name}</span><div><b>—</b> <strong></strong></div><small></small></div>`).join("")}
@@ -639,18 +719,43 @@ window.Desk = (() => {
         </div>
       </details>
       <details><summary>판정 기준과 시세 시각</summary>
+        <p><b>금리 부담 신호등 [프로그램 기본값]</b> · 장중 금리와 지수는 새 시세가 들어올 때 재판정합니다. 5일·20일은 미 재무부 금리와 지수 종가의 최근 공통 관측일 기준입니다. 하이일드는 일별 발표치로, 장중 가격과 다르게 시차가 있습니다.</p>
+        <p>두 금리가 각각 당일 2bp, 5일 5bp, 20일 10bp 이상 같은 방향으로 움직이면 해당 기간의 상승·하락으로 봅니다. 반도체 상대강도는 당일 필라델피아 반도체 등락률에서 나스닥 종합 등락률을 뺀 값입니다.</p>
+        <p>빨강 · 하이일드 500bp 이상 또는 20관측일간 100bp 이상 확대, 증시 하락과 두 금리 동반 상승, 또는 당일 금리 동반 하락과 증시 하락이 겹친 경우입니다. 경기 둔화 여부는 별도 확인이 필요합니다.</p>
+        <p>주황 · 하이일드 450bp 이상 또는 20관측일간 50bp 이상 확대, 두 금리 동반 상승에 주의합니다. 당일 동반 하락이나 5일·20일 방향 충돌 시 중기 금리 상승만으로 주황을 표시하지 않습니다.</p>
+        <p>초록 · 두 금리가 하락하고 반대 방향의 상승 추세나 신용 경보가 없으며, 증시 상승과 반도체 상승률이 나스닥 이상인 경우입니다. 노랑은 안정 또는 혼재, 회색은 판정 자료 부족입니다. 신호등은 매매 지시가 아닙니다.</p>
+        <p>매크로 대시보드와 <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">FRED 하이일드 OAS</a>에서 최근 확인된 값을 사용합니다. 일별 자료가 3평일 또는 5일을 넘겨 지연되면 종합 판정을 보류합니다.</p>
         <p>금리는 전일 대비 ±2bp 이상일 때 방향을 반영합니다. 두 금리가 반대 방향으로 기준을 넘으면 혼조, 둘 다 2bp 미만이면 안정입니다.</p>
         <p>세 지수 중 두 개 이상이 전일 종가 대비 0.2% 이상 같은 방향으로 움직이면 상승 또는 하락, 나머지는 혼조입니다.</p>
         <p>정규장 중 5분 넘게 지연되면 판정을 보류합니다. 지난 장은 마감 이후 자료를 요약한 참고용입니다. 금리와 주가의 동반 움직임만으로 원인을 확정할 수 없습니다.</p>
         <p class="rateSources">지수 시세 시각(KST) · ${Object.entries(rateIndices).map(([k,name])=>`${name} <span data-stamp="${k}">대기</span>`).join(" · ")}</p>
         <small>TradingView 국채 금리 · Yahoo Finance 지수 · <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener">미 재무부 일별 금리</a></small>
       </details>`;
-    fetch("us-rates.json",{cache:"no-store"}).then(r=>r.json()).then(snap=>{
-      showRates(snap);
-      rateHistory(panel,snap?.history);
-    }).catch(()=>{panel.querySelector(".rateHistory").textContent="일별 자료를 불러오지 못했습니다."}).finally(()=>{
+    async function loadDaily(){
+      if(document.hidden && dailyRates.length) return;
+      const fetchJson=async url=>{
+        const r=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+        if(!r.ok) throw new Error("자료 수신 실패");
+        return r.json();
+      };
+      const credit=fetchJson("https://serotonin-macro-dashboard.vercel.app/credit.json").then(packet=>{
+        macroHy=packet.credit?.metrics?.find(m=>m.url?.endsWith("/BAMLH0A0HYM2") && m.comparison==="20관측일");
+        showRates();
+      }).catch(()=>{macroHy=null;showRates()});
+      await fetchJson("us-rates.json").then(snap=>{
+        if(Array.isArray(snap?.history) && snap.history.length){
+          const changed=JSON.stringify(dailyRates)!==JSON.stringify(snap.history);
+          dailyRates=snap.history;
+          if(changed) rateHistory(panel,dailyRates);
+        } else if(!dailyRates.length) rateHistory(panel,[]);
+        fredHy=snap?.highYield;
+        showRates(snap);
+      }).catch(()=>{if(!dailyRates.length) rateHistory(panel,[]);});
+      await credit;
       if (!rateSnapshot) panel.querySelector(".rateTime").textContent="시세 수신 대기";
-    });
+    }
+    loadDaily();
+    setInterval(loadDaily,300000);
     setInterval(()=>showRates(),30000);
     return panel;
   }
@@ -669,6 +774,7 @@ window.Desk = (() => {
     $("reload").textContent = "새로고침";
     home.querySelector(".homeHeading").append($("title"), $("reload"));
     home.querySelector("#marketDesk").append($("ix"), ratePanel(), indexGuide());
+    if(location.hash==="#usRates") requestAnimationFrame(()=>$("usRates").scrollIntoView());
     home.querySelector("#flowsDesk").prepend($("flows"));
     mountSectorTools();
     head.replaceWith(home);
@@ -740,5 +846,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,mountStockSearch,rateView,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
+  return {mount,mountStockSearch,rateView,pressure,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
 })();

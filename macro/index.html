@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매크로 · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css?v=macro-1">
+<script defer src="../shell.js?v=macro-1"></script>
+<style>
+main{max-width:1480px;margin:auto;padding:16px 20px 26px;line-height:1.55;font-size:14px;container-type:inline-size}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}
+h1{font-size:21px;margin:0 auto 0 0}
+main a{color:var(--accent);font-size:13px;text-underline-offset:3px}
+#facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+article,main details{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--sub);font-size:13px;padding:12px}
+article b{display:block;color:var(--text);font-size:17px;margin:4px 0}
+#sourceTime{color:var(--sub);margin:8px 0;font-size:12px}
+main details{padding:9px 12px;margin-bottom:12px}
+main summary{color:var(--accent);font-weight:700;cursor:pointer}
+main p{margin:7px 0}
+iframe#dashboard{display:block;border:1px solid var(--line);width:100%;box-sizing:border-box;border-radius:12px;height:calc(100dvh - var(--serobar-height,62px) - 20px);min-height:460px;background:#101820}
+@container(max-width:820px){#facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){iframe#dashboard{height:calc(100dvh - 134px)}}
+@media(max-width:540px){main{padding:12px 8px}article{padding:9px;font-size:12px;word-break:keep-all}article b{font-size:15px;text-wrap:balance}h1{font-size:18px;width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>매크로 · 투자 환경</h1><a href="../#usRates">금리 부담 신호등</a><a target="_blank" rel="noopener" href="https://serotonin-macro-dashboard.vercel.app/">대시보드 새 창 ↗</a></div>
+  <div id="facts">
+    <article>금리선물 고점<b>—</b><span></span></article>
+    <article>신용시장 전반<b>—</b><span></span></article>
+    <article>변동성 지수 VIX<b>—</b><span></span></article>
+    <article>물가와 금리 인하 여건<b>—</b><span></span></article>
+  </div>
+  <div id="sourceTime" role="status">사전지표 확인 중</div>
+  <details><summary>주식 투자에 활용하는 순서</summary>
+    <p><b>1. 금리 하락의 배경</b>　물가 압력이 낮아지고 금리선물 고점도 내려가는지 봅니다. 고용까지 급격히 둔화되면 기업 실적 전망을 다시 확인합니다.</p>
+    <p><b>2. 신용 위험의 범위</b>　개별 AI 기업의 CDS만 오르면 해당 기업과 공급망을 살펴봅니다. 하이일드와 Baa까지 함께 확대되면 시장 전반의 자금 조달 부담을 점검합니다.</p>
+    <p><b>3. 반등의 강도</b>　VIX가 진정되고 반도체가 나스닥보다 강한지 봅니다. VIX만 하락하고 신용 스프레드가 커지면 반등 판단을 서두르지 않습니다.</p>
+    <p><b>4. 재진입 확인</b>　반도체는 SOX의 유효 FTD, 50일선 회복과 30주선 상승을 별도로 확인합니다. 레버리지 상품은 기초지수 2단계도 확인합니다. [프로그램 기본값·와인스타인]</p>
+  </details>
+  <iframe id="dashboard" src="https://serotonin-macro-dashboard.vercel.app/" title="2027 사전지표 대시보드" referrerpolicy="no-referrer"></iframe>
+</main>
+<script>
+const cards=document.querySelectorAll("#facts article"), statusText=document.getElementById("sourceTime");
+function setCard(i,value,note){
+  cards[i].querySelector("b").textContent=value||"확인 대기";
+  cards[i].querySelector("span").textContent=note||"";
+}
+async function refreshMacro(){
+  try{
+    const resp=await fetch("https://serotonin-macro-dashboard.vercel.app/api/dashboard",{cache:"no-store",signal:AbortSignal.timeout(15000)});
+    if(!resp.ok) throw new Error();
+    const data=await resp.json();
+    const t=data.tightening, peak=t?.peak, credit=data.credit, outlook=data.outlook;
+    const vix=data.bottom?.metrics?.find(x=>x.key==="vix");
+    const when=new Date(data.checked).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",hour12:false});
+    setCard(0,Number.isFinite(peak?.rate)?peak.rate.toFixed(3)+"%":null,
+      peak?.quoteDay?[peak.quoteDay,peak.delayed?"지연":"",peak.months?.[0]+" 선물"].filter(Boolean).join(" · "):"");
+    setCard(1,credit?.status,credit?.market==="unknown"?"CDS·하이일드·Baa 자료 점검 필요":"CDS·하이일드·Baa 종합");
+    setCard(2,Number.isFinite(vix?.value)?vix.value.toFixed(2):null,vix?.day? vix.day+" · "+(vix.eased?"변동성 완화":"완화 미확인"):"");
+    setCard(3,outlook?.pivot,[outlook?.month,outlook?.breadth].filter(Boolean).join(" · "));
+    statusText.textContent="사전지표 확인 "+when+" KST · 각 지표의 관측일이 다릅니다. 신용시장 종합 판정에는 하이일드 외 지표도 포함됩니다.";
+  }catch{
+    statusText.textContent="요약 갱신 실패 · 아래 원본에서 각 지표의 기준일을 확인하세요.";
+    cards.forEach((_,i)=>setCard(i,null,""));
+  }
+}
+refreshMacro();
+setInterval(()=>{if(!document.hidden) refreshMacro()},300000);
+</script>
+</body>
+</html>

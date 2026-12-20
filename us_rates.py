@@ -1,6 +1,7 @@
 """Public market inputs shared by the watchlist and the Android notifier."""
 import json
 import math
+import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -102,6 +103,25 @@ def collect():
     return evaluate(rows, time.time())
 
 
+def hy_snapshot(table):
+    """ICE BofA OAS in FRED is percent. Compare published rows, skipping holidays."""
+    matches = re.findall(r'<th[^>]*>\s*(\d{4}-\d\d-\d\d)\s*</th>\s*<td[^>]*>\s*(\d+(?:\.\d+)?)\s*</td>', table)
+    points = sorted({day: round(float(value) * 100, 1) for day, value in matches}.items())
+    if len(points) < 21:
+        return None
+    day, bp = points[-1]
+    return dict(date=day, bp=bp, change=round(bp - points[-21][1], 1), usable=True)
+
+
+def fred_high_yield():
+    try:
+        with urllib.request.urlopen("https://fred.stlouisfed.org/data/BAMLH0A0HYM2", timeout=10) as response:
+            return hy_snapshot(response.read().decode("utf-8"))
+    except (OSError, ValueError) as exc:
+        print("FRED high yield unavailable", type(exc).__name__)
+        return None
+
+
 def treasury_history(year):
     url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
            f"?data=daily_treasury_yield_curve&field_tdr_date_value={year}")
@@ -142,6 +162,7 @@ def history(indices, fetch=treasury_history):
 
 if __name__ == "__main__":
     snapshot = collect()
+    snapshot["highYield"] = fred_high_yield()
     # Only the public site build needs the daily comparison, never the minute collector.
     try:
         snapshot["history"] = history(json.loads(Path("data.json").read_text(encoding="utf-8"))["indices"])
