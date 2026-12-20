@@ -771,6 +771,10 @@ def main(argv=None):
         data["sector_tops"] = held["tops"]
         sector_breadth(data["rows"], held, data["sectors"])
         data["sector_signals"] = SECTOR_SIGNALS
+        try:
+            data["accumulation"] = json.loads((HERE / "accumulation.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data["accumulation"] = {}
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:

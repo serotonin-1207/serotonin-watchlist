@@ -53,6 +53,7 @@ window.Desk = (() => {
     return `<div class="levels"><span>${r.high20&&!r.kk?"20일 고가":"돌파 기준가"}<b>${val(pivot)}</b></span><span>눌림 가격대<b>${peak?val(peak*.75)+"~"+val(peak*.85):"—"}</b></span><span>기준가 −8%<b>${val(pivot*.92)}</b></span></div>`;
   }
   const waves={};
+  let accumulation={};
   const sectorHistory={};
   const sectorQuotes={KR:new Map(),US:new Map()};
   const marketDays={
@@ -61,6 +62,7 @@ window.Desk = (() => {
   };
   const kstStamp=at=>new Date(at+9*3600000).toISOString().slice(5,19).replace("T"," ");
   function prepare(data) {
+    accumulation=data.accumulation||{};
     const payment=new Set(["294570","052400","025770","060250","234340","462860","094480","035600","046440","064260","377300","053580"]);
     for(const r of data.rows) {
       if(r.market==="KR" && payment.has(r.code)) r.sector="핀테크·결제";
@@ -173,6 +175,44 @@ window.Desk = (() => {
         seen:Math.max(q?.seen||0,...valid.map(x=>x.seen))};
     });
   }
+  function accumulationLinks(m){
+    const scan=accumulation[m];
+    if(!scan?.groups)return "";
+    const groups=scan.groups.filter(x=>x.active);
+    const tracking=scan.groups.filter(x=>!x.active && x.hits && ["사이버 보안","바이오·제약"].includes(x.name));
+    const href=name=>"watch/?"+new URLSearchParams({market:m,acc:name})+"#s="+encodeURIComponent("다바스 V4");
+    return `<section class="dnSignals">
+      <a href="${href("")}"><b>다바스 매집 후보</b><small>${esc(scan.date)} 주봉 ›</small></a>
+      ${groups.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} <b>${g.hits}/${g.n}</b></span><small>${esc(g.since.slice(5))}부터 ›</small></a>`).join("") || "<small>동반 신호 없음</small>"}
+      ${tracking.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} ${g.hits}/${g.n}</span><small>개별 후보 · 확산 전 ›</small></a>`).join("")}
+      <small>조건 충족 / 분석 종목 · 기관 매수 미확인</small></section>`;
+  }
+  function showAccumulation(m,visible){
+    const panel=$("dnResearch");
+    if(!panel)return;
+    panel.hidden=!visible;
+    if(!visible)return;
+    const scan=accumulation[m];
+    if(!scan?.groups){panel.textContent="매집 분석 자료 대기";return;}
+    const selected=new URLSearchParams(location.search).get("acc");
+    const link=code=>m==="KR"?"https://stock.naver.com/domestic/stock/"+encodeURIComponent(code)+"/chart":"https://finance.yahoo.com/quote/"+encodeURIComponent(code)+"/chart/";
+    const group=g=>`<details ${selected===g.name?"open":""}>
+      <summary><b>${esc(g.name)}</b> · ${g.hits}/${g.n}종목 <span>${g.active?esc(g.since.slice(5))+"부터 동반 신호":"확산 전"}</span></summary>
+      <p>4주 중앙값 ${pct(g.r4)} · 12주 ${pct(g.r12)} · 20일선 대비 +20% 이상 ${g.hits-g.early}종목</p>
+      <div class="dnGrid">${g.picks.map(x=>`<a target="_blank" rel="noopener" href="${link(x.code)}">
+        <b>${esc(x.name)} ↗</b> ${x.extended?"<strong>과열</strong>":""}
+        <span>상승 거래량 급증 ${x.bursts}회 · 최근 ${x.multiple}배</span>
+        <span>4주 지수 대비 ${x.rs}%p · 20일선 ${pct(x.gap)}</span>
+      </a>`).join("")||"<span>해당 종목 없음</span>"}</div></details>`;
+    panel.innerHTML=`<h2>다바스 매집 탐지</h2>
+      <p>${esc(scan.date)} 마감 주봉 · ${scan.total.toLocaleString()}종목 · 매수 신호와 별도</p>
+      <details class="dnHelp"><summary>판정 기준과 한계</summary>
+      <p>최근 4주 직전 8주 종가 범위 35% 이내. 최근 8주 중 전주보다 종가가 오르고 거래량이 직전 10주 평균의 1.3배 이상인 주가 2회 이상이며 최근 3주에도 발생. 하락 주 평균 거래량은 상승 주의 80% 이하입니다.</p>
+      <p>4주 수익률이 양수이고 ${m==="KR"?"코스닥":"나스닥 종합"}보다 강한 종목을 셉니다. 20일 평균 거래대금 ${m==="KR"?"5억원":"500만 달러"} 이상, 분석 가능 5종목 이상인 업종에서 3종목 이상이면서 15% 이상이면 동반 신호입니다. 프로그램 연구 기준이며 매수 주체는 확인할 수 없습니다.</p></details>
+      ${scan.groups.filter(g=>g.active).map(group).join("")||"<p>동반 신호 없음</p>"}
+      <details ${scan.groups.some(g=>g.name===selected&&!g.active)?"open":""}><summary>확산 전 섹터 보기</summary>${scan.groups.filter(g=>!g.active).map(group).join("")}</details>
+      <p>아래 모의 감시 목록에는 기존 V4 진입 기준을 따로 적용합니다.</p>`;
+  }
   function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
@@ -238,6 +278,7 @@ window.Desk = (() => {
     const html=`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small>${esc(stamp)}</small></div>
       <p class="interestIntro">${intro}</p>
+      ${accumulationLinks(m)}
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
     return {marks,html};
   }
@@ -509,5 +550,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks};
+  return {mount,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
 })();
