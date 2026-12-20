@@ -110,6 +110,23 @@
   .tabs.strats button.none { opacity:.55; }
   body[data-davars] :is(#list,#sum,#focus,#theme-tools,#grp,#view,#boxes,#xnote,#sort,#when) {display:none!important}
   body[data-davars] #dnResearch {overflow-wrap:anywhere}
+  .dnQuote,.dnStage,.dnAxis { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
+  .dnQuote { margin:3px 0 7px;font-size:15px; }
+  .dnQuote b+b { font-size:13px; }
+  .dnPlot svg { display:block;width:100%;height:64px;margin:0; }
+  .dnPlot svg.dnVol { height:29px;margin-top:3px;border-top:1px solid var(--line); }
+  .dnStage,.dnAxis { justify-content:space-between;color:var(--sub); }
+  .dnAxis { margin-top:2px;font-size:13px; }
+  .dnStage { margin:8px 0 6px;font-size:14px; }
+  .dnStage small { font-size:12px; }
+  #dnResearch .dnGrid.dnPicks { grid-template-columns:repeat(auto-fill,minmax(min(100%,286px),1fr)); gap:12px }
+  #dnResearch .dnPicks a { min-width:0;padding:14px; }
+  #dnResearch .dnPicks a:hover { border-color:var(--accent);text-decoration:none }
+  #dnResearch .dnPicks a:focus-visible { outline:2px solid var(--accent) }
+  #dnResearch .dnPicks .dnName {font-size:16px}
+  #dnResearch .dnPicks .dnName small {font-weight:400;color:var(--sub)}
+  #dnResearch .dnPicks .dnStage {padding-bottom:8px;border-bottom:1px solid var(--line)}
+  #dnResearch .dnPicks .dnStage b {color:#fff}
   #strategyPaper a { color:var(--accent); }
   h2 small { font-weight:400; font-size:12px; color:var(--sub); margin-left:6px; white-space:nowrap; }
   /* 눌림: 보라 = 눌림 구간, 하늘색 점선 = 눌림으로 가는 중. 금색(★) 테두리보다 앞선다. */
@@ -410,7 +427,7 @@
 <script src="krw.js"></script>
 <script src="stock-risk.js"></script>
 <script src="valuation.js"></script>
-<script src="desk.js?v=dn-volume-v5"></script>
+<script src="desk.js?v=dn-chart-1"></script>
 <script>
 // 새로고침: 주소 뒤에 시각을 붙여 휴대폰에 남은 옛 화면이 아니라 새 화면을 받는다.
 document.getElementById("reload").onclick = (e) => {
@@ -493,6 +510,22 @@ const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
 const money = (r) => r.market === "US" ? "$" + r.price.toLocaleString(undefined, { maximumFractionDigits: 2 })
                                         : Math.round(r.price).toLocaleString() + "원";
 function pxHtml(r) { return `<b>${money(r)}</b> <span class="${tone(r.day)}">${pct(r.day)}</span>`; }
+  function accumulationChart(c) {
+    if (!c?.spark || c.spark.length < 2) return '<div class="muted">차트 자료 대기</div>';
+    const prices=c.spark, n=prices.length, st=c.stage, last=prices[n-1], us=c.board==="US";
+    const close=us?"$"+last.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4}):last.toLocaleString("ko-KR")+"원";
+    const volumes=c.volume || [], peak=Math.max(1,...volumes.map(v=>v[2]));
+    const bars=volumes.map(([first,end,v,hot])=>{
+      const h=Math.max(1,26*v/peak), x=300*first/n, width=Math.max(1,300*(end-first+1)/n-2);
+      return `<rect x="${(x+1).toFixed(1)}" y="${(27-h).toFixed(1)}" width="${width.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${hot?"var(--accent)":"var(--sub)"}" opacity="${hot?1:.42}"><title>${hot?"상승 거래량 급증 · ":""}주간 ${v.toLocaleString("ko-KR")}주</title></rect>`;
+    }).join("");
+    return `<div class="dnQuote"><b>${close}</b> <b class="${tone(c.change)}">${pct(c.change)}</b><small style="margin-left:auto;color:var(--sub)">${esc(c.date.slice(5))} 종가</small></div>
+      <div class="dnPlot" role="img" aria-label="${esc(c.start)}부터 ${esc(c.date)}까지 종가와 주간 거래량">
+      ${spark(c)}
+      <svg class="dnVol" viewBox="0 0 300 28" preserveAspectRatio="none">${bars}</svg></div>
+      <div class="dnAxis"><small>${esc(c.start.slice(5))}</small><small>${c.ma?.at(-1)==null?"150일선 자료 부족":n+"거래일"}</small><small>${esc(c.date.slice(5))}</small></div>
+      <div class="dnStage">${st?`<b class="st st${Number(st.stage)}">${Number(st.stage)}단계 ${esc(st.name)}</b><small>${st.weeks}주째 · 30주선 ${st.dist>=0?"위":"아래"} ${Math.abs(st.dist).toFixed(1)}%</small>`:"주봉 단계 자료 부족"}</div>`;
+  }
 function spark(r) {
   const s = r.spark || [], m = r.ma || [];
   if (s.length < 2) return "";
@@ -780,7 +813,7 @@ function tabs() {
   });
   const strategy = catalog?.find(item => item.label === strat);
   document.body.toggleAttribute("data-davars",strat===DN5||strat===DETECTOR);
-  window.Desk?.showAccumulation?.(mk, strat===DETECTOR);
+  window.Desk?.showAccumulation?.(mk, strat===DETECTOR, accumulationChart);
   if(strat===DN5) showV5();
   const paper = $("strategyPaper");
   paper.hidden = !strategy;

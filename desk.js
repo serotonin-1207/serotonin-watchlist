@@ -187,25 +187,28 @@ window.Desk = (() => {
       ${tracking.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} ${g.hits}/${g.n}</span><small>개별 후보 · 확산 전 ›</small></a>`).join("")}
       <small>조건 충족 / 분석 종목 · 기관 매수 미확인</small></section>`;
   }
-  function showAccumulation(m,visible){
+  function showAccumulation(m,visible,renderChart){
     const panel=$("dnResearch");
     if(!panel)return;
     panel.hidden=!visible;
     if(!visible)return;
     const scan=accumulation[m];
     if(!scan?.groups){panel.textContent="매집 분석 자료 대기";return;}
-    const selected=new URLSearchParams(location.search).get("acc");
+    const requested=new URLSearchParams(location.search).get("acc");
+    const selected=scan.groups.find(g=>g.name===requested)?.name || scan.groups.find(g=>g.picks.length)?.name;
     const link=code=>m==="KR"?"https://stock.naver.com/domestic/stock/"+encodeURIComponent(code)+"/chart":"https://finance.yahoo.com/quote/"+encodeURIComponent(code)+"/chart/";
     const group=g=>`<details ${selected===g.name?"open":""}>
       <summary><b>${esc(g.name)}</b> · ${g.hits}/${g.n}종목 <span>${g.active?esc(g.since.slice(5))+"부터 동반 신호":"확산 전"}</span></summary>
       <p>4주 중앙값 ${pct(g.r4)} · 12주 ${pct(g.r12)} · 20일선 대비 +20% 이상 ${g.hits-g.early}종목</p>
-      <div class="dnGrid">${g.picks.map(x=>`<a target="_blank" rel="noopener" href="${link(x.code)}">
-        <b>${esc(x.name)} ↗</b> ${x.extended?"<strong>과열</strong>":""}
+      <div class="dnGrid dnPicks">${g.picks.map(x=>`<a target="_blank" rel="noopener" href="${link(x.code)}">
+        <div class="dnName"><b>${esc(x.name)}</b> <small>${m==="KR"?esc(x.code)+" ":""}↗</small> ${x.extended?"<strong>과열</strong>":""}</div>
+        ${renderChart?.(x.chart)||""}
         <span>상승 거래량 급증 ${x.bursts}회 · 최근 ${x.multiple}배</span>
         <span>4주 지수 대비 ${x.rs}%p · 20일선 ${pct(x.gap)}</span>
       </a>`).join("")||"<span>해당 종목 없음</span>"}</div></details>`;
     panel.innerHTML=`<h2>다바스 매집 탐지</h2>
-      <p>${esc(scan.date)} 마감 주봉 · ${scan.total.toLocaleString()}종목 · 매수 신호와 별도</p>
+      <p>${esc(scan.date)} 마감 기준 · ${scan.total.toLocaleString()}종목 분석 · 매수 신호와 별도</p>
+      <p>실선은 종가, 점선은 150일선입니다. 아래 막대는 주간 거래량이며 <b style="color:var(--accent)">강조색</b>은 최근 8주 중 상승 거래량이 급증한 주입니다. 종목을 누르면 상세 차트가 열립니다.</p>
       <details class="dnHelp"><summary>판정 기준과 한계</summary>
       <p>최근 4주 직전 8주 종가 범위 35% 이내. 최근 8주 중 전주보다 종가가 오르고 거래량이 직전 10주 평균의 1.3배 이상인 주가 2회 이상이며 최근 3주에도 발생. 하락 주 평균 거래량은 상승 주의 80% 이하입니다.</p>
       <p>4주 수익률이 양수이고 ${m==="KR"?"코스닥":"나스닥 종합"}보다 강한 종목을 셉니다. 20일 평균 거래대금 ${m==="KR"?"5억원":"500만 달러"} 이상, 분석 가능 5종목 이상인 업종에서 3종목 이상이면서 15% 이상이면 동반 신호입니다. 프로그램 연구 기준이며 매수 주체는 확인할 수 없습니다.</p></details>
