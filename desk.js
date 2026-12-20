@@ -315,7 +315,7 @@ window.Desk = (() => {
       table(mk);
       if (!dialog.open) dialog.showModal();
     } else {
-      const targets = {"#market":"marketDesk", "#flows":"flowsDesk"};
+      const targets = {"#market":"marketDesk", "#flows":"flowsDesk", "#usRates":"usRates"};
       if (targets[hash]) $(targets[hash]).scrollIntoView({block:"start"});
     }
   }
@@ -774,7 +774,6 @@ window.Desk = (() => {
     $("reload").textContent = "새로고침";
     home.querySelector(".homeHeading").append($("title"), $("reload"));
     home.querySelector("#marketDesk").append($("ix"), ratePanel(), indexGuide());
-    if(location.hash==="#usRates") requestAnimationFrame(()=>$("usRates").scrollIntoView());
     home.querySelector("#flowsDesk").prepend($("flows"));
     mountSectorTools();
     head.replaceWith(home);
