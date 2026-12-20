@@ -837,6 +837,7 @@
   .stock-risk-row.risk-recovered strong { color: var(--ok); }
   body.capture .ix-strip, body.capture .sell-top { display: none; }
 </style>
+<link rel="stylesheet" href="us-market.css?v=1"><script defer src="us-market.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -1933,6 +1934,8 @@
   let indexFund = "SOXL";
   function renderIndexFunds(funds) {
     const panel = $("tab-usindex");
+    panel.usFunds = funds;
+    panel.dispatchEvent(new Event("usfunds"));
     if (!funds?.length) {
       panel.innerHTML = `<div class="card empty">미국 지수 투자 자료를 기다리는 중입니다.</div>`;
       return;

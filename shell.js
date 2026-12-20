@@ -68,7 +68,6 @@
     watch:"감시종목",
     discover:"차기 주도주 발굴",
     macro:"매크로",
-    opening:"미국 개장",
     find:"종목 검색",
     lead:"주도주",
     cycle:"상승 주기",
@@ -112,7 +111,6 @@
     ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]],
     ["가치투자 전략","","M3 20H21M4 15L10 9L14 12L21 4M15 4H21V10",[["김봉수 전략","bongsoo/"],["송근용 전략","keunyong/"],["박성진 전략","seongjin/"]]],
     ["이용 가이드","guide/","M3 4h6q3 0 3 3q0-3 3-3h6v15h-6q-3 0-3 2q0-2-3-2H3z M12 7v14",[]],
-    ["미국 개장","opening/","M12 3v3 M4 7l2 2 M20 7l-2 2 M2 17h20 M5 21h14 M6 17a6 6 0 0 1 12 0",[]]
   ];
   const url=p=>new URL(p,base).href;
   const appPath=()=>"app/"+(location.hash||"#accounts");
@@ -122,8 +120,7 @@
   nav.innerHTML=`<div class="serobarMain"><a class="logo" href="${base.href}">${brandIcon}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
     const current=links.length?links.some(([,p])=>p===(route==="app"?appPath():route+"/")):
       path.includes("#")?route==="app"&&path===appPath():route===path.split("/")[0];
-    const a=icon(d)+(path==="opening/"?'<span><span class="wideLabel">SOXL · </span>미국 개장</span>':
-      path==="discover/"?'<span>차기 주도주<span class="wideLabel"> 발굴</span></span>':
+    const a=icon(d)+(path==="discover/"?'<span>차기 주도주<span class="wideLabel"> 발굴</span></span>':
       path==="app/#usindex"?'<span>미국 지수<span class="wideLabel"> 투자</span></span>':
       label==="가치투자 전략"?'<span>가치투자<span class="wideLabel"> 전략</span></span>':label);
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}"${path.includes("#")?` data-app-route="${path}" aria-label="${label}"`:""} class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`

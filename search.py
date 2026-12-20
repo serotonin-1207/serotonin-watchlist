@@ -358,12 +358,25 @@ def run(out, only=None, now=None, log=print):
     except Exception:
         fx = None
 
+    # Store only index members, reuse the completed bars already downloaded here.
+    member_bars = {}
+    try:
+        import us_market
+        spec = us_market.current_groups(get, log) if not only and __name__ == "__main__" else us_market.groups()
+        members = {us_market.ticker(x) for a in spec["groups"].values() for x in a}
+        members.update(us_market.groups()["groups"]["NDX"])
+    except Exception as error:
+        log(f"US membership unavailable: {error}")
+        members = set()
+
     def one(item):
         try:
             region = item["m"]
             bars = finished(kr_bars(item["code"]) if region == "KR" else us_bars(item["code"]), region, now)
             if not bars:
                 return None
+            if region == "US" and item["code"].replace(".", "-") in members:
+                member_bars[item["code"].replace(".", "-")] = bars
             f = judge(item, bars, bench.get(item["ex"] if region == "KR" else "US", []), now)
             f["cap"] = round(item["cap"] * (1 if region == "KR" else fx or 0)) or None
             f["_wr"] = weighted_return(bars)
@@ -375,6 +388,19 @@ def run(out, only=None, now=None, log=print):
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(one, items))
+    if not only and members:
+        dest = out / "us-market.json"
+        try:
+            us_market.write(dest, member_bars, now, spec=spec)
+        except Exception as error:
+            log(f"::warning::US close analysis unavailable: {error}")
+            # The search branch is replaced in full. Keep the previous successful close.
+            try:
+                old = get("https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/us-market.json")
+                if json.loads(old).get("cards"):
+                    dest.write_text(json.dumps(json.loads(old)), encoding="utf-8")
+            except Exception:
+                log("US close analysis: use bundled snapshot")
     rows = [r for r in results if r]
     rate(rows)
     for r in rows:
