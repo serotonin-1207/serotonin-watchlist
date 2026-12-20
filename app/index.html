@@ -139,6 +139,8 @@
       var t = document.querySelector(".tab.on")?.dataset.tab || "accounts";
       nav.querySelectorAll("a").forEach(function (a) { a.classList.toggle("on", a.dataset.tab === t); });
       document.body.classList.toggle("web-ftd", t === "ftd");
+      if (t === "fear" && !document.body.classList.contains("web-fear")) window.scrollTo(0, 0);
+      document.body.classList.toggle("web-fear", t === "fear");
       updatePaperBar();
     }
     mark();
@@ -182,7 +184,17 @@
   #paperPerformance td { white-space:nowrap; }
   #paperPerformance a, #ftdBack { color:var(--accent); }
   #ftdBack { display:inline-block; padding:8px 0; }
-  body.web-ftd header, body.web-ftd main > :is(section.card,.tabs,#sellTop) { display:none !important; }
+  body:is(.web-ftd,.web-fear) > header,
+  body:is(.web-ftd,.web-fear) main > :is(section.card,.tabs,#sellTop) { display:none !important; }
+  body.web-fear #tab-fear { display:block; }
+  body.web-fear #tab-fear .acct-name { font-size:19px; }
+  body.web-fear #fearList { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:12px; margin-top:12px; }
+  body.web-fear #fearList .ftd-ix { min-width:0; margin:0; padding:12px; border:1px solid var(--line); border-radius:12px; }
+  body.web-fear #fearList .pos-top { flex-wrap:wrap; gap:4px 8px; }
+  body.web-fear #fearList .ftd-chart { min-width:0; overflow:hidden; }
+  body.web-fear #fearList :is([data-card="VIX"],[data-card="VKOSPI"]) .pos-top { font-size:17px; }
+  @media(min-width:860px) { body.web-fear #fearList { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:480px) { body.web-fear #tab-fear > section.card { padding:10px; } }
   @media (max-width: 430px) {
     #paperPerformance table { font-size:11.5px; }
     #paperPerformance th, #paperPerformance td { padding-inline:3px; }
@@ -203,7 +215,7 @@
     body.web #tab-accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); column-gap: 14px; align-items: start; }
     body.web #tab-accounts > h2, body.web #tab-accounts > :first-child { grid-column: 1 / -1; }
     body.web #ftdList { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
-    body.web #tab-btc, body.web #tab-fear, body.web #tab-fills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }
+    body.web #tab-btc, body.web #tab-fills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }
     body.web #tab-fills { grid-template-rows:auto auto; grid-auto-flow:column; grid-template-columns:repeat(2,minmax(0,1fr)); }
     body.web #tab-be { max-width: 720px; }
   }
@@ -3090,6 +3102,7 @@
     ts.subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(drawAxis));
     setTimeout(drawAxis, 320);
     el.__chart = chart;
+    ts.subscribeSizeChange(() => requestAnimationFrame(drawAxis));
     fearCharts.push(chart);
   }
   async function loadFear(refresh) {
@@ -3157,7 +3170,7 @@
       const k = r.vkospi;
       const vk = volCard(k, "VKOSPI", "VKOSPI", "코스피200 변동성지수", "fearVkChart",
         `<span><i style="color:${warn}">- -</i> 30 불안</span><span><i style="color:${red}">- -</i> 40 공포</span><span>20 아래 평온 · 60 이상 극단적 공포</span>`, r.vkospi_note, r.vkospi_error);
-      $("fearList").innerHTML = cnn + butler + vix + vk;
+      $("fearList").innerHTML = vix + vk + cnn + butler;
       if (c) fearChart($("fearCnnChart"), c.points, { range: [0, 100], precision: 0, lines: [[25, red], [75, ok]] });
       if (b) fearChart($("fearButlerChart"), b.points, { range: [0, 100], precision: 0, lines: [[20, red], [80, ok]] });
       if (v) fearChart($("fearVixChart"), v.points, { lines: [[20, warn], [30, red]] });

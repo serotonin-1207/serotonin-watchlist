@@ -123,13 +123,18 @@ html[data-sero=dark][data-sero-palette]{
 .watchdesk .rankLabel{margin:8px 0 6px;font-size:13px;color:var(--sub)}
 .watchdesk .side .sectorRanks>.ix-line{margin-top:6px}
 .sectorTop,.sectorRanks{display:contents}
-.watchdesk .stockSearch{min-width:0;width:100%;box-sizing:border-box;margin:0 0 12px;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.stockSearch:focus-within{outline:2px solid var(--accent);outline-offset:1px}
-.watchdesk .stockSearch input{flex:1;width:0;min-width:0;padding:8px 0 8px 10px;background:none;border:0;color:var(--text);font:inherit;outline:none}
-.stockSearch input::placeholder{color:var(--sub);opacity:.85}
+.watchdesk .stockSearch{min-width:0;width:100%;box-sizing:border-box;margin:0 0 16px;display:flex;align-items:stretch;border-radius:12px;overflow:hidden}
+.watchdesk .stockSearch,.watchdesk #theme-tools #theme-search{
+  border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--bg));
+  min-height:48px;box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 11%,transparent);
+}
+.watchdesk .stockSearch:focus-within,.watchdesk #theme-search:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+.watchdesk .stockSearch input{flex:1;width:0;min-width:0;padding:8px 8px 8px 13px;background:none;border:0;color:var(--text);font:inherit;outline:none}
+.watchdesk .stockSearch input,.watchdesk #theme-tools #theme-search{font-size:16px;font-weight:600}
+.watchdesk .stockSearch input::placeholder,.watchdesk #theme-search::placeholder{color:var(--text);opacity:.9}
 .stockSearch button svg{width:18px;height:18px;margin:0}
-.watchdesk .stockSearch button,.watchdesk #sectorDialog .stockSearch button{min-height:36px;display:grid;place-items:center;padding:0;border:none;min-width:36px;height:36px;background:none;color:var(--accent);cursor:pointer}
-.stockSearch button:hover,.stockSearch button:focus-visible{background:var(--soft)}
+.watchdesk .stockSearch button,.watchdesk #sectorDialog .stockSearch button{min-height:44px;display:grid;place-items:center;padding:0;border:none;min-width:46px;border-radius:0;background:var(--accent);color:var(--bg);cursor:pointer}
+.watchdesk .stockSearch button:is(:hover,:focus-visible){filter:brightness(1.12);outline:2px solid var(--bg);outline-offset:-4px}
 .interestTime{text-align:right}
 .watchdesk:not([data-stock-search]) #exitSearch,
 .watchdesk.with-sector-sidebar.searchConnected #theme-search,
