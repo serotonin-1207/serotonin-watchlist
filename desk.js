@@ -180,7 +180,7 @@ window.Desk = (() => {
     if(!scan?.groups)return "";
     const groups=scan.groups.filter(x=>x.active);
     const tracking=scan.groups.filter(x=>!x.active && x.hits && ["사이버 보안","바이오·제약"].includes(x.name));
-    const href=name=>"watch/?"+new URLSearchParams({market:m,acc:name})+"#s="+encodeURIComponent("다바스 V4");
+    const href=name=>"watch/?"+new URLSearchParams({market:m,acc:name})+"#s="+encodeURIComponent("다바스 매집 탐지");
     return `<section class="dnSignals">
       <a href="${href("")}"><b>다바스 매집 후보</b><small>${esc(scan.date)} 주봉 ›</small></a>
       ${groups.map(g=>`<a href="${esc(href(g.name))}"><span>${esc(g.name)} <b>${g.hits}/${g.n}</b></span><small>${esc(g.since.slice(5))}부터 ›</small></a>`).join("") || "<small>동반 신호 없음</small>"}
@@ -211,7 +211,7 @@ window.Desk = (() => {
       <p>4주 수익률이 양수이고 ${m==="KR"?"코스닥":"나스닥 종합"}보다 강한 종목을 셉니다. 20일 평균 거래대금 ${m==="KR"?"5억원":"500만 달러"} 이상, 분석 가능 5종목 이상인 업종에서 3종목 이상이면서 15% 이상이면 동반 신호입니다. 프로그램 연구 기준이며 매수 주체는 확인할 수 없습니다.</p></details>
       ${scan.groups.filter(g=>g.active).map(group).join("")||"<p>동반 신호 없음</p>"}
       <details ${scan.groups.some(g=>g.name===selected&&!g.active)?"open":""}><summary>확산 전 섹터 보기</summary>${scan.groups.filter(g=>!g.active).map(group).join("")}</details>
-      <p>아래 모의 감시 목록에는 기존 V4 진입 기준을 따로 적용합니다.</p>`;
+      <p>실제 돌파에 가까운 후보는 다바스 V5 탭에서 확인하세요.</p>`;
   }
   function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];

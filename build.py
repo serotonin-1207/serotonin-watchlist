@@ -775,6 +775,10 @@ def main(argv=None):
             data["accumulation"] = json.loads((HERE / "accumulation.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data["accumulation"] = {}
+        try:
+            data["davars5"] = json.loads((HERE / "davars5.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data["davars5"] = {}
         write_sector_files(held["extra"], data["built_at"])
         notes = ftd_notes()
         for x in data["indices"]:
