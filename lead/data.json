@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21 16:42",
+ "at": "2026-12-21 23:53",
  "markets": {
   "KR": {
    "date": "2026-12-21",
@@ -259,9 +259,15 @@
        "stage": 4,
        "news": [
         {
-         "title": "웹케시, AI 경리 에이전트 '경리365' 베타 검증⋯20개 기업 체험단",
-         "url": "https://n.news.naver.com/mnews/article/031/0001085845",
-         "source": "아이뉴스24",
+         "title": "[2026 하반기 혁신상품 대상]웹케시, 지능형 RDB 커넥터 '오페리아(OPE...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499322",
+         "source": "전자신문",
+         "date": "12-21"
+        },
+        {
+         "title": "웹케시, 경리나라 AX 체험단 발대식 개최",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213101",
+         "source": "조선비즈",
          "date": "12-21"
         },
         {
@@ -269,12 +275,6 @@
          "url": "https://n.news.naver.com/mnews/article/008/0005455967",
          "source": "머니투데이",
          "date": "12-16"
-        },
-        {
-         "title": "\"은행 데이터로 대출 전략\"… 웹케시·PFCT, 금융 AI 에이전트 '맞손'",
-         "url": "https://n.news.naver.com/mnews/article/421/0009339419",
-         "source": "뉴스1",
-         "date": "12-11"
         }
        ]
       },
