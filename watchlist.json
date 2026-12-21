@@ -176,36 +176,39 @@
   },
   {
    "market": "US",
-   "code": "HRB",
-   "name": "H&R Block",
+   "code": "IMAX",
+   "name": "Imax",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 55202901
+  },
+  {
+   "market": "US",
+   "code": "AAMI",
+   "name": "Acadian Asset Management",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "금융·결제",
+   "industry": "자산운용",
+   "shares": 35302780
+  },
+  {
+   "market": "US",
+   "code": "HAFN",
+   "name": "Hafnia",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "운송",
+   "industry": "운송",
+   "shares": 535331154
+  },
+  {
+   "market": "US",
+   "code": "DFIN",
+   "name": "Donnelley Financial Solutions",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소비재·식품",
    "industry": "소비자 서비스",
-   "shares": 121553093
-  },
-  {
-   "market": "US",
-   "code": "PLSE",
-   "name": "Pulse Biosciences",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 73548924,
-   "tabs": [
-    "주도주 눌림"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "FOSL",
-   "name": "Fossil Group",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소비재·식품",
-   "industry": "Consumer Specialties",
-   "shares": 59806971,
-   "tabs": [
-    "주도주 눌림"
-   ]
+   "shares": 24353215
   },
   {
    "market": "US",
@@ -254,15 +257,6 @@
   },
   {
    "market": "US",
-   "code": "GPN",
-   "name": "Global Payments",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 264635810
-  },
-  {
-   "market": "US",
    "code": "ETSY",
    "name": "Etsy",
    "group": "★ 다음 장에 볼 주도주",
@@ -281,6 +275,42 @@
   },
   {
    "market": "US",
+   "code": "CGON",
+   "name": "CG Oncology",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 89318916
+  },
+  {
+   "market": "US",
+   "code": "V",
+   "name": "Visa",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 1803033123,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 442.23,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "NET",
+   "name": "Cloudflare",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 358392255
+  },
+  {
+   "market": "US",
    "code": "AMGN",
    "name": "Amgen",
    "group": "★ 다음 장에 볼 주도주",
@@ -293,12 +323,33 @@
   },
   {
    "market": "US",
+   "code": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 103447859
+  },
+  {
+   "market": "US",
    "code": "GKOS",
    "name": "Glaukos",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
    "shares": 59196870
+  },
+  {
+   "market": "US",
+   "code": "VRSN",
+   "name": "VeriSign",
+   "group": "★ 다음 장에 볼 주도주",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 89700000,
+   "tabs": [
+    "다바스 V4"
+   ]
   },
   {
    "market": "US",
@@ -311,62 +362,14 @@
   },
   {
    "market": "US",
-   "code": "RYTM",
-   "name": "Rhythm Pharmaceuticals",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 69330906
-  },
-  {
-   "market": "US",
-   "code": "CPAY",
-   "name": "Corpay",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 63971827,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 479.53,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "PTC",
-   "name": "PTC",
+   "code": "GEN",
+   "name": "Gen Digital",
    "group": "★ 다음 장에 볼 주도주",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 109025686
-  },
-  {
-   "market": "US",
-   "code": "BBIO",
-   "name": "BridgeBio Pharma",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 194800782,
+   "shares": 593276080,
    "tabs": [
     "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "HNGE",
-   "name": "Hinge Health",
-   "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 81271302,
-   "tabs": [
-    "하락장 축소"
    ]
   },
   {
@@ -761,12 +764,36 @@
   },
   {
    "market": "US",
+   "code": "HNGE",
+   "name": "Hinge Health",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 81271302,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 126.4,
+    "state": "market",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
    "code": "RCEL",
    "name": "Avita Medical",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
    "industry": "의료 기기",
    "shares": 31687752,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 18.43,
+    "state": "market",
+    "market": false
+   },
    "tabs": [
     "하락장 축소"
    ]
@@ -780,9 +807,9 @@
    "industry": "소프트웨어",
    "shares": 80370851,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 15.26,
-    "state": "wait",
+    "state": "market",
     "market": false
    },
    "tabs": [
@@ -798,9 +825,9 @@
    "industry": "소프트웨어",
    "shares": 47178260,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 175.56,
-    "state": "wait",
+    "state": "market",
     "market": false
    },
    "tabs": [
@@ -817,9 +844,9 @@
    "industry": "소프트웨어",
    "shares": 265658977,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 38.8,
-    "state": "wait",
+    "state": "market",
     "market": false
    },
    "tabs": [
@@ -834,6 +861,12 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 113558449,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 40.0,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소",
     "다바스 니콜라스",
@@ -849,7 +882,7 @@
    "industry": "의료 기기",
    "shares": 27404088,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 27.1,
     "state": "wait",
     "market": false
@@ -867,7 +900,7 @@
    "industry": "병원",
    "shares": 79588000,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 301.44,
     "state": "wait",
     "market": false
@@ -885,8 +918,26 @@
    "industry": "의료 서비스",
    "shares": 52542786,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 90.87,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CPAY",
+   "name": "Corpay",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 63971827,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 479.53,
     "state": "wait",
     "market": false
    },
@@ -903,7 +954,7 @@
    "industry": "소매",
    "shares": 218388799,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 144.61,
     "state": "wait",
     "market": false
@@ -920,6 +971,12 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오 신약",
    "shares": 148877074,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 3.52,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소",
     "다바스 니콜라스",
@@ -934,12 +991,6 @@
    "sector": "미디어·콘텐츠",
    "industry": "엔터",
    "shares": 892604638,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 3.77,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "하락장 축소"
    ]
@@ -953,26 +1004,8 @@
    "industry": "Biotechnology",
    "shares": 76567325,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 219.04,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "V",
-   "name": "Visa",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 1803033123,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 442.23,
     "state": "wait",
     "market": false
    },
@@ -989,7 +1022,7 @@
    "industry": "Garments and Clothing",
    "shares": 397075093,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 233.46,
     "state": "wait",
     "market": false
@@ -1007,7 +1040,7 @@
    "industry": "병원",
    "shares": 140936393,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 18.57,
     "state": "wait",
     "market": false
@@ -1026,7 +1059,7 @@
    "industry": "의료 서비스",
    "shares": 96122987,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 16.62,
     "state": "wait",
     "market": false
@@ -1044,7 +1077,7 @@
    "industry": "의료 기기",
    "shares": 45537511,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 132.0,
     "state": "market",
     "market": false
@@ -1061,6 +1094,12 @@
    "sector": "소비재·식품",
    "industry": "Consumer Specialties",
    "shares": 132167648,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 16.9,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소"
    ]
@@ -1074,7 +1113,7 @@
    "industry": "Specialty Foods",
    "shares": 612259739,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 20.685,
     "state": "wait",
     "market": false
@@ -1092,9 +1131,9 @@
    "industry": "소프트웨어",
    "shares": 416578684,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 37.7,
-    "state": "wait",
+    "state": "market",
     "market": false
    },
    "tabs": [
@@ -1105,36 +1144,12 @@
   },
   {
    "market": "US",
-   "code": "VRSN",
-   "name": "VeriSign",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 89700000,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
    "code": "BHC",
    "name": "Bausch Health Companies",
    "group": "다바스 V4",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 374266716,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "GEN",
-   "name": "Gen Digital",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 593276080,
    "tabs": [
     "다바스 V4"
    ]
@@ -1207,6 +1222,18 @@
    "sector": "소프트웨어·IT",
    "industry": "데이터 처리",
    "shares": 45838751,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "BBIO",
+   "name": "BridgeBio Pharma",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 194800782,
    "tabs": [
     "다바스 V4"
    ]
@@ -1315,6 +1342,12 @@
    "sector": "산업재·기계",
    "industry": "산업 기계",
    "shares": 370515868,
+   "kk": {
+    "date": "2026-12-18",
+    "pivot": 727.56,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "다바스 V4"
    ]
@@ -1400,7 +1433,7 @@
    "industry": "Food Chains",
    "shares": 117857149,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 70.26,
     "state": "wait",
     "market": false
@@ -1429,12 +1462,6 @@
    "sector": "금융·결제",
    "industry": "비즈니스 서비스",
    "shares": 236630090,
-   "kk": {
-    "date": "2026-12-17",
-    "pivot": 62.0,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "VCP"
    ]
@@ -1448,13 +1475,37 @@
    "industry": "의료 기기",
    "shares": 34788068,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 22.51,
     "state": "wait",
     "market": false
    },
    "tabs": [
     "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PLSE",
+   "name": "Pulse Biosciences",
+   "group": "주도주 눌림",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 73548924,
+   "tabs": [
+    "주도주 눌림"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "FOSL",
+   "name": "Fossil Group",
+   "group": "주도주 눌림",
+   "sector": "소비재·식품",
+   "industry": "Consumer Specialties",
+   "shares": 59806971,
+   "tabs": [
+    "주도주 눌림"
    ]
   },
   {
@@ -1606,6 +1657,14 @@
    "sector": "소프트웨어·IT",
    "industry": "IT서비스",
    "ext": "nxt"
+  },
+  {
+   "market": "KR",
+   "code": "054220",
+   "name": "비츠로시스",
+   "group": "강세주 · IT서비스",
+   "sector": "소프트웨어·IT",
+   "industry": "IT서비스"
   },
   {
    "market": "KR",
@@ -1987,15 +2046,6 @@
   },
   {
    "market": "US",
-   "code": "ANRO",
-   "name": "Alto Neuroscience",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 40110620
-  },
-  {
-   "market": "US",
    "code": "VKTX",
    "name": "Viking Therapeutics",
    "group": "강세주 · Biotechnology",
@@ -2005,12 +2055,12 @@
   },
   {
    "market": "US",
-   "code": "INSM",
-   "name": "Insmed",
+   "code": "SLGL",
+   "name": "Sol-Gel Technologies",
    "group": "강세주 · Biotechnology",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 219380309
+   "shares": 3529999
   },
   {
    "market": "US",
@@ -2032,24 +2082,6 @@
   },
   {
    "market": "US",
-   "code": "STOK",
-   "name": "Stoke Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 65406268
-  },
-  {
-   "market": "US",
-   "code": "SLGL",
-   "name": "Sol-Gel Technologies",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 3529999
-  },
-  {
-   "market": "US",
    "code": "ERAS",
    "name": "Erasca",
    "group": "강세주 · Biotechnology",
@@ -2065,51 +2097,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 98284734
-  },
-  {
-   "market": "US",
-   "code": "CLYM",
-   "name": "Climb Bio",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 58738178
-  },
-  {
-   "market": "US",
-   "code": "CMPS",
-   "name": "COMPASS Pathways",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 141710353
-  },
-  {
-   "market": "US",
-   "code": "TYRA",
-   "name": "Tyra Biosciences",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 69082747
-  },
-  {
-   "market": "US",
-   "code": "PEPG",
-   "name": "PepGen",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 94261055
-  },
-  {
-   "market": "US",
-   "code": "MLTX",
-   "name": "MoonLake Immunotherapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 85106685
   },
   {
    "market": "US",
@@ -2158,15 +2145,6 @@
   },
   {
    "market": "US",
-   "code": "BIOA",
-   "name": "BioAge Labs",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 45958509
-  },
-  {
-   "market": "US",
    "code": "CUE",
    "name": "Cue Biopharma",
    "group": "강세주 · Biotechnology",
@@ -2182,6 +2160,15 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
    "shares": 2197626
+  },
+  {
+   "market": "US",
+   "code": "JUNS",
+   "name": "Jupiter Neurosciences",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 1318521
   },
   {
    "market": "US",
@@ -2203,12 +2190,12 @@
   },
   {
    "market": "US",
-   "code": "IQMX",
-   "name": "IQM Quantum Computers Oyj",
+   "code": "NAVN",
+   "name": "Navan",
    "group": "강세주 · Computer Software",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 199996218
+   "shares": 264173319
   },
   {
    "market": "US",
@@ -2218,6 +2205,15 @@
    "sector": "사이버 보안",
    "industry": "소프트웨어",
    "shares": 587032279
+  },
+  {
+   "market": "US",
+   "code": "IQMX",
+   "name": "IQM Quantum Computers Oyj",
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 199996218
   },
   {
    "market": "US",
@@ -2248,6 +2244,15 @@
   },
   {
    "market": "US",
+   "code": "CRNC",
+   "name": "Cerence",
+   "group": "강세주 · Computer Software",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 46500537
+  },
+  {
+   "market": "US",
    "code": "SKIL",
    "name": "Skillsoft",
    "group": "강세주 · Computer Software",
@@ -2275,87 +2280,6 @@
   },
   {
    "market": "US",
-   "code": "FENC",
-   "name": "Fennec Pharmaceuticals",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 35305117
-  },
-  {
-   "market": "US",
-   "code": "RLAY",
-   "name": "Relay Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 220959470
-  },
-  {
-   "market": "US",
-   "code": "KOD",
-   "name": "Kodiak Sciences",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 65395553
-  },
-  {
-   "market": "US",
-   "code": "VOR",
-   "name": "Vor Biopharma",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 64034006
-  },
-  {
-   "market": "US",
-   "code": "KYMR",
-   "name": "Kymera Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 98709203
-  },
-  {
-   "market": "US",
-   "code": "BEAM",
-   "name": "Beam Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 103495644
-  },
-  {
-   "market": "US",
-   "code": "KYTX",
-   "name": "Kyverna Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 63221970
-  },
-  {
-   "market": "US",
-   "code": "IRLA",
-   "name": "IRulya Therapeutics",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 10841470
-  },
-  {
-   "market": "US",
-   "code": "VIVS",
-   "name": "VivoSim Labs",
-   "group": "강세주 · Biotechnology",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 1014074
-  },
-  {
-   "market": "US",
    "code": "TLS",
    "name": "Telos",
    "group": "강세주 · EDP Services",
@@ -2363,7 +2287,7 @@
    "industry": "IT 서비스",
    "shares": 73532971,
    "kk": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "pivot": 10.324,
     "state": "market",
     "market": false
@@ -2425,6 +2349,15 @@
   },
   {
    "market": "US",
+   "code": "QBTS",
+   "name": "D-Wave Quantum",
+   "group": "강세주 · EDP Services",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 376886897
+  },
+  {
+   "market": "US",
    "code": "BNAI",
    "name": "Brand Engagement Network",
    "group": "강세주 · EDP Services",
@@ -2443,46 +2376,100 @@
   },
   {
    "market": "US",
-   "code": "LSCC",
-   "name": "Lattice Semiconductor",
-   "group": "강세주 · Semiconductors",
-   "sector": "반도체",
-   "industry": "반도체",
-   "shares": 142225691
+   "code": "ATEX",
+   "name": "Anterix",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 19671740
   },
   {
    "market": "US",
-   "code": "LAES",
-   "name": "SEALSQ",
-   "group": "강세주 · Semiconductors",
-   "sector": "반도체",
-   "industry": "반도체",
-   "shares": 224560816
+   "code": "AD",
+   "name": "Array Digital Infrastructure",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 86500000
   },
   {
    "market": "US",
-   "code": "WOLF",
-   "name": "Wolfspeed",
-   "group": "강세주 · Semiconductors",
-   "sector": "반도체",
-   "industry": "반도체",
-   "shares": 53581878
+   "code": "OCC",
+   "name": "Optical Cable",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 8842024
   },
   {
    "market": "US",
-   "code": "BZAI",
-   "name": "Blaize",
-   "group": "강세주 · Semiconductors",
-   "sector": "반도체",
-   "industry": "반도체",
-   "shares": 145013415
+   "code": "ADTN",
+   "name": "ADTRAN",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 81495825
+  },
+  {
+   "market": "US",
+   "code": "SIDU",
+   "name": "Sidus Space",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 101225326
+  },
+  {
+   "market": "US",
+   "code": "CCOI",
+   "name": "Cogent Communications",
+   "group": "강세주 · Telecommunications Equipment",
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 51203883
+  },
+  {
+   "market": "US",
+   "code": "RLAY",
+   "name": "Relay Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 220959470
+  },
+  {
+   "market": "US",
+   "code": "KYMR",
+   "name": "Kymera Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 98709203
+  },
+  {
+   "market": "US",
+   "code": "KYTX",
+   "name": "Kyverna Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 63221970
+  },
+  {
+   "market": "US",
+   "code": "IRLA",
+   "name": "IRulya Therapeutics",
+   "group": "강세주 · Biotechnology",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 10841470
   }
  ],
  "focus": {
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-19 07:00",
+   "at": "2026-12-21 09:49",
    "date": "2026-12-18",
    "leaders": 79,
    "uptrend": true,
@@ -2871,124 +2858,124 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-19 07:00",
-   "date": "2026-12-17",
-   "leaders": 513,
-   "uptrend": false,
+   "at": "2026-12-21 09:49",
+   "date": "2026-12-18",
+   "leaders": 530,
+   "uptrend": true,
    "timing": [
     {
      "index": "나스닥 종합",
-     "label": "반등 시도 16일째",
-     "text": "반등 시도 16일째: FTD가 나오면 아래 대장주가 먼저 후보"
+     "label": "상승 확인",
+     "text": "FTD 12-18 뒤 0거래일: 주도주를 볼 때"
     },
     {
      "index": "S&P 500",
-     "label": "반등 시도 2일째",
-     "text": "반등 시도 2일째: FTD가 나오면 아래 대장주가 먼저 후보"
+     "label": "반등 시도 3일째",
+     "text": "반등 시도 3일째: FTD가 나오면 아래 대장주가 먼저 후보"
     }
    ],
-   "note": "지수가 아직 상승 확인 전이라 참고만",
+   "note": "",
    "sectors": [
     {
      "name": "소프트웨어",
-     "count": 51,
-     "ret20": 5.1,
-     "near": 8,
+     "count": 50,
+     "ret20": 10.5,
+     "near": 16,
      "hot": false,
      "names": [
-      "PTC",
-      "Grid Dynamics",
-      "Zeta Global",
-      "Braze"
+      "Netskope",
+      "SentinelOne",
+      "JFrog",
+      "Zeta Global"
      ],
      "range": [
-      -17.0,
-      53.3
+      -11.6,
+      58.4
      ]
     },
     {
      "name": "바이오·제약",
      "count": 44,
-     "ret20": 18.7,
+     "ret20": 20.8,
      "near": 13,
      "hot": false,
      "names": [
-      "BridgeBio Pharma",
       "Alkermes",
-      "Spyre Therapeutics",
-      "Viridian Therapeutics"
+      "Eton Pharmaceuticals",
+      "Palvella Therapeutics",
+      "Ironwood Pharmaceuticals"
      ],
      "range": [
-      -36.2,
-      354.9
+      -27.3,
+      367.8
      ]
     },
     {
      "name": "의료 기기",
-     "count": 22,
-     "ret20": 8.3,
+     "count": 23,
+     "ret20": 10.4,
      "near": 10,
      "hot": false,
      "names": [
-      "Haemonetics",
+      "Axogen",
       "CeriBell",
       "Avita Medical",
-      "Carlsmed"
+      "Sight Sciences"
      ],
      "range": [
-      -17.4,
-      55.1
+      -11.5,
+      55.2
      ]
     },
     {
      "name": "바이오 신약",
      "count": 20,
-     "ret20": 12.5,
-     "near": 6,
+     "ret20": 14.2,
+     "near": 5,
      "hot": false,
      "names": [
-      "Kodiak Sciences",
       "Relay Therapeutics",
-      "Fennec Pharmaceuticals",
-      "Adaptive Biotechnologies"
+      "Adaptive Biotechnologies",
+      "Vericel",
+      "Fennec Pharmaceuticals"
      ],
      "range": [
-      -16.4,
-      48.4
+      -16.1,
+      57.2
+     ]
+    },
+    {
+     "name": "IT 서비스",
+     "count": 18,
+     "ret20": 17.5,
+     "near": 9,
+     "hot": false,
+     "names": [
+      "Hinge Health",
+      "Telos",
+      "OneSpan",
+      "Ooma"
+     ],
+     "range": [
+      -1.5,
+      53.1
      ]
     },
     {
      "name": "비즈니스 서비스",
      "count": 18,
-     "ret20": 3.5,
-     "near": 3,
+     "ret20": 7.8,
+     "near": 8,
      "hot": false,
      "names": [
+      "Corpay",
       "Radware",
       "Payoneer Global",
-      "Corpay",
-      "Visa"
+      "Remitly Global"
      ],
      "range": [
-      -13.9,
-      35.3
-     ]
-    },
-    {
-     "name": "IT 서비스",
-     "count": 17,
-     "ret20": 12.4,
-     "near": 5,
-     "hot": false,
-     "names": [
-      "Hinge Health",
-      "Telos",
-      "IBEX",
-      "Ooma"
-     ],
-     "range": [
-      -3.2,
-      46.7
+      -6.0,
+      40.8
      ]
     }
    ],
@@ -2999,33 +2986,43 @@
      "hint": "60일 고점 −15~25%에 처음 들어온 주도주",
      "items": [
       {
-       "code": "HRB",
-       "name": "H&R Block",
+       "code": "IMAX",
+       "name": "Imax",
+       "market": "US",
+       "ind": "산업 기계",
+       "drop": -15.1,
+       "ret20": 3.5,
+       "close": 47.79999923706055,
+       "why": ""
+      },
+      {
+       "code": "AAMI",
+       "name": "Acadian Asset Management",
+       "market": "US",
+       "ind": "자산운용",
+       "drop": -15.5,
+       "ret20": -2.3,
+       "close": 82.44999694824219,
+       "why": ""
+      },
+      {
+       "code": "HAFN",
+       "name": "Hafnia",
+       "market": "US",
+       "ind": "운송",
+       "drop": -24.6,
+       "ret20": -7.1,
+       "close": 8.34000015258789,
+       "why": ""
+      },
+      {
+       "code": "DFIN",
+       "name": "Donnelley Financial Solutions",
        "market": "US",
        "ind": "소비자 서비스",
        "drop": -15.5,
-       "ret20": -2.4,
-       "close": 46.86000061035156,
-       "why": ""
-      },
-      {
-       "code": "PLSE",
-       "name": "Pulse Biosciences",
-       "market": "US",
-       "ind": "의료 기기",
-       "drop": -16.7,
-       "ret20": 5.8,
-       "close": 48.47999954223633,
-       "why": ""
-      },
-      {
-       "code": "FOSL",
-       "name": "Fossil Group",
-       "market": "US",
-       "ind": "Consumer Specialties",
-       "drop": -15.0,
-       "ret20": 1.8,
-       "close": 8.470000267028809,
+       "ret20": -9.5,
+       "close": 59.220001220703125,
        "why": ""
       }
      ],
@@ -3041,9 +3038,9 @@
        "name": "Snowflake",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -22.7,
-       "ret20": 1.9,
-       "close": 285.04998779296875,
+       "drop": -20.1,
+       "ret20": 9.8,
+       "close": 294.8800048828125,
        "why": ""
       },
       {
@@ -3051,9 +3048,9 @@
        "name": "Block",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -17.0,
-       "ret20": -6.9,
-       "close": 73.54000091552734,
+       "drop": -16.6,
+       "ret20": -0.5,
+       "close": 73.8499984741211,
        "why": ""
       },
       {
@@ -3061,9 +3058,9 @@
        "name": "Veeva Systems",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -17.8,
-       "ret20": -4.2,
-       "close": 265.4200134277344,
+       "drop": -16.3,
+       "ret20": 2.9,
+       "close": 270.5299987792969,
        "why": ""
       },
       {
@@ -3072,7 +3069,7 @@
        "market": "US",
        "ind": "바이오·제약",
        "drop": -19.3,
-       "ret20": 123.2,
+       "ret20": 121.8,
        "close": 23.440000534057617,
        "why": ""
       },
@@ -3081,19 +3078,9 @@
        "name": "Dynatrace",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -22.7,
-       "ret20": 11.3,
-       "close": 50.470001220703125,
-       "why": ""
-      },
-      {
-       "code": "GPN",
-       "name": "Global Payments",
-       "market": "US",
-       "ind": "비즈니스 서비스",
-       "drop": -15.7,
-       "ret20": 0.1,
-       "close": 85.68000030517578,
+       "drop": -20.8,
+       "ret20": 14.5,
+       "close": 51.70000076293945,
        "why": ""
       },
       {
@@ -3101,9 +3088,9 @@
        "name": "Etsy",
        "market": "US",
        "ind": "비즈니스 서비스",
-       "drop": -24.0,
-       "ret20": -13.9,
-       "close": 73.19000244140625,
+       "drop": -23.0,
+       "ret20": -6.0,
+       "close": 74.08999633789062,
        "why": ""
       },
       {
@@ -3112,12 +3099,22 @@
        "market": "US",
        "ind": "바이오 신약",
        "drop": -22.3,
-       "ret20": 6.4,
-       "close": 101.95999908447266,
+       "ret20": 9.5,
+       "close": 101.91999816894531,
+       "why": ""
+      },
+      {
+       "code": "CGON",
+       "name": "CG Oncology",
+       "market": "US",
+       "ind": "바이오 신약",
+       "drop": -17.5,
+       "ret20": -5.6,
+       "close": 77.29000091552734,
        "why": ""
       }
      ],
-     "more": 21
+     "more": 16
     },
     {
      "key": "near",
@@ -3125,13 +3122,43 @@
      "hint": "60일 고점 −3% 안 · 20일 +30% 미만",
      "items": [
       {
+       "code": "V",
+       "name": "Visa",
+       "market": "US",
+       "ind": "비즈니스 서비스",
+       "drop": -2.6,
+       "ret20": 6.5,
+       "close": 428.2099914550781,
+       "why": ""
+      },
+      {
+       "code": "NET",
+       "name": "Cloudflare",
+       "market": "US",
+       "ind": "소프트웨어",
+       "drop": -2.4,
+       "ret20": 23.4,
+       "close": 374.8299865722656,
+       "why": ""
+      },
+      {
        "code": "AMGN",
        "name": "Amgen",
        "market": "US",
        "ind": "바이오 신약",
-       "drop": -2.8,
-       "ret20": 6.3,
-       "close": 471.95001220703125,
+       "drop": -2.0,
+       "ret20": 8.4,
+       "close": 475.5400085449219,
+       "why": ""
+      },
+      {
+       "code": "REGN",
+       "name": "Regeneron Pharmaceuticals",
+       "market": "US",
+       "ind": "바이오·제약",
+       "drop": -2.9,
+       "ret20": 11.5,
+       "close": 1029.9000244140625,
        "why": ""
       },
       {
@@ -3139,9 +3166,19 @@
        "name": "Glaukos",
        "market": "US",
        "ind": "의료 기기",
-       "drop": -2.9,
-       "ret20": 12.5,
-       "close": 262.20001220703125,
+       "drop": -1.1,
+       "ret20": 12.2,
+       "close": 267.19000244140625,
+       "why": ""
+      },
+      {
+       "code": "VRSN",
+       "name": "VeriSign",
+       "market": "US",
+       "ind": "IT 서비스",
+       "drop": -2.0,
+       "ret20": 7.9,
+       "close": 330.6700134277344,
        "why": ""
       },
       {
@@ -3149,63 +3186,23 @@
        "name": "JFrog",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -1.4,
-       "ret20": 3.5,
-       "close": 118.43000030517578,
+       "drop": 0.0,
+       "ret20": 10.3,
+       "close": 120.48999786376953,
        "why": ""
       },
       {
-       "code": "RYTM",
-       "name": "Rhythm Pharmaceuticals",
-       "market": "US",
-       "ind": "바이오·제약",
-       "drop": -0.1,
-       "ret20": 7.4,
-       "close": 127.81999969482422,
-       "why": ""
-      },
-      {
-       "code": "CPAY",
-       "name": "Corpay",
-       "market": "US",
-       "ind": "비즈니스 서비스",
-       "drop": -0.7,
-       "ret20": 1.6,
-       "close": 462.510009765625,
-       "why": ""
-      },
-      {
-       "code": "PTC",
-       "name": "PTC",
+       "code": "GEN",
+       "name": "Gen Digital",
        "market": "US",
        "ind": "소프트웨어",
-       "drop": -0.1,
-       "ret20": 0.4,
-       "close": 196.69000244140625,
-       "why": ""
-      },
-      {
-       "code": "BBIO",
-       "name": "BridgeBio Pharma",
-       "market": "US",
-       "ind": "바이오·제약",
-       "drop": 0.0,
-       "ret20": 18.1,
-       "close": 92.11000061035156,
-       "why": ""
-      },
-      {
-       "code": "HNGE",
-       "name": "Hinge Health",
-       "market": "US",
-       "ind": "IT 서비스",
-       "drop": 0.0,
-       "ret20": 11.7,
-       "close": 127.9000015258789,
+       "drop": -2.5,
+       "ret20": 6.1,
+       "close": 32.0,
        "why": ""
       }
      ],
-     "more": 92
+     "more": 127
     },
     {
      "key": "off",
@@ -3217,39 +3214,19 @@
        "name": "Advanced Micro Devices",
        "market": "US",
        "ind": "반도체",
-       "drop": -21.9,
-       "ret20": -4.3,
-       "close": 507.17999267578125,
+       "drop": -21.0,
+       "ret20": 4.8,
+       "close": 512.8400268554688,
        "why": ""
       },
       {
-       "code": "CVX",
-       "name": "Chevron",
+       "code": "XOM",
+       "name": "ExxonMobil",
        "market": "US",
        "ind": "정유",
-       "drop": -16.5,
-       "ret20": -4.4,
-       "close": 196.74000549316406,
-       "why": ""
-      },
-      {
-       "code": "VLO",
-       "name": "Valero Energy",
-       "market": "US",
-       "ind": "정유",
-       "drop": -24.4,
-       "ret20": 1.1,
-       "close": 347.489990234375,
-       "why": ""
-      },
-      {
-       "code": "PSX",
-       "name": "Phillips 66",
-       "market": "US",
-       "ind": "정유",
-       "drop": -18.8,
-       "ret20": -1.4,
-       "close": 241.44000244140625,
+       "drop": -17.6,
+       "ret20": -2.9,
+       "close": 154.30999755859375,
        "why": ""
       },
       {
@@ -3257,13 +3234,33 @@
        "name": "ConocoPhillips",
        "market": "US",
        "ind": "정유",
-       "drop": -17.5,
-       "ret20": -5.5,
-       "close": 127.06999969482422,
+       "drop": -15.7,
+       "ret20": -3.8,
+       "close": 129.80999755859375,
+       "why": ""
+      },
+      {
+       "code": "VLO",
+       "name": "Valero Energy",
+       "market": "US",
+       "ind": "정유",
+       "drop": -22.3,
+       "ret20": 5.6,
+       "close": 357.3599853515625,
+       "why": ""
+      },
+      {
+       "code": "PSX",
+       "name": "Phillips 66",
+       "market": "US",
+       "ind": "정유",
+       "drop": -17.1,
+       "ret20": 1.5,
+       "close": 246.47000122070312,
        "why": ""
       }
      ],
-     "more": 91
+     "more": 81
     }
    ],
    "hot": []
@@ -3277,6 +3274,7 @@
   "다바스 니콜라스",
   "다바스 V3",
   "다바스 V4",
+  "다바스 V5",
   "VCP",
   "바닥 줍기",
   "주도주 눌림",
@@ -3337,6 +3335,14 @@
   {
    "id": "DN4",
    "label": "다바스 V4",
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  {
+   "id": "DN5",
+   "label": "다바스 V5",
    "markets": [
     "KR",
     "US"

@@ -11,7 +11,7 @@
 (function () {
   var HIDE = ["watch", "ftd", "flow", "btc", "fear", "live", "livecfg", "guard", "settings"];
   var OPEN = ["accounts", "usindex", "ftd", "btc", "fear", "fills", "be"];
-  var catalog = [{"id": "K", "label": "깡토 원문", "markets": ["KR", "US"]}, {"id": "KM", "label": "하락장 축소", "markets": ["KR", "US"]}, {"id": "KT", "label": "깡토+템플릿", "markets": ["KR", "US"]}, {"id": "KC", "label": "CAN SLIM 주봉", "markets": ["KR", "US"]}, {"id": "DN", "label": "다바스 니콜라스", "markets": ["KR", "US"]}, {"id": "DN3", "label": "다바스 V3", "markets": ["KR", "US"]}, {"id": "DN4", "label": "다바스 V4", "markets": ["KR", "US"]}, {"id": "V", "label": "VCP", "markets": ["KR", "US"]}, {"id": "D", "label": "바닥 줍기", "markets": ["KR"]}, {"id": "P", "label": "주도주 눌림", "markets": ["KR", "US"]}, {"id": "L", "label": "주도주 돌파", "markets": ["KR", "US"]}, {"id": "IX", "label": "지수이지", "markets": ["KR"]}, {"id": "S", "label": "깡토+심리", "markets": ["KR", "US"]}, {"id": "W", "label": "깡토+와인스타인", "markets": ["KR", "US"]}];
+  var catalog = [{"id": "K", "label": "깡토 원문", "markets": ["KR", "US"]}, {"id": "KM", "label": "하락장 축소", "markets": ["KR", "US"]}, {"id": "KT", "label": "깡토+템플릿", "markets": ["KR", "US"]}, {"id": "KC", "label": "CAN SLIM 주봉", "markets": ["KR", "US"]}, {"id": "DN", "label": "다바스 니콜라스", "markets": ["KR", "US"]}, {"id": "DN3", "label": "다바스 V3", "markets": ["KR", "US"]}, {"id": "DN4", "label": "다바스 V4", "markets": ["KR", "US"]}, {"id": "DN5", "label": "다바스 V5", "markets": ["KR", "US"]}, {"id": "V", "label": "VCP", "markets": ["KR", "US"]}, {"id": "D", "label": "바닥 줍기", "markets": ["KR"]}, {"id": "P", "label": "주도주 눌림", "markets": ["KR", "US"]}, {"id": "L", "label": "주도주 돌파", "markets": ["KR", "US"]}, {"id": "IX", "label": "지수이지", "markets": ["KR"]}, {"id": "S", "label": "깡토+심리", "markets": ["KR", "US"]}, {"id": "W", "label": "깡토+와인스타인", "markets": ["KR", "US"]}];
   var catalogKey = JSON.stringify(catalog);
   var paperBar;
   function paperFilter() {
@@ -362,6 +362,19 @@
   .equity { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 6px 0 2px; }
   .ret { font-weight: 700; font-size: 16px; }
   .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--sub); }
+  .dnQuote,.dnStage,.dnAxis { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
+  .dnQuote { margin:3px 0 7px;font-size:15px; }
+  .dnQuote b+b { font-size:13px; }
+  .dnPlot svg { display:block;width:100%;height:64px;margin:0; }
+  .dnPlot svg.dnVol { height:29px;margin-top:3px;border-top:1px solid var(--line); }
+  .dnStage,.dnAxis { justify-content:space-between;color:var(--sub); }
+  .dnAxis { margin-top:2px;font-size:13px; }
+  .dnStage { margin:8px 0 6px;font-size:14px; }
+  .dnStage small { font-size:12px; }
+  .dnStage .st { color:white;background:#69788b;padding:2px 7px;border-radius:6px;font-size:12px; }
+  .dnStage .st2 {background:#07845f}
+  .dnStage .st3 {background:#965e0c}
+  .dnStage .st4 {background:#c83d49}
   .watch { border-top: 1px solid var(--line); padding: 11px 0 4px; margin-top: 11px; }
   .chip { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 600; padding: 3px 9px;
     border-radius: 8px; background: var(--chip); color: var(--sub); }
@@ -915,7 +928,8 @@
           <label><input type="checkbox" data-wopt="km"> 깡토 원문(하락장 축소)</label>
           <label><input type="checkbox" data-wopt="kt"> 깡토+추세템플릿</label>
           <label><input type="checkbox" data-wopt="kc"> CAN SLIM 주봉</label>
-          <label><input type="checkbox" data-wopt="dn4"> 다바스 V4</label>
+          <label><input type="checkbox" data-wopt="dn5"> 다바스 V5 원문형</label>
+          <label><input type="checkbox" data-wopt="accum"> 다바스 매집 탐지</label>
           <label><input type="checkbox" data-wopt="v"> 미너비니 VCP</label>
           <label><input type="checkbox" data-wopt="dip"> 하락장 바닥 줍기</label>
           <label><input type="checkbox" data-wopt="ixz"> 지수이지</label>
@@ -1923,6 +1937,7 @@
           평가손익 <b class="${tone(a.ext.unrealized)}">${signed(a.ext.unrealized, a.currency)} (${pct(a.ext.unrealized_pct)})</b>
           <div class="muted">위 금액은 정규장 기준입니다. 장외 가격은 참고만 하고 매매 규칙·기록에는 쓰지 않습니다.</div></div>` : ""}
         ${chart(a)}
+        ${a.original ? `<div class="filt"><b>다바스 원문형 · ${esc(a.original.date)} 이후 신규분</b><br>전환 시점 자산 대비 ${pct(a.original.ret)} · 청산 ${a.original.closed}건 · 승률 ${a.original.win_rate == null ? "—" : Number(a.original.win_rate).toFixed(1) + "%"}<br>위 계좌 합계에는 이전 거래도 포함됩니다.</div>` : ""}
         <div class="facts"><span>보유 ${a.positions.length}종목</span><span>${record}</span></div>
         ${web ? `<div class="facts"><span>${a.avg_trade_return == null ? "" : `청산 평균 ${pct(a.avg_trade_return)}`}</span><a class="paperRecord" href="${esc(recordUrl)}">${fills == null ? "모의 체결 기록" : `모의 체결 ${fills}건`} ›</a></div>` : ""}
         ${pos}
@@ -1999,10 +2014,10 @@
   });
   const openRows = new Set();
   // ---- 감시종목 보기 설정 (this device only; changes nothing in the trading rules)
-  const WATCH_OPT_DEFAULT = { kr: true, us: true, k: true, km: true, kt: true, kc: true, dn4: true, v: true, dip: true,
+  const WATCH_OPT_DEFAULT = { kr: true, us: true, k: true, km: true, kt: true, kc: true, dn5: true, accum: true, v: true, dip: true,
     ixz: true, pb: true, lead: true, krRadar: true, usRadar: true, weinstein: false, chipIp: true, chipSecurity: true };
-  // Empty mappings keep the V2 and V3 watches out of the user-facing list.
-  const bookKind = (book) => ({ K: "k", KM: "km", KT: "kt", KC: "kc", DN: "", DN3: "", DN4: "dn4", V: "v", D: "dip", IX: "ixz", P: "pb" })[String(book || "").split("_")[1]] ?? "k";
+  // Empty mappings keep the V2 through V4 watches out of the user-facing list.
+  const bookKind = (book) => ({ K: "k", KM: "km", KT: "kt", KC: "kc", DN: "", DN3: "", DN4: "", DN5: "dn5", V: "v", D: "dip", IX: "ixz", P: "pb" })[String(book || "").split("_")[1]] ?? "k";
   function watchOpts() {
     try { return Object.assign({}, WATCH_OPT_DEFAULT, JSON.parse(localStorage.getItem("watchOpts") || "{}")); }
     catch (e) { return Object.assign({}, WATCH_OPT_DEFAULT); }
@@ -2036,7 +2051,7 @@
     chipIp: { name: "반도체 IP", reason: "반도체 설계 도구, 메모리 인터페이스 또는 CPU 설계 IP를 사업으로 하는 미국 종목입니다." },
     chipSecurity: { name: "보안반도체", reason: "양자내성암호, 펌웨어 보호 또는 기기에 내장되는 보안 칩과 관련된 미국 종목입니다." },
   };
-  const WATCH_TABS = [["k", "깡토 원문"], ["km", "하락장 축소"], ["kt", "깡토+템플릿"], ["kc", "CAN SLIM 주봉"], ["dn4", "다바스 V4"], ["v", "VCP"],
+  const WATCH_TABS = [["k", "깡토 원문"], ["km", "하락장 축소"], ["kt", "깡토+템플릿"], ["kc", "CAN SLIM 주봉"], ["dn5", "다바스 V5 원문형"], ["accum", "다바스 매집 탐지"], ["v", "VCP"],
     ["dip", "바닥 줍기"], ["ixz", "지수이지"], ["pb", "주도주 눌림"], ["krRadar", "한국 전 종목 돌파"], ["usRadar", "미국 전 종목 돌파"], ["lead", "강세주"]];
   if (IS_PC) WATCH_TABS.push(["weinstein", "와인스타인"], ...Object.entries(THEME_WATCH).map(([key, theme]) => [key, theme.name]));
   const visibleWatchTabs = (o) => WATCH_TABS.filter(([key]) => o[key] && (key === "krRadar" ? o.kr : o.us || (!THEME_WATCH[key] && key !== "usRadar")));
@@ -2044,7 +2059,7 @@
     const on = visibleWatchTabs(watchOpts()).map(([k]) => k);
     let t = "k";
     try { t = localStorage.getItem("watchTab") || "k"; } catch (e) {}
-    if (t === "dn" || t === "dn3") t = "dn4";
+    if (t === "dn" || t === "dn3" || t === "dn4") t = "dn5";
     return on.includes(t) ? t : (on[0] || "");
   }
   function showWatchTabs() {
@@ -2055,6 +2070,7 @@
       if (k === "krRadar") return `<small>${lastWatch?.kr_radar?.wide?.items?.length || 0}</small>`;
       if (k === "usRadar") return `<small>${lastWatch?.us_radar?.wide?.items?.length || 0}</small>`;
       if (k === "lead") return window.leadCount != null ? `<small>${window.leadCount}</small>` : "";
+      if (k === "accum") return "<small>"+["KR","US"].reduce((n,m)=>n+(o[m.toLowerCase()]?(lastWatch?.accumulation?.[m]?.groups||[]).reduce((sum,g)=>sum+g.hits,0):0),0)+"</small>";
       if (k === "weinstein") return "";
       if (!lastWatch) return "";
       if (THEME_WATCH[k]) return `<small>${themeRows(lastWatch, k).length}</small>`;
@@ -2094,7 +2110,7 @@
       const chart = esc(JSON.stringify({ key: r.key, name: r.name }));
       const entry = r.entry == null ? "" : `<div class="pos-sub">눌림 체결가 <b>${price(r.entry, "KRW")}원</b>
         ${r.entry_date ? ` · ${esc(r.entry_date)}` : ""}</div>`;
-      const levelTitle = level?.kind === "v4" ? "V4 다음 돌파선" : "V4 돌파 관찰가";
+      const levelTitle = level?.kind === "v5" ? "V5 다음 돌파선" : "참고 저항선";
       return `<div class="pos" data-chart='${chart}'>
         <div class="pos-top"><span><b>${esc(r.name)}</b> <span class="muted">${esc(r.code)}</span></span>
           <span class="muted">${r.held ? "눌림 계좌 보유" : "눌림 후보"}</span></div>
@@ -2133,7 +2149,7 @@
           ${r.tests?.length ? ` · 시험일 ${r.tests.map(d => esc(d.slice(5))).join("·")}` : ""}${dn4WeeklyLabel(r.weekly, currency)}</div>
         </div>`).join("");
         return `<details id="${id}" class="card"${$(id)?.open ? " open" : ""}>
-          <summary><b>${label} V4 테마·저항선</b> · 돌파 관측 ${plan.themes.length}개 그룹</summary>
+          <summary><b>${label} V5 테마·저항선</b> · 돌파 관측 ${plan.themes.length}개 그룹</summary>
           <div class="pos-sub">${esc(plan.scanned)} 완료 일봉 · ${esc(plan.at.slice(5, 16).replace("T", " "))} 후보 저장</div>
           ${themes || '<div class="pos-sub">거래량을 동반한 돌파 관측 대기</div>'}
           ${diagnostics ? `<h3>테마 종목의 후보 판정</h3>${diagnostics}` : ""}
@@ -2161,7 +2177,7 @@
           ${r.reason === "price_cap" ? `<div class="pos-sub">${period(r, 1)} · ${period(r, 5)}${r.market_ok ? "" : " · 관측 때 FTD 대기"}</div>` : ""}
         </div>`).join("");
         return `<details id="${id}" class="card"${open ? " open" : ""}>
-          <summary><b>${label} V4 돌파 기록</b> · 최근 ${rows.length}건
+          <summary><b>${label} V5 돌파 기록</b> · 최근 ${rows.length}건
             <span class="pos-sub" style="display:block">${counts || "아직 돌파 기록이 없습니다."}</span></summary>
           ${rows.length ? `<div class="pos-sub">가격 상한 초과 종목은 기록일 종가 대비 1·5거래일 수익률을 표시합니다.</div>${items}` : ""}
         </details>`;
@@ -2200,10 +2216,71 @@
       </section>`;
   }
 
+  function spark(c) {
+    const prices=c.spark, values=prices.concat(c.ma.filter(v=>v!=null));
+    const min=Math.min(...values), range=Math.max(...values)-min||1;
+    const line=points=>points.map((v,i)=>v==null?"":(i===0||points[i-1]==null?"M":"L")+
+      (300*i/(prices.length-1)).toFixed(1)+","+(61-58*(v-min)/range).toFixed(1)).join("");
+    const color=prices.at(-1)>=prices[0]?"var(--up)":"var(--down)";
+    return `<svg viewBox="0 0 300 64" preserveAspectRatio="none" fill="none">
+      <path d="${line(c.ma)}" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="${line(prices)}" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+
+  function accumulationChart(c) {
+    if (!c?.spark || c.spark.length < 2) return '<div class="muted">차트 자료 대기</div>';
+    const prices=c.spark, n=prices.length, st=c.stage, last=prices[n-1], us=c.board==="US";
+    const close=us?"$"+last.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4}):last.toLocaleString("ko-KR")+"원";
+    const volumes=c.volume || [], peak=Math.max(1,...volumes.map(v=>v[2]));
+    const bars=volumes.map(([first,end,v,hot])=>{
+      const h=Math.max(1,26*v/peak), x=300*first/n, width=Math.max(1,300*(end-first+1)/n-2);
+      return `<rect x="${(x+1).toFixed(1)}" y="${(27-h).toFixed(1)}" width="${width.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${hot?"var(--accent)":"var(--sub)"}" opacity="${hot?1:.42}"><title>${hot?"상승 거래량 급증 · ":""}주간 ${v.toLocaleString("ko-KR")}주</title></rect>`;
+    }).join("");
+    return `<div class="dnQuote"><b>${close}</b> <b class="${tone(c.change)}">${pct(c.change)}</b><small style="margin-left:auto;color:var(--sub)">${esc(c.date.slice(5))} 종가</small></div>
+      <div class="dnPlot" role="img" aria-label="${esc(c.start)}부터 ${esc(c.date)}까지 종가와 주간 거래량">
+      ${spark(c)}
+      <svg class="dnVol" viewBox="0 0 300 28" preserveAspectRatio="none">${bars}</svg></div>
+      <div class="dnAxis"><small>${esc(c.start.slice(5))}</small><small>${c.ma?.at(-1)==null?"150일선 자료 부족":n+"거래일"}</small><small>${esc(c.date.slice(5))}</small></div>
+      <div class="dnStage">${st?`<b class="st st${Number(st.stage)}">${Number(st.stage)}단계 ${esc(st.name)}</b><small>${st.weeks}주째 · 30주선 ${st.dist>=0?"위":"아래"} ${Math.abs(st.dist).toFixed(1)}%</small>`:"주봉 단계 자료 부족"}</div>`;
+  }
   function renderWatch(d) {
     lastWatch = d;
     const o = watchOpts(), cur = watchTab();
     showWatchTabs();
+    if (cur === "accum") {
+      const rows = ["KR","US"].filter(m=>o[m.toLowerCase()]).map(m=>{
+        const scan = d.accumulation?.[m], title = m==="KR"?"국내":"미국";
+        if(!scan?.groups) return `<section class="card">${title} · 주봉 자료 대기</section>`;
+        const base=scan.baseInfo, line=scan.lines;
+        const linePrice=n=>m==="KR"?Number(n).toLocaleString("ko-KR")+"원":"$"+Number(n).toFixed(2);
+        const group = (g,i) => {
+          const id="acc"+m+i;
+          return `<details id="${id}" class="pos" ${$(id)?.open?"open":""}>
+            <summary><b>${esc(g.name)}</b> · ${g.hits}/${g.n}종목 · ${g.active?"동반 신호":"확산 전"}</summary>
+            ${g.picks.map(x=>`<div class="watch" data-chart='${esc(JSON.stringify({key:(x.chart?.board || m)+":"+x.code,name:x.name}))}'>
+            <div class="pos-top"><span>${esc(x.name)} ${m==="KR"?esc(x.code):""}</span>${x.extended?'<b class="up">과열</b>':""}</div>
+            ${accumulationChart(x.chart)}
+            <div class="muted">8주 급증 ${x.bursts}회 · 최근 ${x.multiple}배 · 4주 지수 대비 ${x.rs}%p</div></div>`).join("")}</details>`;
+        };
+        return `<section class="card"><b>${title} · ${esc(scan.date)} 마감 주봉</b>
+        ${line?`<details class="pos" id="lineAcc${m}" ${$("lineAcc"+m)?.open?"open":""}>
+        <summary>수평 저항선 · ${esc(line.date)} 종가 · 첫 돌파 ${line.counts.break||0} · 첫 눌림 지지 ${line.counts.test||0} · 실패 ${line.counts.fail||0}</summary>
+        <div class="muted">동반 돌파　${line.waves.map(g=>esc(g.name)+" "+g.count).join(" · ")||"없음"}</div>
+        <div class="muted">상태별 최대 3종목 · 직전 50일 평균 거래량 대비 · 연구용</div>
+        ${line.preview.map(x=>`<div class="watch"><b>${esc(x.name)} · ${esc(line.labels[x.status])}</b>
+        <div class="muted">${esc(x.group)}${x.overlap?" · 장기 매집 겹침":""} · 종가 ${linePrice(x.close)} · 저항 ${linePrice(x.pivot)} · 거래량 ${x.ratio}배</div></div>`).join("")}
+        <button class="btn" onclick="call('open','https://serotonin-1207.github.io/serotonin-watchlist/watch/?market=${m}#s='+encodeURIComponent('다바스 V5'))">전체 수평선 차트 보기</button></details>`:""}
+        ${base?`<details class="pos" id="longAcc${m}" ${$("longAcc"+m)?.open?"open":""}><summary>52주 장기 매집 · 매집 유력 이상 ${base.count}종목</summary>
+        <div class="muted">${base.total}종목 분석 · 상위 10개까지 표시 · 매수 주체 미확인 · 주문 없음</div>
+        ${base.preview.map(x=>`<div class="watch"><b>${esc(x.name)} · ${esc(base.labels[x.phase-1])}</b><div class="muted">${esc(x.group)} · ${esc(x.burst)} 거래량 ${x.multiple}배<br>${esc(x.held)} 주간 저점 변화 ${x.stock}% · 지수 ${x.market}% · 4주 상대강도 ${x.rs}%p</div></div>`).join("")}
+        <button class="btn" onclick="call('open','https://serotonin-1207.github.io/serotonin-watchlist/watch/?market=${m}#s='+encodeURIComponent('다바스 매집 탐지'))">전체 장기 후보 보기</button></details>`:""}
+        <div class="muted">${scan.total}종목 분석 · 거래량 급증과 조정 거래량 감소, 상대강도로 추정합니다. 매수 주체 미확인 · 주문 없음</div>
+        <div class="muted">실선 종가 · 점선 150일선 · 막대 주간 거래량 · 강조색은 최근 8주 중 상승 거래량 급증 주입니다. 종목을 누르면 상세 차트가 열립니다.</div>
+        ${scan.groups.map(group).join("") || "해당 종목 없음"}</section>`;
+      });
+      $("watchList").innerHTML=rows.join("");
+      return;
+    }
     if (cur === "usRadar" || cur === "krRadar") {
       $("watchList").innerHTML = radarHTML(d, cur === "krRadar");
       return;
@@ -2221,13 +2298,13 @@
       (b.market === "KR" ? o.kr : o.us) && bookKind(b.book) === cur);
     const intro = `<div class="muted" style="margin:10px 4px 0">모의 계좌가 이 규칙으로 고른, 사려고 지켜보는 후보입니다. '걸린 조건'이 목록에 들어온 필터이고,
       종목 아래 칩은 사기까지 남은 조건입니다. 종목을 누르면 차트를 봅니다. 추천이 아닙니다.</div>`
-      + (cur === "dn4" ? (o.kr ? dn4Pullbacks(d.davars_pullbacks) : "") + dn4Plans(d.davars_plan, o) + dn4Entries(d.davars_entries, o) : "");
+      + (cur === "dn5" ? (o.kr ? dn4Pullbacks(d.davars_pullbacks) : "") + dn4Plans(d.davars_plan, o) + dn4Entries(d.davars_entries, o) : "");
     if (!cur) {
       $("watchList").innerHTML = `<section class="card empty">보기 설정에서 목록을 모두 껐습니다.</section>`;
       return;
     }
     if (!books.length) {
-      if (cur === "kc" || cur === "dn4") {
+      if (cur === "kc" || cur === "dn5") {
         $("watchList").innerHTML = intro + `<section class="card empty">국내·미국 모의 감시가 시작되면 이 전략의 첫 선별 결과가 표시됩니다.</section>`;
         return;
       }
@@ -2241,7 +2318,7 @@
     $("watchList").innerHTML = intro + books.map((b) => {
       const f = b.filter;
       const filt = f ? `<div class="filt"><b>걸린 조건</b>: ${f.steps.map(esc).join(" · ")}<br><b>순서</b>: ${esc(f.order)}</div>` : "";
-      const regime = cur === "dn4" && b.dip_market ? `<div class="filt"><b>${b.market_ok ? "양대 지수 팔로스루 유지" : "양대 지수 팔로스루 대기"}</b> · ${esc(b.dip_market)}</div>` : "";
+      const regime = cur === "dn5" && b.dip_market ? `<div class="filt"><b>${b.market_ok ? "지수 조건 통과" : "지수 조건 대기"}</b> · ${esc(b.dip_market)}</div>` : "";
       const head = `<div class="acct-head"><span class="acct-name">${esc(b.name)}</span>
         <span class="muted">${b.items.length}종목${b.at ? " · " + esc(b.at) + " 기준" : ""}</span></div>${regime}${filt}`;
       if (bookKind(b.book) === "dip") return dipCard(b, head);
@@ -2249,7 +2326,7 @@
       if (bookKind(b.book) === "pb") return pbCard(b, head);
       if (!b.items.length) {
         const why = cur === "kc" ? "완료 주봉 패턴과 CAN SLIM 7개 조건을 모두 확인한 종목이 없습니다."
-          : cur === "dn4" ? "주봉 단계와 JDL·베이스 저항 범위를 함께 충족한 후보가 없습니다."
+          : cur === "dn5" ? "추세 템플릿·RS·주봉 2단계·저항 범위를 함께 충족한 후보가 없습니다."
           : b.needs_market && !b.market_ok
           ? "시장 이동평균 조건을 충족하지 않아 이 규칙은 신규 매수를 보류합니다."
           : "지금은 저항선 근처의 후보가 없습니다. 다음 일일 선별 뒤 다시 채워집니다.";
@@ -2263,7 +2340,8 @@
         return `<div class="watch" data-chart='${esc(JSON.stringify({ key: i.key, name: i.name }))}'>
           <div class="pos-top"><span>${esc(shortName(i.name))} <span class="muted">${esc(i.code)}</span></span><span>${price} ${chg}</span></div>
           <div class="pos-sub">저항선 ${price_(i.pivot, b.currency)}${i.pace != null ? ` · 거래량 ${i.pace.toFixed(1)}배` : ""}</div>
-          <div class="src">${i.industry ? esc(i.theme || i.industry) + " · " + esc(i.setup || "주도 업종 베이스") : i.setup === "VCP" ? "VCP 조정" : i.stage != null ? `깡토 ${i.stage}단계` : ""}${dn4WeeklyLabel(i.weekly, b.currency)}${i.rating != null ? ` · RS 등급 ${i.rating}` : i.rs != null ? ` · 상대강도 ${Number(i.rs).toFixed(0)}` : ""}${i.last_close != null && i.pivot ? ` · 선별 때 저항선 대비 ${pct((i.last_close / i.pivot - 1) * 100)}` : ""}</div>
+          ${cur==="dn5" && i.accumulation ? `<div class="src">8주 거래량 급증 ${i.accumulation.bursts}회 · 업종 급증 ${i.theme_bursts}종목 · 장중 돌파 ${i.theme_breakouts}종목<br>4주 ${esc(i.accumulation.benchmark)} 대비 ${i.accumulation.rs}%p · 하락 주 선방 ${i.accumulation.held}/${i.accumulation.down}</div>`:""}
+          <div class="src">${i.industry ? esc(i.theme || i.industry) + " · " + esc(i.setup || "주도 업종 베이스") : i.setup === "VCP" ? "VCP 조정" : i.stage != null ? `깡토 ${i.stage}단계` : ""}${dn4WeeklyLabel(i.weekly, b.currency)}${i.rating != null ? ` · RS 등급 ${i.rating}` : i.rs != null && cur!=="dn5" ? ` · 상대강도 ${Number(i.rs).toFixed(0)}` : ""}${i.last_close != null && i.pivot ? ` · 선별 때 저항선 대비 ${pct((i.last_close / i.pivot - 1) * 100)}` : ""}</div>
           <span class="chip ${WATCH_TONE[i.status] || ""}">${esc(i.label)}</span>${bar}
           ${i.canslim ? `<div class="filt"><b>CAN SLIM 7/7</b> · 컵 ${esc(i.canslim.cup_weeks)}주 · 손잡이 ${esc(i.canslim.handle_weeks)}주 · 깊이 ${esc(i.canslim.depth)}%<br>${Object.entries(i.canslim.checks || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</div>` : ""}
         </div>`;
