@@ -1,8 +1,8 @@
 {
- "at": "2026-12-22 09:24",
+ "at": "2026-12-22 16:43",
  "markets": {
   "KR": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 0,
-     "close": 5290.34
+     "close": 5173.41
     },
     {
      "index": "코스닥",
@@ -28,20 +28,20 @@
      "line": 618.74,
      "rally_day": 0,
      "dist": 2,
-     "close": 759.19
+     "close": 744.27
     }
    ],
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 19,
-     "excess": 85.9,
+     "count": 20,
+     "excess": 93.4,
      "stocks": [
       {
        "code": "356680",
        "name": "엑스게이트",
        "what": "소프트웨어",
-       "close": 32950.0,
+       "close": 34000.0,
        "high": 35550.0,
        "month": 170,
        "stage": 2,
@@ -61,52 +61,65 @@
        ]
       },
       {
-       "code": "150900",
-       "name": "파수AI",
-       "what": "소프트웨어",
-       "close": 11520.0,
-       "high": 12800.0,
-       "month": 86,
+       "code": "053300",
+       "name": "한국정보인증",
+       "what": "IT서비스",
+       "close": 11020.0,
+       "high": 11920.0,
+       "month": 104,
        "stage": 2,
        "news": [
         {
-         "title": "파수AI “전례 없는 보안시장 대변혁…AI로 승부”",
-         "url": "https://n.news.naver.com/mnews/article/018/0006423763",
-         "source": "이데일리",
-         "date": "12-11"
-        },
-        {
-         "title": "파수AI, 문서 보안에 PQC 적용 앞당긴다",
-         "url": "https://n.news.naver.com/mnews/article/011/0004691272",
-         "source": "서울경제",
+         "title": "한국정보인증, 양자내성암호(PQC) 적용한 OTP 인증 서비스 27년 내 출시",
+         "url": "https://n.news.naver.com/mnews/article/029/0003063894",
+         "source": "디지털타임스",
          "date": "12-10"
         }
        ]
       },
       {
-       "code": "136540",
-       "name": "윈스테크넷",
-       "what": "소프트웨어",
-       "close": 26900.0,
-       "high": 29900.0,
-       "month": 125,
-       "stage": 2,
-       "news": []
+       "code": "054920",
+       "name": "한컴위드",
+       "what": "비철금속",
+       "close": 8080.0,
+       "high": 8980.0,
+       "month": 147,
+       "stage": 1,
+       "news": [
+        {
+         "title": "한컴위드, PQC 기반 웹 암호화 기술 특허",
+         "url": "https://n.news.naver.com/mnews/article/031/0001086170",
+         "source": "아이뉴스24",
+         "date": "12-22"
+        },
+        {
+         "title": "한컴위드 '엑스씨오스', 공인 성능 시험 통과…안면·행위 분석 정확...",
+         "url": "https://n.news.naver.com/mnews/article/008/0005457725",
+         "source": "머니투데이",
+         "date": "12-20"
+        },
+        {
+         "title": "한컴위드, 양자내성암호 전환 앞당긴다…내년 상반기 전 제품 적용",
+         "url": "https://n.news.naver.com/mnews/article/092/0002448890",
+         "source": "지디넷코리아",
+         "date": "12-09"
+        }
+       ]
       }
      ]
     },
     {
      "name": "IT서비스",
-     "count": 14,
-     "excess": 56.4,
+     "count": 13,
+     "excess": 58.5,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
-       "close": 10030.0,
-       "high": 10420.0,
-       "month": 78,
+       "close": 10180.0,
+       "high": 10770.0,
+       "month": 68,
        "stage": 2,
        "news": []
       },
@@ -114,9 +127,9 @@
        "code": "294570",
        "name": "쿠콘",
        "what": "IT서비스",
-       "close": 31750.0,
+       "close": 33950.0,
        "high": 39850.0,
-       "month": 68,
+       "month": 72,
        "stage": 1,
        "news": [
         {
@@ -140,29 +153,142 @@
        ]
       },
       {
-       "code": "018260",
-       "name": "삼성에스디에스",
+       "code": "181710",
+       "name": "NHN",
        "what": "IT서비스",
-       "close": 290000.0,
-       "high": 388500.0,
-       "month": 64,
+       "close": 70600.0,
+       "high": 89100.0,
+       "month": 38,
        "stage": 2,
-       "news": []
+       "news": [
+        {
+         "title": "[NHN 보안의 현주소]㊤ 투자·인력 비중 1위…지표가 못 막은 해킹",
+         "url": "https://n.news.naver.com/mnews/article/293/0000094569",
+         "source": "블로터",
+         "date": "12-10"
+        },
+        {
+         "title": "[ET특징주]NHN, 570만명 개인정보 유출 사고에 하락세",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495003",
+         "source": "전자신문",
+         "date": "12-09"
+        },
+        {
+         "title": "\"NHN, 내년 AI 데이터센터 영업익 277억…목표가 7.4만원으로↑\"",
+         "url": "https://n.news.naver.com/mnews/article/008/0005452042",
+         "source": "머니투데이",
+         "date": "12-08"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "소프트웨어",
+     "count": 10,
+     "excess": 50.6,
+     "stocks": [
+      {
+       "code": "053580",
+       "name": "웹케시",
+       "what": "소프트웨어",
+       "close": 10080.0,
+       "high": 10830.0,
+       "month": 73,
+       "stage": 4,
+       "news": [
+        {
+         "title": "[2026 하반기 혁신상품 대상]웹케시, 지능형 RDB 커넥터 '오페리아(OPE...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499322",
+         "source": "전자신문",
+         "date": "12-21"
+        },
+        {
+         "title": "웹케시, 경리나라 AX 체험단 발대식 개최",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213101",
+         "source": "조선비즈",
+         "date": "12-21"
+        },
+        {
+         "title": "웹케시 주가, 14%대↑... 지역화폐 확대 기대감",
+         "url": "https://n.news.naver.com/mnews/article/008/0005455967",
+         "source": "머니투데이",
+         "date": "12-16"
+        }
+       ]
+      },
+      {
+       "code": "208350",
+       "name": "지란지교시큐리티",
+       "what": "소프트웨어",
+       "close": 4000.0,
+       "high": 4397.0,
+       "month": 65,
+       "stage": 1,
+       "news": [
+        {
+         "title": "'3분기 누적 흑자전환' 지란지교시큐리티, 배당 카드 꺼냈다",
+         "url": "https://n.news.naver.com/mnews/article/293/0000094990",
+         "source": "블로터",
+         "date": "12-17"
+        },
+        {
+         "title": "지란지교시큐리티, PQC 인증시스템 출시…양자전환 사업 본격화",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499129",
+         "source": "전자신문",
+         "date": "12-21"
+        },
+        {
+         "title": "지란지교시큐리티, 20억원 규모 자사주 소각…영업이익 20% 배당",
+         "url": "https://n.news.naver.com/mnews/article/030/0003497336",
+         "source": "전자신문",
+         "date": "12-15"
+        }
+       ]
+      },
+      {
+       "code": "030520",
+       "name": "한컴",
+       "what": "소프트웨어",
+       "close": 21350.0,
+       "high": 26750.0,
+       "month": 63,
+       "stage": 1,
+       "news": [
+        {
+         "title": "주주환원 늘리는 한컴, 매출 1조원 시대 노린다",
+         "url": "https://n.news.naver.com/mnews/article/417/0001168847",
+         "source": "시대신문",
+         "date": "12-22"
+        },
+        {
+         "title": "[한컴2030]② 매출 1조원 향한 승부수는 M&A",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095234",
+         "source": "블로터",
+         "date": "12-22"
+        },
+        {
+         "title": "한컴위드, PQC 기반 웹 암호화 기술 특허",
+         "url": "https://n.news.naver.com/mnews/article/031/0001086170",
+         "source": "아이뉴스24",
+         "date": "12-22"
+        }
+       ]
       }
      ]
     },
     {
      "name": "자동차부품",
-     "count": 9,
-     "excess": 59.4,
+     "count": 10,
+     "excess": 50.3,
      "stocks": [
       {
        "code": "122350",
        "name": "삼기",
        "what": "자동차부품",
-       "close": 2255.0,
-       "high": 2370.0,
-       "month": 73,
+       "close": 2310.0,
+       "high": 2400.0,
+       "month": 65,
        "stage": 2,
        "news": [
         {
@@ -177,9 +303,9 @@
        "code": "005850",
        "name": "에스엘",
        "what": "자동차부품",
-       "close": 52900.0,
+       "close": 53100.0,
        "high": 79500.0,
-       "month": 55,
+       "month": 39,
        "stage": 4,
        "news": [
         {
@@ -200,74 +326,22 @@
        "code": "025540",
        "name": "한국단자",
        "what": "자동차부품",
-       "close": 61000.0,
+       "close": 60600.0,
        "high": 94000.0,
-       "month": 48,
+       "month": 41,
        "stage": 4,
        "news": [
+        {
+         "title": "[한국단자 줌인]② 구리값·환율에 꺾인 이익…납품가 계약 손질",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095221",
+         "source": "블로터",
+         "date": "12-22"
+        },
         {
          "title": "[한국단자 줌인]① 車 넘어 휴머노이드…글로벌 공급망 확대 승부수는",
          "url": "https://n.news.naver.com/mnews/article/293/0000095127",
          "source": "블로터",
          "date": "12-21"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "통신장비",
-     "count": 9,
-     "excess": 57.7,
-     "stocks": [
-      {
-       "code": "073490",
-       "name": "LIG아큐버",
-       "what": "통신장비",
-       "close": 51400.0,
-       "high": 62500.0,
-       "month": 58,
-       "stage": 1,
-       "news": [
-        {
-         "title": "LIG아큐버, 5G 특수에 역대 최대 영업익 넘본다",
-         "url": "https://n.news.naver.com/mnews/article/417/0001168477",
-         "source": "시대신문",
-         "date": "12-18"
-        }
-       ]
-      },
-      {
-       "code": "115440",
-       "name": "우리넷",
-       "what": "통신장비",
-       "close": 15320.0,
-       "high": 21350.0,
-       "month": 139,
-       "stage": 1,
-       "news": [
-        {
-         "title": "우리넷, 네트워크 산업 발전 공로로 과기정통부 장관 표창",
-         "url": "https://n.news.naver.com/mnews/article/009/0005780737",
-         "source": "매일경제",
-         "date": "12-21"
-        }
-       ]
-      },
-      {
-       "code": "056360",
-       "name": "코위버",
-       "what": "통신장비",
-       "close": 8720.0,
-       "high": 14550.0,
-       "month": 95,
-       "stage": 1,
-       "news": [
-        {
-         "title": "코위버, 양자보안·6G 광전송·800G AIDC 기술 공개",
-         "url": "https://n.news.naver.com/mnews/article/030/0003495413",
-         "source": "전자신문",
-         "date": "12-10"
         }
        ]
       }
@@ -290,7 +364,7 @@
      "line": 22632.400390625,
      "rally_day": 0,
      "dist": 0,
-     "close": 25017.283203125
+     "close": 25017.279296875
     },
     {
      "index": "S&P 500",
