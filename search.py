@@ -360,6 +360,7 @@ def run(out, only=None, now=None, log=print):
 
     # Store only index members, reuse the completed bars already downloaded here.
     member_bars = {}
+    jeong_bars = {}
     life_bars = {"KR":{}, "US":{}}
     try:
         import us_market
@@ -373,7 +374,12 @@ def run(out, only=None, now=None, log=print):
     def one(item):
         try:
             region = item["m"]
-            bars = finished(kr_bars(item["code"]) if region == "KR" else us_bars(item["code"]), region, now)
+            if region == "KR" and not only and not item.get("etf"):
+                history = kr_bars(item["code"], count=520)
+                jeong_bars[item["code"]] = finished(history, region, now)
+                bars = finished(history[-330:], region, now)
+            else:
+                bars = finished(kr_bars(item["code"]) if region == "KR" else us_bars(item["code"]), region, now)
             if not bars:
                 return None
             if not only and not item.get("etf") and len(bars)>=51:
@@ -398,6 +404,13 @@ def run(out, only=None, now=None, log=print):
         except Exception as exc:
             log(f"::warning::Sector close unavailable: {type(exc).__name__}")
     life_bars.clear()
+    if jeong_bars:
+        try:
+            import jeong_scan
+            jeong_scan.save(out, jeong_bars, bench, now, get)
+        except Exception as exc:
+            log(f"::warning::Jeong scan unavailable: {type(exc).__name__}")
+        jeong_bars.clear()
     if not only and members:
         dest = out / "us-market.json"
         try:
