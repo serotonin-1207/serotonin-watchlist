@@ -142,7 +142,7 @@
    "code": "192820",
    "name": "코스맥스",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "화장품 ODM",
+   "sector": "화장품·뷰티",
    "industry": "화장품",
    "ext": "nxt"
   },
@@ -262,7 +262,7 @@
    "code": "XYZ",
    "name": "Block",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
+   "sector": "금융·결제",
    "industry": "소프트웨어",
    "shares": 604522000
   },
@@ -298,7 +298,7 @@
    "code": "ETSY",
    "name": "Etsy",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "금융·결제",
+   "sector": "유통",
    "industry": "비즈니스 서비스",
    "shares": 86205886
   },
@@ -394,7 +394,7 @@
    "code": "GEN",
    "name": "Gen Digital",
    "group": "★ 다음 장에 볼 주도주",
-   "sector": "소프트웨어·IT",
+   "sector": "사이버 보안",
    "industry": "소프트웨어",
    "shares": 593276080
   },
@@ -421,7 +421,7 @@
    "code": "030190",
    "name": "NICE평가정보",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
+   "sector": "금융·결제",
    "industry": "상업서비스와공급품",
    "kk": {
     "date": "2026-12-21",
@@ -506,7 +506,7 @@
    "code": "054950",
    "name": "제이브이엠",
    "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
+   "sector": "로봇",
    "industry": "의료 기기",
    "tabs": [
     "다바스 V4"
@@ -529,7 +529,7 @@
    "code": "004100",
    "name": "태양금속",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "tabs": [
     "다바스 V4"
@@ -540,7 +540,7 @@
    "code": "011330",
    "name": "유니켐",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "tabs": [
     "다바스 V4"
@@ -586,7 +586,7 @@
    "code": "010580",
    "name": "에스엠벡셀",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "tabs": [
     "다바스 V4"
@@ -608,7 +608,7 @@
    "code": "002790",
    "name": "아모레퍼시픽홀딩스",
    "group": "다바스 V4",
-   "sector": "지주·간접 노출",
+   "sector": "화장품·뷰티",
    "industry": "화장품",
    "tabs": [
     "다바스 V4"
@@ -631,7 +631,7 @@
    "code": "122900",
    "name": "아이마켓코리아",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "유통",
    "industry": "상업서비스와공급품",
    "tabs": [
     "다바스 V4"
@@ -654,7 +654,7 @@
    "code": "0015N0",
    "name": "아로마티카",
    "group": "다바스 V4",
-   "sector": "글로벌 화장품 브랜드",
+   "sector": "화장품·뷰티",
    "industry": "화장품",
    "tabs": [
     "다바스 V4"
@@ -676,7 +676,7 @@
    "code": "086450",
    "name": "DK센텔리안",
    "group": "다바스 V4",
-   "sector": "약국·더마 화장품",
+   "sector": "화장품·뷰티",
    "industry": "제약",
    "tabs": [
     "다바스 V4"
@@ -717,7 +717,7 @@
    "code": "092730",
    "name": "네오팜",
    "group": "다바스 V5",
-   "sector": "약국·더마 화장품",
+   "sector": "화장품·뷰티",
    "industry": "화장품",
    "tabs": [
     "다바스 V5"
@@ -848,7 +848,7 @@
    "code": "DHR",
    "name": "Danaher",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
+   "sector": "바이오·헬스케어",
    "industry": "산업 기계",
    "shares": 703530815,
    "tabs": [
@@ -890,7 +890,7 @@
    "code": "TMO",
    "name": "Thermo Fisher Scientific",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
+   "sector": "바이오·헬스케어",
    "industry": "산업 기계",
    "shares": 370515868,
    "kk": {
@@ -945,7 +945,7 @@
    "code": "VSTS",
    "name": "Vestis",
    "group": "하락장 축소",
-   "sector": "소비재·식품",
+   "sector": "산업재·기계",
    "industry": "Consumer Specialties",
    "shares": 132167648,
    "kk": {
@@ -1035,7 +1035,7 @@
    "code": "BRK-A",
    "name": "Berkshire Hathaway",
    "group": "하락장 축소",
-   "sector": "기타",
+   "sector": "금융·결제",
    "kk": {
     "date": "2026-12-21",
     "pivot": 894950.0,
@@ -1051,7 +1051,7 @@
    "code": "BRK-B",
    "name": "Berkshire Hathaway Inc. New",
    "group": "하락장 축소",
-   "sector": "기타",
+   "sector": "금융·결제",
    "kk": {
     "date": "2026-12-21",
     "pivot": 596.92,
@@ -1086,7 +1086,7 @@
    "code": "CTAS",
    "name": "Cintas",
    "group": "하락장 축소",
-   "sector": "기타",
+   "sector": "산업재·기계",
    "industry": "Garments and Clothing",
    "shares": 397075093,
    "kk": {
@@ -1196,7 +1196,7 @@
    "code": "IMAX",
    "name": "Imax",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "미디어·콘텐츠",
    "industry": "산업 기계",
    "shares": 55202901,
    "tabs": [
@@ -1208,7 +1208,7 @@
    "code": "EVTC",
    "name": "Evertec",
    "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
+   "sector": "금융·결제",
    "industry": "IT 서비스",
    "shares": 59252142,
    "tabs": [
@@ -1402,7 +1402,7 @@
    "code": "VREX",
    "name": "Varex Imaging",
    "group": "다바스 V4",
-   "sector": "산업재·기계",
+   "sector": "바이오·헬스케어",
    "industry": "산업 기계",
    "shares": 42500000,
    "tabs": [
@@ -1426,7 +1426,7 @@
    "code": "TPC",
    "name": "Tutor Perini",
    "group": "다바스 V5",
-   "sector": "기타",
+   "sector": "산업재·기계",
    "industry": "General Bldg Contractors - Nonresidential Bldgs",
    "shares": 52569117,
    "tabs": [
@@ -1474,7 +1474,7 @@
    "code": "MLAB",
    "name": "Mesa Laboratories",
    "group": "다바스 V5",
-   "sector": "산업재·기계",
+   "sector": "바이오·헬스케어",
    "industry": "산업 기계",
    "shares": 5620520,
    "tabs": [
@@ -1486,7 +1486,7 @@
    "code": "TIC",
    "name": "TIC Solutions",
    "group": "다바스 V5",
-   "sector": "금융·결제",
+   "sector": "산업재·기계",
    "industry": "비즈니스 서비스",
    "shares": 218228113,
    "tabs": [
@@ -1715,7 +1715,7 @@
    "code": "MTCH",
    "name": "Match Group",
    "group": "VCP",
-   "sector": "소프트웨어·IT",
+   "sector": "미디어·콘텐츠",
    "industry": "데이터 처리",
    "shares": 227529464,
    "tabs": [
@@ -1727,7 +1727,7 @@
    "code": "CART",
    "name": "Maplebear",
    "group": "VCP",
-   "sector": "금융·결제",
+   "sector": "유통",
    "industry": "비즈니스 서비스",
    "shares": 236630090,
    "tabs": [
@@ -1751,7 +1751,7 @@
    "code": "TBBB",
    "name": "BBB Foods",
    "group": "VCP",
-   "sector": "소비재·식품",
+   "sector": "유통",
    "industry": "Food Chains",
    "shares": 117857149,
    "kk": {
@@ -1778,7 +1778,7 @@
    "code": "208350",
    "name": "지란지교시큐리티",
    "group": "강세주 · 소프트웨어",
-   "sector": "소프트웨어·IT",
+   "sector": "사이버 보안",
    "industry": "소프트웨어",
    "ext": "krx"
   },
@@ -2122,7 +2122,7 @@
    "code": "317120",
    "name": "라닉스",
    "group": "강세주 · 통신장비",
-   "sector": "통신 장비",
+   "sector": "반도체",
    "industry": "통신장비",
    "ext": "krx"
   },
@@ -2131,7 +2131,7 @@
    "code": "033240",
    "name": "자화전자",
    "group": "강세주 · 통신장비",
-   "sector": "통신 장비",
+   "sector": "산업재·기계",
    "industry": "통신장비",
    "ext": "nxt"
   },
@@ -2167,7 +2167,7 @@
    "code": "389020",
    "name": "자람테크놀로지",
    "group": "강세주 · 통신장비",
-   "sector": "통신 장비",
+   "sector": "반도체",
    "industry": "통신장비",
    "ext": "krx"
   },
@@ -2176,7 +2176,7 @@
    "code": "122350",
    "name": "삼기",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2185,7 +2185,7 @@
    "code": "005850",
    "name": "에스엘",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "로봇",
    "industry": "자동차부품",
    "ext": "nxt"
   },
@@ -2194,7 +2194,7 @@
    "code": "025540",
    "name": "한국단자",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "ext": "nxt"
   },
@@ -2203,7 +2203,7 @@
    "code": "126640",
    "name": "화신정공",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2212,7 +2212,7 @@
    "code": "354320",
    "name": "알멕",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2221,7 +2221,7 @@
    "code": "448900",
    "name": "한국피아이엠",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "로봇",
    "industry": "자동차부품",
    "ext": "nxt"
   },
@@ -2230,7 +2230,7 @@
    "code": "424960",
    "name": "스마트레이더시스템",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2239,7 +2239,7 @@
    "code": "092200",
    "name": "디아이씨",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "로봇",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2248,7 +2248,7 @@
    "code": "331740",
    "name": "아우토크립트",
    "group": "강세주 · 자동차부품",
-   "sector": "산업재·기계",
+   "sector": "사이버 보안",
    "industry": "자동차부품",
    "ext": "krx"
   },
@@ -2296,6 +2296,36 @@
    "sector": "로봇",
    "industry": "기계",
    "ext": "krx"
+  },
+  {
+   "market": "KR",
+   "code": "054920",
+   "name": "한컴위드",
+   "group": "강세주 · 사이버 보안",
+   "sector": "사이버 보안",
+   "industry": "비철금속"
+  },
+  {
+   "market": "KR",
+   "code": "203650",
+   "name": "드림시큐리티",
+   "group": "강세주 · 사이버 보안",
+   "sector": "사이버 보안",
+   "industry": "상업서비스와공급품"
+  },
+  {
+   "market": "KR",
+   "code": "060720",
+   "name": "KH바텍",
+   "group": "강세주 · 로봇",
+   "sector": "로봇",
+   "industry": "핸드셋",
+   "kk": {
+    "date": "2026-12-21",
+    "pivot": 18790.0,
+    "state": "wait",
+    "market": false
+   }
   },
   {
    "market": "US",
@@ -2491,7 +2521,7 @@
    "code": "RBLX",
    "name": "Roblox",
    "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
+   "sector": "미디어·콘텐츠",
    "industry": "소프트웨어",
    "shares": 715713348
   },
@@ -2509,7 +2539,7 @@
    "code": "ARQQ",
    "name": "Arqit Quantum",
    "group": "강세주 · Computer Software",
-   "sector": "소프트웨어·IT",
+   "sector": "사이버 보안",
    "industry": "소프트웨어",
    "shares": 23940419
   },
@@ -2554,7 +2584,7 @@
    "code": "PAYS",
    "name": "Paysign",
    "group": "강세주 · EDP Services",
-   "sector": "소프트웨어·IT",
+   "sector": "금융·결제",
    "industry": "IT 서비스",
    "shares": 56854334
   },
@@ -2590,7 +2620,7 @@
    "code": "IA",
    "name": "Innovative Solutions and Support",
    "group": "강세주 · EDP Services",
-   "sector": "소프트웨어·IT",
+   "sector": "산업재·기계",
    "industry": "IT 서비스",
    "shares": 17899173
   },
@@ -2734,7 +2764,7 @@
    "code": "PI",
    "name": "Impinj",
    "group": "강세주 · Industrial Machinery/Components",
-   "sector": "산업재·기계",
+   "sector": "반도체",
    "industry": "산업 기계",
    "shares": 30859581
   },
@@ -2770,7 +2800,7 @@
    "code": "HSAI",
    "name": "Hesai Group",
    "group": "강세주 · Industrial Machinery/Components",
-   "sector": "산업재·기계",
+   "sector": "자동차·부품",
    "industry": "산업 기계",
    "shares": 157142211
   },
@@ -2791,13 +2821,40 @@
    "sector": "산업재·기계",
    "industry": "산업 기계",
    "shares": 184728479
+  },
+  {
+   "market": "US",
+   "code": "FTNT",
+   "name": "Fortinet",
+   "group": "강세주 · 사이버 보안",
+   "sector": "사이버 보안",
+   "industry": "Computer peripheral equipment",
+   "shares": 734709741
+  },
+  {
+   "market": "US",
+   "code": "ATEN",
+   "name": "A10 Networks",
+   "group": "강세주 · 사이버 보안",
+   "sector": "사이버 보안",
+   "industry": "통신 장비",
+   "shares": 79973122
+  },
+  {
+   "market": "US",
+   "code": "PANW",
+   "name": "Palo Alto Networks",
+   "group": "강세주 · 사이버 보안",
+   "sector": "사이버 보안",
+   "industry": "Computer peripheral equipment",
+   "shares": 821000000
   }
  ],
  "focus": {
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-22 09:20",
+   "at": "2026-12-22 10:05",
    "date": "2026-12-21",
    "leaders": 80,
    "uptrend": true,
@@ -3195,7 +3252,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-22 09:20",
+   "at": "2026-12-22 10:05",
    "date": "2026-12-21",
    "leaders": 527,
    "uptrend": true,
