@@ -332,7 +332,7 @@ window.Desk = (() => {
     async function poll(){
       if(document.hidden||busy)return;
       busy=true;
-      const urls=[raw+"sector-pulse/sector-life.json?t="+Math.floor(Date.now()/60000)];
+      const urls=[raw+"refs/heads/sector-pulse/sector-life.json?t="+Math.floor(Date.now()/60000)];
       if(cycles%10===0)urls.push(raw+"search/sector-life.json?t="+Math.floor(Date.now()/600000));
       if(!cycles++)urls.push("sector-life.json");
       try{

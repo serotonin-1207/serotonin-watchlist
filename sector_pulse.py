@@ -192,7 +192,7 @@ def collect(seeds,previous,now):
 
 def from_repo():
     try:
-        return get(f"{RAW}/sector-pulse/sector-life.json?v={int(time.time()//60)}")
+        return get(f"{RAW}/refs/heads/sector-pulse/sector-life.json?v={int(time.time()//60)}")
     except Exception:
         return {}
 
