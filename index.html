@@ -761,15 +761,25 @@ const byGroup = () => view === "group";
 const counted = (r) => r.ok && r.price >= (r.market === "US" ? 5 : 1000);
 const bucket = (r) => byGroup() ? (r.group || "묶음 없음") : (r.sector || "기타");
 const median = (a) => { const v = a.filter((x) => x != null).sort((p, q) => p - q), n = v.length; return n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null; };
-function sectorList(rows) {
-  const by = {};
+// 섹터 강도 100점 [클로드, 2026-12-22]: 네 가지를 25점씩. 1개월 수익률만 보면 많이 빠졌다가 튄 섹터가 위로 온다.
+//   2단계 종목 비율 · 52주 고점과의 거리(고점 25점, −50% 이하 0점) · 1개월(+50%면 만점) · 3개월(+100%면 만점). 모두 가운데 값.
+const FEW = 5;
+function sectorScore(g) {
+  const part = (v, full) => 25 * Math.min(1, Math.max(0, (v ?? 0) / full));
+  return Math.round(part(g.two, g.n || 1) + (g.hi == null ? 0 : part(g.hi + 50, 50)) + part(g.m1, 50) + part(g.m3, 100));
+}
+// base: 강도를 낼 종목들. 필터로 몇 종목만 보여도 섹터의 강도와 순서는 그대로다.
+function sectorList(rows, base = rows) {
+  const by = {}, all = {};
   rows.forEach((r) => (by[r.sector || "기타"] ||= []).push(r));
+  base.forEach((r) => (all[r.sector || "기타"] ||= []).push(r));
   return Object.entries(by).map(([name, rs]) => {
-    const c = rs.filter(counted);
-    return { name, rows: rs, n: c.length, m1: median(c.map((r) => r.m1)), day: median(c.map((r) => r.day)) };
+    const c = (all[name] || rs).filter(counted), mid = (k) => median(c.map((r) => r[k]));
+    const g = { name, rows: rs, n: c.length, m1: mid("m1"), m3: mid("m3"), day: mid("day"), hi: mid("from_hi"), two: c.filter((r) => r.stage?.stage === 2).length };
+    return { ...g, score: sectorScore(g) };
   })
-    // 1개월 수익률(가운데 값)이 높은 섹터부터. 한두 종목뿐인 섹터와 기타는 뒤로: 한 종목의 급등이 섹터의 힘은 아니다.
-    .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.n < 3) - (b.n < 3) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
+    // 강도가 높은 섹터부터. 다섯 종목이 안 되는 섹터와 기타는 뒤로: 몇 종목의 급등이 섹터의 힘은 아니다.
+    .sort((a, b) => (a.name === "기타") - (b.name === "기타") || (a.n < FEW) - (b.n < FEW) || b.score - a.score || (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
 }
 // 색깔 네모 단추: 누르면 그 네모의 종목만, 다시 누르면 전체.
 const BOXES = [["buy", "bbuy", "✅ 종가 신호"], ["rt", "brt", "⚡ 현재가 신호"], ["pin", "bpin", "▼ 눌림 구간"], ["near", "bnear", "▼ 눌림 구간 근접"]];
@@ -991,7 +1001,7 @@ function draw() {
   if (!rows.length) { $("list").innerHTML = '<div class="empty">선택한 조건에 맞는 종목이 없습니다. <button type="button" class="chip" data-clear>필터 초기화</button></div>'; return; }
   if (!sort && !byGroup()) {
     const star = (r) => (r.group === FOCUS_GROUP || (THEME_PAGE && r.priority) ? 1 : 0);
-    $("list").innerHTML = sectorList(rows).map((s) => `<h2>${esc(s.name)} · ${s.rows.length}<small>1개월 <b class="${tone(s.m1)}">${pct(s.m1)}</b> · 오늘 <b class="${tone(s.day)}">${pct(s.day)}</b></small></h2>
+    $("list").innerHTML = sectorList(rows, mine()).map((s) => `<h2>${esc(s.name)} · ${s.rows.length}<small>${s.n < FEW ? "종목 적음" : `강도 <b>${s.score}</b>`} · 2단계 <b>${s.two}/${s.n}</b> · 고점 대비 <b>${pct(s.hi)}</b></small> <small>1개월 <b class="${tone(s.m1)}">${pct(s.m1)}</b> · 오늘 <b class="${tone(s.day)}">${pct(s.day)}</b></small></h2>
       <div class="grid">${s.rows.slice().sort((a, b) => star(b) - star(a) || (b.m1 ?? -1e9) - (a.m1 ?? -1e9)).map(card).join("")}</div>`).join("");
   } else if (!sort) {
     const groups = {};
@@ -1111,7 +1121,7 @@ function init() {
     try { localStorage.setItem("view", view); } catch (e) {}
     init();
   });
-  const gs = byGroup() ? [...new Set(rows.map(bucket))] : sectorList(rows).map((s) => s.name);
+  const gs = byGroup() ? [...new Set(rows.map(bucket))] : sectorList(rows, mine()).map((s) => s.name);
   if (grp !== "all" && !gs.includes(grp)) grp = "all";
   if (gs.length > 1) chips($("grp"), [["all", byGroup() ? "모든 묶음" : "모든 섹터", rows.length], ...gs.map((g) => [g, g, rows.filter((r) => bucket(r) === g).length])], () => grp, (v) => (grp = v));
   else $("grp").innerHTML = "";
