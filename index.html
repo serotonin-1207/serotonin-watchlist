@@ -133,10 +133,11 @@
   .dnLines input{flex:1 1 170px}
   .dnLines button[aria-pressed=true]{background:var(--accent);color:white}
   .dnResults{margin:10px 0 14px}
+  .dnDrift summary span{display:inline-block}
   .dnLineCard{font-variant-numeric:tabular-nums}
   .dnLineCard:hover{border-color:var(--accent)}
   .dnLineCard svg{display:block;width:100%;margin:6px 0}
-  .dnLines summary strong,.dnLineCard [data-state=fail]{color:#e75a55}
+  .dnLines summary strong,.dnLineCard :is([data-state=fail],[data-state=wick]){color:#e75a55}
   .dnLineCard [data-state=break],.dnLineCard [data-state=test]{color:#149d80}
   body[data-davars] #dnResearch {overflow-wrap:anywhere}
   .dnQuote,.dnStage,.dnAxis { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
@@ -548,6 +549,55 @@ function mountLines(m, detector){
   host.querySelector("h2")?.after(root);
   paint();
 }
+function mountDrift(m){
+  const scan=D.davars5?.[m], data=scan?.lines?.drift, host=$("dnResearch");
+  if(!data?.items || !host || host.hidden)return;
+  const root=document.createElement("section"), items=data.items;
+  root.className="dnLines dnDrift";
+  const price=v=>money({market:m,price:v}), md=d=>esc(d.slice(5));
+  const near=items.filter(x=>x.status==="near");
+  root.innerHTML=`<details open><summary><b>피봇 강화 · Drift Down</b>　<span>재접근 ${near.length}종목 중 언더컷 없음 ${near.filter(x=>!x.undercut).length}종목</span></summary>
+    <p>${esc(scan.date)} 종가 · ${scan.lines.total.toLocaleString()}종목 점검 · <b>연구용</b> · 모의 진입은 아래 돌파 대기 목록에서 확인하세요.</p>
+    <details><summary>피봇이 강화되는 과정과 판정 기준</summary>
+    <p>피봇은 반등이 막혔던 고점입니다. 3~15거래일 동안 5~25% 조정하면서 두 번 이상 하락하고, 두 번째 저점까지 3일 평균 거래량이 첫 저점~피봇 평균보다 20% 이상 줄고 직전 50일 평균을 밑돌아야 합니다. 전저점을 지켜도 통과합니다. 전저점을 밑돌면 언더컷으로 구분하고 10% 넘게 이탈하면 제외합니다.</p>
+    <p>저점 이후 10거래일 안에 두 번 이상 상승하며 하락 폭의 절반 이상, 피봇의 90% 이상을 회복하면 관찰합니다. 피봇 아래 5% 이내면 재접근입니다. 차트의 수평 점선은 기존 피봇입니다.</p>
+    <p>종가가 피봇을 넘고 거래량이 직전 50일 평균의 1.3배 이상이면 종가 돌파입니다. 이후 5거래일 동안 종가가 피봇을 지키는지 봅니다. 장중만 넘거나 거래량이 부족하면 따로 표시합니다. 수치는 프로그램 기본값이며 승률을 뜻하지 않습니다.</p></details>
+    <div class="dnChoices"><select aria-label="피봇 전저점 조건"><option value="all">전저점 전체</option><option value="kept">언더컷 없음</option><option value="cut">언더컷 있음</option></select>
+    <input type="search" placeholder="종목명·코드 검색" aria-label="피봇 강화 종목 검색"></div>
+    <div class="dnChoices">${[["all","전체"],...Object.entries(data.labels)].map(([k,v])=>`<button type="button" data-drift="${esc(k)}">${esc(v)} <span></span></button>`).join("")}</div>
+    <div class="dnNum" aria-live="polite"></div><div class="grid dnResults"></div><button type="button" class="dnMore">12개 더 보기</button></details>`;
+  const query=root.querySelector("input"),filter=root.querySelector("select"),more=root.querySelector(".dnMore");
+  const buttons=root.querySelectorAll("[data-drift]");
+  let phase="all", limit=3;
+  function draw(x){
+    const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
+    return `<a class="card dnLineCard" href="${url}" target="_blank" rel="noopener">
+      ${dnHeading(x,m)}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${esc(x.status)}">${esc(data.labels[x.status])}</strong></div>
+      <div role="img" aria-label="일별 종가와 기존 피봇">${spark({spark:x.spark,ma:x.ma,referencePivot:x.pivot})}</div>
+      <div>${md(x.pivotDate)} 피봇 <b>${price(x.pivot)}</b> · 피봇 대비 ${pct(x.gap)}</div>
+      <div><b>${x.undercut?"언더컷 있음":"언더컷 없음"}</b> · ${md(x.reinforced)} 반등 확인${x.overlap?" · 장기 매집 겹침":""}</div>
+      <div>저점 ${md(x.firstDate)} ${price(x.firstLow)} → ${md(x.lowDate)} ${price(x.low)}</div>
+      <div>조정 폭 ${x.depth}% · 거래량 ${x.contraction}% 감소</div>
+      <small>${x.breakDate?md(x.breakDate)+" 종가 돌파 · ":""}${md(x.date)} 거래량 ${x.ratio.toFixed(2)}배</small></a>`;
+  }
+  function paint(){
+    const q=query.value.trim().toUpperCase(), pool=items.filter(x=>(filter.value==="all"||x.undercut===(filter.value==="cut"))&&(x.name+" "+x.code).toUpperCase().includes(q));
+    const byStatus=k=>k==="all"?pool:pool.filter(x=>x.status===k);
+    buttons.forEach(b=>{
+      b.setAttribute("aria-pressed",String(b.dataset.drift===phase));
+      b.querySelector("span").textContent=byStatus(b.dataset.drift).length;
+    });
+    const list=byStatus(phase);
+    root.querySelector(".dnNum").textContent=list.length?`${list.length}종목 · 같은 상태에서는 장기 매집 겹침과 피봇에 가까운 순`:"조건에 맞는 종목이 없습니다.";
+    root.querySelector(".dnResults").innerHTML=list.slice(0,limit).map(draw).join("");
+    more.hidden=limit>=list.length;
+  }
+  buttons.forEach(b=>b.onclick=()=>{phase=b.dataset.drift;limit=3;paint()});
+  query.oninput=filter.onchange=()=>{limit=3;paint()};
+  more.onclick=()=>{limit+=12;paint()};
+  host.querySelector("h2")?.after(root);
+  paint();
+}
 function showV5(){
   const el=$("dnResearch"), scan=D.davars5?.[mk];
   el.hidden=false;
@@ -556,6 +606,7 @@ function showV5(){
     <p>${esc(scan.date)} 종가 기준 · <b>${scan.ready?"시장 조건 통과":"신규 진입 보류"}</b> · ${esc(scan.text)}</p>
     <p>추세 템플릿 · 주봉 2단계 · 저항까지 5% 이내. 돌파까지의 거리는 선별 종가 기준입니다. 눌림 가격대는 공통 참고 지표입니다.</p>
     <details><summary>선별 순서와 모의 진입 기준</summary>
+    <p>거래량이 줄어든 조정 뒤 기존 피봇에 다시 접근하면 전저점을 깨지 않아도 후보가 됩니다. 주봉 W형도 두 번째 저점이 첫 저점과 같거나 5% 이내로 높고 조정 거래량이 20% 이상 줄면 검토합니다. 주봉 2단계와 추세 조건은 유지합니다.</p>
     <p>장기 매집과 수평 저항 접근이 겹친 종목에 우선순위를 둡니다. 이어서 업종 내 당일 돌파 수와 최근 3주 상승 거래량 급증 종목 수를 먼저 봅니다. 종목별 8주 급증 횟수와 조정 때 거래량 감소, 상대강도를 함께 봅니다. 하락 주 선방은 최근 12주 중 지수가 내린 주에 종목 수익률이 지수보다 높았던 횟수입니다. 매집 탐지 통과나 누적 RS 점수 제한은 없습니다.</p>
     <p>양대 지수 모두 종가 기준 FTD가 유효하면 다음 거래일부터 돌파를 봅니다. 지수 이동평균선과 분산일은 참고용입니다. 종목이 저항 돌파 후 +0.5% 이내이고 거래량 속도가 1.3배 이상이면 앱에서 모의 진입을 검토합니다.</p>
     <p>기본 3%로 시작합니다. 같은 업종 2종목 이상 돌파, 최근 10건 승률 40% 이상, 28일 순실현이익에서 보유 위험을 뺀 여유가 있고 매도 경고가 없으면 증액을 검토합니다. 수익 중 더 높은 저항을 돌파하면 다음 거래일부터 1회 추가 가능합니다.</p>
@@ -571,6 +622,7 @@ function davarsCard(x, v5=false) {
   const price=value=>money({market:mk,price:value});
   const evidence=`<div class="dnEvidence">${v5 ? `
     ${x.longBase?"<b>장기 매집과 수평 저항 겹침</b><br>":""}<b>${esc(x.setup)} · 돌파 기준 ${price(x.pivot)}</b>
+    ${x.drift?.status==="near" && x.drift.pivot===x.pivot?`<div>피봇 강화 ${esc(x.drift.reinforced.slice(5))} · ${x.drift.undercut?"언더컷 있음":"언더컷 없음"} · 거래량 ${x.drift.contraction}% 감소</div>`:""}
     <div>선별 종가 ${price(x.close)} · 돌파까지 ${pct(100*(x.pivot/x.close-1))}</div>
     <div>${esc(x.group)} · 급증 ${x.peers}종목 · 돌파 ${x.breaks}종목</div>
     <div>4주 ${esc(x.benchmark)} 대비 ${x.rs>0?"+":""}${x.rs}%p · ${x.down?"하락 주 선방 "+x.held+"/"+x.down:"하락 주 없음"}</div>
@@ -1125,6 +1177,7 @@ function tabs() {
   window.Desk?.showAccumulation?.(mk, strat===DETECTOR, davarsCard, {spark,dnHeading});
   if(strat===DN5) showV5();
   if(strat===DN5||strat===DETECTOR) mountLines(mk,strat===DETECTOR);
+  if(strat===DN5) mountDrift(mk);
   const paper = $("strategyPaper");
   paper.hidden = !strategy;
   paper.innerHTML = strategy ? `<a href="app/?${new URLSearchParams({market:mk,strategy:strategy.id})}#accounts">이 전략의 모의투자 수익률 보기 ›</a>` : "";
