@@ -108,8 +108,14 @@
   #holdings-review .grid { margin:10px 0; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   #holdings-review dl { display:grid; grid-template-columns:1fr auto; gap:4px 10px; margin:8px 0 0; font-size:13px; }
   #holdings-review dd { margin:0; text-align:right; font-weight:600; }
-  #holdings-review a, #holdings-link a { color:inherit; text-underline-offset:3px; }
-  #holdings-link { margin:8px 0; }
+  #holdings-review a { color:inherit; text-underline-offset:3px; }
+  #holdings-link:not([hidden]) {
+    display:inline-flex; align-items:center; gap:6px; vertical-align:middle;
+    margin:0 0 4px 12px; padding:7px 12px; min-height:34px;
+    border:1px solid var(--accent); border-radius:9px; background:var(--soft,var(--card));
+    color:var(--accent); font-size:14px; font-weight:700; text-decoration:none;
+  }
+  #holdings-link:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; }
   .tabs { display:flex; gap:0; margin-top:14px; border:1px solid var(--accent); border-radius:12px; overflow:hidden; max-width:420px; }
   .tabs button { flex:1; border:0; background:var(--card); color:var(--text); padding:10px 8px; font-size:15px; font-weight:700; cursor:pointer; }
   .tabs button.on { background:var(--accent); color:#fff; }
@@ -412,7 +418,7 @@
   <section class="flows" id="flows" aria-label="국내 투자자별 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs strats" id="strategy-tabs" aria-label="전략별 감시 종목"></div>
-  <div id="holdings-link" class="sub" hidden><a class="chip" href="holdings/">지주사 ›</a></div>
+  <a id="holdings-link" href="holdings/" hidden>국내 지주사 <span aria-hidden="true">›</span></a>
   <section id="holdings-review" hidden aria-label="지주사 섹터 평가"></section>
   <div id="strategyPaper" class="sub" hidden></div>
   <section id="dnResearch" hidden aria-label="다바스 매집 탐지"></section>
@@ -1143,7 +1149,6 @@ function init() {
   const rows = mine();
   tabs();
   whenText();
-  $("holdings-link").hidden = THEME_PAGE || mk !== "KR";
   showHoldingsReview();
   $("sum").innerHTML = sumHtml();
   $("focus").innerHTML = strat ? "" : focusHtml();
@@ -1196,6 +1201,11 @@ if (THEME_PAGE) {
 async function boot() {
   if (SECTOR_EMBED) window.Desk?.mountSectorLinks();
   else window.Desk?.mount();
+  if (!SECTOR_EMBED && !THEME_PAGE && !HOME_PAGE && location.protocol !== "file:") {
+    const link = $("holdings-link");
+    $("title").after(link);
+    link.hidden = false;
+  }
   const remote = !D;
   if (remote) {
     try {

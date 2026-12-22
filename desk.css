@@ -55,7 +55,7 @@ html[data-sero=dark][data-sero-palette]{
 #serobar nav{display:flex;gap:3px;color:#c7d4e9;background:var(--nav-bg,#101e37);align-items:center;position:static;width:auto;margin:0;padding:0;border:0}
 #serobar nav a,#serobar nav button{padding-inline:8px}
 #serobar .here,#serobar button:hover,#serobar a:hover,#serobar button[aria-expanded=true]{color:#fff;background:var(--nav-hover,#284468)}
-#serobar .mobileGuide,#serobar .mobileMacro{display:none}
+#serobar .mobileGuide,#serobar .mobileMacro,#serobar .mobileHoldings{display:none}
 #serobar #scheme{margin-left:auto;flex:none;padding-inline:8px;min-width:40px}
 #subnav{padding:4px 12px;background:var(--nav-sub,#182d4d);border-top:1px solid var(--nav-line,#304464)}
 #subnav:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
@@ -404,8 +404,9 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   .watchdesk #deskTools,.watchdesk .deskHead{padding-inline:12px}
   .watchdesk #deskTools{top:48px}
   #serobar .serobarMain{height:48px;padding:0 12px;gap:6px}
-  #serobar nav .guideTab,#serobar nav a[href$="/macro/"]{display:none}
-  #serobar .mobileMacro{display:inline-flex;font-size:12px;padding:0 5px;margin-left:auto}
+  #serobar nav .guideTab,#serobar nav a[href$="/macro/"],#serobar nav a[href$="/holdings/"]{display:none}
+  #serobar .mobileHoldings,#serobar .mobileMacro{display:inline-flex;font-size:12px;padding:0 5px}
+  #serobar .mobileHoldings{margin-left:auto}
   #serobar .mobileGuide{display:inline-flex;margin-left:0;padding:0 7px;font-size:12px;gap:4px}
   #serobar .mobileGuide svg{width:16px;height:16px}
   #serobar #scheme{margin-left:0}
@@ -472,11 +473,16 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #serobar nav a,#serobar nav button{padding-inline:3px;font-size:12px}
   #serobar #scheme span{display:none}
 }
-@media(max-width:420px){
+@media(max-width:480px){
   #serobar .mobileGuide svg,#serobar #scheme span{display:none}
   #serobar .logo{font-size:16px}
   #serobar .serobarMain{padding-inline:6px;gap:2px}
   #serobar .mobileGuide{padding-inline:4px}
+}
+@media(max-width:360px){
+  #serobar .logo{font-size:14px;gap:3px}
+  #serobar .logo svg{width:21px}
+  #serobar .mobileHoldings,#serobar .mobileMacro,#serobar .mobileGuide{padding-inline:2px;font-size:11px}
 }
 @media(max-width:380px){
   #compare .bt-row{grid-template-columns:1.2fr .88fr 1fr 1fr}
