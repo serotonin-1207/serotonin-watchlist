@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22 16:43",
+ "at": "2026-12-22 23:53",
  "markets": {
   "KR": {
    "date": "2026-12-22",
@@ -256,21 +256,21 @@
        "stage": 1,
        "news": [
         {
-         "title": "주주환원 늘리는 한컴, 매출 1조원 시대 노린다",
-         "url": "https://n.news.naver.com/mnews/article/417/0001168847",
-         "source": "시대신문",
+         "title": "한컴, 잉여현금 45% 이상 주주환원…2030년 매출 1조 목표",
+         "url": "https://n.news.naver.com/mnews/article/018/0006429465",
+         "source": "이데일리",
          "date": "12-22"
+        },
+        {
+         "title": "한컴, 노마디안 주요 기능 공개…지메일부터 계약서 검토까지 'AI 팀'...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003495999",
+         "source": "전자신문",
+         "date": "12-11"
         },
         {
          "title": "[한컴2030]② 매출 1조원 향한 승부수는 M&A",
          "url": "https://n.news.naver.com/mnews/article/293/0000095234",
          "source": "블로터",
-         "date": "12-22"
-        },
-        {
-         "title": "한컴위드, PQC 기반 웹 암호화 기술 특허",
-         "url": "https://n.news.naver.com/mnews/article/031/0001086170",
-         "source": "아이뉴스24",
          "date": "12-22"
         }
        ]
