@@ -1219,7 +1219,7 @@ async function boot() {
     init();
     if (location.hash.startsWith("#c-")) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView({block:"center"}));
   }
-  if (remote && !THEME_PAGE && D.built_at) {
+  if (remote && (!THEME_PAGE || HOLDINGS_PAGE) && D.built_at) {
     snapshotChecked = Date.now();
     setInterval(refreshSnapshot, 60000);
     document.addEventListener("visibilitychange", refreshSnapshot);
@@ -1239,9 +1239,13 @@ async function refreshSnapshot() {
     const res = await fetch("data.json", {cache:"no-cache"});
     if (!res.ok) return;
     const next = await res.json();
-    if (!(Date.parse(next.built_at)>Date.parse(D.built_at)) || !next.rows?.length ||
-        !next.indices?.length || !next.sectors?.KR?.length || !next.sectors?.US?.length) return;
-    window.Desk?.prepare?.(next);
+    if (!(Date.parse(next.built_at)>Date.parse(D.built_at)) || !next.rows?.length) return;
+    if (HOLDINGS_PAGE) {
+      if (!next.holdings?.overall?.quotes) return;
+    } else {
+      if (!next.indices?.length || !next.sectors?.KR?.length || !next.sectors?.US?.length) return;
+      window.Desk?.prepare?.(next);
+    }
     const old = new Map(quoteRows().filter(r=>r.ok).map(r=>[r.market+":"+r.code,r]));
     for (const row of quoteRows(next)) {
       const prev = old.get(row.market+":"+row.code);

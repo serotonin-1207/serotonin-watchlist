@@ -232,6 +232,16 @@
     },
     {
       "market": "KR",
+      "exchange": "KOSDAQ",
+      "code": "060560",
+      "name": "HC홈센타",
+      "sector": "일반지주",
+      "group": "일반지주",
+      "priority": false,
+      "note": "공정위 설립·전환 신고 2026.04 · 법인명 에이치씨홈센타"
+    },
+    {
+      "market": "KR",
       "exchange": "KOSPI",
       "code": "012630",
       "name": "HDC",
