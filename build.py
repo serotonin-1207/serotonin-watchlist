@@ -334,11 +334,15 @@ def one(item, live):
             days = us_days(item["code"])
         else:
             days = kr_days(item["code"])
+            if item.get("holding_sector"):
+                history = [dict(bar, date=bar["time"]) for bar in days]
             q = live.get(item["code"])
             if q and days and q[3] == days[-1]["time"]:  # today's bar at the real-time price
                 days[-1]["close"] = q[0]
                 item = dict(item, day_change=q[2])
         row = figures(item, days)
+        if item.get("holding_sector"):
+            row["_holdingDays"] = history
         if item.get("research") and days:
             row["levels"] = research_levels(days)
         if days and not BARS:
@@ -717,13 +721,15 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
-def holdings_summary(rows, universe):
+def holdings_summary(rows, universe, indexes=None):
     """Compare common-date prices equally across listed companies."""
     session = max((row["date"] for row in rows if row.get("ok")), default="")
     benchmarks = {}
     for code in ("KOSPI", "KOSDAQ"):
         try:
             days = [bar for bar in kr_days(code) if bar["time"] <= session]
+            if indexes is not None and days:
+                indexes[code] = [dict(bar, date=bar["time"]) for bar in days]
             if days and days[-1]["time"] == session and len(days) > 20:
                 benchmarks[code] = {
                     "day": _pct(days[-1]["close"], days[-2]["close"]),
@@ -817,6 +823,9 @@ def theme_page(template, route):
     page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}" data-theme="{route}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
+    if route == "holdings":
+        feature = (HERE / "holdings/signals.html").read_text(encoding="utf-8")
+        page = page.replace("</head>", feature + "</head>", 1)
     for asset in ("desk.css", "shell.js", "desk.js", "krw.js", "stock-risk.js"):
         for suffix in ('"', "?"):
             page = page.replace(f'="{asset}{suffix}', f'="../{asset}{suffix}')
@@ -851,7 +860,11 @@ def main(argv=None):
         items = [dict(item, holding_sector=True) for item in items]
     data = build(items)
     if route == "holdings":
-        data["holdings"] = holdings_summary(data["rows"], body["holdings"])
+        from holding_signals import analyze
+        indexes = {}
+        histories = {row["code"]: row.pop("_holdingDays", []) for row in data["rows"]}
+        data["holdings"] = holdings_summary(data["rows"], body["holdings"], indexes)
+        data["holdings"]["analysis"] = analyze(items, histories, indexes, datetime.now(KST), get)
     if route == "keunyong":
         data["rows"].extend(references)
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")

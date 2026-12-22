@@ -1,0 +1,3335 @@
+{
+ "version": 1,
+ "session": "2026-12-21",
+ "week": "2026-12-18",
+ "stocks": {
+  "027410": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 6,
+    "institutionDays": 14,
+    "foreignDays": 8,
+    "f1": 27286,
+    "i1": 28821,
+    "f5": -43214,
+    "i5": 89550,
+    "ratio5": 3.41,
+    "f20": -35080,
+    "i20": 178707,
+    "ratio20": 3.42,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 5.14,
+    "rs": 23.83
+   }
+  },
+  "007700": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 2,
+    "institutionDays": 9,
+    "foreignDays": 9,
+    "f1": -22,
+    "i1": 1020,
+    "f5": 13655,
+    "i5": 18228,
+    "ratio5": 5.83,
+    "f20": -13199,
+    "i20": 29528,
+    "ratio20": 1.3,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 2,
+    "burst": "2026-12-11",
+    "multiple": 13.68,
+    "rs": 26.38
+   }
+  },
+  "060980": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 1,
+    "institutionDays": 13,
+    "foreignDays": 4,
+    "f1": 7874,
+    "i1": -4061,
+    "f5": -15956,
+    "i5": -8330,
+    "ratio5": -18.51,
+    "f20": -48993,
+    "i20": 6072,
+    "ratio20": -10.21,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "383800": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 4,
+    "institutionDays": 10,
+    "foreignDays": 9,
+    "f1": 5412,
+    "i1": -525,
+    "f5": -20821,
+    "i5": -14,
+    "ratio5": -5.56,
+    "f20": -135169,
+    "i20": 186396,
+    "ratio20": 2.4,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 2,
+    "burst": "2026-11-13",
+    "multiple": 5.05,
+    "rs": 0.28
+   }
+  },
+  "006120": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 16,
+    "paired": 11,
+    "institutionDays": 14,
+    "foreignDays": 15,
+    "f1": 6406,
+    "i1": 9363,
+    "f5": 115431,
+    "i5": -2997,
+    "ratio5": 18.09,
+    "f20": 355601,
+    "i20": 15994,
+    "ratio20": 24.84,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": true,
+    "bursts": 4,
+    "burst": "2026-06-26",
+    "multiple": 3.17,
+    "dry": "2026-08-14",
+    "held": "2026-10-16",
+    "rs": 12.51,
+    "shrink": 75.4,
+    "qualified": "2026-10-16"
+   }
+  },
+  "036530": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 6,
+    "institutionDays": 8,
+    "foreignDays": 13,
+    "f1": 923,
+    "i1": -1881,
+    "f5": 5821,
+    "i5": -3716,
+    "ratio5": 5.56,
+    "f20": 21783,
+    "i20": -17696,
+    "ratio20": 2.33,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "005720": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 20,
+    "paired": 6,
+    "institutionDays": 20,
+    "foreignDays": 6,
+    "f1": 3983,
+    "i1": 9219,
+    "f5": -47141,
+    "i5": 149447,
+    "ratio5": 31.55,
+    "f20": -125829,
+    "i20": 471563,
+    "ratio20": 34.67,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-10-02",
+    "multiple": 5.6,
+    "rs": 3.42
+   }
+  },
+  "072710": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 6,
+    "institutionDays": 9,
+    "foreignDays": 13,
+    "f1": -1605,
+    "i1": -197,
+    "f5": 1641,
+    "i5": -1551,
+    "ratio5": 0.46,
+    "f20": -2512,
+    "i20": 10070,
+    "ratio20": 7.38,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 3.1,
+    "rs": 8.13
+   }
+  },
+  "003030": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 4,
+    "institutionDays": 11,
+    "foreignDays": 11,
+    "f1": 2608,
+    "i1": -1623,
+    "f5": 1326,
+    "i5": 100,
+    "ratio5": 1.79,
+    "f20": 6364,
+    "i20": -1083,
+    "ratio20": 1.24,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": true,
+    "bursts": 2
+   }
+  },
+  "002030": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 2,
+    "institutionDays": 8,
+    "foreignDays": 11,
+    "f1": -10,
+    "i1": 98,
+    "f5": -143,
+    "i5": -1658,
+    "ratio5": -12.41,
+    "f20": 13208,
+    "i20": -19156,
+    "ratio20": -5.16,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "003300": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 2,
+    "institutionDays": 6,
+    "foreignDays": 8,
+    "f1": -2674,
+    "i1": -6,
+    "f5": -9424,
+    "i5": -1920,
+    "ratio5": -24.29,
+    "f20": -732,
+    "i20": -4535,
+    "ratio20": -2.03,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "0220W0": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 6,
+    "institutionDays": 12,
+    "foreignDays": 9,
+    "f1": -53878,
+    "i1": 1633,
+    "f5": -425336,
+    "i5": -47894,
+    "ratio5": -28.31,
+    "f20": -292740,
+    "i20": -338671,
+    "ratio20": -7.27,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "006840": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 4,
+    "institutionDays": 8,
+    "foreignDays": 8,
+    "f1": -1398,
+    "i1": 14,
+    "f5": -11608,
+    "i5": -824,
+    "ratio5": -11.8,
+    "f20": 7636,
+    "i20": -8775,
+    "ratio20": -0.19,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-11-20",
+    "multiple": 3.78,
+    "rs": -0.82
+   }
+  },
+  "054620": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 3,
+    "institutionDays": 12,
+    "foreignDays": 3,
+    "f1": -5465,
+    "i1": 0,
+    "f5": -11220,
+    "i5": -4197,
+    "ratio5": -22.06,
+    "f20": -45583,
+    "i20": 101648,
+    "ratio20": 15.5,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "138930": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 2,
+    "institutionDays": 15,
+    "foreignDays": 4,
+    "f1": 31344,
+    "i1": 149434,
+    "f5": -1380578,
+    "i5": 1587104,
+    "ratio5": 4.18,
+    "f20": -3910525,
+    "i20": 3842204,
+    "ratio20": -0.34,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "001040": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 1,
+    "institutionDays": 10,
+    "foreignDays": 10,
+    "f1": 10092,
+    "i1": -24345,
+    "f5": 15639,
+    "i5": -76240,
+    "ratio5": -14.07,
+    "f20": -113661,
+    "i20": 190740,
+    "ratio20": 3.46,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 3
+   }
+  },
+  "000480": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 3,
+    "institutionDays": 12,
+    "foreignDays": 7,
+    "f1": -1179,
+    "i1": -240,
+    "f5": -11721,
+    "i5": 5254,
+    "ratio5": -14.85,
+    "f20": -6485,
+    "i20": 5557,
+    "ratio20": -0.33,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "000590": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 5,
+    "paired": 0,
+    "institutionDays": 7,
+    "foreignDays": 5,
+    "f1": 0,
+    "i1": -1,
+    "f5": -425,
+    "i5": -6,
+    "ratio5": -11.39,
+    "f20": -2443,
+    "i20": -36,
+    "ratio20": -12.09,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-11-06",
+    "multiple": 3.08,
+    "rs": -4.24
+   }
+  },
+  "000210": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 2,
+    "institutionDays": 12,
+    "foreignDays": 8,
+    "f1": -2373,
+    "i1": 5945,
+    "f5": -31663,
+    "i5": 42174,
+    "ratio5": 3.05,
+    "f20": -15936,
+    "i20": 153569,
+    "ratio20": 5.06,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 3,
+    "burst": "2026-12-11",
+    "multiple": 3.02,
+    "rs": 5.41
+   }
+  },
+  "007340": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 17,
+    "paired": 6,
+    "institutionDays": 18,
+    "foreignDays": 8,
+    "f1": -1850,
+    "i1": 6305,
+    "f5": -22083,
+    "i5": 59398,
+    "ratio5": 8.13,
+    "f20": -145207,
+    "i20": 323933,
+    "ratio20": 8.28,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 0,
+    "burst": "2026-03-20",
+    "multiple": 4.22,
+    "dry": "2026-06-12",
+    "held": "2026-08-07",
+    "rs": 17.02,
+    "shrink": 76.0,
+    "qualified": "2026-08-07"
+   }
+  },
+  "078930": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 2,
+    "institutionDays": 11,
+    "foreignDays": 11,
+    "f1": 48383,
+    "i1": -133045,
+    "f5": 860674,
+    "i5": -1321356,
+    "ratio5": -17.37,
+    "f20": 347423,
+    "i20": -568312,
+    "ratio20": -2.38,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "499790": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 2,
+    "institutionDays": 9,
+    "foreignDays": 12,
+    "f1": -3487,
+    "i1": 4669,
+    "f5": -24109,
+    "i5": 32073,
+    "ratio5": 4.75,
+    "f20": 101397,
+    "i20": -87317,
+    "ratio20": 1.35,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "060560": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 1,
+    "institutionDays": 1,
+    "foreignDays": 11,
+    "f1": -705,
+    "i1": 0,
+    "f5": 5256,
+    "i5": -81,
+    "ratio5": 9.69,
+    "f20": 2217,
+    "i20": 0,
+    "ratio20": 1.69,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-10-16",
+    "multiple": 14.63,
+    "dry": "2026-11-13",
+    "rs": -24.69,
+    "shrink": 94.8
+   }
+  },
+  "012630": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 5,
+    "institutionDays": 10,
+    "foreignDays": 11,
+    "f1": 9378,
+    "i1": -4976,
+    "f5": -35676,
+    "i5": 12551,
+    "ratio5": -9.09,
+    "f20": 19463,
+    "i20": 28105,
+    "ratio20": 3.05,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 3.02,
+    "rs": 5.35
+   }
+  },
+  "009540": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 5,
+    "institutionDays": 16,
+    "foreignDays": 8,
+    "f1": -25017,
+    "i1": 17158,
+    "f5": -277493,
+    "i5": 289016,
+    "ratio5": 1.05,
+    "f20": -419414,
+    "i20": 546558,
+    "ratio20": 3.48,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "267250": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 2,
+    "institutionDays": 16,
+    "foreignDays": 5,
+    "f1": 18947,
+    "i1": 19912,
+    "f5": -5436,
+    "i5": 27589,
+    "ratio5": 1.9,
+    "f20": -983805,
+    "i20": 1006245,
+    "ratio20": 0.4,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 3
+   }
+  },
+  "487570": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 5,
+    "institutionDays": 9,
+    "foreignDays": 16,
+    "f1": 889,
+    "i1": 122,
+    "f5": 764,
+    "i5": 651,
+    "ratio5": 4.87,
+    "f20": 8369,
+    "i20": 1144,
+    "ratio20": 5.25,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 6.38,
+    "rs": 8.14
+   }
+  },
+  "175330": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 2,
+    "institutionDays": 11,
+    "foreignDays": 9,
+    "f1": -14038,
+    "i1": 41264,
+    "f5": 673957,
+    "i5": -903535,
+    "ratio5": -4.76,
+    "f20": 739501,
+    "i20": -1142453,
+    "ratio20": -2.95,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "096760": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 10,
+    "foreignDays": 7,
+    "f1": -4513,
+    "i1": -2730,
+    "f5": -94258,
+    "i5": 47605,
+    "ratio5": -11.62,
+    "f20": -122462,
+    "i20": 41625,
+    "ratio20": -7.19,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "105560": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 7,
+    "foreignDays": 13,
+    "f1": 101619,
+    "i1": -68838,
+    "f5": -28781,
+    "i5": -198790,
+    "ratio5": -3.72,
+    "f20": 340987,
+    "i20": -1034890,
+    "ratio20": -3.55,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "009440": {
+   "flow": {
+    "date": "2026-12-21",
+    "idle": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": null,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "001940": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 4,
+    "institutionDays": 13,
+    "foreignDays": 6,
+    "f1": -698,
+    "i1": -347,
+    "f5": -3159,
+    "i5": 2451,
+    "ratio5": -6.12,
+    "f20": -5762,
+    "i20": 10528,
+    "ratio20": 6.77,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-11-06",
+    "multiple": 4.78,
+    "dry": "2026-12-04",
+    "rs": -8.97,
+    "shrink": 87.0
+   }
+  },
+  "092230": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 5,
+    "paired": 3,
+    "institutionDays": 6,
+    "foreignDays": 8,
+    "f1": -27,
+    "i1": -88,
+    "f5": -4104,
+    "i5": 3497,
+    "ratio5": -2.09,
+    "f20": -5449,
+    "i20": 2570,
+    "ratio20": -4.92,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "003550": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 17,
+    "paired": 0,
+    "institutionDays": 16,
+    "foreignDays": 4,
+    "f1": -144470,
+    "i1": 151396,
+    "f5": -208675,
+    "i5": 233781,
+    "ratio5": 1.92,
+    "f20": -1213117,
+    "i20": 1446854,
+    "ratio20": 4.05,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 2,
+    "burst": "2026-05-15",
+    "multiple": 3.28,
+    "dry": "2026-08-28",
+    "rs": 10.66,
+    "shrink": 73.3
+   }
+  },
+  "006260": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 16,
+    "paired": 2,
+    "institutionDays": 14,
+    "foreignDays": 8,
+    "f1": 1684,
+    "i1": 3935,
+    "f5": -3442,
+    "i5": 37500,
+    "ratio5": 7.36,
+    "f20": -76705,
+    "i20": 255613,
+    "ratio20": 5.61,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "010060": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 7,
+    "institutionDays": 11,
+    "foreignDays": 14,
+    "f1": 12,
+    "i1": -2821,
+    "f5": -36664,
+    "i5": 51596,
+    "ratio5": 2.71,
+    "f20": 287591,
+    "i20": 14844,
+    "ratio20": 8.8,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "005490": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 4,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 6,
+    "f1": -30682,
+    "i1": -24353,
+    "f5": -195661,
+    "i5": -50949,
+    "ratio5": -24.36,
+    "f20": -366220,
+    "i20": -19814,
+    "ratio20": -8.54,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "025530": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 3,
+    "institutionDays": 6,
+    "foreignDays": 11,
+    "f1": -354,
+    "i1": -115,
+    "f5": 940,
+    "i5": 345,
+    "ratio5": 2.69,
+    "f20": 12869,
+    "i20": -108,
+    "ratio20": 7.75,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-02-27",
+    "multiple": 3.17,
+    "dry": "2026-04-10",
+    "held": "2026-07-16",
+    "rs": 0.44,
+    "shrink": 79.9,
+    "qualified": "2026-07-16"
+   }
+  },
+  "034730": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 16,
+    "paired": 6,
+    "institutionDays": 19,
+    "foreignDays": 7,
+    "f1": 23272,
+    "i1": 7340,
+    "f5": -109571,
+    "i5": 154671,
+    "ratio5": 5.08,
+    "f20": -302997,
+    "i20": 555120,
+    "ratio20": 6.97,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-10-30",
+    "multiple": 3.75,
+    "dry": "2026-11-27",
+    "rs": 11.0,
+    "shrink": 70.4
+   }
+  },
+  "011790": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 6,
+    "institutionDays": 10,
+    "foreignDays": 15,
+    "f1": -970,
+    "i1": 4345,
+    "f5": -10628,
+    "i5": 6772,
+    "ratio5": -0.64,
+    "f20": 520091,
+    "i20": -490677,
+    "ratio20": 0.95,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "402340": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 3,
+    "institutionDays": 10,
+    "foreignDays": 11,
+    "f1": -25363,
+    "i1": 65496,
+    "f5": -29162,
+    "i5": 133698,
+    "ratio5": 3.62,
+    "f20": -26101,
+    "i20": 281656,
+    "ratio20": 2.16,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "096770": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 1,
+    "institutionDays": 3,
+    "foreignDays": 12,
+    "f1": -5835,
+    "i1": 19763,
+    "f5": -336150,
+    "i5": -127610,
+    "ratio5": -21.2,
+    "f20": -242430,
+    "i20": -769137,
+    "ratio20": -11.32,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "139130": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 9,
+    "foreignDays": 14,
+    "f1": -19469,
+    "i1": 28014,
+    "f5": 32283,
+    "i5": -138976,
+    "ratio5": -4.99,
+    "f20": 473034,
+    "i20": -848210,
+    "ratio20": -4.34,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "012320": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 4,
+    "institutionDays": 7,
+    "foreignDays": 10,
+    "f1": -339,
+    "i1": -1,
+    "f5": -449,
+    "i5": 0,
+    "ratio5": -4.42,
+    "f20": -1464,
+    "i20": -102,
+    "ratio20": -2.28,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-01-30",
+    "multiple": 25.16,
+    "dry": "2026-04-03",
+    "rs": -5.15,
+    "shrink": 71.6
+   }
+  },
+  "121440": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 2,
+    "institutionDays": 12,
+    "foreignDays": 8,
+    "f1": 3628,
+    "i1": -628,
+    "f5": -27624,
+    "i5": 41498,
+    "ratio5": 15.21,
+    "f20": -43607,
+    "i20": 70553,
+    "ratio20": 5.86,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-07-03",
+    "multiple": 24.09,
+    "dry": "2026-07-31",
+    "held": "2026-11-06",
+    "rs": -15.45,
+    "shrink": 76.2,
+    "qualified": "2026-11-06"
+   }
+  },
+  "042420": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 1,
+    "institutionDays": 8,
+    "foreignDays": 9,
+    "f1": -2464,
+    "i1": 1350,
+    "f5": -4528,
+    "i5": -1569,
+    "ratio5": -13.07,
+    "f20": -8372,
+    "i20": -5088,
+    "ratio20": -4.89,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "000320": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 11,
+    "foreignDays": 7,
+    "f1": -1232,
+    "i1": -60,
+    "f5": -5160,
+    "i5": 3661,
+    "ratio5": -4.79,
+    "f20": -2588,
+    "i20": 2106,
+    "ratio20": -0.23,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 3.73,
+    "rs": -4.49
+   }
+  },
+  "005250": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 1,
+    "institutionDays": 2,
+    "foreignDays": 13,
+    "f1": 44630,
+    "i1": -18808,
+    "f5": 10258,
+    "i5": -71131,
+    "ratio5": -15.69,
+    "f20": 179575,
+    "i20": -213333,
+    "ratio20": -1.97,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "023590": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 1,
+    "institutionDays": 15,
+    "foreignDays": 2,
+    "f1": -10940,
+    "i1": 16080,
+    "f5": -161045,
+    "i5": 48205,
+    "ratio5": -13.34,
+    "f20": -264164,
+    "i20": 70182,
+    "ratio20": -12.02,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 2,
+    "burst": "2026-12-18",
+    "multiple": 3.64,
+    "rs": 28.38
+   }
+  },
+  "032190": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 16,
+    "foreignDays": 5,
+    "f1": -118833,
+    "i1": 69267,
+    "f5": -172174,
+    "i5": 165229,
+    "ratio5": -0.13,
+    "f20": -237143,
+    "i20": 233214,
+    "ratio20": -0.06,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 3,
+    "burst": "2026-12-11",
+    "multiple": 3.06,
+    "rs": 45.14
+   }
+  },
+  "008060": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 8,
+    "f1": -25238,
+    "i1": 20361,
+    "f5": 5270,
+    "i5": -21199,
+    "ratio5": -7.78,
+    "f20": -121254,
+    "i20": 78667,
+    "ratio20": -4.12,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "084690": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 6,
+    "institutionDays": 10,
+    "foreignDays": 13,
+    "f1": 11236,
+    "i1": -18,
+    "f5": 20574,
+    "i5": 4170,
+    "ratio5": 16.49,
+    "f20": 44349,
+    "i20": 13395,
+    "ratio20": 11.3,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "016710": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 5,
+    "paired": 5,
+    "institutionDays": 14,
+    "foreignDays": 5,
+    "f1": 2698,
+    "i1": 631,
+    "f5": -7804,
+    "i5": 2237,
+    "ratio5": -12.45,
+    "f20": -17851,
+    "i20": 4295,
+    "ratio20": -3.54,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 4.77,
+    "rs": 1.32
+   }
+  },
+  "003090": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 6,
+    "institutionDays": 19,
+    "foreignDays": 7,
+    "f1": -1486,
+    "i1": 6595,
+    "f5": -46626,
+    "i5": 57889,
+    "ratio5": 4.52,
+    "f20": -69828,
+    "i20": 160529,
+    "ratio20": 9.08,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "001230": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 4,
+    "institutionDays": 8,
+    "foreignDays": 9,
+    "f1": -4126,
+    "i1": 35846,
+    "f5": -74119,
+    "i5": -1568,
+    "ratio5": -5.36,
+    "f20": 17999,
+    "i20": -40255,
+    "ratio20": -0.25,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-09-18",
+    "multiple": 5.46,
+    "dry": "2026-10-16",
+    "rs": 12.14,
+    "shrink": 86.7
+   }
+  },
+  "026960": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 6,
+    "institutionDays": 10,
+    "foreignDays": 10,
+    "f1": -29385,
+    "i1": -970,
+    "f5": -71946,
+    "i5": 13118,
+    "ratio5": -16.79,
+    "f20": -32331,
+    "i20": -23606,
+    "ratio20": -4.25,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "006040": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 2,
+    "institutionDays": 5,
+    "foreignDays": 15,
+    "f1": 4426,
+    "i1": -3237,
+    "f5": -12672,
+    "i5": 4121,
+    "ratio5": -3.33,
+    "f20": 145558,
+    "i20": -132348,
+    "ratio20": 1.24,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 3
+   }
+  },
+  "000150": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 4,
+    "institutionDays": 11,
+    "foreignDays": 10,
+    "f1": -13280,
+    "i1": 7789,
+    "f5": 25173,
+    "i5": -20124,
+    "ratio5": 0.84,
+    "f20": -65093,
+    "i20": 64760,
+    "ratio20": -0.01,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "013570": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 7,
+    "institutionDays": 11,
+    "foreignDays": 13,
+    "f1": 3610,
+    "i1": -13,
+    "f5": -10731,
+    "i5": 2925,
+    "ratio5": -4.33,
+    "f20": -2789,
+    "i20": 5838,
+    "ratio20": 0.38,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-01-09",
+    "multiple": 5.34,
+    "dry": "2026-04-03",
+    "held": "2026-07-16",
+    "rs": -1.65,
+    "shrink": 70.9,
+    "qualified": "2026-07-16"
+   }
+  },
+  "004990": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 3,
+    "institutionDays": 11,
+    "foreignDays": 11,
+    "f1": 39634,
+    "i1": -56219,
+    "f5": 55170,
+    "i5": -119155,
+    "ratio5": -4.11,
+    "f20": -34263,
+    "i20": 946689,
+    "ratio20": 8.81,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 4.26,
+    "rs": 6.4
+   }
+  },
+  "005990": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 1,
+    "institutionDays": 4,
+    "foreignDays": 6,
+    "f1": -329,
+    "i1": -10,
+    "f5": -172,
+    "i5": -10,
+    "ratio5": -1.47,
+    "f20": -22550,
+    "i20": 136,
+    "ratio20": -28.36,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-09-11",
+    "multiple": 3.2,
+    "dry": "2026-10-08",
+    "held": "2026-11-20",
+    "rs": -9.4,
+    "shrink": 78.5,
+    "qualified": "2026-11-20"
+   }
+  },
+  "138040": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 7,
+    "institutionDays": 15,
+    "foreignDays": 12,
+    "f1": -22740,
+    "i1": 33304,
+    "f5": -220181,
+    "i5": 225702,
+    "ratio5": 0.55,
+    "f20": 407909,
+    "i20": -201545,
+    "ratio20": 4.82,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "081660": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 2,
+    "institutionDays": 14,
+    "foreignDays": 6,
+    "f1": -12653,
+    "i1": 8349,
+    "f5": -70850,
+    "i5": 110140,
+    "ratio5": 5.24,
+    "f20": -91969,
+    "i20": 368037,
+    "ratio20": 9.08,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "107590": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 2,
+    "institutionDays": 7,
+    "foreignDays": 5,
+    "f1": 0,
+    "i1": 0,
+    "f5": 127,
+    "i5": 235,
+    "ratio5": 22.29,
+    "f20": 106,
+    "i20": -120,
+    "ratio20": -0.36,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "042370": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 0,
+    "institutionDays": 0,
+    "foreignDays": 12,
+    "f1": -9416,
+    "i1": 0,
+    "f5": -71171,
+    "i5": 0,
+    "ratio5": -5.09,
+    "f20": -33486,
+    "i20": -2001,
+    "ratio20": -0.2,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-01-09",
+    "multiple": 3.2,
+    "dry": "2026-06-12",
+    "rs": 14.4,
+    "shrink": 73.3
+   }
+  },
+  "028260": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 4,
+    "institutionDays": 16,
+    "foreignDays": 7,
+    "f1": -38839,
+    "i1": 121702,
+    "f5": -132482,
+    "i5": 212489,
+    "ratio5": 5.95,
+    "f20": -442962,
+    "i20": 558096,
+    "ratio20": 2.02,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "0126Z0": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 2,
+    "institutionDays": 9,
+    "foreignDays": 6,
+    "f1": -7259,
+    "i1": -679,
+    "f5": -41222,
+    "i5": -19357,
+    "ratio5": -33.3,
+    "f20": -92884,
+    "i20": 81605,
+    "ratio20": -1.2,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "000070": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 5,
+    "institutionDays": 15,
+    "foreignDays": 6,
+    "f1": -761,
+    "i1": -23,
+    "f5": -6619,
+    "i5": 3397,
+    "ratio5": -6.56,
+    "f20": -9478,
+    "i20": 22714,
+    "ratio20": 5.69,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "007540": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 7,
+    "institutionDays": 13,
+    "foreignDays": 10,
+    "f1": 183,
+    "i1": -28,
+    "f5": -2595,
+    "i5": 447,
+    "ratio5": -13.87,
+    "f20": -3246,
+    "i20": 690,
+    "ratio20": -2.61,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-02-06",
+    "multiple": 3.36,
+    "dry": "2026-04-30",
+    "held": "2026-07-16",
+    "rs": -2.41,
+    "shrink": 74.0,
+    "qualified": "2026-07-16"
+   }
+  },
+  "007860": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 3,
+    "institutionDays": 8,
+    "foreignDays": 9,
+    "f1": -1736,
+    "i1": -946,
+    "f5": -15637,
+    "i5": -23722,
+    "ratio5": -14.54,
+    "f20": -95182,
+    "i20": -4649,
+    "ratio20": -7.0,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-01-16",
+    "multiple": 13.33,
+    "dry": "2026-02-20",
+    "rs": 7.73,
+    "shrink": 73.3
+   }
+  },
+  "000180": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 8,
+    "institutionDays": 11,
+    "foreignDays": 10,
+    "f1": 2035,
+    "i1": 2597,
+    "f5": -6846,
+    "i5": 584,
+    "ratio5": -7.43,
+    "f20": 166,
+    "i20": 7565,
+    "ratio20": 1.19,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-11-06",
+    "multiple": 21.78,
+    "dry": "2026-12-04",
+    "rs": -5.94,
+    "shrink": 89.0
+   }
+  },
+  "001430": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 5,
+    "paired": 0,
+    "institutionDays": 11,
+    "foreignDays": 7,
+    "f1": -25161,
+    "i1": 20287,
+    "f5": 340066,
+    "i5": -382440,
+    "ratio5": -2.88,
+    "f20": 427739,
+    "i20": -543925,
+    "ratio20": -2.66,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 3
+   }
+  },
+  "058650": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 1,
+    "institutionDays": 11,
+    "foreignDays": 5,
+    "f1": -224,
+    "i1": -12,
+    "f5": -1137,
+    "i5": 1019,
+    "ratio5": -3.86,
+    "f20": -940,
+    "i20": 2390,
+    "ratio20": 6.57,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2025-12-26",
+    "multiple": 4.71,
+    "dry": "2026-08-07",
+    "held": "2026-08-07",
+    "rs": 5.65,
+    "shrink": 78.7,
+    "qualified": "2026-08-07"
+   }
+  },
+  "036830": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 5,
+    "institutionDays": 13,
+    "foreignDays": 10,
+    "f1": -5617,
+    "i1": 12812,
+    "f5": -5421,
+    "i5": 29799,
+    "ratio5": 18.37,
+    "f20": 6534,
+    "i20": 34882,
+    "ratio20": 5.52,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 0,
+    "burst": "2026-01-30",
+    "multiple": 10.34,
+    "dry": "2026-04-10",
+    "rs": -2.33,
+    "shrink": 79.1
+   }
+  },
+  "006880": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 5,
+    "institutionDays": 7,
+    "foreignDays": 12,
+    "f1": 4366,
+    "i1": -4,
+    "f5": 4623,
+    "i5": 0,
+    "ratio5": 4.1,
+    "f20": 9239,
+    "i20": 463,
+    "ratio20": 2.5,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-09-11",
+    "multiple": 9.34,
+    "dry": "2026-10-08",
+    "held": "2026-10-30",
+    "rs": 14.86,
+    "shrink": 93.4,
+    "qualified": "2026-10-30"
+   }
+  },
+  "055550": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 3,
+    "institutionDays": 14,
+    "foreignDays": 7,
+    "f1": -5279,
+    "i1": 11552,
+    "f5": -835647,
+    "i5": 481870,
+    "ratio5": -5.9,
+    "f20": -2282695,
+    "i20": 1673693,
+    "ratio20": -2.83,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "036710": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 7,
+    "institutionDays": 16,
+    "foreignDays": 9,
+    "f1": 2550,
+    "i1": 93345,
+    "f5": 142995,
+    "i5": 225319,
+    "ratio5": 9.6,
+    "f20": -370101,
+    "i20": 1216193,
+    "ratio20": 3.24,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 4,
+    "burst": "2026-11-13",
+    "multiple": 12.6,
+    "rs": 15.31
+   }
+  },
+  "002790": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 17,
+    "paired": 4,
+    "institutionDays": 9,
+    "foreignDays": 15,
+    "f1": 12022,
+    "i1": -32969,
+    "f5": 39215,
+    "i5": -42003,
+    "ratio5": -0.47,
+    "f20": 310636,
+    "i20": -67420,
+    "ratio20": 10.27,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "054800": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 3,
+    "institutionDays": 6,
+    "foreignDays": 9,
+    "f1": -44,
+    "i1": 0,
+    "f5": -431,
+    "i5": 0,
+    "ratio5": -7.14,
+    "f20": 1550,
+    "i20": -38,
+    "ratio20": 2.53,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "007460": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 3,
+    "institutionDays": 8,
+    "foreignDays": 13,
+    "f1": 11066,
+    "i1": -8,
+    "f5": 12073,
+    "i5": 551,
+    "ratio5": 5.15,
+    "f20": 315126,
+    "i20": 50,
+    "ratio20": 10.66,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-08-28",
+    "multiple": 12.07,
+    "dry": "2026-09-23",
+    "rs": -16.26,
+    "shrink": 81.3
+   }
+  },
+  "086520": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 5,
+    "institutionDays": 12,
+    "foreignDays": 9,
+    "f1": -51127,
+    "i1": 36704,
+    "f5": -133606,
+    "i5": -15236,
+    "ratio5": -6.18,
+    "f20": 34950,
+    "i20": 186930,
+    "ratio20": 1.67,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-01-30",
+    "multiple": 3.62,
+    "dry": "2026-02-27",
+    "rs": -4.05,
+    "shrink": 73.9
+   }
+  },
+  "009970": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 11,
+    "f1": -785,
+    "i1": 1288,
+    "f5": 384,
+    "i5": -2695,
+    "ratio5": -3.61,
+    "f20": -80,
+    "i20": 3184,
+    "ratio20": 1.03,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "001800": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 5,
+    "institutionDays": 11,
+    "foreignDays": 10,
+    "f1": -6032,
+    "i1": 4208,
+    "f5": -77712,
+    "i5": 62899,
+    "ratio5": -3.07,
+    "f20": 7553,
+    "i20": 49479,
+    "ratio20": 2.88,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "316140": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 8,
+    "f1": -98454,
+    "i1": -487673,
+    "f5": -510577,
+    "i5": -1630056,
+    "ratio5": -18.2,
+    "f20": -10301,
+    "i20": -2620413,
+    "ratio20": -6.46,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "072470": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 0,
+    "institutionDays": 0,
+    "foreignDays": 9,
+    "f1": -884,
+    "i1": 0,
+    "f5": -1856,
+    "i5": 0,
+    "ratio5": -6.17,
+    "f20": 14498,
+    "i20": 0,
+    "ratio20": 4.45,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "032940": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 4,
+    "institutionDays": 6,
+    "foreignDays": 11,
+    "f1": 23142,
+    "i1": -149,
+    "f5": 15456,
+    "i5": -21505,
+    "ratio5": -1.05,
+    "f20": -93125,
+    "i20": -20334,
+    "ratio20": -1.72,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-08-28",
+    "multiple": 4.66,
+    "dry": "2026-10-23",
+    "rs": 1.86,
+    "shrink": 73.1
+   }
+  },
+  "030530": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 6,
+    "institutionDays": 6,
+    "foreignDays": 10,
+    "f1": 169237,
+    "i1": 36330,
+    "f5": -23921,
+    "i5": 181331,
+    "ratio5": 1.37,
+    "f20": -707951,
+    "i20": -1017084,
+    "ratio20": -2.23,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": false,
+    "bursts": 2,
+    "burst": "2026-09-04",
+    "multiple": 3.09,
+    "dry": "2026-10-23",
+    "held": "2026-10-30",
+    "rs": -17.8,
+    "shrink": 70.3,
+    "qualified": "2026-10-30"
+   }
+  },
+  "078070": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 14,
+    "institutionDays": 16,
+    "foreignDays": 15,
+    "f1": 6816,
+    "i1": 800,
+    "f5": 19180,
+    "i5": 4042,
+    "ratio5": 36.91,
+    "f20": 60463,
+    "i20": 8441,
+    "ratio20": 17.35,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "000700": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 2,
+    "institutionDays": 15,
+    "foreignDays": 5,
+    "f1": 2886,
+    "i1": 117656,
+    "f5": -858470,
+    "i5": 4689850,
+    "ratio5": 68.5,
+    "f20": -904739,
+    "i20": 4709753,
+    "ratio20": 60.84,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": true,
+    "bursts": 3,
+    "burst": "2026-02-13",
+    "multiple": 4.39,
+    "dry": "2026-07-24",
+    "held": "2026-07-24",
+    "rs": 93.31,
+    "shrink": 71.4,
+    "qualified": "2026-07-24"
+   }
+  },
+  "039020": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 5,
+    "institutionDays": 11,
+    "foreignDays": 10,
+    "f1": -1442,
+    "i1": 26950,
+    "f5": 3853,
+    "i5": 44243,
+    "ratio5": 7.4,
+    "f20": -135355,
+    "i20": 14734,
+    "ratio20": -2.97,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 7.37,
+    "rs": -6.66
+   }
+  },
+  "088390": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 11,
+    "paired": 0,
+    "institutionDays": 0,
+    "foreignDays": 11,
+    "f1": 258,
+    "i1": 0,
+    "f5": 1018,
+    "i5": 0,
+    "ratio5": 5.52,
+    "f20": -18738,
+    "i20": 0,
+    "ratio20": -6.62,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "035810": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 1,
+    "institutionDays": 3,
+    "foreignDays": 7,
+    "f1": 14364,
+    "i1": -4221,
+    "f5": 81521,
+    "i5": -165747,
+    "ratio5": -10.37,
+    "f20": 132250,
+    "i20": -261025,
+    "ratio20": -3.34,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": false,
+    "bursts": 3,
+    "burst": "2026-02-27",
+    "multiple": 23.17,
+    "dry": "2026-03-27",
+    "held": "2026-07-24",
+    "rs": -3.45,
+    "shrink": 81.7,
+    "qualified": "2026-07-24"
+   }
+  },
+  "000230": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 3,
+    "institutionDays": 7,
+    "foreignDays": 9,
+    "f1": -116,
+    "i1": -2,
+    "f5": 7683,
+    "i5": -1,
+    "ratio5": 17.23,
+    "f20": 6277,
+    "i20": 16,
+    "ratio20": 3.36,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "015860": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 6,
+    "institutionDays": 15,
+    "foreignDays": 9,
+    "f1": -679,
+    "i1": -3967,
+    "f5": 12255,
+    "i5": 20804,
+    "ratio5": 8.91,
+    "f20": 99556,
+    "i20": 137143,
+    "ratio20": 9.11,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 0
+   }
+  },
+  "002620": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 8,
+    "institutionDays": 10,
+    "foreignDays": 15,
+    "f1": 182,
+    "i1": -8,
+    "f5": 1375,
+    "i5": 1759,
+    "ratio5": 22.56,
+    "f20": 1242,
+    "i20": 2163,
+    "ratio20": 5.41,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-02-27",
+    "multiple": 46.8,
+    "dry": "2026-03-27",
+    "held": "2026-07-24",
+    "rs": 0.41,
+    "shrink": 90.2,
+    "qualified": "2026-07-24"
+   }
+  },
+  "001630": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 5,
+    "paired": 2,
+    "institutionDays": 6,
+    "foreignDays": 9,
+    "f1": 294,
+    "i1": -214,
+    "f5": -1671,
+    "i5": 727,
+    "ratio5": -10.55,
+    "f20": -946,
+    "i20": -7800,
+    "ratio20": -11.12,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "100250": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 4,
+    "institutionDays": 11,
+    "foreignDays": 11,
+    "f1": 12993,
+    "i1": -5151,
+    "f5": -102555,
+    "i5": 104148,
+    "ratio5": 0.06,
+    "f20": -94325,
+    "i20": 108622,
+    "ratio20": 0.29,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 0,
+    "burst": "2026-10-23",
+    "multiple": 65.03,
+    "dry": "2026-11-20",
+    "held": "2026-11-27",
+    "rs": 10.53,
+    "shrink": 87.8,
+    "qualified": "2026-12-11"
+   }
+  },
+  "278280": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 5,
+    "institutionDays": 10,
+    "foreignDays": 9,
+    "f1": -3464,
+    "i1": 5216,
+    "f5": -1878,
+    "i5": 6374,
+    "ratio5": 7.28,
+    "f20": -27543,
+    "i20": -13537,
+    "ratio20": -8.89,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 0,
+    "burst": "2026-01-30",
+    "multiple": 3.61,
+    "dry": "2026-03-13",
+    "rs": -16.57,
+    "shrink": 71.8
+   }
+  },
+  "063080": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 3,
+    "institutionDays": 5,
+    "foreignDays": 12,
+    "f1": -547,
+    "i1": -2904,
+    "f5": -8539,
+    "i5": -2904,
+    "ratio5": -16.45,
+    "f20": 22789,
+    "i20": -7619,
+    "ratio20": 3.64,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-01-23",
+    "multiple": 5.43,
+    "dry": "2026-03-27",
+    "rs": -28.53,
+    "shrink": 74.2
+   }
+  },
+  "044820": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 15,
+    "paired": 9,
+    "institutionDays": 12,
+    "foreignDays": 15,
+    "f1": 3751,
+    "i1": 613,
+    "f5": 6221,
+    "i5": -3249,
+    "ratio5": 2.77,
+    "f20": 53849,
+    "i20": 13809,
+    "ratio20": 16.22,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-05-08",
+    "multiple": 8.77,
+    "dry": "2026-06-05",
+    "held": "2026-07-16",
+    "rs": 19.19,
+    "shrink": 74.7,
+    "qualified": "2026-07-16"
+   }
+  },
+  "002020": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 1,
+    "institutionDays": 9,
+    "foreignDays": 5,
+    "f1": 22108,
+    "i1": 373,
+    "f5": -58986,
+    "i5": -1415,
+    "ratio5": -14.2,
+    "f20": -333422,
+    "i20": -41693,
+    "ratio20": -14.89,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 2,
+    "burst": "2026-12-11",
+    "multiple": 12.8,
+    "rs": 2.96
+   }
+  },
+  "024720": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 19,
+    "paired": 10,
+    "institutionDays": 10,
+    "foreignDays": 19,
+    "f1": -904,
+    "i1": -17,
+    "f5": 74959,
+    "i5": 5959,
+    "ratio5": 37.1,
+    "f20": 316391,
+    "i20": 62436,
+    "ratio20": 35.05,
+    "joint": true
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 2,
+    "burst": "2026-05-15",
+    "multiple": 3.55,
+    "dry": "2026-06-12",
+    "held": "2026-07-24",
+    "rs": 17.89,
+    "shrink": 70.0,
+    "qualified": "2026-07-24"
+   }
+  },
+  "192400": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 2,
+    "institutionDays": 9,
+    "foreignDays": 8,
+    "f1": 1136,
+    "i1": 2200,
+    "f5": -1242,
+    "i5": -10489,
+    "ratio5": -10.48,
+    "f20": -50272,
+    "i20": 12481,
+    "ratio20": -8.72,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "005740": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 3,
+    "institutionDays": 8,
+    "foreignDays": 6,
+    "f1": -1358,
+    "i1": -7,
+    "f5": -10853,
+    "i5": -116,
+    "ratio5": -1.98,
+    "f20": -12731,
+    "i20": -167,
+    "ratio20": -1.59,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 3.29,
+    "rs": 5.66
+   }
+  },
+  "363280": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 4,
+    "institutionDays": 9,
+    "foreignDays": 7,
+    "f1": 1300,
+    "i1": -43,
+    "f5": -10260,
+    "i5": -129,
+    "ratio5": -1.42,
+    "f20": -44909,
+    "i20": 9566,
+    "ratio20": -2.84,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-02-27",
+    "multiple": 4.1,
+    "dry": "2026-04-24",
+    "held": "2026-07-24",
+    "rs": -1.83,
+    "shrink": 71.9,
+    "qualified": "2026-07-24"
+   }
+  },
+  "010770": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 8,
+    "paired": 1,
+    "institutionDays": 4,
+    "foreignDays": 8,
+    "f1": 1885,
+    "i1": 0,
+    "f5": 683,
+    "i5": 5,
+    "ratio5": 2.44,
+    "f20": 8939,
+    "i20": -37,
+    "ratio20": 5.46,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "017810": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 6,
+    "institutionDays": 9,
+    "foreignDays": 13,
+    "f1": -7431,
+    "i1": -18,
+    "f5": -12504,
+    "i5": -20119,
+    "ratio5": -27.32,
+    "f20": 56202,
+    "i20": -29995,
+    "ratio20": 6.09,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "005810": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 4,
+    "institutionDays": 10,
+    "foreignDays": 9,
+    "f1": -138,
+    "i1": 1797,
+    "f5": -26207,
+    "i5": 11328,
+    "ratio5": -13.51,
+    "f20": -12269,
+    "i20": -6723,
+    "ratio20": -4.26,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 3.4,
+    "rs": -1.16
+   }
+  },
+  "031980": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 0,
+    "institutionDays": 9,
+    "foreignDays": 10,
+    "f1": -26979,
+    "i1": 79899,
+    "f5": -61998,
+    "i5": 189793,
+    "ratio5": 13.54,
+    "f20": -106750,
+    "i20": 100195,
+    "ratio20": -0.17,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "086790": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 3,
+    "institutionDays": 9,
+    "foreignDays": 10,
+    "f1": -33214,
+    "i1": 15863,
+    "f5": 113659,
+    "i5": -507121,
+    "ratio5": -5.28,
+    "f20": 243237,
+    "i20": -882612,
+    "ratio20": -3.15,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 1
+   }
+  },
+  "003380": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 13,
+    "paired": 5,
+    "institutionDays": 17,
+    "foreignDays": 7,
+    "f1": -110110,
+    "i1": 91985,
+    "f5": -350622,
+    "i5": 242473,
+    "ratio5": -3.35,
+    "f20": -418944,
+    "i20": 1419870,
+    "ratio20": 5.79,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 2,
+    "burst": "2026-12-11",
+    "multiple": 3.96,
+    "rs": -0.17
+   }
+  },
+  "000140": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 9,
+    "paired": 5,
+    "institutionDays": 10,
+    "foreignDays": 9,
+    "f1": -2651,
+    "i1": 2519,
+    "f5": -18706,
+    "i5": -5007,
+    "ratio5": -32.22,
+    "f20": -21574,
+    "i20": 8036,
+    "ratio20": -2.43,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-12-11",
+    "multiple": 3.42,
+    "rs": -3.89
+   }
+  },
+  "071050": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 3,
+    "institutionDays": 14,
+    "foreignDays": 9,
+    "f1": -3500,
+    "i1": 34061,
+    "f5": -381127,
+    "i5": 388677,
+    "ratio5": 0.59,
+    "f20": -298776,
+    "i20": 507841,
+    "ratio20": 3.82,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "000240": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 1,
+    "institutionDays": 11,
+    "foreignDays": 8,
+    "f1": -224,
+    "i1": 15432,
+    "f5": -47792,
+    "i5": 63126,
+    "ratio5": 1.8,
+    "f20": -359861,
+    "i20": 352260,
+    "ratio20": -0.25,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": false,
+    "bursts": 2
+   }
+  },
+  "006200": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 1,
+    "paired": 0,
+    "institutionDays": 1,
+    "foreignDays": 2,
+    "f1": -2072,
+    "i1": 0,
+    "f5": -11303,
+    "i5": 0,
+    "ratio5": -15.19,
+    "f20": -49548,
+    "i20": -1926,
+    "ratio20": -11.51,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "008930": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 16,
+    "paired": 8,
+    "institutionDays": 10,
+    "foreignDays": 18,
+    "f1": 13694,
+    "i1": -38197,
+    "f5": 120258,
+    "i5": -20492,
+    "ratio5": 11.07,
+    "f20": 788857,
+    "i20": -340411,
+    "ratio20": 11.8,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 0,
+    "burst": "2026-02-06",
+    "multiple": 3.21,
+    "dry": "2026-04-24",
+    "held": "2026-07-24",
+    "rs": 14.67,
+    "shrink": 71.5,
+    "qualified": "2026-07-24"
+   }
+  },
+  "016450": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 7,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 3,
+    "f1": -415,
+    "i1": -19,
+    "f5": -8808,
+    "i5": 10679,
+    "ratio5": 3.8,
+    "f20": -18915,
+    "i20": 11863,
+    "ratio20": -3.96,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 3,
+    "repeat": null,
+    "bursts": null,
+    "burst": "2026-02-27",
+    "multiple": 7.2,
+    "dry": "2026-04-30",
+    "held": "2026-07-24",
+    "rs": -1.21,
+    "shrink": 76.6,
+    "qualified": "2026-07-24"
+   }
+  },
+  "004150": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 4,
+    "institutionDays": 9,
+    "foreignDays": 9,
+    "f1": 7047,
+    "i1": -228,
+    "f5": -7566,
+    "i5": -1822,
+    "ratio5": -1.96,
+    "f20": -85434,
+    "i20": 29972,
+    "ratio20": -1.52,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": true,
+    "bursts": 2,
+    "burst": "2026-12-11",
+    "multiple": 7.11,
+    "rs": 8.4
+   }
+  },
+  "003480": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 2,
+    "institutionDays": 10,
+    "foreignDays": 5,
+    "f1": -2032,
+    "i1": -11,
+    "f5": -6114,
+    "i5": 3284,
+    "ratio5": -2.41,
+    "f20": -65688,
+    "i20": -17044,
+    "ratio20": -13.44,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "180640": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 7,
+    "institutionDays": 9,
+    "foreignDays": 13,
+    "f1": -1386,
+    "i1": 5762,
+    "f5": 40857,
+    "i5": 43049,
+    "ratio5": 10.77,
+    "f20": 597062,
+    "i20": -523670,
+    "ratio20": 1.15,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 2,
+    "repeat": false,
+    "bursts": 3,
+    "burst": "2026-11-06",
+    "multiple": 18.5,
+    "dry": "2026-12-18",
+    "rs": -32.85,
+    "shrink": 73.7
+   }
+  },
+  "000880": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 2,
+    "institutionDays": 17,
+    "foreignDays": 4,
+    "f1": 4350,
+    "i1": 5702,
+    "f5": 36171,
+    "i5": -9105,
+    "ratio5": 4.12,
+    "f20": -580447,
+    "i20": 521306,
+    "ratio20": -1.82,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "034810": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 12,
+    "paired": 2,
+    "institutionDays": 3,
+    "foreignDays": 14,
+    "f1": 1254,
+    "i1": -4,
+    "f5": 918,
+    "i5": -129,
+    "ratio5": 1.27,
+    "f20": 15609,
+    "i20": -23018,
+    "ratio20": -1.74,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "012330": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 1,
+    "institutionDays": 15,
+    "foreignDays": 4,
+    "f1": -79992,
+    "i1": 238679,
+    "f5": -312936,
+    "i5": 614340,
+    "ratio5": 11.48,
+    "f20": -630760,
+    "i20": 857305,
+    "ratio20": 2.89,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": true,
+    "bursts": 3
+   }
+  },
+  "005440": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 6,
+    "paired": 1,
+    "institutionDays": 8,
+    "foreignDays": 9,
+    "f1": 55142,
+    "i1": -80249,
+    "f5": -10383,
+    "i5": -115932,
+    "ratio5": -12.95,
+    "f20": -1457721,
+    "i20": 1257448,
+    "ratio20": -3.11,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 1,
+    "repeat": false,
+    "bursts": 1,
+    "burst": "2026-12-11",
+    "multiple": 3.31,
+    "rs": -5.24
+   }
+  },
+  "227840": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 5,
+    "institutionDays": 10,
+    "foreignDays": 8,
+    "f1": -631,
+    "i1": 241,
+    "f5": -2466,
+    "i5": -92,
+    "ratio5": -7.06,
+    "f20": -904,
+    "i20": 5353,
+    "ratio20": 2.29,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  },
+  "004800": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 10,
+    "paired": 3,
+    "institutionDays": 15,
+    "foreignDays": 5,
+    "f1": 541,
+    "i1": -1485,
+    "f5": -13783,
+    "i5": 13984,
+    "ratio5": 0.2,
+    "f20": -409061,
+    "i20": 409710,
+    "ratio20": 0.06,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 4,
+    "repeat": false,
+    "bursts": 2,
+    "burst": "2026-04-30",
+    "multiple": 4.4,
+    "dry": "2026-06-19",
+    "held": "2026-11-27",
+    "rs": 21.72,
+    "shrink": 72.5,
+    "qualified": "2026-11-27"
+   }
+  },
+  "084110": {
+   "flow": {
+    "date": "2026-12-21",
+    "positive": 14,
+    "paired": 11,
+    "institutionDays": 15,
+    "foreignDays": 13,
+    "f1": 1278,
+    "i1": 141,
+    "f5": -1367,
+    "i5": 653,
+    "ratio5": -1.36,
+    "f20": 24911,
+    "i20": 9556,
+    "ratio20": 9.33,
+    "joint": false
+   },
+   "chart": {
+    "date": "2026-12-18",
+    "phase": 0,
+    "repeat": null,
+    "bursts": null
+   }
+  }
+ }
+}
