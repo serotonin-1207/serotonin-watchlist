@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
+      - run: python sector_pulse.py
       - run: python -c "from build import add_leader_risk; add_leader_risk('lead/data.json', 'data.json')"
       - run: python build.py seongjin/watchlist.json seongjin/data.json
       - run: python build.py keunyong/watchlist.json keunyong/data.json
@@ -49,6 +50,7 @@ jobs:
       - run: |
           mkdir -p _site/watch _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
           cp index.html data.json us-rates.json krw.js stock-risk.js valuation.json valuation.js valuation.css _site/
+          cp sector-life.json _site/
           python -c "from pathlib import Path; from build import watch_page; Path('_site/watch/index.html').write_text(watch_page(Path('index.html').read_text(encoding='utf-8')),encoding='utf-8')"
           cp davars-KR.json davars-US.json _site/
           cp -r guide opening opening.json desk.css desk.js shell.js _site/
@@ -86,7 +88,7 @@ jobs:
           for route in guide opening bongsoo keunyong seongjin; do
             sed -i 's|src="../shell.js"|src="../shell.js?v=macro-1"|' "_site/$route/index.html"
           done
-          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=holdings-2@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=life-1@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

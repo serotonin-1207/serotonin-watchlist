@@ -1278,6 +1278,7 @@ async function boot() {
     }
   }
   if (!THEME_PAGE) window.Desk?.prepare?.(D);
+  if (SECTOR_EMBED || HOME_PAGE) window.Desk?.startLife?.();
   if (SECTOR_EMBED) drawSide();
   else if (HOME_PAGE) {
     window.Desk?.sync();

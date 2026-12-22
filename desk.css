@@ -106,6 +106,27 @@ html[data-sero=dark][data-sero-palette]{
 [data-mark="observe"]{--mark:var(--line)}
 [data-mark="observe"] .interestOpen span{color:var(--sub)}
 .watchdesk .interestList{display:grid;gap:6px;margin:5px 0 14px}
+.lifeBoard{display:grid;gap:6px;min-width:0;line-height:1.45;color:var(--text);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);word-break:keep-all;overflow-wrap:anywhere}
+.lifeBoard :is(header,.lifeFooter,.lifeNames,.lifeTabs){display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lifeBoard header small{margin-left:auto}
+.watchdesk .lifeBoard header{width:100%;padding:0;margin:0}
+.lifeBoard article{padding:8px 0 2px;border-top:1px solid var(--line)}
+.lifeBoard article>div{font-size:12px;margin-top:4px}
+.lifeBoard [data-life]{--ink:var(--sub)}
+.lifeBoard [data-life=start]{--ink:#23ac92}
+.lifeBoard [data-life=grow]{--ink:#209d6b}
+.lifeBoard [data-life=steady]{--ink:#5690e8}
+.lifeBoard [data-life=hot]{--ink:#e88730}
+.lifeBoard [data-life=fade]{--ink:#e46272}
+.lifeBoard :is(button,a,.lifeTag){min-width:0;padding:4px 6px;font:inherit;font-size:12px;border-radius:6px;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;text-decoration:none}
+.lifeBoard .lifeTag,.lifeBoard button[aria-pressed=true],.lifeBoard :is(button,a):hover{border-color:var(--ink,var(--accent));background:color-mix(in srgb,var(--ink,var(--accent)) 14%,transparent)}
+.lifeBoard .lifeTag{font-weight:bold;cursor:default;padding:1px 5px}
+.lifeBoard .lifeTabs button{flex:auto;min-height:32px;border-bottom:2px solid var(--ink)}
+.lifeBoard .lifeFooter{justify-content:space-between}
+.lifeBoard .lifeFooter button{font-size:12px;color:var(--sub)}
+.lifeBoard .lifeHelp{font-size:12px;line-height:1.65}
+.lifeBoard .lifeNames a{font-size:12px;max-width:100%}
+@media(max-width:600px){.lifeBoard :is(button,a){min-height:34px;display:inline-flex;align-items:center;justify-content:center}}
 .dnSignals{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-align:left;min-width:0}
 .dnSignals a{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-height:36px;font-size:13px;color:inherit;text-decoration:none}
 .dnSignals a+a{border-top:1px solid var(--line)}

@@ -288,6 +288,72 @@ window.Desk = (() => {
       <p>실제 돌파에 가까운 후보는 다바스 V5 탭에서 확인하세요.</p>`;
     if(scan.baseInfo)mountBase(panel.querySelector(".dbBase"),m,scan,requested,charts);
   }
+  const lifeData={},lifeChoice={},lifeHelp={};
+  function lifeBoard(m){
+    const view=lifeData[m];
+    if(!view)return "";
+    const phases=["탄생","확산","성숙","과열","쇠퇴"];
+    const colors=["start","grow","steady","hot","fade"];
+    const phaseId=p=>colors[phases.indexOf(p)]||"wait";
+    const groups=view.groups,active=groups.filter(g=>g.age);
+    const filter=lifeChoice[m]||"요약";
+    const list=filter==="요약"?active.slice(0,3):filter==="전체"?groups:active.filter(x=>x.phase===filter);
+    const quote=Date.parse(view.at), ago=Date.now()-quote;
+    const stamp=view.at?`${kstStamp(quote).slice(0,11)} KST · ${ago>6*60000?"장중 기록":"장중 잠정"}`:`${view.date.slice(5)} 종가 확정`;
+    const chip=(p,n)=>`<button type="button" data-life-filter="${p}" data-market="${m}" data-life="${phaseId(p)}" aria-pressed="${p===filter}">${p}${n==null?"":" "+n}</button>`;
+    const rows=list.map(g=>{
+      const title=`<b>${esc(g.name)}</b><span class="lifeTag" data-life="${phaseId(g.phase)}">${esc(g.phase)}</span>`;
+      if(!g.age)return `<article><header>${title}<small>${g.n}/${g.total}종목</small></header></article>`;
+      const candidates=g.leaders.map(z=>`<a target="_top" href="watch/?market=${m}&amp;q=${encodeURIComponent(z.code)}" title="${z.new?"첫 돌파":z.held?"돌파선 유지":"돌파선 이탈"}">${z.new?"＋":""}${esc(z.name)}</a>`).join(" ");
+      return `<article><header>${title}<small>${esc(g.start.slice(5))}부터 ${g.age}일째</small></header>
+        <div>오늘 돌파 <b>${g.hits}</b> · 신규 <b>${g.fresh}</b> · 누적 <b>${g.count}/${g.total}</b></div>
+        <small>돌파선 유지 ${g.held}/${g.count} · 5일 상대강도 ${g.rs>0?"+":""}${g.rs}%p</small>
+        ${candidates?`<div class="lifeNames">${candidates}</div>`:""}</article>`;
+    }).join("");
+    return `<section class="lifeBoard" aria-label="전 종목 주도섹터 흐름">
+      <header><b>주도섹터 흐름</b><small>${esc(stamp)}</small></header>
+      <small>${m==="KR"?"국내":"미국"} 전 종목 · ${view.valid.toLocaleString()} / ${view.total.toLocaleString()} 집계 · ${esc(view.source)}</small>
+      <div class="lifeTabs">${phases.map(p=>chip(p,active.filter(x=>x.phase===p).length)).join("")}${chip("전체",groups.length)}</div>
+      ${rows||'<small>해당 단계의 섹터가 없습니다.</small>'}
+      <div class="lifeFooter"><button type="button" data-life-help="${m}" aria-expanded="${!!lifeHelp[m]}">판정 기준 ${lifeHelp[m]?"접기":"보기"}</button>
+      ${filter!=="요약"?chip("요약"):'<small>종목을 누르면 차트로 이동</small>'}</div>
+      ${lifeHelp[m]?`<div class="lifeHelp">정규장 중 약 2분마다 확인합니다. 시세와 게시가 지연될 수 있습니다. 누적 거래량이 직전 50일 평균의 1.3배 이상이고 직전 20일 고점을 넘으면 돌파로 셉니다. 종가 집계 전에는 취소될 수 있습니다.<br>
+      <b>탄생</b> 같은 날 2종목 이상이면서 섹터의 5% 이상 돌파, 절반 이상 상승, 5일 수익률 중앙값이 시장 중앙값 이상이거나 돌파 비율 15% 이상입니다.<br>
+      <b>확산</b> 첫날보다 돌파 종목이 늘었습니다. ＋는 이번 흐름에서 처음 돌파한 종목입니다. 유지 수는 첫 돌파선을 지킨 종목 수입니다.<br>
+      <b>성숙</b> 누적 60% 이상 또는 10거래일 경과 시점부터, <b>과열</b> 누적 80% 이상부터입니다. 과열은 자동 매도 신호가 아닙니다.<br>
+      <b>쇠퇴</b> 5일 상대강도가 음수이고 20일선 위 비율 40% 미만 또는 돌파선 유지율 50% 미만인 약세가 이틀 지속된 경우입니다. 두 비율 중 하나가 60% 미만이면 신규 돌파가 10일 없고 상대강도가 음수이거나 20일간 신규가 없어도 해당합니다.<br>
+      5종목 미만이거나 장중 시세 확보율이 85% 미만이면 판정을 보류합니다. 미분류 ${view.unclassified}종목은 시장 비교에만 씁니다. 아래 ETF·감시종목 신호는 각각 표본이 다릅니다.</div>`:""}
+    </section>`;
+}
+  function startLife(){
+    if(location.protocol==="file:")return;
+    const raw="https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/";
+    let busy=false, cycles=0;
+    async function poll(){
+      if(document.hidden||busy)return;
+      busy=true;
+      const urls=[raw+"sector-pulse/sector-life.json?t="+Math.floor(Date.now()/60000)];
+      if(cycles%10===0)urls.push(raw+"search/sector-life.json?t="+Math.floor(Date.now()/600000));
+      if(!cycles++)urls.push("sector-life.json");
+      try{
+        await Promise.all(urls.map(async url=>{
+          try{
+            const res=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+            if(!res.ok)return;
+            const payload=await res.json();
+            for(const m of ["KR","US"]){
+              const cur=lifeData[m],next=payload[m];
+              if(!Array.isArray(next?.groups)||!next.date||!next.total)continue;
+              if(!cur||next.date>cur.date||(next.date===cur.date&&cur.at&&(!next.at||Date.parse(next.at)>Date.parse(cur.at))))lifeData[m]=next;
+            }
+          }catch{}
+        }));
+      }finally{busy=false;drawSectorViews()}
+    }
+    document.addEventListener("visibilitychange",poll);
+    setInterval(poll,60000);
+    poll();
+}
   function interests(m,funds,uses,themes=[]){
     const w=waves[m], marks=new Map(), links=[];
     if(!w)return {marks,html:""};
@@ -299,7 +365,7 @@ window.Desk = (() => {
         ${stageLink(" cardStageGuide")}
         <small class="interestStats"><strong>2단계 종목 ${two}/${total}</strong><span class="interestSource">${source}</span></small>
         <i aria-hidden="true">›</i>
-        <div class="interestDetails">${details}</div>
+        <div class="interestDetails">${lifeData[m]?.groups?.filter(g=>g.name===name&&g.age).map(g=>`<b>전 종목 · ${esc(g.phase)} · 탄생 후 ${g.age}일째</b>`).join("")||""}${details}</div>
       </div>`;
     const groupNames=new Set(themes.map(x=>x.sector));
     const themeCodes=new Set(themes.map(x=>x.code));
@@ -352,6 +418,7 @@ window.Desk = (() => {
       : `‘부상’은 최근 수익률과 상승 종목 수로 판단합니다. ${stageLink()} 옆 숫자는 와인스타인 2단계에 있는 종목 수입니다.`;
     const html=`<section class="interestList" aria-label="관심 섹터">
       <div><b>관심 섹터</b><small class="interestTime">${esc(stamp)}</small></div>
+      ${lifeBoard(m)}
       <p class="interestIntro">${intro}</p>
       ${accumulationLinks(m)}
       ${links.join("")||'<small>현재 조건을 충족한 섹터가 없습니다.</small>'}</section>`;
@@ -452,6 +519,14 @@ window.Desk = (() => {
   }
   function mountSectorLinks() {
     document.addEventListener("click", event => {
+      const life=event.target.closest("[data-life-filter],[data-life-help]");
+      if(life){
+        const m=life.dataset.lifeHelp||life.dataset.market;
+        if(life.dataset.lifeHelp)lifeHelp[m]=!lifeHelp[m];
+        else lifeChoice[m]=lifeChoice[m]===life.dataset.lifeFilter?"요약":life.dataset.lifeFilter;
+        drawSectorViews();
+        return;
+      }
       const button = event.target.closest(".interestOpen,[data-interest-fund]");
       const card = button?.closest(".interest");
       if (!card) return;
@@ -922,5 +997,5 @@ window.Desk = (() => {
       if(e.target.closest("[data-go]"))shortlist.open=false;
     });
   }
-  return {mount,mountStockSearch,rateView,pressure,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
+  return {mount,startLife,mountStockSearch,rateView,pressure,showRates,prepare,updateSectors,sync,breadth,levels,status,ftd,interests,signalCodes,fundSignals,homeSection,showWaves,mountSectorLinks,showAccumulation};
 })();

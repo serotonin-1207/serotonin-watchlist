@@ -360,6 +360,7 @@ def run(out, only=None, now=None, log=print):
 
     # Store only index members, reuse the completed bars already downloaded here.
     member_bars = {}
+    life_bars = {"KR":{}, "US":{}}
     try:
         import us_market
         spec = us_market.current_groups(get, log) if not only and __name__ == "__main__" else us_market.groups()
@@ -375,6 +376,8 @@ def run(out, only=None, now=None, log=print):
             bars = finished(kr_bars(item["code"]) if region == "KR" else us_bars(item["code"]), region, now)
             if not bars:
                 return None
+            if not only and not item.get("etf") and len(bars)>=51:
+                life_bars[region][item["code"].replace(".","-")] = bars[-65:]
             if region == "US" and item["code"].replace(".", "-") in members:
                 member_bars[item["code"].replace(".", "-")] = bars
             f = judge(item, bars, bench.get(item["ex"] if region == "KR" else "US", []), now)
@@ -388,6 +391,13 @@ def run(out, only=None, now=None, log=print):
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(one, items))
+    if not only:
+        try:
+            import sector_pulse
+            sector_pulse.save_close(out,life_bars,bench)
+        except Exception as exc:
+            log(f"::warning::Sector close unavailable: {type(exc).__name__}")
+    life_bars.clear()
     if not only and members:
         dest = out / "us-market.json"
         try:

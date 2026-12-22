@@ -1,0 +1,25 @@
+name: Sector pulse
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 23 * * 0-4"
+    - cron: "17 0,2,4,6 * * 1-5"
+    - cron: "17 13,14,16,18,20 * * 1-5"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sector-pulse
+  cancel-in-progress: false
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: gh auth setup-git && python -u sector_pulse.py --serve
+        env:
+          GH_TOKEN: ${{ github.token }}
