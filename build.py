@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +29,7 @@ KST = ZoneInfo("Asia/Seoul")
 US_EASTERN = ZoneInfo("America/New_York")
 THEME_PAGES = {
     "robot": ("로봇", "KR"),
+    "holdings": ("지주사", "KR"),
     "chip-ip": ("반도체 IP", "US"),
     "chip-security": ("보안반도체", "US"),
 }
@@ -266,6 +268,9 @@ def figures(item, days, now=None):
         if len(last20) == 20 and all(day.get("high", 0) > 0 for day in last20):
             out["high20"] = max(day["high"] for day in last20)
     out.pop("day_change", None)
+    if item.get("holding_sector"):
+        for period in (5, 20):
+            out[f"ret{period}"] = _pct(last, closes[-1-period]) if len(closes) > period else None
     return out
 
 
@@ -712,6 +717,45 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def holdings_summary(rows, universe):
+    """Compare common-date prices equally across listed companies."""
+    session = max((row["date"] for row in rows if row.get("ok")), default="")
+    benchmarks = {}
+    for code in ("KOSPI", "KOSDAQ"):
+        try:
+            days = [bar for bar in kr_days(code) if bar["time"] <= session]
+            if days and days[-1]["time"] == session and len(days) > 20:
+                benchmarks[code] = {
+                    "day": _pct(days[-1]["close"], days[-2]["close"]),
+                    "ret20": _pct(days[-1]["close"], days[-21]["close"]),
+                }
+        except Exception:
+            continue
+
+    def measure(group):
+        quotes = [r for r in group if r.get("date") == session and r.get("day") is not None]
+        staged = [r for r in quotes if r.get("stage")]
+        excess = [r["ret20"] - benchmarks[r["exchange"]]["ret20"] for r in quotes
+                  if r.get("ret20") is not None and r["exchange"] in benchmarks]
+        week = [r["ret5"] for r in quotes if r.get("ret5") is not None]
+        month = [r["ret20"] for r in quotes if r.get("ret20") is not None]
+        return dict(
+            listed=len(group), quotes=len(quotes),
+            up=sum(r["day"] > 0 for r in quotes), down=sum(r["day"] < 0 for r in quotes),
+            day=median(r["day"] for r in quotes) if quotes else None,
+            ret5=median(week) if week else None,
+            ret20=median(month) if month else None,
+            excess20=median(excess) if excess else None,
+            stages=len(staged), stage2=sum(r["stage"]["stage"] == 2 for r in staged),
+        )
+
+    groups = ("일반지주", "금융지주", "지주·지배구조 관련", "별도 확인")
+    return dict(universe, date=session, benchmarks=benchmarks,
+                overall=measure(rows), report=measure([r for r in rows if r.get("priority")]),
+                groups=[dict(name=name, **measure(selected)) for name in groups
+                        if (selected := [r for r in rows if r["group"] == name])])
+
+
 def split_base(data, folder):
     """Only the selected market downloads the long weekly charts. Small preview for the phone."""
     for market in ("KR", "US"):
@@ -770,7 +814,7 @@ def theme_page(template, route):
     links = links.replace('href="', 'href="../')
     links = links.replace("<b>📈 감시 종목</b>", '<a href="../watch/">📈 감시 종목</a>')
     links = links.replace(f'<a href="../{route}/">{label}</a>', f'<b aria-current="page">{label}</b>')
-    page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}">', 1).replace(
+    page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}" data-theme="{route}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
     for asset in ("desk.css", "shell.js", "desk.js", "krw.js", "stock-risk.js"):
@@ -803,7 +847,11 @@ def main(argv=None):
                  for x in items]
     if make_theme_page:
         items = [dict(item, show_high20=True) for item in items]
+    if route == "holdings":
+        items = [dict(item, holding_sector=True) for item in items]
     data = build(items)
+    if route == "holdings":
+        data["holdings"] = holdings_summary(data["rows"], body["holdings"])
     if route == "keunyong":
         data["rows"].extend(references)
     data["listed"] = str(body.get("at") or "")[:16].replace("T", " ")

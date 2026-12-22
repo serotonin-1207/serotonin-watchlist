@@ -81,6 +81,7 @@
     semi:"반도체",
     "semi-etfs":"반도체 ETF",
     robot:"로봇",
+    holdings:"지주사",
     "chip-ip":"반도체 IP",
     "chip-security":"보안반도체"
   };
@@ -105,7 +106,7 @@
     ["차기 주도주 발굴","discover/", "M4 20L19 5 M9 5h10v10 M4 5v4 M2 7h4",[]],
     ["매크로","macro/", "M2 12h20 M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 2q-9 10 0 20q9-10 0-20",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["반등 확인일(FTD) 기록","app/#ftd"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
-    ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["반도체 종목","semi/"],["반도체 ETF","semi-etfs/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"],["화장품 세부 업종","keunyong/#beauty"]]],
+    ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["지주사","holdings/"],["반도체 종목","semi/"],["반도체 ETF","semi-etfs/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["로봇 관련주","robot/"],["화장품 세부 업종","keunyong/#beauty"]]],
     ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
     ["미국 지수 투자","app/#usindex","M3 20h18 M4 15l5-5 4 3 6-8 M15 5h4v4",[]],
     ["종목 분석","","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",[["종목 검색·진단","find/"],["전략별 매매 기준","rules/"],["SOXL 초단타 신호","scalp/"],["본전 계산기","app/#be"]]],

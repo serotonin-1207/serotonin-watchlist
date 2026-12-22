@@ -102,6 +102,14 @@
   .theme-level { margin-top:6px; font-size:12px; }
   [data-market] .nm { white-space:normal; overflow-wrap:anywhere; }
   [data-market] .cd { white-space:nowrap; }
+  #holdings-review { margin-top:12px; }
+  #holdings-review h2 { margin:0 0 6px; color:var(--text); }
+  #holdings-review p { margin:6px 0; }
+  #holdings-review .grid { margin:10px 0; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  #holdings-review dl { display:grid; grid-template-columns:1fr auto; gap:4px 10px; margin:8px 0 0; font-size:13px; }
+  #holdings-review dd { margin:0; text-align:right; font-weight:600; }
+  #holdings-review a, #holdings-link a { color:inherit; text-underline-offset:3px; }
+  #holdings-link { margin:8px 0; }
   .tabs { display:flex; gap:0; margin-top:14px; border:1px solid var(--accent); border-radius:12px; overflow:hidden; max-width:420px; }
   .tabs button { flex:1; border:0; background:var(--card); color:var(--text); padding:10px 8px; font-size:15px; font-weight:700; cursor:pointer; }
   .tabs button.on { background:var(--accent); color:#fff; }
@@ -404,6 +412,8 @@
   <section class="flows" id="flows" aria-label="국내 투자자별 수급"></section>
   <div class="tabs" id="mk"></div>
   <div class="tabs strats" id="strategy-tabs" aria-label="전략별 감시 종목"></div>
+  <div id="holdings-link" class="sub" hidden><a class="chip" href="holdings/">지주사 ›</a></div>
+  <section id="holdings-review" hidden aria-label="지주사 섹터 평가"></section>
   <div id="strategyPaper" class="sub" hidden></div>
   <section id="dnResearch" hidden aria-label="다바스 매집 탐지"></section>
   <section class="focus" id="focus"></section>
@@ -446,6 +456,7 @@ document.getElementById("reload").onclick = (e) => {
 let D = /*DATA*/null;
 const fixedMarket = document.body.dataset.market;
 const THEME_PAGE = Boolean(fixedMarket);
+const HOLDINGS_PAGE = document.body.dataset.theme === "holdings";
 const pageParams = new URLSearchParams(location.search);
 const SECTOR_EMBED = !THEME_PAGE && pageParams.get("panel") === "sector";
 const legacyWatch = /^#(?:s=|c-|canslim$)/.test(location.hash);
@@ -737,7 +748,7 @@ function card(r) {
     ${THEME_PAGE ? `<div class="theme-level">${themeLevel(r)}</div>${r.note ? `<div class="theme-note">${esc(r.note)}</div>` : ""}` : ""}
     ${detail}
     ${spark(r) || (r.snapshot ? '<div class="searchHelp">차트용 일봉 부족</div>' : "")}
-    ${window.Desk?.levels(r) || ""}
+    ${window.Desk?.levels(HOLDINGS_PAGE ? {...r, referencePivot:r.high20} : r) || ""}
     ${r.snapshot && r.kk?.pivot && r.kk.pause===false ? '<div class="searchHelp">건전한 조정 조건 미충족 · 저항가만 참고</div>' : ""}
     ${r.snapshot && r.n<60 ? `<div class="searchHelp">일봉 ${Number(r.n)}개 · ${r.n<21?"돌파 기준은 21개, ":""}눌림 가격대는 60개부터 표시합니다.</div>` : ""}
     <div class="row2">${badge}<span>${stText}</span></div>
@@ -1031,6 +1042,36 @@ function sumHtml() {
   return `<div><b class="up">${ups}</b>오늘 오름</div><div><b class="down">${downs}</b>오늘 내림</div>` +
     [[1, "바닥 다지기"], [2, "상승"], [3, "꼭지"], [4, "하락"]].map(([s, n]) => `<div><b style="color:var(--s${s})">${by(s)}</b>${s}단계 ${n}</div>`).join("");
 }
+function showHoldingsReview() {
+  const data = D.holdings, host = $("holdings-review");
+  if (!HOLDINGS_PAGE || !data?.overall?.quotes) return;
+  const signed = (value, unit = "%") => value == null ? "—" :
+    `<span class="${tone(value)}">${pct(value)}${unit === "%p" ? "p" : ""}</span>`;
+  const overall = data.overall;
+  const breadth = overall.up / overall.quotes;
+  let assessment = "종목별 차별화";
+  if (overall.quotes < overall.listed * 0.8) assessment = "시세 확인 중";
+  else if (breadth >= 0.6 && overall.day > 0) assessment = "상승 확산";
+  else if (overall.down / overall.quotes >= 0.6 && overall.day < 0) assessment = "하락 확산";
+  const box = (label, s) => `<div class="card">
+    <strong>${esc(label)}</strong> <span class="sub">${s.quotes}/${s.listed}종목 집계</span>
+    <dl>
+      <dt>상승 / 보합 / 하락</dt><dd>${s.up} / ${s.quotes-s.up-s.down} / ${s.down}</dd>
+      <dt>당일 · 5일 · 20일</dt>
+      <dd>${signed(s.day)} · ${signed(s.ret5)} · ${signed(s.ret20)}</dd>
+      <dt>시장 대비 20일</dt><dd>${signed(s.excess20, "%p")}</dd>
+      <dt>와인스타인 2단계</dt><dd>${s.stage2}/${s.stages}</dd>
+    </dl></div>`;
+  host.innerHTML = `<h2>지주사 섹터 · ${assessment}</h2>
+    <p class="sub">${esc(data.date)} 시세 · 집계 ${esc(D.built)} KST · 종목별 수익률 중앙값
+    ${Object.entries(data.benchmarks).map(([name, b]) => `· ${name} ${signed(b.day)}`).join("")}</p>
+    <div class="grid">${box("전체",overall)}${data.groups.map(g => box(g.name,g)).join("")}${box("DS 리포트 12종목",data.report)}</div>
+    <p class="sub">시장 대비는 각 종목의 코스피·코스닥 대비 초과수익률 중앙값입니다. 2단계는 마감한 주봉 기준입니다.
+    상승·하락 확산은 시세가 전체의 80% 이상이고 같은 방향의 종목이 60% 이상일 때 표시합니다.</p>
+    <p class="sub"><a href="${esc(data.portal)}">공정위 지주회사 신고 명단</a> · <a href="${esc(data.annual)}">공정위 연간 명단</a> ·
+    <a href="${esc(data.policy)}">대전환위원회</a> · <a href="${esc(data.law)}">상증세 개정안</a> · <a href="${esc(data.reportSource)}">DS 리포트 보도</a></p>`;
+  host.hidden = false;
+}
 function tabs() {
   if (THEME_PAGE) return;
   const n = (m) => dnaCount(m,strat) ?? D.rows.filter((r) => r.market === m && inStrat(r)).length;
@@ -1102,6 +1143,8 @@ function init() {
   const rows = mine();
   tabs();
   whenText();
+  $("holdings-link").hidden = THEME_PAGE || mk !== "KR";
+  showHoldingsReview();
   $("sum").innerHTML = sumHtml();
   $("focus").innerHTML = strat ? "" : focusHtml();
   $("focus").querySelectorAll("a[data-go]").forEach((a) => a.onclick = (e) => {
@@ -1130,8 +1173,14 @@ function init() {
 }
 $("sort").onchange = draw;
 if (THEME_PAGE) {
-  view = "sector";
+  view = HOLDINGS_PAGE ? "group" : "sector";
   $("theme-tools").hidden = false;
+  if (HOLDINGS_PAGE) {
+    $("theme-priority").textContent = "DS 리포트 12종목";
+    $("theme-search").placeholder = "지주사 이름·종목코드 검색";
+    $("theme-search").setAttribute("aria-label", "지주사 이름·종목코드 검색");
+    $("sort").value = "day";
+  }
   $("theme-search").oninput = () => { if (D) draw(); };
   $("theme-priority").onclick = (e) => {
     priorityOnly = !priorityOnly;
