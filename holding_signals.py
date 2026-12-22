@@ -2,8 +2,7 @@
 import json
 import time
 from http.client import HTTPException
-from datetime import time
-from http.client import HTTPExceptiondelta
+from datetime import timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 
