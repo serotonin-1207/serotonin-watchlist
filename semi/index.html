@@ -391,18 +391,18 @@ async function boot() {
   setInterval(pollLive, LIVE_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
 }
-// 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
-const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
-const LIVE_EVERY = 70 * 1000;
+// live.py 가 live 브랜치에 올린 가격 (횟수 제한이 없는 raw 주소, 5분까지 늦음). 실시간 가격은 네이버·Yahoo에서 바로 받는다.
+const LIVE_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/live.json";
+const LIVE_EVERY = 5 * 60 * 1000;
 let liveAt = "", liveBusy = false, liveLast = 0;
 async function pollLive() {
   if (liveBusy || document.hidden || Date.now() - liveLast < 30000) return;
   liveBusy = true; liveLast = Date.now();
   try {
-    const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    const r = await fetch(LIVE_URL, { cache: "no-store" });
     if (!r.ok) return;
     const L = await r.json();
-    if (!L || !L.q || L.at === liveAt) return;
+    if (!L || !L.q || L.at <= liveAt) return;
     liveAt = L.at;
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
     D.rows.forEach((row) => {
@@ -411,7 +411,7 @@ async function pollLive() {
       row.price = q[0]; row.day = q[2]; row._skipTick = !fresh;  // 오래된 가격은 틱으로 쌓지 않는다
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
-    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (1분마다)" : "");
+    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (5분마다)" : "");
     D.rows.forEach(patch);
     $("sum").innerHTML = sumHtml();
     whenText();

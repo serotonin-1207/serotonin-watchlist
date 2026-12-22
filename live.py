@@ -1,5 +1,5 @@
 """관심 종목 웹의 실시간 가격: while a market is open, the list's prices every minute into live.json on the `live`
-branch (one commit, pushed over the last), which the page reads through the GitHub API every minute.
+branch (one commit, pushed over the last), which the page reads every five minutes from the raw address.
 
 GitHub's schedule is unreliable for a new repository (2026-12-07: the 15-minute rebuild did not run for an hour while
 LS was up 7% and the page said 2%), so this runs as one long job: up to RUN_LIMIT, then it starts the next run
@@ -34,6 +34,7 @@ ET = ZoneInfo("America/New_York")
 EVERY = 60
 RUN_LIMIT = 5 * 3600 + 40 * 60   # GitHub stops a job at 6 hours
 REBUILD_EVERY = 30 * 60
+RATES_EVERY = 10 * 60             # 금리는 천천히 움직인다 (user 2026-12-22 "자주 할 필요는 없어 보이는데")
 SOON = 40 * 60                    # keep running when a market opens within this
 SESSIONS = dict(KR=(KST, (8, 55), (15, 40)), US=(ET, (9, 25), (16, 10)),
                 # US pre-market to after-market: only the ⚡ 스캘핑 stocks' one-minute bars (user 2026-12-11
@@ -265,7 +266,7 @@ def main(argv=None):
                 body = dict(at=now.isoformat(timespec="seconds"), q=q)
             fresh = minute_backfill(scalp) if is_open("USX", now) else {}  # 스캘핑: true bars every minute, 04:00-20:00
             mins.update(fresh)
-            due = not rates or time.time() - rates.get("at", 0) >= (50 if is_open("US", now) else 600)
+            due = not rates or time.time() - rates.get("at", 0) >= RATES_EVERY
             if due:
                 try:
                     rates = us_rates.collect()

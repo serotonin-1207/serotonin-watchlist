@@ -125,7 +125,7 @@ function card(r){
  ${r.sales9m?`<small>9개월 매출 ${KrwAmount.eok(r.sales9m,{unit:true})} 연환산 · ${r.salesBasis}</small>`:''}</div>
  <p class="reason"><b>근거</b>${r.thesis}</p>
  <p class="reason"><b>주주환원</b>${r.div?'2025년 주당 현금배당 '+fmt(r.div)+'원':'배당·자사주 소각 추가 확인'}</p>
- <p class="reason"><b>확인할 점</b>${r.risk}</p>
+ <p class="reason"><b>확인할 점</b>${r.check}</p>
  <footer>${r.receipts.map((id,i)=>anchor(dart(id),['1분기','반기','3분기'][i]+' 공시')).join('')}${anchor('https://m.stock.naver.com/domestic/stock/'+r.code+'/total','시세')}${r.source?anchor(r.source,r.extra):''}</footer>
  </article>`
 }

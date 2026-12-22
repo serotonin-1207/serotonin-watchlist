@@ -1167,7 +1167,7 @@ async function boot() {
   }
   if (SECTOR_EMBED) return;
   pollLive();
-  setInterval(pollLive, HOME_PAGE ? 75000 : LIVE_EVERY);
+  setInterval(pollLive, LIVE_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
 }
 // 전체 집계의 주봉·과거 기준값을 갱신한다. 장중 섹터 수익률은 시세 응답에서도 다시 계산한다.
@@ -1205,11 +1205,11 @@ async function refreshSnapshot() {
   } catch (err) { console.warn("감시목록 집계 갱신 보류",err); }
   finally { snapshotBusy=false; }
 }
-// 장중 1분마다: live.py 가 live 브랜치에 올린 가격 (GitHub API, 사이트 캐시를 거치지 않음)
-const LIVE_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/live.json?ref=live";
-// GitHub 은 한 기기에서 시간당 60번만 읽게 해 준다(304 도 센다). 국국내 투자자별 수급 시간(평일 08:00~20:05)에는 수급을
-// 70초마다 읽고, 국내 가격은 네이버에서 바로 받으니 live.json 은 15분마다만 읽는다: 51 + 4 = 시간당 55번.
-const LIVE_EVERY = 140 * 1000, LIVE_FLOW_HOURS = 15 * 60 * 1000;
+// live.py 가 live 브랜치에 올린 가격·금리·야간선물. raw 주소는 횟수 제한이 없는 대신 5분까지 늦다 (2026-12-22 실측).
+// 국내·미국 가격은 브라우저가 네이버·Yahoo에서 바로 받으므로 이 파일은 5분마다면 된다.
+const LIVE_URL = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/live/live.json";
+// GitHub API 는 같은 인터넷에서 시간당 60번만 읽게 해 준다(304 도 센다). 바로 바뀌는 이 길은 수급만 쓴다.
+const LIVE_EVERY = 5 * 60 * 1000;
 let liveAt = "", liveBusy = false, liveLast = 0, ghWait = 0;
 function flowHours() {
   const k = new Date(Date.now() + 9 * 3600 * 1000), m = k.getUTCHours() * 60 + k.getUTCMinutes(), d = k.getUTCDay();
@@ -1222,16 +1222,15 @@ function ghLimited(r) {  // 다 쓰면 GitHub 이 알려 주는 시각까지 쉰
   return true;
 }
 async function pollLive() {
-  const gap = flowHours() && !THEME_PAGE && liveLast ? LIVE_FLOW_HOURS : 30000;
-  if (liveBusy || document.hidden || Date.now() < ghWait || Date.now() - liveLast < gap) return;
+  if (liveBusy || document.hidden || Date.now() - liveLast < 60000) return;
   liveBusy = true; liveLast = Date.now();
   try {
-    const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (ghLimited(r) || !r.ok) return;
+    const r = await fetch(LIVE_URL, { cache: "no-store" });
+    if (!r.ok) return;
     const L = await r.json();
     if (L && L.nf && (!NF || L.nf.at !== NF.at)) { NF = L.nf; drawIndices(); }
     if (HOME_PAGE) { window.Desk?.showRates?.(L?.rates); return; }
-    if (!L || !L.q || L.at === liveAt) return;
+    if (!L || !L.q || L.at <= liveAt) return;
     liveAt = L.at;
     const fresh = (Date.now() - new Date(L.at).getTime()) < 15 * 60 * 1000;
     quoteRows().forEach((row) => {
@@ -1240,7 +1239,7 @@ async function pollLive() {
       row.price = q[0]; row.day = q[2]; row._quoteAt = Date.parse(L.at);
       if (row.spark && row.spark.length) row.spark[row.spark.length - 1] = q[0];
     });
-    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (2분마다)" : "");
+    D.liveText = (fresh ? "" : "마지막 ") + L.at.slice(11, 16) + (fresh ? " (5분마다)" : "");
     quoteRows().forEach(patch);
     $("sum").innerHTML = sumHtml();
     whenText();
@@ -1249,8 +1248,14 @@ async function pollLive() {
 // 🔒 국내 투자자별 수급 (토스 합산): PC(scripts/flows_web.py)가 비밀번호로 잠가 lock 브랜치에 올린 파일. 여기서 비밀번호를
 // 넣어야 풀리고, 푼 열쇠는 이 기기에만 남는다. 토스 자료는 본인만 볼 수 있어서 잠가 둔다.
 const LOCK_URL = "https://api.github.com/repos/serotonin-1207/serotonin-watchlist/contents/flows.json?ref=lock";
-const LOCK_EVERY = 70 * 1000, LOCK_IDLE = 10 * 60 * 1000;  // 수급 시간 밖에는 자료가 바뀌지 않는다
-let flowsLast = 0;
+const LOCK_RAW = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/lock/flows.json";  // 한도를 다 쓴 동안의 길: 5분까지 늦지만 멈추지 않는다
+const LOCK_EVERY = 70 * 1000, LOCK_SLOW = 5 * 60 * 1000, LOCK_IDLE = 10 * 60 * 1000;  // 수급 시간 밖에는 자료가 바뀌지 않는다
+let flowsLast = 0, flowsGap = LOCK_EVERY;
+// 남은 횟수를 한도가 풀릴 때까지 고르게 나눈다: 여러 기기가 함께 보면 간격이 저절로 늘어난다
+function flowPace(left, reset, now) {
+  if (!(reset > now)) return LOCK_EVERY;
+  return Math.min(LOCK_SLOW, Math.max(LOCK_EVERY, (reset - now) / Math.max(1, left)));
+}
 const WHO = [["개인", "#8a8276"], ["외국인", "#9b6dff"], ["기관", "#e09a1a"]];
 let locked = null;  // the file as last read
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -1639,6 +1644,14 @@ function volumeLine(x, day, q, flowTime = "") {
     } else if (!partial) return label + " · 동시각 자료 없음";
   }
   if (!(amount > 0)) return label + " · 집계 대기";
+  if (!kr && !partial && pos === v.dates.length - 1) {
+    // 마감 직후 Yahoo의 지수 거래량은 덜 찬 채로 온다. 앞 20거래일 중앙값의 65%에 못 미치면 비교하지 않는다 [클로드].
+    const usual = v.dates.slice(-21, -1).map((d) => v.daily[d]).filter((n) => n > 0).sort((a, b) => a - b);
+    const middle = usual[usual.length >> 1];
+    if (usual.length >= 10 && amount < middle * .65) {
+      return `<span>${label} 잠정 <strong title="${amount.toLocaleString("ko-KR")}주">${shareCount(amount)}</strong></span><span>평소의 ${Math.round(100 * amount / middle)}% · 집계가 덜 끝났을 수 있어 비교 보류</span>`;
+    }
+  }
   const stamp = time ? " " + esc(time) + (kr ? "" : " ET") + " 누적" : " 마감";
   const comparison = prior > 0
     ? `<span>${basis} ${shareCount(prior)} <strong>${pct(100 * (amount / prior - 1))}</strong></span>` : "";
@@ -2048,19 +2061,28 @@ function askFlows(message = "") {
     } catch (err) { askFlows("비밀번호가 맞지 않습니다"); }
   };
 }
+const flowStamp = (F) => { const f = F?.KOSPI || F?.KOSDAQ; return f ? f.date + f.time : ""; };
 async function showFlows(key) {
   try {
-    shown = await openLocked(key, locked);
+    const next = await openLocked(key, locked);
+    if (flowStamp(next) < flowStamp(shown)) return;  // 늦은 길에서 온 옛 자료
+    shown = next;
     drawFlows();
     loadPast();
   } catch (e) { askFlows("비밀번호를 다시 넣어 주세요"); }
 }
 async function pollFlows() {
-  if (document.hidden || Date.now() < ghWait || Date.now() - flowsLast < 50000) return;
+  const limited = Date.now() < ghWait;
+  if (document.hidden || Date.now() - flowsLast < (limited ? LOCK_SLOW - 5000 : 50000)) return;
   flowsLast = Date.now();
   try {
-    const r = await fetch(LOCK_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (ghLimited(r) || !r.ok) return;  // not set up yet: the section stays hidden
+    let r = null;
+    if (!limited) {
+      r = await fetch(LOCK_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+      flowsGap = flowPace(Number(r.headers.get("X-RateLimit-Remaining")), Number(r.headers.get("X-RateLimit-Reset")) * 1000, Date.now());
+    }
+    if (!r || ghLimited(r)) r = await fetch(LOCK_RAW, { cache: "no-store" });
+    if (!r.ok) return;  // not set up yet: the section stays hidden
     locked = await r.json();
     const k = saved();
     if (k && k.salt === locked.salt) await showFlows(k.key);
@@ -2068,7 +2090,7 @@ async function pollFlows() {
   } catch (e) { /* the page keeps what it has */ }
 }
 if (HOME_PAGE) {
-  const flowsTick = () => { pollFlows(); setTimeout(flowsTick, flowHours() ? LOCK_EVERY : LOCK_IDLE); };
+  const flowsTick = () => { pollFlows(); setTimeout(flowsTick, flowHours() ? flowsGap : LOCK_IDLE); };
   flowsTick();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
 }

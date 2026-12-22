@@ -558,11 +558,11 @@ window.Desk = (() => {
     const t=have.map(k=>rows[k].at), day=nyDay(t[0]);
     if (!t.every(x=>nyDay(x)===day)) return {mode:"시점 불일치",why:"서로 다른 미국 거래일의 자료가 섞여 있어 비교를 보류합니다."};
     const end=Math.min(...Object.keys(rateIndices).map(k=>rows[k].end));
-    const live=status==="live" && now<end && nyDay(now)===day && now-Math.min(at,...t)<=300 && at<=now+30;
+    const live=status==="live" && now<end && nyDay(now)===day && now-Math.min(at,...t)<=1500 && at<=now+30;
     const closed=Number.isFinite(end) && nyDay(end)===day && now>=end &&
       Object.keys(rateIndices).every(k=>rows[k].at>=end) && Math.min(...t)>=end-300;
     const ref=status==="reference" && now-at<3600 && now>=end && nyDay(end)===day && Math.min(...t)>=end-300;
-    if (!live && !ref && !closed) return {mode:"판정 대기",why:"정규장 중 5분 넘게 지연되거나 종가가 미확정이면 판정을 보류합니다."};
+    if (!live && !ref && !closed) return {mode:"판정 대기",why:"정규장 중 25분 넘게 지연되거나 종가가 미확정이면 판정을 보류합니다."};
     const rates=["10","2"].map(k=>rows[k].bp);
     const up=rates.some(n=>n>=2), down=rates.some(n=>n<=-2);
     const direction=up&&down?"혼조":up?"상승":down?"하락":"안정";
