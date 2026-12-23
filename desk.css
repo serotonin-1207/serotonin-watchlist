@@ -552,7 +552,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .davFadeSlot:empty{display:none}
 .davFadeSlot{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .davFade{--flag:#dc8614;display:grid;gap:2px;margin:6px 0;padding:7px 9px;border:1px solid var(--line);border-left:3px solid var(--flag);border-radius:6px;background:color-mix(in srgb,var(--flag) 8%,transparent);color:var(--text);font-size:12px;line-height:1.5;text-align:left}
-.davFade.danger{--flag:#ef4444}
+.davFade.fadeDanger{--flag:#ef4444}
 .davFade strong{font-size:13px;color:inherit}
 .davFade strong::before,.lifeFade::before{content:"";display:inline-block;width:.79em;height:.79em;border-radius:1px;margin-right:6px;background:var(--flag,#dc8614);vertical-align:baseline}
 .davFade small{color:var(--sub);font-size:11px}

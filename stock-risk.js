@@ -57,7 +57,7 @@ window.SectorFade = (() => {
     const {g,stamp}=row, w=g.watch, danger=g.fade.level===2;
     const status=danger?"쇠퇴 동반":"내부 약화";
     const detail="대장 "+w.label+" "+w.move+"% · 20일선 위 "+g.above+"/"+g.n+" · 돌파선 이탈 "+w.failed+"/"+w.tested;
-    return '<span class="davFade '+(danger?'danger':'watch')+'" title="'+esc(detail)+'">'+
+    return '<span class="davFade '+(danger?'fadeDanger':'fadeWatch')+'" title="'+esc(detail)+'">'+
       '<strong>다바스 주도섹터 쇠퇴 경보 · '+status+'</strong>'+
       '<span>'+esc(g.name)+' · 후발 하락 '+esc(w.down)+'/'+esc(w.peers)+' · 시장 대비 '+esc(w.relative)+'%p</span>'+
       '<small>'+esc(stamp)+' · '+(w.code===code?'대장주':'대장 '+esc(w.label))+' · 섹터 기준</small></span>';
