@@ -1,0 +1,187 @@
+<style>
+#robotChain{container-type:inline-size;margin:0 auto 20px;color:var(--text);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;font-size:14px;scroll-margin-top:76px}
+#robotBoard{scroll-margin-top:76px}
+#robotChain *{box-sizing:border-box}
+#robotChain :is(button,a){font:inherit;cursor:pointer;color:inherit}
+#robotChain :is(button,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#robotChain a{color:var(--accent);text-underline-offset:3px;text-decoration:underline;font-size:12px;font-weight:650}
+#robotChain button{border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:8px;font-size:13px;min-height:34px;font-weight:600}
+#robotChain button:is(:hover,[aria-pressed=true]){background:var(--soft);color:var(--accent);border-color:var(--accent)}
+#robotChain .rcNav button[aria-pressed=true]{background:var(--accent-fill,#2058c0);color:#fff;border-color:transparent}
+#robotChain .rcNav,#robotChain .rcLine,#robotChain .rcPick,#robotChain .rcRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#robotChain .rcNav{margin-bottom:12px}
+#robotChain .rcNav small{margin-left:auto}
+#robotChain small,#robotChain p{font-size:12px;color:var(--sub);margin:0}
+#robotChain .rcPanel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+#robotChain .rcPick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 14px}
+#robotChain .rcPick button{padding:7px 5px;line-height:1.4;min-height:56px}
+#robotChain .rcPick small{display:block;font-weight:500;font-size:11px}
+#robotChain .rcLine>strong{font-size:16px}
+#robotChain .rcLine>small{margin-left:auto}
+#robotChain .rcLayout{display:grid;grid-template-columns:minmax(300px,39%) minmax(0,1fr);gap:18px;align-items:start}
+#robotChain .rcPicture{background:radial-gradient(ellipse,#274862 0%,#0b2036 72%);border-radius:12px;overflow:hidden;color:#edf7ff}
+#robotChain .rcCanvas{width:100%;max-width:420px;margin:auto;position:relative;aspect-ratio:360/390;background-image:linear-gradient(#89c6df0d 1px,transparent 1px),linear-gradient(90deg,#89c6df0d 1px,transparent 1px);background-size:24px 24px}
+#robotChain .rcCanvas img{position:absolute;inset:4% 25%;width:50%;height:92%;object-fit:contain;filter:drop-shadow(0 6px 8px #020a1660)}
+#robotChain .rcCanvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#robotChain .rcCanvas button{position:absolute;transform:translateY(-50%);width:26%;padding:5px 1px;font-size:clamp(11px,2.8cqi,13px);border-color:#41647e;background:#142f47;color:#f4faff;line-height:1.4}
+#robotChain .rcCanvas button small{color:#97c2db;display:block;font-size:10px;font-weight:500}
+#robotChain .rcCanvas button em{color:#8cf3de;display:block;font-size:11px;font-weight:650;font-style:normal}
+#robotChain .rcCanvas button em.report{color:#ffce91}
+#robotChain .rcCanvas svg circle[data-part]{pointer-events:all;cursor:pointer}
+#robotChain .rcCanvas button:is(:hover,[aria-pressed=true]){border-color:#67efd5;color:#89ffe6;background:#114350}
+#robotChain .rcCanvas button:disabled{opacity:.55;cursor:default}
+#robotChain .rcPicture p{text-align:center;font-size:11px;color:#b6cce0;padding:5px 6px 12px}
+#robotChain .rcModel{font-size:19px;font-weight:750;letter-spacing:-.45px}
+#robotChain .rcInfo{scroll-margin-top:76px}
+#robotChain .rcInfo p{font-size:13px;margin:6px 0 12px}
+#robotChain .rcRow{border-top:1px solid var(--line);padding:9px 0;font-size:13px;line-height:1.5}
+#robotChain .rcRow summary{width:100%;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;list-style:none}
+#robotChain summary::-webkit-details-marker{display:none}
+#robotChain .rcRow summary::after{content:"＋";margin-left:auto;color:var(--sub)}
+#robotChain .rcRow[open] summary::after{content:"−"}
+#robotChain .rcRow summary b{color:var(--text)}
+#robotChain .rcPart{color:var(--sub);min-width:28px;font-size:12px}
+#robotChain .rcBadge{display:inline-block;font-weight:650;font-size:11px;color:var(--tag);background:color-mix(in srgb,var(--tag) 10%,var(--card));padding:3px 6px;border-radius:5px}
+#robotChain .rcRow .rcBody{width:100%;color:var(--sub);margin-top:6px;font-size:12px}
+#robotChain .rcRow .rcBody .rcLine{margin-top:6px;gap:12px}
+#robotChain .rcAside{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+#robotChain .rcAside button{font-size:12px;min-height:30px;padding:4px 9px}
+#robotChain .rcNote{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+#robotChain .rcCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#robotChain .rcCompany{border:1px solid var(--line);border-radius:10px;padding:14px}
+#robotChain .rcCompany p{font-size:13px;margin:9px 0}
+#robotChain .rcCompany .rcLine button{font-size:12px;padding:4px 8px}
+#robotChain .rcCompany .rcRisk{border-left:3px solid var(--s3);padding-left:9px}
+#robotChain .rcCompany .rcRisk b{margin-right:6px;color:var(--s3)}
+@container(max-width:840px){#robotChain .rcPick{grid-template-columns:repeat(4,minmax(0,1fr))}#robotChain .rcLayout{gap:12px}}
+@container(max-width:680px){
+ #robotChain .rcPanel{padding:10px}
+ #robotChain .rcNav small{margin:0;width:100%}
+ #robotChain .rcPick{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #robotChain .rcPick button{padding:5px 2px;font-size:12px}
+ #robotChain .rcLayout,#robotChain .rcCards{grid-template-columns:1fr}
+ #robotChain .rcNav button{flex:1 0 auto;font-size:12px;padding:7px 4px}
+ #robotChain .rcLine>small{margin-left:0}
+ #robotChain .rcRow summary{gap:4px}
+ #robotChain .rcCompany{padding:10px}
+}
+@container(max-width:389px){
+ #robotChain .rcCanvas button{line-height:1.2;padding-block:4px}
+ #robotChain .rcCanvas button em{font-size:10px}
+}
+@container(max-width:355px){#robotChain .rcPick{grid-template-columns:repeat(2,minmax(0,1fr))}#robotChain .rcNav button{font-size:11px}}
+</style>
+<script>
+window.mountRobotChain=function mountRobotChain(host){
+ const data=__ROBOT_CHAIN__;
+ const {makers,companies,research,sources}=data;
+ const root=document.createElement("section");
+ root.className="deskHead";root.id="robotChain";root.setAttribute("aria-label","휴머노이드 밸류체인");
+ host.before(root);
+ const modes=["휴머노이드 지도","경쟁력 후보","종목 시세 ↓"];
+ const coords=[
+  ["시각","눈","카메라·라이다",0,53,167,43],
+  ["연산","두뇌","AI·제어",1,70,193,34],
+  ["관절","관절","모터·감속기",0,141,144,86],
+  ["전력","몸통","배터리·전력",1,170,194,132],
+  ["손","손","그리퍼·촉각",0,232,120,198],
+  ["현장","사업 연결","생산·도입",1,312,204,338]
+ ];
+ const regions=["전체","미국","한국","중국"];
+ let region="전체",mode=0,part="",supplier="",unit=makers[0];
+ const source=id=>`<a href="${esc(sources[id])}" rel="noopener noreferrer" target="_blank">${esc(new URL(sources[id]).hostname.replace(/^www\./,""))} ↗</a>`;
+ function stock(name){
+   const [country,code,ref]=companies[name];
+   if(!code)return "";
+   if(code.includes("."))return `<a href="${esc(sources[ref])}" target="_blank" rel="noopener noreferrer">${code} 공시 ↗</a>`;
+   const market=country==="한국"?"KR":"US";
+   return `<a href="../watch/?market=${market}&amp;q=${code}">${code} 차트 ›</a>`;
+ }
+ const btn=(key,id,label,selected)=>`<button type="button" data-${key}="${esc(id)}" aria-pressed="${!!selected}">${label}</button>`;
+ const regionOf=(r,m)=>r==="전체"||m.country===r||r==="한국"&&m.id==="atlas";
+ const makerBtn=(m,active=false)=>btn("maker",m.id,`${m.name}<small>${m.id==="atlas"?"한·미":m.country} · ${m.model}</small>`,active);
+ function imagePanel(){
+  const points=coords.map(([key,title,sub,right,y,x,tip])=>{
+   const rows=unit.links.filter(row=>row[0]===key);
+   const has=rows.length>0;
+   const [,status,name]=rows[0]||[];
+   const warn=/보도/.test(status);
+   const short={"개발 협력":"협력","통합 발표":"통합","도입 계획":"계획","탑재 확인":"탑재","공급 예정":"예정","언론 보도":"보도","선택 사양":"옵션","채택 발표":"채택","지분 관계":"지분","현장 적용":"현장"};
+   const firm=!has||name==="자체"?"":status==="심사 보도"?`심사 보도 ${rows.length}곳`:name+" · "+(short[status]||status);
+   const active=key===part;
+   return {
+    path:`<g fill="${active?"#84ffe0":"#c2e3f8"}" opacity="${has?1:.35}"><path d="M${right?261:99} ${y} H${right?246:112} L${x} ${tip}" fill="none" stroke="${active?"#84ffe0":"#8cb9d4"}" stroke-width="${active?2:1.2}"/><circle cx="${x}" cy="${tip}" r="5" stroke="#10283e" stroke-width="2"/></g>`,
+    hit:has?`<circle cx="${x}" cy="${tip}" r="16" fill="transparent" data-part="${key}"/>`:"",
+    button:`<button type="button" data-part="${key}" style="top:${100*y/390}%;${right?"right":"left"}:2%" aria-pressed="${active}" ${has?"":"disabled"}>${title}<small>${has?sub:"자료 없음"}</small>${firm?`<em class="${warn?"report":""}">${firm}</em>`:""}</button>`
+   };
+  });
+  return `<div class="rcPicture"><div class="rcCanvas"><img src="../robot/humanoid.png" alt="휴머노이드 주요 부위 안내용 공통 그림"><svg viewBox="0 0 360 390" aria-hidden="true">${points.map(p=>p.path+p.hit).join("")}</svg>${points.map(p=>p.button).join("")}</div><p>부위를 누르면 관련 기업이 모두 표시됩니다 · 공통 개념도</p></div>`;
+ }
+ function info(){
+  const links=unit.links.filter(([key,,vendor])=>(!part||part===key)&&(!supplier||vendor===supplier||vendor==="자체"&&unit.name===supplier));
+  const contents=links.map(([key,status,vendor,title,desc,ref],i)=>{
+   const name=vendor==="자체"?unit.name:vendor;
+   const caution=/보도|정황/.test(status);
+   const tone=caution?"s3":status==="탑재 확인"||status==="현장 적용"?"s2":/협력|발표|예정|계획/.test(status)?"accent":"sub";
+   return `<details class="rcRow" ${part||supplier||i===0?"open":""}><summary><span class="rcPart">${key}</span><span class="rcBadge" style="--tag:var(--${tone})">${status}</span><b>${name}</b> ${title}</summary>
+   <div class="rcBody">${desc}<div class="rcLine"><small>${companies[name][0]} · 근거</small>${source(ref)}${name!==unit.name?stock(name):""}</div></div></details>`;
+  }).join("");
+  return `<div class="rcLine"><span class="rcModel">${unit.model}</span><strong>${unit.name}</strong>${stock(unit.name)}</div>
+   <p>${unit.summary} ${source(unit.src)}</p>
+   <div class="rcAside"><b>${supplier||part||"전체 연결"} · ${links.length}건</b>${part||supplier?btn("reset","all","전체 보기",false):"<small>항목을 누르면 근거가 열립니다</small>"}</div>${contents}`;
+ }
+ function map(){
+  const group=makers.filter(m=>regionOf(region,m));
+  return `<div class="rcLine">${regions.map(r=>btn("region",r,r,r===region)).join("")}<small>제조사 ${group.length}곳 · 아틀라스는 한국과 미국에 함께 표시</small></div>
+   <div class="rcPick">${group.map(m=>makerBtn(m,m===unit)).join("")}</div>
+   <div class="rcLayout">${imagePanel()}<div class="rcInfo" aria-live="polite">${info()}</div></div>
+   <p class="rcNote">제품 사양은 부품의 존재만 확인한 경우입니다. 공급 예정·개발 협력은 매출 인식 전일 수 있습니다. 언론·심사 보도는 회사 확인 전까지 별도로 표시합니다. 선택한 기체에서 근거가 없는 부위는 비활성화합니다.</p>`;
+ }
+ function picks(){
+  const list=research.filter(([name])=>region==="전체"||companies[name][0]===region);
+  return `<div class="rcLine">${regions.map(r=>btn("region",r,r,r===region)).join("")}<small>기업 소재지 기준 · 후보 ${list.length}곳</small></div>
+   <p style="margin-top:10px">공개된 기체 적용, 양산 공급 합의, 복수 제조사와의 연결, 핵심 기술 내재화 중 근거가 뚜렷한 기업을 골랐습니다. 기체명을 누르면 관계별 근거를 볼 수 있습니다. 매수 순위나 예상 수익률은 산정하지 않았습니다.</p>
+   <div class="rcCards">${list.map(([name,reason,why,risk])=>{
+    const linked=makers.filter(m=>m.name===name||m.links.some(l=>l[2]===name));
+    return `<article class="rcCompany"><div class="rcLine"><strong>${name}</strong>${stock(name)}<small>${companies[name][0]} · ${reason}</small></div>
+     <p>${why}</p><p class="rcRisk"><b>확인할 점</b>${risk}</p>
+     <div class="rcLine">${linked.map(m=>btn("jump",m.id,m.model+" · "+(m.name===name?"자체":m.links.find(l=>l[2]===name)[1])+" ›",false).replace('data-jump=',`data-company="${name}" data-jump=`)).join("")}</div></article>`;
+   }).join("")}</div>`;
+ }
+ function paint(){
+  root.innerHTML=`<div class="rcNav">${modes.map((n,i)=>btn("mode",String(i),n,i===mode)).join("")}<small>조사 ${data.asOf} · 제조사 ${makers.length}곳 · 이족·이동형 양팔 포함</small></div>`+
+   (mode===2?"":`<div class="rcPanel">${mode===1?picks():map()}</div>`);
+ }
+ function navigate(){
+  const [view,key,company]=location.hash.slice(1).split("/");
+  mode=view==="companies"?1:view==="prices"?2:0;
+  unit=makers.find(m=>m.id===key)||makers[0];
+  region="전체";part="";supplier=research.find(([n])=>companies[n][1]===company&&(n===unit.name||unit.links.some(l=>l[2]===n)))?.[0]||"";
+  paint();
+ }
+ root.addEventListener("click",e=>{
+  const b=e.target.closest("button,circle[data-part]"); if(!b||!root.contains(b))return;
+  const d=b.dataset;
+  const next=d.part&&part!==d.part?d.part:"";
+  supplier=d.company||"";part=next;
+  if(d.mode!=null){mode=+d.mode;region="전체";}
+  if(d.region){
+   region=d.region;
+   if(!regionOf(region,unit))unit=makers.find(m=>regionOf(region,m));
+  }
+  if(d.maker||d.jump){
+   unit=makers.find(m=>m.id===(d.maker||d.jump));
+   if(d.jump){mode=0;region="전체";}
+  }
+  const hash=mode===1?"companies":mode===2?"prices":"chain/"+unit.id+(supplier?"/"+companies[supplier][1]:"");
+  history.replaceState(history.state,"","#"+hash);
+  paint();
+  const target=Array.from(root.querySelectorAll("button")).find(el=>["part","maker","mode","region"].some(k=>d[k]!=null&&d[k]===el.dataset[k]));
+  if(e.detail===0)(target||root.querySelector(".rcNav button")).focus({preventScroll:true});
+  if(d.jump||d.mode!=null)root.scrollIntoView({block:"start"});
+  if((d.part||d.jump||d.maker)&&root.clientWidth<=680)root.querySelector(".rcInfo").scrollIntoView({block:"start"});
+ });
+ window.addEventListener("hashchange",navigate);
+ navigate();
+};
+</script>

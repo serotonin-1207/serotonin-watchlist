@@ -84,6 +84,7 @@ jobs:
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"
           done
+          cp robot/humanoid.png _site/robot/
           for route in rules cycle find lead scalp app semi; do
             sed -i 's|</head>|<link rel="stylesheet" href="../desk.css?v=macro-1"><script defer src="../shell.js?v=macro-1"></script></head>|' "_site/$route/index.html"
           done

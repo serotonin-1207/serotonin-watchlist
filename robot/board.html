@@ -92,6 +92,7 @@ window.RobotBoard=(()=>{
       <p>상승 수는 해당 기간 수익률이 양수인 종목 수입니다. 2단계는 와인스타인 주봉 기준입니다. 각 항목의 분모에서 자료가 없는 종목은 제외합니다. 20일 고가 상회는 가격 조건만 확인하며 거래량과 시장 조건은 별도입니다. [프로그램 기본값]</p>
       <p>당일 등락률은 시세에 따라 바뀌며 1개월·3개월과 주봉 단계는 차트 갱신 시점 기준입니다. 기간 선택은 이 비교표에만 적용됩니다. 분야를 누르면 아래 종목 카드가 바뀝니다.</p>
       ${links?'<p>미국 기업별 사업 자료</p>'+links:""}</details></div><div class="rbFilter"></div>`;
+    window.mountRobotChain?.(host);
     host.onclick=e=>{
       const b=e.target.closest("button"); if(!b)return;
       if(b.dataset.period){period=b.dataset.period;render();return;}

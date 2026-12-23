@@ -869,6 +869,10 @@ def theme_page(template, route):
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
     if route in ("robot", "robot-us", "holdings"):
         feature = (HERE / ("holdings/signals.html" if route=="holdings" else "robot/board.html")).read_text(encoding="utf-8")
+        if route in ("robot", "robot-us"):
+            chain = (HERE / "robot/chain.html").read_text(encoding="utf-8")
+            info = json.loads((HERE / "robot/chain.json").read_text(encoding="utf-8"))
+            feature += chain.replace("__ROBOT_CHAIN__", json.dumps(info, ensure_ascii=False).replace("<", r"\u003c"))
         page = page.replace("</head>", feature + "</head>", 1)
     for asset in ("desk.css", "shell.js", "desk.js", "krw.js", "stock-risk.js"):
         for suffix in ('"', "?"):

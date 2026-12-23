@@ -1,0 +1,299 @@
+{
+  "asOf": "2026-12-23",
+  "makers": [
+    {
+      "id": "atlas",
+      "country": "미국",
+      "name": "보스턴 다이내믹스",
+      "model": "Atlas",
+      "summary": "현대차그룹과 미국 개발사가 한국 부품사를 연결한 사례. 양산 물량과 공장 도입 일정은 별도로 확인합니다.",
+      "src": "atl2",
+      "links": [
+        ["관절","공급 예정","현대모비스","액추에이터","아틀라스 양산 시점 공급 합의. 단가·발주량은 미공개입니다.","mob0"],
+        ["시각","개발 협력","LG이노텍","카메라 모듈","아틀라스용 카메라 기술 협력 발표. 양산 매출은 확인 전입니다.","atlkr0"],
+        ["연산","통합 발표","엔비디아","Jetson Thor","아틀라스에 온보드 컴퓨팅을 통합하는 협력입니다.","atl1"],
+        ["연산","개발 협력","구글 딥마인드","로봇 AI","기반 모델을 아틀라스에 통합하는 공동 연구입니다.","atl5"],
+        ["손","제품 사양","자체","촉각 센서","손가락과 손바닥에 촉각 센서를 사용합니다. 외부 제조사는 미공개입니다.","atlg0"],
+        ["전력","제품 사양","자체","배터리 교체","기체가 스스로 배터리를 교체하는 구조입니다. 셀 공급사는 확인 전입니다.","ab1"],
+        ["현장","도입 계획","현대차","미국 조지아 공장","현대차는 2028년부터 미국 공장에 배치할 계획을 발표했습니다.","ab0"]
+      ]
+    },
+    {
+      "id": "tesla",
+      "country": "미국",
+      "name": "테슬라",
+      "model": "Optimus",
+      "summary": "자체 설계와 외부 생산을 구분합니다. 중국 업체의 공장 심사 보도만으로는 부품 종류나 양산 공급을 확정할 수 없습니다.",
+      "src": "op2",
+      "links": [
+        ["연산","언론 보도","삼성전자","AI5 반도체 위탁생산","연합뉴스가 삼성의 생산 준비와 옵티머스 활용 계획을 보도했습니다. 탑재 세대와 배정 수량은 미확정입니다.","sam1"],
+        ["시각","자체 개발","자체","비전·계획","테슬라가 공개한 로봇 인지·계획 기술입니다. 카메라 납품사는 별도 확인이 필요합니다.","op2"],
+        ["관절","개발 정황","자체","정밀 기어·액추에이터","기어박스 생산 설비와 공정 개발 직무가 공개됐습니다. 채용 자료로 생산량을 추정하지 않습니다.","tg0"],
+        ["손","개발 정황","자체","손 구동·감지","손 설계팀의 센서와 액추에이터 통합 직무에서 확인됩니다.","t0"],
+        ["전력","개발 정황","자체","전력회로·배터리","옵티머스 전장 설계 직무에서 확인한 범위입니다. 배터리 납품사는 공개되지 않았습니다.","bat3"],
+        ["현장","심사 보도","싼화즈쿵","공급사 심사 대상","SCMP가 잠재 협력사로 보도했습니다. 로봇 공급 계약과 부품 종류는 미확인입니다.","ts1"],
+        ["현장","심사 보도","퉈푸그룹","공급사 심사 대상","차량용 섀시 사업과 로봇 부품 수주는 구분합니다. 확정 공급사 집계에서 제외했습니다.","ts1"],
+        ["현장","심사 보도","조이슨전자","공급사 심사 대상","심사 대상 보도만 확인했습니다. 옵티머스 납품 규모는 확인할 수 없습니다.","ts1"]
+      ]
+    },
+    {
+      "id": "figure",
+      "country": "미국",
+      "name": "피규어 AI",
+      "model": "Figure 03",
+      "summary": "시각·손·배터리·관절 설계를 내재화하고 BotQ에서 생산합니다. 카메라 협력 보도는 개별 모듈 범위로 봅니다.",
+      "src": "f1",
+      "links": [
+        ["시각","언론 보도","LG이노텍","카메라 모듈","코리아타임스가 피규어 AI에 공급 합의를 보도했습니다. 특정 모델과 탑재 위치는 미확정입니다.","fig5"],
+        ["시각","자체 개발","자체","시각 시스템","피규어 03의 시각 시스템을 다시 설계했습니다. 개별 소자 제조사는 구분해야 합니다.","f1"],
+        ["연산","자체 개발","자체","Helix 02","시각과 촉각 등 감각 입력을 전신 동작으로 연결합니다.","f4"],
+        ["관절","자체 개발","자체","액추에이터","BotQ 제조 공정에서 액추에이터를 생산합니다. 하위 부품의 외부 조달 비율은 미공개입니다.","f2"],
+        ["손","자체 개발","자체","손바닥 카메라·촉각","손이 물체를 가려도 작업을 이어갈 수 있도록 손바닥에 카메라를 추가했습니다.","f1"],
+        ["전력","자체 개발","자체","팩·배터리 관리","팩과 안전 회로를 설계했습니다. 셀 제조사와 구분해야 합니다.","f0"],
+        ["현장","현장 적용","BMW","자동차 공장","BMW 공장에서 03 기체로 작업을 검증합니다. 대량 발주 규모는 확인되지 않았습니다.","f3"]
+      ]
+    },
+    {
+      "id": "digit",
+      "country": "미국",
+      "name": "어질리티 로보틱스",
+      "model": "Digit 5",
+      "summary": "물류 현장 투입을 기준으로 교체형 도구와 충전 시간을 개선했습니다. 세대별 연산 모듈을 구분합니다.",
+      "src": "agt0",
+      "links": [
+        ["연산","탑재 확인","엔비디아","Jetson","5세대에 Jetson을 통합했습니다. Thor는 6세대 채택 계획입니다.","n6"],
+        ["손","제품 사양","자체","교체형 그리퍼","표준 장착부를 이용해 물류 박스와 기계 작업용 도구를 교체합니다.","agt0"],
+        ["전력","제품 사양","자체","고속 충전","제조사 발표 기준 90분 동작용 배터리를 9분에 충전합니다.","agt0"],
+        ["현장","개발 협력","FORT Robotics","안전 제어","안전 인프라 협력 양해각서 단계입니다.","ag3"],
+        ["현장","도입 계획","GXO","미국 물류센터","이미 진행 중인 협력을 확대해 2027년 초 추가 현장 투입을 계획합니다.","ag1"]
+      ]
+    },
+    {
+      "id": "unitree",
+      "country": "중국",
+      "name": "유니트리",
+      "model": "G1 · H2",
+      "summary": "일반형과 교육용 옵션, 공연용 특수 기체의 장비가 다릅니다. 라이다 채택은 확인된 기체에 한정합니다.",
+      "src": "u1",
+      "links": [
+        ["시각","탑재 확인","허사이","JT128 라이다","2026년 춘제 공연의 G1·H2 기체에 장착했습니다. 일반 판매 모델 전체로 확대 해석하지 않습니다.","ur3"],
+        ["시각","개발 협력","로보센스","라이다 협력","로보센스가 유니트리를 협력사로 명시했습니다. G1 표준 장착 여부는 미확인입니다.","rob0"],
+        ["연산","선택 사양","엔비디아","Orin 계열","G1 고성능 연산 모듈의 선택지 중 하나입니다. 기본형 전체 탑재는 아닙니다.","u1"],
+        ["관절","제품 사양","자체","영구자석 동기모터","G1 관절에 저관성 내전형 모터를 사용합니다. 부품 공급사는 별도 확인이 필요합니다.","u1"],
+        ["손","선택 사양","자체","Dex3-1","교육용 구성의 세 손가락 손과 촉각 센서 옵션입니다.","u1"],
+        ["전력","제품 사양","자체","리튬 배터리","13직렬 배터리를 장착합니다. 외부 셀 제조사는 미확인입니다.","u1"]
+      ]
+    },
+    {
+      "id": "ubtech",
+      "country": "중국",
+      "name": "유비테크",
+      "model": "Walker S2",
+      "summary": "공장 교대 작업을 겨냥한 자율 배터리 교체가 특징입니다. 교육용 모델의 연산 사양은 분리했습니다.",
+      "src": "ub1",
+      "links": [
+        ["전력","자체 개발","자체","자율 배터리 교환","작업 도중 기체가 스스로 배터리를 교체해 가동 중단을 줄입니다.","ub1"],
+        ["연산","탑재 확인","엔비디아","Jetson Orin","Walker S2 교육용 설명서에 x86과 Orin이 명시돼 있습니다. 산업용 전 기종의 사양은 미확인입니다.","ubli4"],
+        ["시각","제품 사양","자체","깊이·어안 카메라","교육용 기체에 깊이 카메라, 어안 카메라와 관성 센서를 사용합니다.","ubli4"],
+        ["관절","제품 사양","자체","다리·허리","교육용 기준 한쪽 다리 6자유도, 허리 2자유도입니다.","ubli4"],
+        ["현장","현장 적용","싼이 재생에너지","풍력 설비 공장","공장 내 볼트 분류와 부품 이송 등에 투입한 사례입니다.","ub3"]
+      ]
+    },
+    {
+      "id": "agibot",
+      "country": "중국",
+      "name": "애지봇",
+      "model": "G2",
+      "summary": "힘을 조절하는 양팔과 작업 현장의 연산 성능에 초점을 둔 산업형입니다.",
+      "src": "agc0",
+      "links": [
+        ["연산","채택 발표","엔비디아","Jetson Thor","G2의 핵심 제어 플랫폼으로 선정했습니다. 실제 출하 수량은 분리해 봅니다.","ag20"],
+        ["시각","개발 협력","로보센스","로봇 라이다","제조사 간 협력 관계입니다. G2 모델별 공급 계약이나 독점 여부는 미확인입니다.","rob0"],
+        ["관절","제품 사양","자체","힘 제어 양팔","팔마다 7자유도이며 각 관절의 토크를 모니터링합니다.","agc0"],
+        ["손","제품 사양","자체","다지형 손","정밀 조작을 위한 손과 양팔 협응을 지원합니다.","agc1"]
+      ]
+    },
+    {
+      "id": "xpeng",
+      "country": "중국",
+      "name": "샤오펑",
+      "model": "IRON",
+      "summary": "자체 AI 칩과 손의 촉각 제어를 결합했습니다. 2027년 양산은 제조사 계획입니다.",
+      "src": "xp0",
+      "links": [
+        ["연산","자체 개발","자체","튜링 칩","자체 설계한 튜링 AI 칩 3개를 사용합니다.","xp0"],
+        ["시각","제품 사양","자체","3D 비전","입체 시각과 주변 360도 인식 기능을 갖췄습니다.","xp0"],
+        ["손","제품 사양","자체","21자유도 손","정교한 손 조작과 전신 촉각 센싱을 강조합니다.","xp0"],
+        ["관절","제품 사양","자체","전신 제어","제조사 발표상 전신 76자유도입니다. 구동 부품 공급사는 미확인입니다.","xp0"]
+      ]
+    },
+    {
+      "id": "galbot",
+      "country": "중국",
+      "name": "갤봇",
+      "model": "S1",
+      "summary": "중량물 운반용 양팔 로봇입니다. 배터리 공급사와 실제 도입 공장이 동일한 사례입니다.",
+      "src": "g0",
+      "links": [
+        ["전력","탑재 확인","CATL","배터리 셀","CATL 배터리가 적용된 S1이 CATL 제조 현장에 투입됐습니다.","cat0"],
+        ["연산","자체 개발","자체","AstraBrain","주변 상황과 작업의 변화를 인식하는 제어 모델입니다.","g0"],
+        ["관절","제품 사양","자체","중량물 양팔","두 팔을 합쳐 최대 50kg을 다룬다는 제조사 사양입니다.","g0"],
+        ["현장","현장 적용","CATL","모듈·팩 공장","배터리 공장의 자재 이송과 집기 작업에 투입합니다.","cat0"]
+      ]
+    },
+    {
+      "id": "robotis",
+      "country": "한국",
+      "name": "로보티즈",
+      "model": "AI Sapiens K1",
+      "summary": "다이나믹셀 관절을 직접 만드는 국내 이족보행 플랫폼입니다. 바퀴형 AI Worker에도 별도 계열의 구동 기술을 적용했습니다.",
+      "src": "rsq0",
+      "links": [
+        ["관절","자체 개발","자체","DYNAMIXEL-Q","K1의 팔과 다리, 허리에 저감속 구동기를 적용했습니다. 완성 기체의 외부 판매와 부품 판매는 따로 확인합니다.","rsq0"],
+        ["연산","탑재 확인","엔비디아","Jetson Orin NX","기체 내 연산에 Orin NX를 사용하며 보행 학습에는 Isaac Lab을 활용합니다.","rsq0"],
+        ["현장","제품 사양","자체","AI Worker 별도 모델","산업용 이동형 양팔 플랫폼에는 다이나믹셀과 Jetson AGX Orin을 사용합니다.","rs0"]
+      ]
+    },
+    {
+      "id": "rainbow",
+      "country": "한국",
+      "name": "레인보우로보틱스",
+      "model": "RB-Y1",
+      "summary": "바퀴로 움직이는 양팔 연구 플랫폼입니다. 이족보행 기체와 이동 방식이 다르며 삼성과의 지분 관계는 납품 실적에서 제외합니다.",
+      "src": "rb0",
+      "links": [
+        ["관절","제품 사양","자체","양팔·이동 베이스","팔마다 7자유도이며 몸통을 지지하는 6축 구조를 바퀴형 베이스에 결합했습니다.","rb4"],
+        ["손","선택 사양","자체","그리퍼·힘 센서","그리퍼는 옵션이며 구성에 따라 양팔에 힘·토크 센서가 들어갑니다.","rb0"],
+        ["연산","자체 개발","자체","개방형 제어 환경","연구자가 제어 구조를 개발하고 시험할 수 있는 SDK를 제공합니다.","rb0"],
+        ["현장","지분 관계","삼성전자","최대주주","삼성전자가 지분 확대와 미래 로봇 협력 계획을 발표했습니다. 부품 발주 근거로 쓰지 않습니다.","kor0"]
+      ]
+    },
+    {
+      "id": "lg",
+      "country": "한국",
+      "name": "LG전자",
+      "model": "CLOiD",
+      "summary": "가정용 이동형 양팔 로봇입니다. 함께 발표한 액추에이터 브랜드와 실제 장착 부품을 구분합니다.",
+      "src": "lgs0",
+      "links": [
+        ["손","제품 사양","자체","다섯 손가락","양손에 각각 독립적으로 동작하는 다섯 손가락을 적용했습니다.","lgs0"],
+        ["관절","제품 사양","자체","7자유도 팔","어깨와 팔꿈치, 손목을 조합해 팔마다 7자유도를 구현합니다.","lgs0"],
+        ["관절","별도 사업","자체","AXIUM","LG가 로봇 액추에이터 브랜드를 함께 공개했습니다. 이 모델에 채택됐는지는 미확인입니다.","lg0"],
+        ["시각","제품 사양","자체","카메라·센서","머리 부분의 카메라와 센서로 주위 환경을 파악합니다.","lgs0"],
+        ["연산","제품 사양","자체","홈 AI 허브","기체의 칩셋과 음성 AI를 연결합니다. 외부 칩 공급사는 확인 전입니다.","lgs0"]
+      ]
+    }
+  ],
+  "companies": {
+    "보스턴 다이내믹스": [
+      "미국"
+    ],
+    "테슬라": ["미국","TSLA"],
+    "피규어 AI": [
+      "미국"
+    ],
+    "어질리티 로보틱스": ["미국","AGLT","agi0"],
+    "유니트리": ["중국","688836.SH","uag0"],
+    "유비테크": ["중국","9880.HK","ubshares0"],
+    "애지봇": [
+      "중국"
+    ],
+    "샤오펑": ["중국","XPEV"],
+    "갤봇": [
+      "중국"
+    ],
+    "로보티즈": ["한국","108490"],
+    "레인보우로보틱스": ["한국","277810"],
+    "LG전자": ["한국","066570"],
+    "현대모비스": ["한국","012330"],
+    "현대차": ["한국","005380"],
+    "LG이노텍": ["한국","011070"],
+    "삼성전자": ["한국","005930"],
+    "엔비디아": ["미국","NVDA"],
+    "구글 딥마인드": [
+      "영국"
+    ],
+    "허사이": ["중국","HSAI","ht0"],
+    "로보센스": [
+      "중국"
+    ],
+    "CATL": ["중국","300750.SZ","ct0"],
+    "싼화즈쿵": [
+      "중국"
+    ],
+    "조이슨전자": [
+      "중국"
+    ],
+    "퉈푸그룹": [
+      "중국"
+    ],
+    "싼이 재생에너지": [
+      "중국"
+    ],
+    "FORT Robotics": [
+      "미국"
+    ],
+    "BMW": [
+      "독일"
+    ],
+    "GXO": ["미국","GXO"]
+  },
+  "research": [
+    ["엔비디아","공통 연산 플랫폼","미국·한국·중국 기체에서 Jetson 채택 근거가 반복됩니다. 개발 도구와 기체 내 연산을 함께 제공합니다.","기체당 반도체 매출과 자체 칩으로의 대체 여부. 옵션 사양과 표준 탑재를 구분합니다."],
+    ["현대모비스","양산 공급 경로","아틀라스 액추에이터 공급 시점과 대상이 명시됐습니다. 자동차 부품의 양산 경험을 적용할 기회입니다.","발주 수량과 판매 단가, 양산 수율이 공개돼야 이익을 추정할 수 있습니다."],
+    ["허사이","시연 기체 채택","JT128이 유니트리 두 모델의 공연 기체에 들어갔습니다. 탑재 모델과 부품명이 모두 확인됩니다.","시연용 장비가 일반 양산 기체까지 확대되는지, 카메라로 대체되는지 확인합니다."],
+    ["CATL","공장 투입 사례","갤봇 S1에 셀을 공급하고 자체 생산 현장에서 직접 운용합니다. 가동률과 교체 주기를 검증할 환경이 있습니다.","외부 고객사 발주와 로봇용 배터리 매출 비중을 확인합니다."],
+    ["로보티즈","구동기 내재화","자체 구동기를 이족보행 플랫폼과 이동형 양팔 제품에 적용해 제어와 구동계를 함께 시험합니다.","외부 제조사의 반복 주문과 부품 매출총이익률이 관건입니다."],
+    ["LG이노텍","복수 고객 가능성","아틀라스 카메라 협력이 공식 확인됐고 피규어 AI 관련 공급 보도도 있습니다.","카메라 모듈의 양산 전환과 피규어 측 공식 확인 여부를 확인합니다."]
+  ],
+  "sources": {
+    "atl2": "https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/",
+    "mob0": "https://www.mobis.com/kr/aboutus/press.do?category=press&idx=6158",
+    "atlkr0": "https://bostondynamics.com/news/boston-dynamics-lg-innotek-enter-into-new-collaboration/",
+    "atl1": "https://bostondynamics.com/news/boston-dynamics-expands-collaboration-with-nvidia/",
+    "atl5": "https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/?lid=1oCfKdWthomR3XE4O",
+    "atlg0": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+    "ab1": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001100",
+    "ab0": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001260.html",
+    "op2": "https://www.tesla.com/SI",
+    "sam1": "https://en.yna.co.kr/view/AEN20260713007100320",
+    "tg0": "https://www.tesla.com/careers/search/job/277602",
+    "t0": "https://www.tesla.com/careers/search/job/274456",
+    "bat3": "https://www.tesla.com/careers/search/job/284009",
+    "ts1": "https://www.scmp.com/business/companies/article/3368053/tesla-auditing-chinese-suppliers-ahead-optimus-roll-out-sources",
+    "f1": "https://www.figure.ai/news/introducing-figure-03",
+    "fig5": "https://www.koreatimes.co.kr/business/tech-science/20260210/lg-innotek-accelerates-camera-sensor-biz-for-humanoid-robots",
+    "f4": "https://www.figure.ai/news/helix-02",
+    "f2": "https://www.figure.ai/news/ramping-figure-03-production",
+    "f0": "https://www.figure.ai/news/f-03-battery-development",
+    "f3": "https://www.figure.ai/news/f-03-at-bmw",
+    "agt0": "https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale",
+    "n6": "https://blogs.nvidia.com/blog/jetson-thor-physical-ai-edge/",
+    "ag3": "https://www.agilityrobotics.com/content/agility-and-fort-robotics-announce-strategic-partnership-to-advance-humanoid-robot-safety",
+    "ag1": "https://www.agilityrobotics.com/content/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations",
+    "u1": "https://www.unitree.com/g1/",
+    "ur3": "https://www.hesaitech.com/cn/news/1434",
+    "rob0": "https://www.robosense.ai/en/tech-show-208",
+    "ub1": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+    "ubli4": "https://docs.ubtrobot.com/walker-s2-edu/docs/user-guide/6/",
+    "ub3": "https://www.ubtrobot.com/en/humanoid/solutions/industry",
+    "agc0": "https://agibot.com/DOCS/OS/g2-user-manual",
+    "ag20": "https://www.agibot.com/article/231/detail/28.html",
+    "agc1": "https://www.agibot.com/DOCS/OS/g2-user-manual",
+    "xp0": "https://www.xpeng.com/pressroom/news/01a22a694384a1e838d68a02a211027c",
+    "g0": "https://www.galbot.com/s1/",
+    "cat0": "https://www.catl.com/en/news/6881.html",
+    "rsq0": "https://docs.robotis.com/docs/systems/aisapiens/resources/technical_story/building_humanoid_skills/",
+    "rs0": "https://docs.robotis.com/docs/systems/aiworker/overview/hardware_specification/",
+    "rb0": "https://rainbow-robotics.com/products/rb-y1/",
+    "rb4": "https://rainbow-robotics.com/%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EC%9D%B4%EB%8F%99%ED%98%95-%EC%96%91%ED%8C%94/",
+    "kor0": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EC%B5%9C%EB%8C%80%EC%A3%BC%EC%A3%BC-%EC%A7%80%EC%9C%84-%ED%99%95%EB%B3%B4",
+    "lgs0": "https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-presents-lg-cloid-home-robot-to-demonstrate-zero-labor-home-at-ces-2026/",
+    "lg0": "https://www.lg.com/us/newsroom/home-appliance/lg-to-unveil-home-robot-at-ces-2026-sharing-vision-for-the-zero-labor-home",
+    "agi0": "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-becomes-first-us-publicly-listed-pure-play-humanoid",
+    "uag0": "https://www.unitree.com/disclosure/listedinfo/announcement/%E5%AE%87%E6%A0%91%E7%A7%91%E6%8A%80%20%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E5%BC%82%E5%B8%B8%E6%B3%A2%E5%8A%A8%E5%85%AC%E5%91%8A%2020261027.pdf#page=1",
+    "ubshares0": "https://www.ubtrobot.com/en/about/company-profile",
+    "ht0": "https://investor.hesaitech.com/resources/investor-faqs",
+    "ct0": "https://www.catl.com/en/uploads/1/file/public/202603/20260311182739_3924pj798y.pdf#page=5"
+  }
+}
