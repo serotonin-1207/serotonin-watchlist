@@ -51,10 +51,17 @@ window.SectorFade = (() => {
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const source=typeof document==="undefined" ? null : document.currentScript?.src;
   let research={};
+  function leaderDetail(row,date){
+    return date+" 종가 · "+row.sector+" "+row.rank+"위 · "+row.periods.join("/")+
+      "일 수익률 상위 20% · "+row.breakoutDate+" 돌파선 "+row.pivot.toLocaleString("ko-KR")+
+      " 유지 · 돌파일 거래량 "+row.multiple+"배";
+  }
   function badges(m,code){
     const feed=research[m], a=feed?.accumulation?.[code], r=feed?.rising?.[code];
-    if(!a&&!r)return "";
+    const leader=feed?.leaders?.[code];
+    if(!a&&!r&&!leader)return "";
     let html='<span class="davBadges">';
+    if(leader)html+='<span class="davBadge davLeader" title="'+esc(leaderDetail(leader,feed.date))+'">차기 대장 후보<small>'+esc(leader.sector)+' '+esc(leader.rank)+'위</small></span>';
     if(a)html+='<span class="davBadge davAccum" title="완료 주봉의 가격·거래량 기준 추정">다바스 매집 · '+esc(a.replace(/^매집 /,""))+'<small>'+esc(feed.week.slice(5))+' 주봉</small></span>';
     if(r)html+='<span class="davBadge davRising" title="'+esc(r.sector+' · '+r.periods.join('/')+'일 상대강도 상위 20% · '+r.checks.join(' · '))+'">신흥 주도주<small>'+esc(feed.date.slice(5))+' 종가</small></span>';
     return html+'</span>';
@@ -75,6 +82,23 @@ window.SectorFade = (() => {
     const key=m+":"+k;
     return '<div class="davFadeSlot" data-dav-fade="'+esc(key)+'">'+content(key)+'</div>';
   }
+  function sectorLeaderContent(m,sector){
+    const feed=research[m];
+    if(!feed?.leaders)return "";
+    const rows=Object.entries(feed.leaders).filter(([,row])=>row.sector===sector)
+      .sort(([,a],[,b])=>a.rank-b.rank);
+    if(!rows.length)return "";
+    return '<span>차기 대장 후보</span>'+rows.map(([code,row])=>{
+      const target=new URL("watch/",source);
+      target.searchParams.set("market",m);target.searchParams.set("q",code);
+      return '<a class="davBadge davLeader" target="_top" href="'+esc(target.href)+'" title="'+
+        esc(leaderDetail(row,feed.date))+'">'+esc(row.rank)+'위 '+esc(row.name)+'</a>';
+    }).join("");
+  }
+  function sectorLeaders(m,sector){
+    return '<div class="sectorLeaderSlot" data-leader-market="'+esc(m)+'" data-leader-sector="'+esc(sector)+
+      '">'+sectorLeaderContent(m,sector)+'</div>';
+  }
   function update(data){
     for(const m of ["KR","US"]){
       const v=data[m], prev=latest[m];
@@ -94,6 +118,10 @@ window.SectorFade = (() => {
   function repaint(){
     document.querySelectorAll("[data-dav-fade]").forEach(el=>{
       const html=content(el.dataset.davFade);
+      if(el.innerHTML!==html)el.innerHTML=html;
+    });
+    document.querySelectorAll("[data-leader-sector]").forEach(el=>{
+      const html=sectorLeaderContent(el.dataset.leaderMarket,el.dataset.leaderSector);
       if(el.innerHTML!==html)el.innerHTML=html;
     });
   }
@@ -123,5 +151,5 @@ window.SectorFade = (() => {
     }
     refresh();setInterval(refresh,60000);document.addEventListener("visibilitychange",refresh);
   });
-  return {slot,update};
+  return {slot,sectorLeaders,update};
 })();

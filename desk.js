@@ -303,12 +303,13 @@ window.Desk = (() => {
     const chip=(p,n)=>`<button type="button" data-life-filter="${p}" data-market="${m}" data-life="${phaseId(p)}" aria-pressed="${p===filter}">${p}${n==null?"":" "+n}</button>`;
     const rows=list.map(g=>{
       const title=`<b>${esc(g.name)}</b><span class="lifeTag" data-life="${phaseId(g.phase)}">${esc(g.phase)}</span>`;
-      if(!g.age)return `<article><header>${title}<small>${g.n}/${g.total}종목</small></header></article>`;
+      const leaderBoxes=window.SectorFade?.sectorLeaders(m,g.name)||"";
+      if(!g.age)return `<article><header>${title}<small>${g.n}/${g.total}종목</small></header>${leaderBoxes}</article>`;
       const candidates=g.leaders.map(z=>`<a target="_top" href="watch/?market=${m}&amp;q=${encodeURIComponent(z.code)}" title="${z.new?"첫 돌파":z.held?"돌파선 유지":"돌파선 이탈"}">${z.new?"＋":""}${esc(z.name)}</a>`).join(" ");
       return `<article><header>${title}<small>${esc(g.start.slice(5))}부터 ${g.age}일째</small></header>
         ${g.fade?`<div class="lifeFade ${g.fade.level===2?"danger":""}">다바스 쇠퇴 경보 · 후발 하락 ${g.watch.down}/${g.watch.peers}</div>`:""}<div>오늘 돌파 <b>${g.hits}</b> · 신규 <b>${g.fresh}</b> · 누적 <b>${g.count}/${g.total}</b></div>
         <small>돌파선 유지 ${g.held}/${g.count} · 5일 상대강도 ${g.rs>0?"+":""}${g.rs}%p</small>
-        ${candidates?`<div class="lifeNames">${candidates}</div>`:""}</article>`;
+        ${leaderBoxes}${candidates?`<div class="lifeNames">${candidates}</div>`:""}</article>`;
     }).join("");
     return `<section class="lifeBoard" aria-label="전 종목 주도섹터 흐름">
       <header><b>주도섹터 흐름</b><small>${esc(stamp)}</small></header>

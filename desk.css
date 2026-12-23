@@ -567,6 +567,12 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .davBadge::before{content:"";display:inline-block;width:.65em;height:.65em;background:var(--flag);margin-right:6px;border-radius:50%}
 .davRising::before{border-radius:1px;transform:rotate(45deg)}
 .davBadge small{margin-left:5px;font-size:11px;font-weight:500}
+.davBadge.davLeader{--flag:#168fc3;border-color:var(--flag);border-radius:2px}
+.davLeader::before{border-radius:0}
+.sectorLeaderSlot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:5px 0;color:var(--text);font-size:11px}
+.sectorLeaderSlot:empty{display:none}
+.sectorLeaderSlot a{color:inherit;text-decoration:none}
+.sectorLeaderSlot a:hover{text-decoration:underline}
 .davFade strong::before,.lifeFade::before{content:"";display:inline-block;width:.79em;height:.79em;border-radius:1px;margin-right:6px;background:var(--flag,#dc8614);vertical-align:baseline}
 .davFade small{color:var(--sub);font-size:11px}
 .lifeFade{font-size:12px;font-weight:700}
