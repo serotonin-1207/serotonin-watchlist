@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T15:34:02+09:00",
+ "at": "2026-12-23T23:45:36+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -388,18 +388,6 @@
   },
   {
    "market": "US",
-   "code": "THC",
-   "name": "Tenet Healthcare",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "병원",
-   "shares": 79588000,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
    "code": "VRDN",
    "name": "Viridian Therapeutics",
    "group": "하락장 축소",
@@ -407,8 +395,19 @@
    "industry": "바이오·제약",
    "shares": 113558449,
    "tabs": [
-    "하락장 축소",
-    "다바스 V4"
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "HAE",
+   "name": "Haemonetics",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 45537511,
+   "tabs": [
+    "하락장 축소"
    ]
   },
   {
@@ -419,6 +418,18 @@
    "sector": "통신 장비",
    "industry": "통신 장비",
    "shares": 129619359,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "JOYY",
+   "name": "JOYY",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 48975000,
    "tabs": [
     "하락장 축소"
    ]
@@ -456,7 +467,8 @@
     "market": false
    },
    "tabs": [
-    "하락장 축소"
+    "하락장 축소",
+    "다바스 V4"
    ]
   },
   {
@@ -479,51 +491,32 @@
   },
   {
    "market": "US",
-   "code": "VSTS",
-   "name": "Vestis",
+   "code": "MOBI",
+   "name": "Mobia Medical",
    "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "Consumer Specialties",
-   "shares": 132167648,
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 33327912,
    "tabs": [
     "하락장 축소"
    ]
   },
   {
    "market": "US",
-   "code": "DUOL",
-   "name": "Duolingo",
+   "code": "OSPN",
+   "name": "OneSpan",
    "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 47178260,
+   "sector": "사이버 보안",
+   "industry": "IT 서비스",
+   "shares": 36894789,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 175.56,
+    "pivot": 27.45,
     "state": "wait",
     "market": false
    },
    "tabs": [
     "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ZETA",
-   "name": "Zeta Global",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 265658977,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 38.8,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
    ]
   },
   {
@@ -547,30 +540,37 @@
   },
   {
    "market": "US",
-   "code": "USPH",
-   "name": "U.S. Physical Therapy",
+   "code": "DUOL",
+   "name": "Duolingo",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Medical/Nursing Services",
-   "shares": 14928461,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 47178260,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 101.8,
+    "pivot": 175.56,
     "state": "wait",
     "market": false
    },
    "tabs": [
-    "하락장 축소"
+    "하락장 축소",
+    "다바스 V4"
    ]
   },
   {
    "market": "US",
-   "code": "MOBI",
-   "name": "Mobia Medical",
+   "code": "AMPH",
+   "name": "Amphastar Pharmaceuticals",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 33327912,
+   "industry": "바이오·제약",
+   "shares": 42652154,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 31.0,
+    "state": "wait",
+    "market": false
+   },
    "tabs": [
     "하락장 축소"
    ]
@@ -586,6 +586,74 @@
    "kk": {
     "date": "2026-12-22",
     "pivot": 219.04,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ELOG",
+   "name": "Eastern International",
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 25331993,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "RSKD",
+   "name": "Riskified",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 135966208,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 11.13,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ZETA",
+   "name": "Zeta Global",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 265658977,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 38.8,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "하락장 축소",
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "USPH",
+   "name": "U.S. Physical Therapy",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Medical/Nursing Services",
+   "shares": 14928461,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 101.8,
     "state": "wait",
     "market": false
    },
@@ -629,18 +697,24 @@
   },
   {
    "market": "US",
-   "code": "UFPT",
-   "name": "UFP Technologies",
+   "code": "THC",
+   "name": "Tenet Healthcare",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 7746986,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 342.11,
-    "state": "wait",
-    "market": false
-   },
+   "industry": "병원",
+   "shares": 79588000,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "GDYN",
+   "name": "Grid Dynamics",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 80370851,
    "tabs": [
     "하락장 축소"
    ]
@@ -665,15 +739,15 @@
   },
   {
    "market": "US",
-   "code": "CARL",
-   "name": "Carlsmed",
+   "code": "DG",
+   "name": "Dollar General",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 27404088,
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 218388799,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 27.1,
+    "pivot": 144.61,
     "state": "wait",
     "market": false
    },
@@ -683,15 +757,15 @@
   },
   {
    "market": "US",
-   "code": "CDNA",
-   "name": "CareDx",
+   "code": "HCA",
+   "name": "HCA Healthcare",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "의료 서비스",
-   "shares": 52542786,
+   "industry": "병원",
+   "shares": 208892500,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 90.87,
+    "pivot": 521.48,
     "state": "wait",
     "market": false
    },
@@ -701,15 +775,15 @@
   },
   {
    "market": "US",
-   "code": "LFST",
-   "name": "LifeStance Health Group",
+   "code": "CPAY",
+   "name": "Corpay",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Medical/Nursing Services",
-   "shares": 379139848,
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 63971827,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 15.66,
+    "pivot": 479.53,
     "state": "wait",
     "market": false
    },
@@ -721,7 +795,7 @@
    "market": "US",
    "code": "ALEC",
    "name": "Alector",
-   "group": "하락장 축소",
+   "group": "다바스 니콜라스",
    "sector": "바이오·헬스케어",
    "industry": "바이오 신약",
    "shares": 148877074,
@@ -732,95 +806,18 @@
     "market": false
    },
    "tabs": [
-    "하락장 축소"
+    "다바스 니콜라스",
+    "다바스 V3"
    ]
   },
   {
    "market": "US",
-   "code": "HAE",
-   "name": "Haemonetics",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 45537511,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "OSPN",
-   "name": "OneSpan",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
-   "industry": "IT 서비스",
-   "shares": 36894789,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 27.45,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "NTSK",
-   "name": "Netskope",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
+   "code": "SNOW",
+   "name": "Snowflake",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 416578684,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MICC",
-   "name": "The Magnum Ice Cream",
-   "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Specialty Foods",
-   "shares": 612259739,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "BMI",
-   "name": "Badger Meter",
-   "group": "다바스 V4",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 28563652,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "OPK",
-   "name": "Opko Health",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 742506477,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "SEPN",
-   "name": "Septerna",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 47549223,
+   "shares": 356200000,
    "tabs": [
     "다바스 V4"
    ]
@@ -839,24 +836,24 @@
   },
   {
    "market": "US",
-   "code": "CHPT",
-   "name": "ChargePoint",
+   "code": "BMI",
+   "name": "Badger Meter",
    "group": "다바스 V4",
    "sector": "산업재·기계",
    "industry": "산업 기계",
-   "shares": 29736013,
+   "shares": 28563652,
    "tabs": [
     "다바스 V4"
    ]
   },
   {
    "market": "US",
-   "code": "SYRE",
-   "name": "Spyre Therapeutics",
+   "code": "APPN",
+   "name": "Appian",
    "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 94969184,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 71383394,
    "tabs": [
     "다바스 V4",
     "다바스 V5"
@@ -864,85 +861,12 @@
   },
   {
    "market": "US",
-   "code": "HALO",
-   "name": "Halozyme Therapeutics",
+   "code": "VREX",
+   "name": "Varex Imaging",
    "group": "다바스 V4",
    "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 114010000,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "U",
-   "name": "Unity Software",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 443828709,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "RGEN",
-   "name": "Repligen",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 63923738,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "PTGX",
-   "name": "Protagonist Therapeutics",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 65270114,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MTCH",
-   "name": "Match Group",
-   "group": "다바스 V4",
-   "sector": "미디어·콘텐츠",
-   "industry": "데이터 처리",
-   "shares": 227529464,
-   "tabs": [
-    "다바스 V4",
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "IMAX",
-   "name": "Imax",
-   "group": "다바스 V4",
-   "sector": "미디어·콘텐츠",
    "industry": "산업 기계",
-   "shares": 55202901,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "NUVB",
-   "name": "Nuvation Bio",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 353017638,
+   "shares": 42500000,
    "tabs": [
     "다바스 V4"
    ]
@@ -961,12 +885,36 @@
   },
   {
    "market": "US",
-   "code": "AMPL",
-   "name": "Amplitude",
+   "code": "ATHM",
+   "name": "Autohome",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 115170911,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "YMM",
+   "name": "Full Truck Alliance",
    "group": "다바스 V4",
    "sector": "소프트웨어·IT",
    "industry": "소프트웨어",
-   "shares": 127497956,
+   "shares": 1037544329,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DOCU",
+   "name": "DocuSign",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 185272124,
    "tabs": [
     "다바스 V4"
    ]
@@ -980,44 +928,6 @@
    "industry": "IT 서비스",
    "shares": 41968025,
    "tabs": [
-    "다바스 V4",
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "IBEX",
-   "name": "IBEX",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 13333839,
-   "tabs": [
-    "다바스 V4",
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ESTC",
-   "name": "Elastic",
-   "group": "다바스 V4",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 105699302,
-   "tabs": [
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "VREX",
-   "name": "Varex Imaging",
-   "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "산업 기계",
-   "shares": 42500000,
-   "tabs": [
     "다바스 V4"
    ]
   },
@@ -1030,8 +940,117 @@
    "industry": "IT 서비스",
    "shares": 394759432,
    "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "AMPL",
+   "name": "Amplitude",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 127497956,
+   "tabs": [
     "다바스 V4",
     "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "AZTA",
+   "name": "Azenta",
+   "group": "다바스 V4",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 42005503,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VERX",
+   "name": "Vertex",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 162267777,
+   "tabs": [
+    "다바스 V4",
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VEEV",
+   "name": "Veeva Systems",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 163769007,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MLAB",
+   "name": "Mesa Laboratories",
+   "group": "다바스 V4",
+   "sector": "바이오·헬스케어",
+   "industry": "산업 기계",
+   "shares": 5620520,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "GRMN",
+   "name": "Garmin",
+   "group": "다바스 V4",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 192695298,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PAYC",
+   "name": "Paycom Software",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 45034789,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "IBEX",
+   "name": "IBEX",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 13333839,
+   "tabs": [
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "VRSK",
+   "name": "Verisk Analytics",
+   "group": "다바스 V4",
+   "sector": "소프트웨어·IT",
+   "industry": "IT 서비스",
+   "shares": 128286417,
+   "tabs": [
+    "다바스 V4"
    ]
   },
   {
@@ -1048,14 +1067,15 @@
   },
   {
    "market": "US",
-   "code": "AMGN",
-   "name": "Amgen",
+   "code": "VIA",
+   "name": "Via Transportation",
    "group": "다바스 V4",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오 신약",
-   "shares": 540911490,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 82291889,
    "tabs": [
-    "다바스 V4"
+    "다바스 V4",
+    "다바스 V5"
    ]
   },
   {
@@ -1072,75 +1092,63 @@
   },
   {
    "market": "US",
-   "code": "VRSN",
-   "name": "VeriSign",
+   "code": "NUE",
+   "name": "Nucor",
    "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 89700000,
+   "sector": "에너지·소재",
+   "industry": "Steel/Iron Ore",
+   "shares": 224944177,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "VRSK",
-   "name": "Verisk Analytics",
+   "code": "CR",
+   "name": "Crane",
    "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 128286417,
+   "sector": "에너지·소재",
+   "industry": "Metal Fabrications",
+   "shares": 57833158,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "ATHM",
-   "name": "Autohome",
+   "code": "LNG",
+   "name": "Cheniere Energy",
    "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 115170911,
+   "sector": "에너지·소재",
+   "industry": "Oil/Gas Transmission",
+   "shares": 204203914,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "TOST",
-   "name": "Toast",
+   "code": "SXC",
+   "name": "SunCoke Energy",
    "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 581000000,
+   "sector": "에너지·소재",
+   "industry": "Steel/Iron Ore",
+   "shares": 84874850,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "CACI",
-   "name": "CACI International",
+   "code": "ULCC",
+   "name": "Frontier Group",
    "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 22211835,
-   "tabs": [
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "IOT",
-   "name": "Samsara",
-   "group": "다바스 V5",
-   "sector": "소프트웨어·IT",
-   "industry": "IT 서비스",
-   "shares": 587499759,
+   "sector": "운송",
+   "industry": "항공 운송",
+   "shares": 230417551,
    "kk": {
     "date": "2026-12-22",
-    "pivot": 45.32,
+    "pivot": 9.596,
     "state": "wait",
     "market": false
    },
@@ -1150,194 +1158,158 @@
   },
   {
    "market": "US",
-   "code": "AJG",
-   "name": "Arthur J. Gallagher",
+   "code": "NAVN",
+   "name": "Navan",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "Specialty Insurers",
-   "shares": 256400000,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 264173319,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "MLAB",
-   "name": "Mesa Laboratories",
+   "code": "PCTY",
+   "name": "Paylocity",
    "group": "다바스 V5",
-   "sector": "바이오·헬스케어",
-   "industry": "산업 기계",
-   "shares": 5620520,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 51963311,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "TIC",
-   "name": "TIC Solutions",
+   "code": "TYL",
+   "name": "Tyler Technologies",
    "group": "다바스 V5",
-   "sector": "산업재·기계",
-   "industry": "비즈니스 서비스",
-   "shares": 218228113,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 39759524,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "PAY",
-   "name": "Paymentus",
+   "code": "CPA",
+   "name": "Copa",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 126111148,
+   "sector": "운송",
+   "industry": "항공 운송",
+   "shares": 41138553,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "IBN",
-   "name": "ICICI Bank",
+   "code": "PD",
+   "name": "PagerDuty",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "은행",
-   "shares": 3580056285,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 78054292,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "PLMR",
-   "name": "Palomar",
+   "code": "SSNC",
+   "name": "SS&C Technologies",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "손해보험",
-   "shares": 26294949,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 234815941,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "KNSL",
-   "name": "Kinsale Capital Group",
+   "code": "GEN",
+   "name": "Gen Digital",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "손해보험",
-   "shares": 22509945,
+   "sector": "사이버 보안",
+   "industry": "소프트웨어",
+   "shares": 593276080,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "BIP",
-   "name": "Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares",
+   "code": "TNK",
+   "name": "Teekay Tankers",
    "group": "다바스 V5",
    "sector": "운송",
    "industry": "해운",
-   "shares": 123021062,
+   "shares": 34643858,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "FLYW",
-   "name": "Flywire Corporation - Voting",
+   "code": "PCOR",
+   "name": "Procore Technologies",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 122542824,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 149598774,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "NDAQ",
-   "name": "Nasdaq",
+   "code": "BOX",
+   "name": "Box",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "증권",
-   "shares": 554962751,
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 138213497,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "IBTA",
-   "name": "Ibotta",
+   "code": "RXO",
+   "name": "RXO",
    "group": "다바스 V5",
-   "sector": "미디어·콘텐츠",
-   "industry": "광고",
-   "shares": 23432478,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 66.39,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "운송",
+   "industry": "운송",
+   "shares": 164951056,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "BR",
-   "name": "Broadridge Financial Solutions",
+   "code": "EXPD",
+   "name": "Expeditors International of Washington",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 113106236,
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 129110669,
    "tabs": [
     "다바스 V5"
    ]
   },
   {
    "market": "US",
-   "code": "MA",
-   "name": "Mastercard",
+   "code": "ECO",
+   "name": "Okeanis Eco Tankers",
    "group": "다바스 V5",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 871176114,
+   "sector": "운송",
+   "industry": "해운",
+   "shares": 39044655,
    "tabs": [
     "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "STGW",
-   "name": "Stagwell",
-   "group": "다바스 V5",
-   "sector": "미디어·콘텐츠",
-   "industry": "광고",
-   "shares": 247973313,
-   "tabs": [
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "AMPH",
-   "name": "Amphastar Pharmaceuticals",
-   "group": "VCP",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 42652154,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 31.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "VCP"
    ]
   },
   {
@@ -1348,30 +1320,6 @@
    "sector": "바이오·헬스케어",
    "industry": "Biotechnology",
    "shares": 164800000,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CART",
-   "name": "Maplebear",
-   "group": "VCP",
-   "sector": "유통",
-   "industry": "비즈니스 서비스",
-   "shares": 236630090,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DLTR",
-   "name": "Dollar Tree",
-   "group": "VCP",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 185919516,
    "tabs": [
     "VCP"
    ]
@@ -1396,48 +1344,120 @@
   },
   {
    "market": "US",
-   "code": "ELF",
-   "name": "e.l.f. Beauty",
-   "group": "주도주 눌림",
+   "code": "DLTR",
+   "name": "Dollar Tree",
+   "group": "VCP",
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 185919516,
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PFGC",
+   "name": "Performance Food Group",
+   "group": "VCP",
    "sector": "소비재·식품",
-   "industry": "화장품",
-   "shares": 59147637,
+   "industry": "Food Distributors",
+   "shares": 157784532,
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "HURN",
+   "name": "Huron Consulting Group",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "Professional Services",
+   "shares": 15780750,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 203.37,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MTCH",
+   "name": "Match Group",
+   "group": "VCP",
+   "sector": "미디어·콘텐츠",
+   "industry": "데이터 처리",
+   "shares": 227529464,
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ZBH",
+   "name": "Zimmer Biomet",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "산업 소재",
+   "shares": 189253888,
+   "kk": {
+    "date": "2026-12-22",
+    "pivot": 112.55,
+    "state": "wait",
+    "market": false
+   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "KOD",
+   "name": "Kodiak Sciences",
+   "group": "주도주 눌림",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오 신약",
+   "shares": 65395553,
    "tabs": [
     "주도주 눌림"
    ]
   },
   {
    "market": "US",
-   "code": "MBX",
-   "name": "MBX Biosciences",
+   "code": "XNCR",
+   "name": "Xencor",
    "group": "주도주 눌림",
    "sector": "바이오·헬스케어",
    "industry": "바이오·제약",
-   "shares": 49656265,
+   "shares": 75039689,
    "tabs": [
     "주도주 눌림"
    ]
   },
   {
    "market": "US",
-   "code": "INTA",
-   "name": "Intapp",
+   "code": "FOSL",
+   "name": "Fossil Group",
    "group": "주도주 눌림",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 76651377,
+   "sector": "소비재·식품",
+   "industry": "Consumer Specialties",
+   "shares": 59806971,
    "tabs": [
     "주도주 눌림"
    ]
   },
   {
    "market": "US",
-   "code": "AOUT",
-   "name": "American Outdoor Brands",
+   "code": "MTRI",
+   "name": "Mentari Therapeutics",
    "group": "주도주 눌림",
-   "sector": "여행·외식·레저",
-   "industry": "Recreational Games/Products/Toys",
-   "shares": 12674786,
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 52813914,
    "tabs": [
     "주도주 눌림"
    ]
@@ -2056,7 +2076,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-23 16:40",
+   "at": "2026-12-23 23:50",
    "date": "2026-12-23",
    "leaders": 80,
    "uptrend": true,
@@ -2446,7 +2466,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-23 16:40",
+   "at": "2026-12-23 23:50",
    "date": "",
    "leaders": 0,
    "uptrend": true,

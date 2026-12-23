@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23 16:42",
+ "at": "2026-12-23 23:53",
  "markets": {
   "KR": {
    "date": "2026-12-23",
@@ -47,21 +47,21 @@
        "stage": 2,
        "news": [
         {
-         "title": "안랩 3개월새 4배 급등...보안주 열풍 언제까지 갈까?",
-         "url": "https://n.news.naver.com/mnews/article/011/0004695348",
-         "source": "서울경제",
-         "date": "12-22"
-        },
-        {
-         "title": "급등한 ‘안랩’ 팔고 ‘카카오페이’ 담았다…상위 1%의 지난주 매매...",
-         "url": "https://n.news.naver.com/mnews/article/022/0004184730",
-         "source": "세계일보",
-         "date": "12-21"
+         "title": "신한금융, KB증권·안랩 출신에 신설 조직 맡겨",
+         "url": "https://n.news.naver.com/mnews/article/014/0005623963",
+         "source": "파이낸셜뉴스",
+         "date": "12-23"
         },
         {
          "title": "안랩, ‘프로스트 레이더 2026’ 보안 기업 선정",
          "url": "https://n.news.naver.com/mnews/article/021/0002841838",
          "source": "문화일보",
+         "date": "12-22"
+        },
+        {
+         "title": "안랩, 엔드포인트 보안 우수 기업 선정",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213280",
+         "source": "조선비즈",
          "date": "12-22"
         }
        ]
