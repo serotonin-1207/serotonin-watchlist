@@ -101,7 +101,7 @@ jobs:
           done
           find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=robot-1@g; s@stock-risk[.]js"@stock-risk.js?v=robot-1"@g' {} +
           python -c "from build import install_assets; install_assets('_site')"
-          find _site -name index.html -exec sed -i -E 's@shell[.]js[?]v=[A-Za-z0-9.-]+@shell.js?v=future2030-1@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]css)([?]v=[A-Za-z0-9.-]+)?"@\1?v=share-1"@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -9,6 +9,7 @@ today in the session) for Korea, Yahoo's chart for the US. No key, no account.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from math import floor, fsum
 import sys
@@ -18,6 +19,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from html import escape, unescape
 from pathlib import Path
 from statistics import median
 from zoneinfo import ZoneInfo
@@ -820,9 +822,13 @@ def davars_rows(data):
 
 
 def install_assets(folder):
-    """Publish static launcher metadata for each Pages entry, including /watch/ with its base tag."""
+    """Publish launcher and link preview metadata for each Pages entry."""
     root = Path(folder)
     prefix = "/serotonin-watchlist/"
+    public_url = "https://serotonin-1207.github.io" + prefix
+    site_name = "주도주 레이더"
+    description = "한국·미국 주도주와 섹터 흐름을 찾고, 주요 지수·수급과 종목별 돌파·눌림 신호를 확인하세요."
+    preview_image = public_url + "icons/arrow-512.png"
     shutil.copyfile(HERE / "card-signals.json", root / "card-signals.json")
     (root / "icons").mkdir(exist_ok=True)
     icons = []
@@ -843,7 +849,33 @@ def install_assets(folder):
                 f'<link rel="manifest" href="{prefix}{target.relative_to(root).as_posix()}">')
         html = page.read_text(encoding="utf-8")
         if head not in html:
-            page.write_text(html.replace("</head>", head + "</head>", 1), encoding="utf-8")
+            html = html.replace("</head>", head + "</head>", 1)
+        if 'property="og:title"' not in html:
+            route = page.parent.relative_to(root).as_posix()
+            heading = re.search(r"<title>([^<]*)</title>", html)
+            page_name = unescape(heading[1].strip()) if heading else site_name
+            if route == ".":
+                page_name = site_name
+            elif route == "watch":
+                page_name = "감시 종목"
+            if not page_name.endswith(site_name):
+                page_name += " · " + site_name
+            preview = {
+                "og:type": "website",
+                "og:locale": "ko_KR",
+                "og:site_name": site_name,
+                "og:title": page_name,
+                "og:description": description,
+                "og:url": public_url + ("" if route == "." else route + "/"),
+                "og:image": preview_image,
+                "og:image:width": "512",
+                "og:image:height": "512",
+                "og:image:alt": "주도주 레이더 로고",
+            }
+            tags = "".join(f'<meta property="{key}" content="{escape(value)}">\n'
+                           for key, value in preview.items())
+            html = html.replace("</head>", tags + "</head>", 1)
+        page.write_text(html, encoding="utf-8")
 
 
 def watch_page(template):

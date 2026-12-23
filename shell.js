@@ -130,6 +130,8 @@
       label==="가치투자 전략"?'<span>가치투자<span class="wideLabel"> 전략</span></span>':label);
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}"${path.includes("#")?` data-app-route="${path}" aria-label="${label}"`:""} class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
   }).join("")}</nav><a href="${url("robot/")}" class="mobileRobot${route==="robot"?" here":""}"${route==="robot"?' aria-current="page"':""}>로봇</a><a href="${url("holdings/")}" class="mobileHoldings${route==="holdings"?" here":""}"${route==="holdings"?' aria-current="page"':""}>지주사</a><a href="${url("macro/")}" class="mobileMacro${route==="macro"?" here":""}"${route==="macro"?' aria-current="page"':""}>매크로</a><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" type="button" aria-label="화면 색상" aria-haspopup="dialog" aria-controls="schemeDialog" title="화면 색상">${icon("M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H17a4 4 0 0 0 4-4 9 9 0 0 0-9-8.8z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01 M17.5 11h.01", "currentColor", 2)}<span>색상</span></button></div><div id="subnav" role="navigation" hidden></div>`;
+  nav.querySelector("#subnav").insertAdjacentHTML("beforebegin",
+    '<div class="siteCredit"><span>사이트 제작 이은호</span><a href="mailto:serotonin.1207@gmail.com">serotonin.1207@gmail.com</a></div>');
   document.body.prepend(nav);document.body.classList.add("serosite");
   if(route && location.protocol!=="file:"){
     const wide=matchMedia("(min-width:1200px)");
