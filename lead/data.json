@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22 23:53",
+ "at": "2026-12-23 09:05",
  "markets": {
   "KR": {
    "date": "2026-12-22",
@@ -174,10 +174,10 @@
          "date": "12-09"
         },
         {
-         "title": "\"NHN, 내년 AI 데이터센터 영업익 277억…목표가 7.4만원으로↑\"",
-         "url": "https://n.news.naver.com/mnews/article/008/0005452042",
-         "source": "머니투데이",
-         "date": "12-08"
+         "title": "[NHN KCP 10년]㊤ 페이코 우군서 그룹 핵심 축…게임 넘은 결제",
+         "url": "https://n.news.naver.com/mnews/article/293/0000094814",
+         "source": "블로터",
+         "date": "12-15"
         }
        ]
       }
@@ -350,68 +350,68 @@
    ]
   },
   "US": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "up": false,
-   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 4일째",
+   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 5일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "uptrend",
      "label": "상승 확인",
-     "text": "FTD 12-18 뒤 1거래일: 주도주를 볼 때",
+     "text": "FTD 12-18 뒤 2거래일: 주도주를 볼 때",
      "ftd": "2026-12-18",
      "line": 22632.400390625,
      "rally_day": 0,
      "dist": 0,
-     "close": 25017.279296875
+     "close": 24745.98046875
     },
     {
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "반등 시도 4일째",
-     "text": "반등 시도 4일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 5일째",
+     "text": "반등 시도 5일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 6885.91015625,
-     "rally_day": 4,
+     "rally_day": 5,
      "dist": 0,
-     "close": 7349.16015625
+     "close": 7318.06982421875
     }
    ],
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 19,
-     "excess": 78.2,
+     "count": 24,
+     "excess": 34.8,
      "stocks": [
       {
-       "code": "RLAY",
-       "name": "릴레이 테라퓨틱스",
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
        "what": "바이오 신약",
-       "close": 25.37,
-       "high": 25.52,
-       "month": 57,
+       "close": 18.37,
+       "high": 18.77,
+       "month": 39,
        "stage": 2,
        "news": []
       },
       {
-       "code": "ALKS",
-       "name": "앨커미스",
+       "code": "ARQT",
+       "name": "아커티스 바이오테라퓨틱스",
        "what": "바이오·제약",
-       "close": 66.6,
-       "high": 69.9,
-       "month": 48,
+       "close": 33.76,
+       "high": 34.8,
+       "month": 22,
        "stage": 2,
        "news": []
       },
       {
-       "code": "CARL",
-       "name": "칼스메드",
-       "what": "의료 기기",
-       "close": 26.52,
-       "high": 27.84,
-       "month": 52,
+       "code": "BIIB",
+       "name": "바이오젠",
+       "what": "바이오 신약",
+       "close": 298.19,
+       "high": 310.84,
+       "month": 16,
        "stage": 2,
        "news": []
       }
@@ -419,72 +419,53 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 16,
-     "excess": 81.4,
+     "count": 18,
+     "excess": 26.6,
      "stocks": [
       {
-       "code": "PAYS",
-       "name": "페이사인",
-       "what": "IT 서비스",
-       "close": 16.55,
-       "high": 16.7,
-       "month": 69,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "IMMR",
-       "name": "이머션",
-       "what": "Computer peripheral equipment",
-       "close": 9.43,
-       "high": 9.61,
-       "month": 44,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "PLTR",
-       "name": "팔란티어 테크놀로지스",
+       "code": "CVLT",
+       "name": "컴볼트 시스템즈",
        "what": "소프트웨어",
-       "close": 207.04,
-       "high": 212.94,
-       "month": 44,
+       "close": 180.0,
+       "high": 184.0,
+       "month": 19,
        "stage": 2,
-       "news": [
-        {
-         "title": "[속보] 제타 글로벌(Zeta Global)과 팔란티어(Palantir), 티알리움(Tealium)을 포함하도록 전략적 파트너십 확대… 고객 데이터 및 AI 주권 강화",
-         "url": "https://m.stock.naver.com/worldstock/stock/PLTR.O/localNews",
-         "source": "로이터",
-         "date": "12-15"
-        },
-        {
-         "title": "[속보] 팔란티어와 퀵노드, 디지털 자산에 대한 신뢰 강화 위해 손잡아",
-         "url": "https://m.stock.naver.com/worldstock/stock/PLTR.O/localNews",
-         "source": "로이터",
-         "date": "12-11"
-        },
-        {
-         "title": "[속보] 팔란티어 테크놀로지스(Palantir Technologies)와 싱킹 머신즈 랩(Thinking Machines Lab), AI 모델 훈련 플랫폼 구축을 위한 파트너십 체결",
-         "url": "https://m.stock.naver.com/worldstock/stock/PLTR.O/localNews",
-         "source": "로이터",
-         "date": "12-10"
-        }
-       ]
+       "news": []
+      },
+      {
+       "code": "GDYN",
+       "name": "그리드 다이나믹 홀딩스",
+       "what": "소프트웨어",
+       "close": 15.65,
+       "high": 16.0,
+       "month": 16,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "AVPT",
+       "name": "애브포인트",
+       "what": "소프트웨어",
+       "close": 19.16,
+       "high": 19.6,
+       "month": 14,
+       "stage": 2,
+       "news": []
       }
      ]
     },
     {
      "name": "산업재·기계",
-     "count": 16,
-     "excess": 66.0,
+     "count": 9,
+     "excess": 42.9,
      "stocks": [
       {
-       "code": "PI",
-       "name": "임핀지",
+       "code": "CRCT",
+       "name": "크리컷",
        "what": "산업 기계",
-       "close": 211.89,
-       "high": 217.51,
-       "month": 47,
+       "close": 10.45,
+       "high": 10.66,
+       "month": 20,
        "stage": 2,
        "news": []
       },
@@ -492,21 +473,34 @@
        "code": "FEIM",
        "name": "프리컨시 일렉트로닉스",
        "what": "전기 장비",
-       "close": 104.42,
+       "close": 99.88,
        "high": 107.5,
-       "month": 92,
+       "month": 71,
        "stage": 2,
        "news": []
       },
       {
-       "code": "CHPT",
-       "name": "차지포인트 홀딩스",
-       "what": "산업 기계",
-       "close": 12.88,
-       "high": 13.45,
-       "month": 48,
-       "stage": null,
-       "news": []
+       "code": "ESLT",
+       "name": "엘빗 시스템즈",
+       "what": "방산",
+       "close": 847.32,
+       "high": 1016.06,
+       "month": 26,
+       "stage": 1,
+       "news": [
+        {
+         "title": "이스라엘 엘빗 시스템즈, 독일과 49억 달러 규모의 지대지 미사일 계약 체결",
+         "url": "https://m.stock.naver.com/worldstock/stock/ESLT.O/localNews",
+         "source": "로이터",
+         "date": "12-18"
+        },
+        {
+         "title": "이스라엘의 엘빗 시스템즈, 독일과 49억 달러 규모의 지대지 미사일 계약 체결",
+         "url": "https://m.stock.naver.com/worldstock/stock/ESLT.O/localNews",
+         "source": "로이터",
+         "date": "12-17"
+        }
+       ]
       }
      ]
     }
