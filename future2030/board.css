@@ -1,0 +1,55 @@
+#value2030{max-width:1160px;padding:24px 20px 84px;margin:auto;font:15px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color:var(--text);font-variant-numeric:tabular-nums}
+#value2030 *{box-sizing:border-box;min-width:0}
+#value2030 :is(h1,h2,h3,p){margin:0}
+#value2030 h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.05em}
+#value2030 h2{font-size:21px;letter-spacing:-.04em}
+#value2030 h3{font-size:17px}
+#value2030 :is(p,small,label){font-size:14px;color:var(--sub)}
+#value2030 p{margin:6px 0}
+#value2030 :is(a,summary){cursor:pointer;color:var(--accent);text-underline-offset:3px}
+#value2030 .row,#value2030 .controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;justify-content:space-between}
+#value2030 .chooser{margin:20px 0 12px}
+#value2030 .controls{gap:4px;border:1px solid var(--line);padding:4px;border-radius:13px;background:var(--card)}
+#value2030 button{font:inherit;text-align:left;color:var(--text);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+#value2030 .controls button{border:0;text-align:center;flex:1;min-width:84px;white-space:nowrap;padding:8px 10px}
+html[data-sero=dark] #value2030 .controls button[aria-pressed=true]{color:#101c2e}
+#value2030 .controls button[aria-pressed=true]{background:var(--accent);color:white;font-weight:700}
+#value2030 [aria-pressed=true].stock,#value2030 button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#value2030 :is(.panel,.stock){display:block;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px}
+#value2030 .panel{margin:14px 0}
+#value2030 .pair,#value2030 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:12px}
+#value2030 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));margin:12px 0}
+#value2030 .pair .panel{margin:8px 0 0}
+#value2030 .ticker{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:2px 6px;vertical-align:middle}
+#value2030 .metrics{display:grid;grid-template-columns:1fr 1.6fr;gap:6px;margin:14px 0;border-block:1px solid var(--line);padding:12px 0}
+#value2030 .metrics b{display:block;font-size:clamp(17px,1.7vw,22px);letter-spacing:-.04em}
+#value2030 .accent{color:var(--accent)}
+#value2030 .note{border-left:3px solid var(--accent);padding:9px 12px;margin:13px 0 22px;background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+#value2030 details{margin-top:12px}
+#value2030 summary{padding:7px 0;font-weight:600}
+#value2030 table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;margin:9px 0}
+#value2030 :is(td,th){font-weight:500;padding:8px 3px;border-bottom:1px solid var(--line)}
+#value2030 th{font-size:13px;color:var(--sub)}
+#value2030 tr>:first-child{text-align:left}
+#value2030 .pos{color:var(--s2,var(--accent))}
+#value2030 .neg{color:var(--down)}
+#value2030 input{width:100%;display:block;margin-top:5px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:9px;border-radius:8px;font:inherit;font-size:16px}
+#value2030 .result{background:color-mix(in srgb,var(--accent) 7%,var(--card));padding:12px;border-radius:10px}
+#value2030 .graph{display:grid;grid-template-columns:minmax(64px,auto) 1fr minmax(70px,auto);align-items:center;gap:7px 10px;font-size:14px;margin:14px 0}
+#value2030 .graph b{text-align:right}
+#value2030 .track{position:relative;height:18px;background:linear-gradient(to right,transparent 49.7%,var(--line) 49.7% 50.3%,transparent 50.3%)}
+#value2030 .track i{height:12px;border-radius:3px;position:absolute;top:3px;background:currentColor}
+#value2030 #china{margin-top:28px;scroll-margin-top:140px}
+#value2030 li{margin:3px 0;font-size:13px}
+#value2030 #loading{padding:24px 0}
+#value2030 .history{max-height:350px;overflow:auto}
+@media(max-width:620px){
+#value2030{padding:16px 10px 100px;font-size:14px}
+#value2030 :is(.stock,.panel){padding:13px}
+#value2030 .controls{width:100%}
+#value2030 :is(td,th){font-size:12px;padding:8px 1px}
+#value2030 :is(p,small,label){font-size:13px}
+#value2030 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#value2030 .metrics b{font-size:17px}
+#value2030 .controls button{padding:9px 5px;min-width:0}
+}

@@ -51,6 +51,8 @@ jobs:
           python -m pip install --quiet --disable-pip-version-check --retries 1 --timeout 8 'requests>=2.32.5,<3' || echo "::warning::Use dated robot cash flows"
           python robot_research.py || git restore -- robot/observations.json
       - run: python valuation.py valuation.json
+      - name: Refresh quarterly results and closing prices
+        run: python future2030.py || cp future2030/snapshot.json future2030/data.json
       - run: |
           mkdir -p _site/watch _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
           cp index.html data.json us-rates.json krw.js stock-risk.js valuation.json valuation.js valuation.css _site/
@@ -63,6 +65,8 @@ jobs:
           mkdir -p _site/macro
           cp macro/index.html _site/macro/
           mkdir -p _site/bongsoo
+          mkdir -p _site/future2030
+          cp future2030/{index.html,board.css,board.js,model.js,data.json} _site/future2030/
           mkdir -p _site/seongjin
           cp seongjin/index.html seongjin/data.json _site/seongjin/
           mkdir -p _site/jeong
@@ -97,6 +101,7 @@ jobs:
           done
           find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=robot-1@g; s@stock-risk[.]js"@stock-risk.js?v=robot-1"@g' {} +
           python -c "from build import install_assets; install_assets('_site')"
+          find _site -name index.html -exec sed -i -E 's@shell[.]js[?]v=[A-Za-z0-9.-]+@shell.js?v=future2030-1@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
