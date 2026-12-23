@@ -901,7 +901,8 @@ const stockSearch = (() => {
   // Same public feed as 종목 분석. Only fetch daily bars for the cards on screen.
   const base = "https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/search/";
   const batch = 6, details = new Map();
-  let directory, loading, period, active, timer;
+  const krSlots = new Map();
+  let directory, loading, period, active, timer, firstQuote;
   const flat = value => foldName(value).replace(/[.\-&,']/g,"");
   async function read(path, stamp, signal) {
     const controller=new AbortController(), cancel=()=>controller.abort();
@@ -964,7 +965,7 @@ const stockSearch = (() => {
     for (const item of index?.entries || []) add(item);
     return [...found.values()].sort((a,b)=>a.rank-b.rank);
   }
-  function resultCard(item, data) {
+  function resultCard(item, data, tick) {
     const {market,code,row,source}=item;
     if (row?.ok) {
       // Preserve live watch prices and strategy pivots. Enrich missing levels only.
@@ -978,7 +979,16 @@ const stockSearch = (() => {
     const research=source===DETECTOR ? `<details class="searchResearch"><summary>매집 탐지 · 상승 거래량 급증 ${esc(row.bursts)}회</summary>${accumulationChart(row.chart)}</details>`
       : source===DN5 ? `<div class="searchResearch">다바스 V5 · ${esc(row.setup)} · 돌파 기준 ${money({market,price:row.pivot})}</div>` : "";
     if (!data) return research ? `<div class="card"><a href="${link}" target="_blank" rel="noopener">${esc(row.name)} · ${esc(code)} ↗</a>${research}</div>` : "";
-    const tag = [source, data.etf?"ETF":"", data.ex, data.date+" 종가"].filter(Boolean).join(" · ");
+    const label = tick ? `시세 조회 ${tick.time} KST · 차트·지표 ${data.date} 종가`
+      : data.date+" 종가"+(market==="KR"?" · 현재가 미확인":"");
+    const tag = [source, data.etf?"ETF":"", data.ex, label].filter(Boolean).join(" · ");
+    if (tick) {
+      const p=data.pull;
+      // Keep the historical chart and indicators anchored to the dated close.
+      // Only compare today's accumulated volume with a prior, completed baseline.
+      data={...data,price:tick.price,day:tick.day,
+        pull:p && tick.date>data.date ? {...p,vol:p.now?.avgvol>0 && tick.vol!=null ? tick.vol/p.now.avgvol : null} : p};
+    }
     return card({...data,market,link,searchLabel:tag,snapshot:true,
       pull:data.n>=60 ? data.pull : null}) + research;
   }
@@ -990,8 +1000,28 @@ const stockSearch = (() => {
   }
   function stop() {
     clearTimeout(timer);
+    clearTimeout(firstQuote);
+    krSlots.clear();
     active?.abort();
     active=null;
+  }
+  function track(item,slot,data) {
+    if (item.market!=="KR" || item.row?.ok || !data || !slot.isConnected) return;
+    if (!krSlots.size) firstQuote=setTimeout(krTick,100);
+    krSlots.set(item.code,{item,slot,data});
+  }
+  function quote(d,at) {
+    const hit=krSlots.get(d.cd);
+    if (!hit || !hit.slot.isConnected || !(d.nv>0 && d.sv>0) || !Number.isFinite(+at) || +at<=hit.at) return;
+    const kst=new Date(+at+9*3600000).toISOString(), date=kst.slice(0,10);
+    if (date<hit.data.date) return;
+    hit.at=+at;
+    const tick={date,time:kst.slice(5,16).replace("T"," "),price:d.nv,
+      day:Math.round((d.nv/d.sv-1)*10000)/100,vol:d.aq};
+    const signature=JSON.stringify(tick);
+    if (signature===hit.signature) return;
+    hit.signature=signature;
+    hit.slot.innerHTML=resultCard(hit.item,hit.data,tick);
   }
   function show(query) {
     stop();
@@ -1020,6 +1050,7 @@ const stockSearch = (() => {
         const {market,code,row,key}=item;
         const ready=resultCard(item,details.get(key));
         if (ready) slot.innerHTML=ready;
+        if (details.has(key)) track(item,slot,details.get(key));
         if (details.has(key) || (row?.ok && (row.canslim?.pivot || row.kk?.pivot || row.high20))) return;
         if (!index || item.missing) {
           if (!ready) slot.innerHTML=placeholder(item,"마감 일봉 자료 없음");
@@ -1032,6 +1063,7 @@ const stockSearch = (() => {
           if (signal.aborted) return;
           if (!data.ok || data.m!==market || data.code!==code || !data.spark?.length) throw Error("일봉 불일치");
           slot.innerHTML=resultCard(item,data);
+          track(item,slot,data);
           if (details.size>=120) details.delete(details.keys().next().value);
           details.set(key,data);
         } catch {
@@ -1058,7 +1090,7 @@ const stockSearch = (() => {
       append();
     },220);
   }
-  return {show,stop};
+  return {show,stop,quote,krCodes:()=>Array.from(krSlots.keys())};
 })();
 function draw() {
   const search = !THEME_PAGE && foldName($("theme-search").value);
@@ -2326,7 +2358,8 @@ function quoteRows(data=D) {
 function krTick() {
   clearTimeout(krTimer);
   const kr = quoteRows()?.filter((r) => r.market === "KR" && r.ok);
-  if (!kr || !kr.length) return;
+  const codes = new Set([...(kr||[]).map(r=>r.code),...stockSearch.krCodes()]);
+  if (!kr || !codes.size) return;
   if (document.hidden) { krTimer = setTimeout(krTick, KR_EVERY); return; }
   const cb = "__nv" + (++krSeq), tag = document.createElement("script");
   let open = false;
@@ -2335,6 +2368,7 @@ function krTick() {
     try {
       const datas = (((j || {}).result || {}).areas || [{}])[0].datas || [];
       const at = new Date((j.result && j.result.time) || Date.now());
+      for (const d of datas) stockSearch.quote(d,at);
       if (HOME_PAGE || SECTOR_EMBED) {
         const ticks = datas.filter(d => d.ms === "OPEN" && d.sv > 0).map(d => ({
           code:d.cd,price:d.nv,day:100*(d.nv/d.sv-1),at:Number(j.result.time)
@@ -2359,7 +2393,7 @@ function krTick() {
       whenText();
     } finally { delete window[cb]; }
   };
-  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + kr.map((r) => r.code).join(",") + "&_callback=" + cb;
+  tag.src = "https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:" + [...codes].join(",") + "&_callback=" + cb;
   tag.charset = "euc-kr";
   tag.onload = tag.onerror = () => {
     tag.remove();
