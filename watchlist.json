@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T23:45:36+09:00",
+ "at": "2026-12-24T05:59:11+09:00",
  "title": "감시 종목",
  "items": [
   {
@@ -388,12 +388,12 @@
   },
   {
    "market": "US",
-   "code": "VRDN",
-   "name": "Viridian Therapeutics",
+   "code": "THC",
+   "name": "Tenet Healthcare",
    "group": "하락장 축소",
    "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 113558449,
+   "industry": "병원",
+   "shares": 79588000,
    "tabs": [
     "하락장 축소"
    ]
@@ -412,12 +412,12 @@
   },
   {
    "market": "US",
-   "code": "GSAT",
-   "name": "Globalstar",
+   "code": "VRDN",
+   "name": "Viridian Therapeutics",
    "group": "하락장 축소",
-   "sector": "통신 장비",
-   "industry": "통신 장비",
-   "shares": 129619359,
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 113558449,
    "tabs": [
     "하락장 축소"
    ]
@@ -436,273 +436,12 @@
   },
   {
    "market": "US",
-   "code": "CHEF",
-   "name": "The Chefs' Warehouse",
+   "code": "GSAT",
+   "name": "Globalstar",
    "group": "하락장 축소",
-   "sector": "소비재·식품",
-   "industry": "Food Distributors",
-   "shares": 43462895,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 118.51,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DHR",
-   "name": "Danaher",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "산업 기계",
-   "shares": 703530815,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 238.46,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "V",
-   "name": "Visa",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 1803033123,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 442.23,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "MOBI",
-   "name": "Mobia Medical",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "의료 기기",
-   "shares": 33327912,
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "OSPN",
-   "name": "OneSpan",
-   "group": "하락장 축소",
-   "sector": "사이버 보안",
-   "industry": "IT 서비스",
-   "shares": 36894789,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 27.45,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "TMO",
-   "name": "Thermo Fisher Scientific",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "산업 기계",
-   "shares": 370515868,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 727.56,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DUOL",
-   "name": "Duolingo",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 47178260,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 175.56,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V4"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "AMPH",
-   "name": "Amphastar Pharmaceuticals",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 42652154,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 31.0,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ICLR",
-   "name": "ICON",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Biotechnology",
-   "shares": 76567325,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 219.04,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ELOG",
-   "name": "Eastern International",
-   "group": "하락장 축소",
-   "sector": "운송",
-   "industry": "Integrated Freight & Logistics",
-   "shares": 25331993,
-   "tabs": [
-    "하락장 축소",
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "RSKD",
-   "name": "Riskified",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "industry": "비즈니스 서비스",
-   "shares": 135966208,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 11.13,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "ZETA",
-   "name": "Zeta Global",
-   "group": "하락장 축소",
-   "sector": "소프트웨어·IT",
-   "industry": "소프트웨어",
-   "shares": 265658977,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 38.8,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소",
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "USPH",
-   "name": "U.S. Physical Therapy",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "Medical/Nursing Services",
-   "shares": 14928461,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 101.8,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "CAE",
-   "name": "CAE",
-   "group": "하락장 축소",
-   "sector": "산업재·기계",
-   "industry": "산업 기계",
-   "shares": 319767893,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 30.34,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "BRK-B",
-   "name": "Berkshire Hathaway Inc. New",
-   "group": "하락장 축소",
-   "sector": "금융·결제",
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 596.92,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "하락장 축소"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "THC",
-   "name": "Tenet Healthcare",
-   "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "병원",
-   "shares": 79588000,
+   "sector": "통신 장비",
+   "industry": "통신 장비",
+   "shares": 129619359,
    "tabs": [
     "하락장 축소"
    ]
@@ -721,36 +460,96 @@
   },
   {
    "market": "US",
-   "code": "PRGO",
-   "name": "Perrigo",
+   "code": "V",
+   "name": "Visa",
    "group": "하락장 축소",
-   "sector": "바이오·헬스케어",
-   "industry": "바이오·제약",
-   "shares": 138801872,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 17.07,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 1803033123,
    "tabs": [
     "하락장 축소"
    ]
   },
   {
    "market": "US",
-   "code": "DG",
-   "name": "Dollar General",
+   "code": "CHEF",
+   "name": "The Chefs' Warehouse",
    "group": "하락장 축소",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 218388799,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 144.61,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "소비재·식품",
+   "industry": "Food Distributors",
+   "shares": 43462895,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DHR",
+   "name": "Danaher",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "산업 기계",
+   "shares": 703530815,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "산업 기계",
+   "shares": 370515868,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "BRK-B",
+   "name": "Berkshire Hathaway Inc. New",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "CAE",
+   "name": "CAE",
+   "group": "하락장 축소",
+   "sector": "산업재·기계",
+   "industry": "산업 기계",
+   "shares": 319767893,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ICLR",
+   "name": "ICON",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Biotechnology",
+   "shares": 76567325,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "AMPH",
+   "name": "Amphastar Pharmaceuticals",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 42652154,
    "tabs": [
     "하락장 축소"
    ]
@@ -763,12 +562,18 @@
    "sector": "바이오·헬스케어",
    "industry": "병원",
    "shares": 208892500,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 521.48,
-    "state": "wait",
-    "market": false
-   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DG",
+   "name": "Dollar General",
+   "group": "하락장 축소",
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 218388799,
    "tabs": [
     "하락장 축소"
    ]
@@ -781,12 +586,105 @@
    "sector": "금융·결제",
    "industry": "비즈니스 서비스",
    "shares": 63971827,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 479.53,
-    "state": "wait",
-    "market": false
-   },
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "PRGO",
+   "name": "Perrigo",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "바이오·제약",
+   "shares": 138801872,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DUOL",
+   "name": "Duolingo",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 47178260,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V4"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "USPH",
+   "name": "U.S. Physical Therapy",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "Medical/Nursing Services",
+   "shares": 14928461,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "MOBI",
+   "name": "Mobia Medical",
+   "group": "하락장 축소",
+   "sector": "바이오·헬스케어",
+   "industry": "의료 기기",
+   "shares": 33327912,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "RSKD",
+   "name": "Riskified",
+   "group": "하락장 축소",
+   "sector": "금융·결제",
+   "industry": "비즈니스 서비스",
+   "shares": 135966208,
+   "tabs": [
+    "하락장 축소"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ZETA",
+   "name": "Zeta Global",
+   "group": "하락장 축소",
+   "sector": "소프트웨어·IT",
+   "industry": "소프트웨어",
+   "shares": 265658977,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "ELOG",
+   "name": "Eastern International",
+   "group": "하락장 축소",
+   "sector": "운송",
+   "industry": "Integrated Freight & Logistics",
+   "shares": 25331993,
+   "tabs": [
+    "하락장 축소",
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "OSPN",
+   "name": "OneSpan",
+   "group": "하락장 축소",
+   "sector": "사이버 보안",
+   "industry": "IT 서비스",
+   "shares": 36894789,
    "tabs": [
     "하락장 축소"
    ]
@@ -799,12 +697,6 @@
    "sector": "바이오·헬스케어",
    "industry": "바이오 신약",
    "shares": 148877074,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 3.52,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "다바스 니콜라스",
     "다바스 V3"
@@ -1080,6 +972,30 @@
   },
   {
    "market": "US",
+   "code": "CR",
+   "name": "Crane",
+   "group": "다바스 V5",
+   "sector": "에너지·소재",
+   "industry": "Metal Fabrications",
+   "shares": 57833158,
+   "tabs": [
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "SXC",
+   "name": "SunCoke Energy",
+   "group": "다바스 V5",
+   "sector": "에너지·소재",
+   "industry": "Steel/Iron Ore",
+   "shares": 84874850,
+   "tabs": [
+    "다바스 V5"
+   ]
+  },
+  {
+   "market": "US",
    "code": "MRVI",
    "name": "Maravai LifeSciences",
    "group": "다바스 V5",
@@ -1104,18 +1020,6 @@
   },
   {
    "market": "US",
-   "code": "CR",
-   "name": "Crane",
-   "group": "다바스 V5",
-   "sector": "에너지·소재",
-   "industry": "Metal Fabrications",
-   "shares": 57833158,
-   "tabs": [
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
    "code": "LNG",
    "name": "Cheniere Energy",
    "group": "다바스 V5",
@@ -1128,30 +1032,12 @@
   },
   {
    "market": "US",
-   "code": "SXC",
-   "name": "SunCoke Energy",
-   "group": "다바스 V5",
-   "sector": "에너지·소재",
-   "industry": "Steel/Iron Ore",
-   "shares": 84874850,
-   "tabs": [
-    "다바스 V5"
-   ]
-  },
-  {
-   "market": "US",
    "code": "ULCC",
    "name": "Frontier Group",
    "group": "다바스 V5",
    "sector": "운송",
    "industry": "항공 운송",
    "shares": 230417551,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 9.596,
-    "state": "wait",
-    "market": false
-   },
    "tabs": [
     "다바스 V5"
    ]
@@ -1326,36 +1212,6 @@
   },
   {
    "market": "US",
-   "code": "TBBB",
-   "name": "BBB Foods",
-   "group": "VCP",
-   "sector": "유통",
-   "industry": "Food Chains",
-   "shares": 117857149,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 70.26,
-    "state": "wait",
-    "market": false
-   },
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
-   "code": "DLTR",
-   "name": "Dollar Tree",
-   "group": "VCP",
-   "sector": "유통",
-   "industry": "소매",
-   "shares": 185919516,
-   "tabs": [
-    "VCP"
-   ]
-  },
-  {
-   "market": "US",
    "code": "PFGC",
    "name": "Performance Food Group",
    "group": "VCP",
@@ -1368,18 +1224,24 @@
   },
   {
    "market": "US",
-   "code": "HURN",
-   "name": "Huron Consulting Group",
+   "code": "TBBB",
+   "name": "BBB Foods",
    "group": "VCP",
-   "sector": "산업재·기계",
-   "industry": "Professional Services",
-   "shares": 15780750,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 203.37,
-    "state": "wait",
-    "market": false
-   },
+   "sector": "유통",
+   "industry": "Food Chains",
+   "shares": 117857149,
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "DLTR",
+   "name": "Dollar Tree",
+   "group": "VCP",
+   "sector": "유통",
+   "industry": "소매",
+   "shares": 185919516,
    "tabs": [
     "VCP"
    ]
@@ -1404,12 +1266,18 @@
    "sector": "산업재·기계",
    "industry": "산업 소재",
    "shares": 189253888,
-   "kk": {
-    "date": "2026-12-22",
-    "pivot": 112.55,
-    "state": "wait",
-    "market": false
-   },
+   "tabs": [
+    "VCP"
+   ]
+  },
+  {
+   "market": "US",
+   "code": "HURN",
+   "name": "Huron Consulting Group",
+   "group": "VCP",
+   "sector": "산업재·기계",
+   "industry": "Professional Services",
+   "shares": 15780750,
    "tabs": [
     "VCP"
    ]
@@ -2076,7 +1944,7 @@
   "KR": {
    "group": "KR",
    "label": "국내",
-   "at": "2026-12-23 23:50",
+   "at": "2026-12-24 07:00",
    "date": "2026-12-23",
    "leaders": 80,
    "uptrend": true,
@@ -2466,7 +2334,7 @@
   "US": {
    "group": "US",
    "label": "미국",
-   "at": "2026-12-23 23:50",
+   "at": "2026-12-24 07:00",
    "date": "",
    "leaders": 0,
    "uptrend": true,
