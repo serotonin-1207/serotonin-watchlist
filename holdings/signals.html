@@ -30,6 +30,18 @@
  .hs-filter strong {font-size:15px}
  .hs-filter strong b {font-size:17px}
 }
+#holding-signals .hs-steps .hs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hs-caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;justify-content:space-between}
+.hs-caption small,.hs-log{font-size:13px;color:var(--muted)}
+.hs-log{margin:4px 0 9px}.hs-log summary{cursor:pointer;color:var(--accent);padding:6px 0}
+.hs-log a{display:inline-block;padding:6px;color:var(--accent);text-decoration:underline}
+.hs-steps button[data-mode=path1],.hs-trail[data-step="1"]{--step:#8895a8}
+.hs-steps button[data-mode=path2],.hs-trail[data-step="2"]{--step:#d6a113}
+.hs-steps button[data-mode=path3],.hs-trail[data-step="3"]{--step:#ef7c32}
+.hs-steps button[data-mode=path4],.hs-trail[data-step="4"]{--step:#19a977}
+.hs-steps button strong:before,.hs-trail b:before{content:"";display:inline-block;background:var(--step);width:.7em;height:.7em;border-radius:50%;margin-right:6px}
+.hs-trail{background:color-mix(in srgb,var(--step) 9%,var(--card));padding:8px 10px;border-radius:8px;margin:7px 0;font-size:13px}
+@media(max-width:950px){#holding-signals .hs-steps .hs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-steps .hs-filter span{display:none}}
 </style>
 <script>
 window.HoldingSignals = (function(){
@@ -73,6 +85,47 @@ window.HoldingSignals = (function(){
     stage2: ["와인스타인 2단계",r=>r.stage?.stage===2,"완료 주봉 기준 상승 추세"],
     triple: ["2단계 + 동반 순매수 + 매집 유력",r=>r.stage?.stage===2&&joint(r)&&long(r)]
   };
+  const labels=["","관찰","변화 감지","매집 포착","추세 전환"];
+  const details=["","공시 대기","관련 공시 확인","공시 후 다바스 매집 유력","2단계 진입 후 거래량 돌파"];
+  const types={div:"배당 확대",burn:"소각 결정",property:"부동산 매각",gift:"지분 증여"};
+  const pathOf=r=>state(r).path;
+  for(let n=1;n<=4;n++) modes["path"+n]=[labels[n],r=>pathOf(r)?.level===n,details[n]];
+  function paths(rows,primary) {
+    const feed=signals.filings;
+    if(!feed) return '<div class="hs-note">공시 자료 갱신 대기</div>';
+    const groups=new Map();
+    for(const r of rows){
+      for(const e of pathOf(r)?.events||[]){
+        const key=e.date+r.code+e.kind;
+        if(!groups.has(key)) groups.set(key,{...e,name:r.name,links:[]});
+        if(/^\d{14}$/.test(e.no)) groups.get(key).links.push(e.no);
+      }
+    }
+    const list=[...groups.values()].sort((a,b)=>b.date.localeCompare(a.date));
+    const count=Object.keys(feed.pending||{}).length;
+    return `<section class="hs-steps">
+      <div class="hs-caption"><b>공시 이후 추적</b> <small>최근 90일 · 공시 조회 ${esc(feed.checked||"대기")} KST</small></div>
+      ${feed.delayed||count?`<div class="hs-note">${feed.delayed?"공시 갱신 지연 · 이전 자료 표시 ":""}${count?"원문 확인 대기 "+count+"건":""}</div>`:""}
+      <div class="hs-grid">${[1,2,3,4].map(n=>primary("path"+n)).join("")}</div>
+      <details class="hs-log"><summary>공시 원문과 판정 기준 · ${list.length}건</summary>
+      <p>배당 확대(보통주 전년 동기 대비) · 자사주 소각 결정 · 부동산 매각 · 지분 증여를 봅니다. 같은 날 같은 기업의 같은 종류 공시는 묶습니다. 결정 이후 실제 이행과 정정은 원문을 확인하세요.</p>
+      <p>가장 이른 공시 다음 거래일부터 추적합니다. 다바스 매집 유력 첫 확인과 와인스타인 2단계 신규 진입이 모두 나온 뒤, 직전 20일 고가를 종가로 넘고 거래량이 직전 20일 평균의 1.5배 이상이면 추세 전환입니다. 같은 날 확인된 조건도 포함합니다.</p>
+      <p>매집 포착은 기간 내 기록입니다. 추세 전환은 2단계와 돌파선 위 종가가 유지될 때만 표시합니다. 일봉은 18시 이후, 주봉은 금요일 18시 이후 갱신합니다. [프로그램 기본값] 매수 지시가 아닙니다.</p>
+      ${list.map(g=>`<div>${esc(g.date)} · ${esc(g.name)} · ${esc(types[g.kind])} ${g.links.map((no,i)=>`<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}" target="_blank" rel="noopener">공시${g.links.length>1?i+1:""} ↗</a>`).join(" ")}</div>`).join("")}</details>
+    </section>`;
+  }
+  function timeline(r){
+    const p=pathOf(r);
+    if(!kk||!p) return "";
+    const last=p.events.at(-1);
+    const signal=kind=>p.signals.filter(s=>s.kind===kind).at(-1);
+    const a=signal("acc"), w=signal("rise"), b=signal("break");
+    return `<div class="hs-trail" data-step="${p.level}">
+      <b>깡토 · ${labels[p.level]}</b>
+      ${last?`<div>${esc(last.date.slice(5))} ${esc(types[last.kind])} · ${esc(p.events[0].date.slice(5))}부터 추적</div>
+      ${p.missing?"일봉·주봉 갱신 대기":`<div>매집 ${a?esc(a.day.slice(5)):"대기"} · 2단계 진입 ${w?esc(w.day.slice(5)):"대기"}</div>
+      <div>거래량 돌파 ${b?esc(b.day.slice(5))+" · "+Number(b.pivot).toLocaleString("ko-KR")+"원 · "+Number(b.ratio)+"배":"대기"}</div>`}`:" · 최근 90일 확인된 공시 없음"}</div>`;
+  }
   const strength=r=>r.code==="000700" ? 2000 : -(flow(r)?.ratio20??-1000);
   const order=(r,mode=filter)=>mode==="policy" ? (policy[r.code]?.[0]||99) : strength(r);
   const matches=r=>modes[filter][1](r);
@@ -91,7 +144,7 @@ window.HoldingSignals = (function(){
   function render(rows) {
     signals=D.holdings?.analysis || {};
     const host=$("holding-signals");
-    const open=host.querySelector("details")?.open;
+    const open=host.querySelector(".hs-intro details")?.open;
     const group=key=>rows.filter(modes[key][1]).sort((a,b)=>order(a,key)-order(b,key));
     const names=(list,n=3)=>list.slice(0,n).map(r=>esc(r.name)).join(" · ")+(list.length>n?` 외 ${list.length-n}곳`:"");
     const primary=key=>{
@@ -115,9 +168,10 @@ window.HoldingSignals = (function(){
       <div class="hs-note">깡토가 2027년 안에 승계를 끝내기 어렵다고 분류한 기업입니다. 지주사 외 기업도 포함합니다. 지분 25%는 글쓴이의 가정이며 법 적용이나 수혜가 확정된 것은 아닙니다.</div>
       <div class="hs-note">PBR·윗세대 지분은 2026년 12월 21일 기준 원문 수치입니다. 현재 시세와 수급, 주봉 판정은 따로 갱신됩니다.</div>
       <details ${sourceOpen?"open":""}><summary>선정 근거와 스탁이지 종목별 링크</summary>
-      <p class="hs-note"><a href="https://m.blog.naver.com/love392722/224527321487" target="_blank" rel="noopener">깡토 원문 ↗</a> · 저PBR·업종 대비 할인·승계가 남은 113개사 중 원문 분류를 따릅니다. 실제 배당 확대, 자사주 소각과 지분 증여 여부를 확인하세요. 2026년 12월 23일 스탁이지에서 종목명과 코드를 대조했습니다.</p>
+      <p class="hs-note"><a href="https://m.blog.naver.com/love392722/224527321487" target="_blank" rel="noopener">깡토 원문 ↗</a> · 저PBR·업종 대비 할인·승계가 남은 113개사 중 원문 분류를 따릅니다. 실제 배당 확대, 자사주 소각, 부동산 매각과 지분 증여 여부를 확인하세요. 2026년 12월 23일 스탁이지에서 종목명과 코드를 대조했습니다.</p>
       <div class="hs-sources">${rows.map(r=>`<a href="https://stockeasy.intellio.kr/stock-analysis/stock-info/${esc(r.code)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>`).join("")}</div></details></div>`:"";
-    host.innerHTML=panels+intro+`<div class="hs-note"><span>수급 ${esc(signals.session||"기준일 대기")} · ${nf}/${rows.length}종목</span>　<span>다바스 주봉 ${esc(signals.week||"기준일 대기")} · ${nc}/${rows.length}종목</span></div>
+    const logOpen=host.querySelector(".hs-log")?.open;
+    host.innerHTML=panels+(kk?paths(rows,primary):'')+intro+`<div class="hs-note"><span>수급 ${esc(signals.session||"기준일 대기")} · ${nf}/${rows.length}종목</span>　<span>다바스 주봉 ${esc(signals.week||"기준일 대기")} · ${nc}/${rows.length}종목</span></div>
       ${kk&&unavailable.length?`<div class="hs-note">자료 부족 또는 갱신 대기 · ${names(unavailable)}</div>`:""}
       <div class="hs-grid">${[kk?"stage2":"policy","joint","base"].map(primary).join("")}</div>
       <div class="hs-links">${["all",kk?"triple":"cross","confluence","repeat","dual"].map(brief).join("")}</div>
@@ -135,6 +189,7 @@ window.HoldingSignals = (function(){
         <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000301">넥센 신탁 공시</a> ·
         <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000001">유수홀딩스 공시</a>
         </div></details>`}`;
+    if(logOpen&&kk&&host.querySelector(".hs-log")) host.querySelector(".hs-log").open=true;
     host.hidden=false;
     host.onclick=e=>{
       const tab=e.target.closest("[data-universe]");
@@ -152,7 +207,7 @@ window.HoldingSignals = (function(){
   function card(r){
     const f=flow(r), c=chart(r), s=state(r), p=policy[r.code];
     const evidence=c?.phase ? [c.burst.slice(5)+" "+c.multiple+"배", c.dry&&c.dry.slice(5)+" 고갈", c.held&&c.held.slice(5)+" 방어"].filter(Boolean).join(" → ") : "";
-    return `<div class="hs-stock">
+    return `<div class="hs-stock">${timeline(r)}
       ${kk&&r.kk36?`<div class="hs-origin"><b>깡토 · ${esc(r.kk36.industry)}</b><br>원문 PBR ${r.kk36.pbr.toFixed(2)}배 · 윗세대 지분 ${r.kk36.stake.toFixed(1)}%</div>`:p?`<div><strong>정책 후보 ${p[0]}위</strong> · ${p[1]}</div>`:""}
       ${caveat[r.code]?`<div class="hs-note">${caveat[r.code]} (12월 22일)</div>`:""}
       ${f?`<div><b>${f.joint?"5일·20일 동반 순매수":"투자자별 순매수"}</b> <span class="hs-note">${esc(f.date.slice(5))} 기준 · 주</span></div>

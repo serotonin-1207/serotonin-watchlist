@@ -61,12 +61,14 @@ def weekly_signal(bars, benchmark, weeks):
     return result
 
 
-def previous(get):
+def previous(get, filings=None):
     # Reuse yesterday's successful records across ephemeral Pages runners.
     seed = json.loads(INITIAL.read_text(encoding="utf-8"))
     try:
         cached = json.loads(get(f"{PUBLIC}?v={int(time.time())}", tries=2, timeout=6))["holdings"]["analysis"]
         if cached["version"] == seed["version"] and isinstance(cached["stocks"], dict):
+            if filings is not None and cached.get("filings"):
+                filings.update(cached["filings"])
             return cached["stocks"]
     except Exception:
         print("Holdings: using packaged reference for missing observations")
@@ -74,7 +76,8 @@ def previous(get):
 
 
 def analyze(items, histories, indexes, now, get, cache=None, pause=time.sleep):
-    old = previous(get) if cache is None else cache
+    filings = {}
+    old = previous(get, filings) if cache is None else cache
     day = now.date()
     # 18:00 KST is a collection cutoff. Holidays are determined by actual exchange bars.
     cutoff = day if now.hour >= 18 else day-timedelta(days=1)
@@ -115,4 +118,9 @@ def analyze(items, histories, indexes, now, get, cache=None, pause=time.sleep):
                 pass
     fresh = sum(row.get("flow", {}).get("date") == session for row in stocks.values())
     print(f"Holdings: session {session}, {requests} trend requests, {fresh} updated, weekly close {week}")
-    return dict(version=1, session=session, week=week, stocks=stocks)
+    result = dict(version=1, session=session, week=week, stocks=stocks)
+    if any(i.get("kk36") for i in items):
+        import holding_path
+        picks = json.loads(INITIAL.with_name("kkangto.json").read_text(encoding="utf8"))
+        holding_path.attach(result, picks, histories, indexes, now, get, filings)
+    return result
