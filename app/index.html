@@ -4069,7 +4069,8 @@
         <span class="side">${w.market === "KR" ? "국내" : "미국"}</span>
         <span class="fill-name">${esc(shortName(w.name || w.code))} <span class="muted">${esc(w.code)}</span></span>
         <span class="fill-time"><button class="btn small ghost gwDel" data-m="${esc(w.market)}" data-c="${esc(w.code)}">빼기</button></span>
-        <div class="fill-body g-stage" data-stage="${esc(w.market + ":" + w.code)}"></div></div>`).join("") : `<div class="empty">${empty}</div>`;
+        <div class="fill-body g-stage" data-stage="${esc(w.market + ":" + w.code)}"></div>
+        ${w.retest ? `<div class="fill-body" style="white-space:pre-line;overflow-wrap:anywhere;line-height:1.55">${esc(w.retest)}</div>` : ""}</div>`).join("") : `<div class="empty">${empty}</div>`;
     $("guardWatch").querySelectorAll(".gwDel").forEach((b) => (b.onclick = async (ev) => {
       ev.stopPropagation();
       const x = await live("guard_watch_remove", { market: b.dataset.m, code: b.dataset.c });

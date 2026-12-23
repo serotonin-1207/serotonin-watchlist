@@ -1,8 +1,8 @@
 {
- "at": "2026-12-23 09:27",
+ "at": "2026-12-23 16:42",
  "markets": {
   "KR": {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 0,
-     "close": 5173.41
+     "close": 5223.44
     },
     {
      "index": "코스닥",
@@ -28,35 +28,41 @@
      "line": 618.74,
      "rally_day": 0,
      "dist": 2,
-     "close": 744.27
+     "close": 740.53
     }
    ],
    "sectors": [
     {
      "name": "사이버 보안",
-     "count": 20,
-     "excess": 93.4,
+     "count": 19,
+     "excess": 70.8,
      "stocks": [
       {
-       "code": "356680",
-       "name": "엑스게이트",
+       "code": "053800",
+       "name": "안랩",
        "what": "소프트웨어",
-       "close": 34000.0,
-       "high": 35550.0,
-       "month": 170,
+       "close": 355000.0,
+       "high": 395000.0,
+       "month": 125,
        "stage": 2,
        "news": [
         {
-         "title": "엑스게이트, 양자보안 기술 3종 결합한 VPN 실증",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095157",
-         "source": "블로터",
+         "title": "안랩 3개월새 4배 급등...보안주 열풍 언제까지 갈까?",
+         "url": "https://n.news.naver.com/mnews/article/011/0004695348",
+         "source": "서울경제",
+         "date": "12-22"
+        },
+        {
+         "title": "급등한 ‘안랩’ 팔고 ‘카카오페이’ 담았다…상위 1%의 지난주 매매...",
+         "url": "https://n.news.naver.com/mnews/article/022/0004184730",
+         "source": "세계일보",
          "date": "12-21"
         },
         {
-         "title": "엑스게이트, 양자내성암호 전환 대응…보안 기술 특허 2건 출원",
-         "url": "https://n.news.naver.com/mnews/article/009/0005777628",
-         "source": "매일경제",
-         "date": "12-14"
+         "title": "안랩, ‘프로스트 레이더 2026’ 보안 기업 선정",
+         "url": "https://n.news.naver.com/mnews/article/021/0002841838",
+         "source": "문화일보",
+         "date": "12-22"
         }
        ]
       },
@@ -64,9 +70,9 @@
        "code": "053300",
        "name": "한국정보인증",
        "what": "IT서비스",
-       "close": 11020.0,
+       "close": 10560.0,
        "high": 11920.0,
-       "month": 104,
+       "month": 90,
        "stage": 2,
        "news": [
         {
@@ -78,31 +84,25 @@
        ]
       },
       {
-       "code": "054920",
-       "name": "한컴위드",
-       "what": "비철금속",
-       "close": 8080.0,
-       "high": 8980.0,
-       "month": 147,
-       "stage": 1,
+       "code": "170790",
+       "name": "파이오링크",
+       "what": "통신장비",
+       "close": 23200.0,
+       "high": 26300.0,
+       "month": 98,
+       "stage": 2,
        "news": [
         {
-         "title": "한컴위드, PQC 기반 웹 암호화 기술 특허",
-         "url": "https://n.news.naver.com/mnews/article/031/0001086170",
-         "source": "아이뉴스24",
-         "date": "12-22"
+         "title": "[人사이트] 조영철 파이오링크 대표 “사이버보안, 경영의 언어로 바...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003497239",
+         "source": "전자신문",
+         "date": "12-15"
         },
         {
-         "title": "한컴위드 '엑스씨오스', 공인 성능 시험 통과…안면·행위 분석 정확...",
-         "url": "https://n.news.naver.com/mnews/article/008/0005457725",
-         "source": "머니투데이",
-         "date": "12-20"
-        },
-        {
-         "title": "한컴위드, 양자내성암호 전환 앞당긴다…내년 상반기 전 제품 적용",
-         "url": "https://n.news.naver.com/mnews/article/092/0002448890",
-         "source": "지디넷코리아",
-         "date": "12-09"
+         "title": "\"내부망 침해 확산 차단\"…파이오링크, 솔루션 '혁신 기술' 지정",
+         "url": "https://n.news.naver.com/mnews/article/003/0014376039",
+         "source": "뉴시스",
+         "date": "12-10"
         }
        ]
       }
@@ -111,15 +111,15 @@
     {
      "name": "IT서비스",
      "count": 13,
-     "excess": 58.5,
+     "excess": 49.1,
      "stocks": [
       {
        "code": "052460",
        "name": "아이크래프트",
        "what": "IT서비스",
-       "close": 10180.0,
+       "close": 10050.0,
        "high": 10770.0,
-       "month": 68,
+       "month": 70,
        "stage": 2,
        "news": []
       },
@@ -127,9 +127,9 @@
        "code": "294570",
        "name": "쿠콘",
        "what": "IT서비스",
-       "close": 33950.0,
+       "close": 30900.0,
        "high": 39850.0,
-       "month": 72,
+       "month": 60,
        "stage": 1,
        "news": [
         {
@@ -153,197 +153,136 @@
        ]
       },
       {
-       "code": "181710",
-       "name": "NHN",
+       "code": "018260",
+       "name": "삼성에스디에스",
        "what": "IT서비스",
-       "close": 70600.0,
-       "high": 89100.0,
-       "month": 38,
+       "close": 290000.0,
+       "high": 388500.0,
+       "month": 51,
        "stage": 2,
        "news": [
         {
-         "title": "[NHN 보안의 현주소]㊤ 투자·인력 비중 1위…지표가 못 막은 해킹",
-         "url": "https://n.news.naver.com/mnews/article/293/0000094569",
-         "source": "블로터",
-         "date": "12-10"
-        },
-        {
-         "title": "[ET특징주]NHN, 570만명 개인정보 유출 사고에 하락세",
-         "url": "https://n.news.naver.com/mnews/article/030/0003495003",
-         "source": "전자신문",
-         "date": "12-09"
-        },
-        {
-         "title": "[NHN KCP 10년]㊤ 페이코 우군서 그룹 핵심 축…게임 넘은 결제",
-         "url": "https://n.news.naver.com/mnews/article/293/0000094814",
-         "source": "블로터",
-         "date": "12-15"
+         "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
+         "url": "https://n.news.naver.com/mnews/article/015/0005368789",
+         "source": "한국경제",
+         "date": "12-23"
         }
        ]
       }
      ]
     },
     {
-     "name": "소프트웨어",
-     "count": 10,
-     "excess": 50.6,
+     "name": "생명과학도구및서비스",
+     "count": 9,
+     "excess": 76.4,
      "stocks": [
       {
-       "code": "053580",
-       "name": "웹케시",
-       "what": "소프트웨어",
-       "close": 10080.0,
-       "high": 10830.0,
-       "month": 73,
+       "code": "950200",
+       "name": "소마젠",
+       "what": "생명과학 도구",
+       "close": 4180.0,
+       "high": 4690.0,
+       "month": 74,
        "stage": 4,
        "news": [
         {
-         "title": "[2026 하반기 혁신상품 대상]웹케시, 지능형 RDB 커넥터 '오페리아(OPE...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003499322",
-         "source": "전자신문",
-         "date": "12-21"
-        },
-        {
-         "title": "웹케시, 경리나라 AX 체험단 발대식 개최",
-         "url": "https://n.news.naver.com/mnews/article/366/0001213101",
-         "source": "조선비즈",
-         "date": "12-21"
-        },
-        {
-         "title": "웹케시 주가, 14%대↑... 지역화폐 확대 기대감",
-         "url": "https://n.news.naver.com/mnews/article/008/0005455967",
-         "source": "머니투데이",
-         "date": "12-16"
-        }
-       ]
-      },
-      {
-       "code": "208350",
-       "name": "지란지교시큐리티",
-       "what": "소프트웨어",
-       "close": 4000.0,
-       "high": 4397.0,
-       "month": 65,
-       "stage": 1,
-       "news": [
-        {
-         "title": "'3분기 누적 흑자전환' 지란지교시큐리티, 배당 카드 꺼냈다",
-         "url": "https://n.news.naver.com/mnews/article/293/0000094990",
-         "source": "블로터",
-         "date": "12-17"
-        },
-        {
-         "title": "지란지교시큐리티, PQC 인증시스템 출시…양자전환 사업 본격화",
-         "url": "https://n.news.naver.com/mnews/article/030/0003499129",
-         "source": "전자신문",
-         "date": "12-21"
-        },
-        {
-         "title": "지란지교시큐리티, 20억원 규모 자사주 소각…영업이익 20% 배당",
-         "url": "https://n.news.naver.com/mnews/article/030/0003497336",
-         "source": "전자신문",
-         "date": "12-15"
-        }
-       ]
-      },
-      {
-       "code": "030520",
-       "name": "한컴",
-       "what": "소프트웨어",
-       "close": 21350.0,
-       "high": 26750.0,
-       "month": 63,
-       "stage": 1,
-       "news": [
-        {
-         "title": "한컴, 잉여현금 45% 이상 주주환원…2030년 매출 1조 목표",
-         "url": "https://n.news.naver.com/mnews/article/018/0006429465",
+         "title": "말보다 성과로 증명했다…GC메디아이·소마젠·이엔셀 ↑[바이오맥짚...",
+         "url": "https://n.news.naver.com/mnews/article/018/0006427372",
          "source": "이데일리",
-         "date": "12-22"
+         "date": "12-18"
+        }
+       ]
+      },
+      {
+       "code": "340450",
+       "name": "지씨지놈",
+       "what": "생명과학 도구",
+       "close": 14190.0,
+       "high": 16470.0,
+       "month": 82,
+       "stage": 2,
+       "news": [
+        {
+         "title": "지씨지놈, 유전자 검사로 성장판 확대…日 진출·美 액체생검 주목",
+         "url": "https://n.news.naver.com/mnews/article/014/0005622069",
+         "source": "파이낸셜뉴스",
+         "date": "12-21"
         },
         {
-         "title": "한컴, 노마디안 주요 기능 공개…지메일부터 계약서 검토까지 'AI 팀'...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003495999",
+         "title": "지씨지놈, 국내서 키운 암 검사로 日·美 공략 …해외 진출로 성장 확...",
+         "url": "https://n.news.naver.com/mnews/article/011/0004692838",
+         "source": "서울경제",
+         "date": "12-15"
+        }
+       ]
+      },
+      {
+       "code": "038290",
+       "name": "마크로젠",
+       "what": "생명과학 도구",
+       "close": 20100.0,
+       "high": 23400.0,
+       "month": 77,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[ET특징주] 24일부터 '비대면 진료' 정식 시행…마크로젠 등 급등",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499137",
          "source": "전자신문",
-         "date": "12-11"
-        },
-        {
-         "title": "[한컴2030]② 매출 1조원 향한 승부수는 M&A",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095234",
-         "source": "블로터",
-         "date": "12-22"
+         "date": "12-21"
         }
        ]
       }
      ]
     },
     {
-     "name": "자동차부품",
-     "count": 10,
-     "excess": 50.3,
+     "name": "통신장비",
+     "count": 9,
+     "excess": 60.2,
      "stocks": [
       {
-       "code": "122350",
-       "name": "삼기",
-       "what": "자동차부품",
-       "close": 2310.0,
-       "high": 2400.0,
-       "month": 65,
-       "stage": 2,
+       "code": "073490",
+       "name": "LIG아큐버",
+       "what": "통신장비",
+       "close": 53200.0,
+       "high": 62500.0,
+       "month": 54,
+       "stage": 1,
        "news": [
         {
-         "title": "[ET특징주]삼기, 휴머노이드 로봇 부품 추가 수주에 상승세",
-         "url": "https://n.news.naver.com/mnews/article/030/0003498075",
-         "source": "전자신문",
-         "date": "12-17"
+         "title": "LIG아큐버, 5G 특수에 역대 최대 영업익 넘본다",
+         "url": "https://n.news.naver.com/mnews/article/417/0001168477",
+         "source": "시대신문",
+         "date": "12-18"
         }
        ]
       },
       {
-       "code": "005850",
-       "name": "에스엘",
-       "what": "자동차부품",
-       "close": 53100.0,
-       "high": 79500.0,
-       "month": 39,
-       "stage": 4,
+       "code": "115440",
+       "name": "우리넷",
+       "what": "통신장비",
+       "close": 14320.0,
+       "high": 21350.0,
+       "month": 115,
+       "stage": 1,
        "news": [
         {
-         "title": "에스엘더블유랩, '2026 대한민국 유망기업대상' 수상",
-         "url": "https://n.news.naver.com/mnews/article/008/0005457036",
-         "source": "머니투데이",
-         "date": "12-17"
-        },
-        {
-         "title": "에스엘더블유랩, 2026 오픈데이터포럼 리빙랩 우수과제 선정",
-         "url": "https://n.news.naver.com/mnews/article/008/0005454246",
-         "source": "머니투데이",
-         "date": "12-11"
-        }
-       ]
-      },
-      {
-       "code": "025540",
-       "name": "한국단자",
-       "what": "자동차부품",
-       "close": 60600.0,
-       "high": 94000.0,
-       "month": 41,
-       "stage": 4,
-       "news": [
-        {
-         "title": "[한국단자 줌인]② 구리값·환율에 꺾인 이익…납품가 계약 손질",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095221",
-         "source": "블로터",
-         "date": "12-22"
-        },
-        {
-         "title": "[한국단자 줌인]① 車 넘어 휴머노이드…글로벌 공급망 확대 승부수는",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095127",
-         "source": "블로터",
+         "title": "우리넷, 네트워크 산업 발전 공로로 과기정통부 장관 표창",
+         "url": "https://n.news.naver.com/mnews/article/009/0005780737",
+         "source": "매일경제",
          "date": "12-21"
         }
        ]
+      },
+      {
+       "code": "218410",
+       "name": "RFHIC",
+       "what": "통신장비",
+       "close": 85000.0,
+       "high": 126900.0,
+       "month": 59,
+       "stage": 1,
+       "news": []
       }
      ]
     }
@@ -494,5 +433,7 @@
    ]
   }
  },
- "kept": []
+ "kept": [
+  "미국"
+ ]
 }
