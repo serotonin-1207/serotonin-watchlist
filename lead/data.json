@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23 09:05",
+ "at": "2026-12-23 09:27",
  "markets": {
   "KR": {
    "date": "2026-12-22",
@@ -382,36 +382,36 @@
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 24,
-     "excess": 34.8,
+     "count": 25,
+     "excess": 63.0,
      "stocks": [
       {
-       "code": "FENC",
-       "name": "페넥 파머수티컬스",
+       "code": "RLAY",
+       "name": "릴레이 테라퓨틱스",
        "what": "바이오 신약",
-       "close": 18.37,
-       "high": 18.77,
-       "month": 39,
+       "close": 25.51,
+       "high": 25.67,
+       "month": 48,
        "stage": 2,
        "news": []
       },
       {
-       "code": "ARQT",
-       "name": "아커티스 바이오테라퓨틱스",
+       "code": "SGHT",
+       "name": "사이트 사이언시스",
+       "what": "의료 기기",
+       "close": 14.55,
+       "high": 14.71,
+       "month": 34,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "SEPN",
+       "name": "셉테르나",
        "what": "바이오·제약",
-       "close": 33.76,
-       "high": 34.8,
-       "month": 22,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "BIIB",
-       "name": "바이오젠",
-       "what": "바이오 신약",
-       "close": 298.19,
-       "high": 310.84,
-       "month": 16,
+       "close": 53.64,
+       "high": 54.31,
+       "month": 31,
        "stage": 2,
        "news": []
       }
@@ -419,36 +419,36 @@
     },
     {
      "name": "소프트웨어·IT",
-     "count": 18,
-     "excess": 26.6,
+     "count": 13,
+     "excess": 49.9,
      "stocks": [
       {
-       "code": "CVLT",
-       "name": "컴볼트 시스템즈",
-       "what": "소프트웨어",
-       "close": 180.0,
-       "high": 184.0,
-       "month": 19,
+       "code": "CARS",
+       "name": "카스닷컴",
+       "what": "IT 서비스",
+       "close": 16.93,
+       "high": 17.12,
+       "month": 36,
        "stage": 2,
        "news": []
       },
       {
-       "code": "GDYN",
-       "name": "그리드 다이나믹 홀딩스",
-       "what": "소프트웨어",
-       "close": 15.65,
-       "high": 16.0,
-       "month": 16,
+       "code": "IMMR",
+       "name": "이머션",
+       "what": "Computer peripheral equipment",
+       "close": 9.43,
+       "high": 9.61,
+       "month": 38,
        "stage": 2,
        "news": []
       },
       {
-       "code": "AVPT",
-       "name": "애브포인트",
+       "code": "SHOP",
+       "name": "쇼피파이",
        "what": "소프트웨어",
-       "close": 19.16,
-       "high": 19.6,
-       "month": 14,
+       "close": 176.01,
+       "high": 180.88,
+       "month": 31,
        "stage": 2,
        "news": []
       }
@@ -456,51 +456,38 @@
     },
     {
      "name": "산업재·기계",
-     "count": 9,
-     "excess": 42.9,
+     "count": 12,
+     "excess": 63.4,
      "stocks": [
       {
-       "code": "CRCT",
-       "name": "크리컷",
+       "code": "BAH",
+       "name": "부즈 앨런 해밀턴 홀딩",
+       "what": "Professional Services",
+       "close": 107.76,
+       "high": 112.59,
+       "month": 31,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "PI",
+       "name": "임핀지",
        "what": "산업 기계",
-       "close": 10.45,
-       "high": 10.66,
-       "month": 20,
+       "close": 206.89,
+       "high": 217.51,
+       "month": 30,
        "stage": 2,
        "news": []
       },
       {
-       "code": "FEIM",
-       "name": "프리컨시 일렉트로닉스",
-       "what": "전기 장비",
-       "close": 99.88,
-       "high": 107.5,
-       "month": 71,
+       "code": "CHPT",
+       "name": "차지포인트 홀딩스",
+       "what": "산업 기계",
+       "close": 12.77,
+       "high": 13.69,
+       "month": 39,
        "stage": 2,
        "news": []
-      },
-      {
-       "code": "ESLT",
-       "name": "엘빗 시스템즈",
-       "what": "방산",
-       "close": 847.32,
-       "high": 1016.06,
-       "month": 26,
-       "stage": 1,
-       "news": [
-        {
-         "title": "이스라엘 엘빗 시스템즈, 독일과 49억 달러 규모의 지대지 미사일 계약 체결",
-         "url": "https://m.stock.naver.com/worldstock/stock/ESLT.O/localNews",
-         "source": "로이터",
-         "date": "12-18"
-        },
-        {
-         "title": "이스라엘의 엘빗 시스템즈, 독일과 49억 달러 규모의 지대지 미사일 계약 체결",
-         "url": "https://m.stock.naver.com/worldstock/stock/ESLT.O/localNews",
-         "source": "로이터",
-         "date": "12-17"
-        }
-       ]
       }
      ]
     }
