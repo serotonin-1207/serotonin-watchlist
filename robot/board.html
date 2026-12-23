@@ -109,6 +109,7 @@ window.RobotBoard=(()=>{
   const metric=(name,val,den,color="")=>`<div><small>${name}</small><b class="${color}">${val}${den!=null?`<em> / ${den}</em>`:""}</b></div>`;
   function render(){
     last=Date.now();
+    window.dispatchEvent(new Event("robot-quotes"));
     const rows=mine(),core=rows.filter(main),s=summary(core);
     const selected=host.querySelector(":focus");
     $("rbUniverse").textContent=`전체 ${rows.length} · 지표 집계 ${core.length} · 사업 확장 ${rows.length-core.length} 별도`;

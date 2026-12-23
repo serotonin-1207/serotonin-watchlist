@@ -46,6 +46,10 @@ jobs:
           for route in robot robot-us chip-ip chip-security holdings; do
             python build.py "$route/watchlist.json" "$route/data.json" --theme-page
           done
+      - name: Update public robot supplier disclosures and financials
+        run: |
+          python -m pip install --quiet --disable-pip-version-check --retries 1 --timeout 8 'requests>=2.32.5,<3' || echo "::warning::Use dated robot cash flows"
+          python robot_research.py || git restore -- robot/observations.json
       - run: python valuation.py valuation.json
       - run: |
           mkdir -p _site/watch _site/semi _site/rules _site/cycle _site/find _site/lead _site/app/lib _site/scalp _site/sector
@@ -84,7 +88,7 @@ jobs:
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"
           done
-          cp robot/humanoid.png _site/robot/
+          cp robot/humanoid.png robot/observations.json _site/robot/
           for route in rules cycle find lead scalp app semi; do
             sed -i 's|</head>|<link rel="stylesheet" href="../desk.css?v=macro-1"><script defer src="../shell.js?v=macro-1"></script></head>|' "_site/$route/index.html"
           done

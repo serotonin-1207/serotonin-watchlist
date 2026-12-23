@@ -4,6 +4,15 @@
   "items": [
     {
       "market": "US",
+      "code": "HSAI",
+      "name": "허사이",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "note": "미국 상장 중국 라이다 업체. 유니트리 공연 기체에 JT128 탑재. 양산 표준 탑재는 미확인.",
+      "source": "https://www.hesaitech.com/cn/news/1434"
+    },
+    {
+      "market": "US",
       "code": "TER",
       "name": "테라다인",
       "group": "로봇",

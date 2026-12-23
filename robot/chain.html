@@ -70,6 +70,27 @@
  #robotChain .rcCanvas button em{font-size:10px}
 }
 @container(max-width:355px){#robotChain .rcPick{grid-template-columns:repeat(2,minmax(0,1fr))}#robotChain .rcNav button{font-size:11px}}
+#robotChain .rsLead,#robotChain .rsVal{margin:12px 0;padding:10px 12px;border-radius:9px;background:var(--soft);font-size:13px;color:var(--text)}
+#robotChain .rsVal strong{font-size:20px}
+#robotChain .rsFilter button{font-size:12px}
+#robotChain .rsStats,#robotChain .rsOrders{font-size:12px;line-height:1.8;padding-block:8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#robotChain .rsOrders summary{cursor:pointer;color:var(--accent);font-weight:650}
+#robotChain .rsOrders summary{list-style:none}
+#robotChain .rsOrders summary::before{content:"＋ "}
+#robotChain .rsOrders[open] summary::before{content:"− "}
+#robotChain .rsOrders>div{margin:6px 0}
+#robotChain .rsOrders p{margin:4px 0;font-size:12px}
+#robotChain .rsQuote{margin:6px 0;font-size:13px}
+#robotChain .rsTags{margin-block:6px;font-size:12px;color:var(--accent);font-weight:650}
+#robotChain .rsTags b{padding:3px 6px;background:var(--soft);border-radius:4px;margin-right:4px}
+#robotChain .rsBars{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+#robotChain .rsBars i{display:inline-block;vertical-align:middle;width:54px;height:5px;background:linear-gradient(to right,var(--accent) var(--rate),var(--line) var(--rate));margin:0 5px;border-radius:4px}
+#robotChain .rsTable{margin:10px 0;width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+#robotChain .rsTable :is(td,th){text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);color:var(--text)}
+#robotChain .rsTable th:first-child{width:31%;text-align:left;font-weight:500}
+#robotChain .rsStrong{background:var(--soft);font-weight:700}
+#robotChain .rsWarn{color:var(--s3)}
+@container(max-width:480px){#robotChain .rsTable{font-size:12px}#robotChain .rsTable :is(td,th){padding:8px 1px}#robotChain .rsFilter button{padding:5px 7px}}
 </style>
 <script>
 window.mountRobotChain=function mountRobotChain(host){
@@ -78,7 +99,7 @@ window.mountRobotChain=function mountRobotChain(host){
  const root=document.createElement("section");
  root.className="deskHead";root.id="robotChain";root.setAttribute("aria-label","휴머노이드 밸류체인");
  host.before(root);
- const modes=["휴머노이드 지도","경쟁력 후보","종목 시세 ↓"];
+ const modes=["휴머노이드 지도","경쟁력 후보","종목 시세 ↓","공급망·핵심 부품","로보티즈 실적 전망"];
  const coords=[
   ["시각","눈","카메라·라이다",0,53,167,43],
   ["연산","두뇌","AI·제어",1,70,193,34],
@@ -148,13 +169,139 @@ window.mountRobotChain=function mountRobotChain(host){
      <div class="rcLine">${linked.map(m=>btn("jump",m.id,m.model+" · "+(m.name===name?"자체":m.links.find(l=>l[2]===name)[1])+" ›",false).replace('data-jump=',`data-company="${name}" data-jump=`)).join("")}</div></article>`;
    }).join("")}</div>`;
  }
+ const {firms,parts,forecast}=data.robotStudy;
+ const filters=["전체","미국 공급망","중국 공급망","미·중 공통","핵심 병목 부품","양산 진입","투자 연구 후보","공시 추적"];
+ const keys=["all","us","cn","both","parts","production","focus","events"];
+ const krCodes=which=>/^\d{6}$/.test(which);
+ let category=0,scenario="기준",observed={},peer=[],state="자료 조회 중",started=false;
+ const number=(x,d=0)=>x.toLocaleString("ko-KR",{maximumFractionDigits:d});
+ const krw=x=>Math.abs(x)>=10000?number(x/10000,2)+"조":number(x,1)+"억";
+ const signed=n=>(n>0?"+":"")+number(n);
+ const links=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
+ const chart=code=>`<a href="../watch/?market=${krCodes(code)?"KR":"US"}&amp;q=${code}">차트 ›</a>`;
+ const choose=(f,i)=>[true,f[3].includes("미국"),f[3].includes("중국"),f[3]==="미국 중국",false,f[8]===1,krCodes(f[1]),krCodes(f[1])][i];
+ const rowFor=code=>[...mine(),...peer].find(r=>r.code===code&&r.ok);
+ function ensureStudy(){
+  if(started)return;
+  started=true;
+  async function pull(url){
+   const res=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+   if(!res.ok)throw Error("unavailable");
+   return res.json();
+  }
+  Promise.allSettled([pull("../robot/observations.json"),pull(fixedMarket==="US"?"../robot/data.json":"../robot-us/data.json")]).then(([a,b])=>{
+   observed=a.value||{};peer=b.value?.rows||[];state="수집 자료 없음";
+   if(mode>=3)refreshStudy(true);
+  });
+ }
+ let lastValues="";
+ function refreshStudy(force=false){
+  if(mode<3)return;
+  const values=firms.map(f=>{const r=rowFor(f[1]);return [r?.price,r?.date,r?.stage?.stage].join(":")}).join("|");
+  if(!force&&values===lastValues)return;
+  const opened=Array.from(root.querySelectorAll(".rsOrders"),el=>el.open);
+  const active=root.contains(document.activeElement)?document.activeElement.dataset:null;
+  lastValues=values;
+  paint();
+  root.querySelectorAll(".rsOrders").forEach((el,i)=>{if(i<opened.length)el.open=opened[i]});
+  if(active)Array.from(root.querySelectorAll("button")).find(el=>Object.keys(active).some(k=>active[k]===el.dataset[k]))?.focus({preventScroll:true});
+ }
+ window.addEventListener("robot-quotes",()=>refreshStudy());
+ function flow(code){
+  const d=observed[code];if(!d)return `<p>${state}</p>`;
+  const {flows:f,revenue:r,cash:c}=d;
+  const total=k=>signed(f.rows.reduce((n,o)=>n+o[k],0));
+  const last=f.rows?.[0];
+  const report=code==="108490"&&r.period==="202609"?45.8:r.growth;
+  return `<div class="rsStats"><div>${r.period?`${r.period.slice(0,4)}.${r.period.slice(4)} 분기 매출 <b>${krw(r.value)}</b> · 전년비 ${report>0?"+":""}${report}%`:"분기 매출 미확인"}</div>
+   <div>${c.rows?`영업현금흐름 · ${esc(c.rows[0][0])}까지 <b>${c.rows.slice().reverse().map(v=>krw(v[1])).join(" → ")}</b>`:"영업현금흐름 미확인"}</div>
+   ${last?`<div>${last[0].slice(5)} 순매수 · 외인 ${signed(last[1])}주 · 기관 ${signed(last[2])}주</div>
+   <div>5일 합계 · 외인 ${total(1)}주 · 기관 ${total(2)}주</div>`:"외인·기관 자료 미확인"}
+   ${[f,r,c].some(z=>z.late)?'<small class="rsWarn">일부 갱신 지연 · 표시된 기간 확인</small>':""}</div>`;
+ }
+ function events(code,all=false){
+  const d=observed[code]?.orders;
+  if(!d?.rows)return `<p>공시 · ${state}</p>`;
+  const title=`계약·시설 공시 ${d.rows.length}건${d.late?" · 갱신 지연":""}`;
+  return `<details class="rsOrders" ${all?"open":""}><summary>${title}</summary>
+   <small>${esc(d.checked)} KST · 최근 ${d.count}건 검색 · 최대 5건</small>
+   ${d.rows.map(ev=>`<div>${links("https://m.stock.naver.com/domestic/stock/"+code+"/disclosure/"+ev.id,ev.date+" "+ev.title)}
+    <p>${esc([ev.item,ev.buyer].filter(Boolean).join(" · "))}</p>
+    <small>${ev.prior==="미해당"?"최근 3년 동종 계약 이력 없음 · 신규 고객 여부 확인":ev.prior==="해당"?"최근 3년 동종 계약 이력 있음":""}</small></div>`).join("")}</details>`;
+ }
+ function marketView(code){
+  if(code.includes("."))return "";
+  const row=rowFor(code);
+  const mark=row?.stage;
+  const m=krCodes(code)?"KR":"US";
+  return `<div class="rsQuote" data-watch="${code}">${row?.price?`<b>${m==="US"?"$":""}${number(row.price,2)}${m==="KR"?"원":""}</b> · ${mark?`와인스타인 ${mark.stage}단계 ${esc(mark.name)}`:"단계 대기"} <small>${esc(row.date||"")}</small>`:"시세 대기"} ${chart(code)}${window.SectorFade?.slot(m,code)||""}</div>`;
+ }
+ function supplierCard(f){
+  const [name,code,country,route,status,product,risk,difficulty,ready,why,check,ref,models]=f;
+  if(category===7)return `<article class="rcCompany"><strong>${name}</strong> ${chart(code)}${events(code,true)}</article>`;
+  const label=route==="미국 중국"?"미·중 공통":route||"지역 미확인";
+  return `<article class="rcCompany"><div class="rcLine"><strong>${name}</strong><small>${country} · ${code}</small></div>
+   <div class="rsTags"><b>${label}</b> ${product} · ${status}${ready?" · 양산 진입":""}</div>
+   ${marketView(code)}
+   <div class="rsBars">${[["병목",risk],["대체 난도",difficulty]].map(([n,v])=>`<span>${n}<i style="--rate:${v*20}%"></i>${v}/5</span>`).join("")}</div>
+   <p>${why} ${source(ref)} ${code==="108490"?source("robr"):""}</p>
+   ${krCodes(code)?flow(code)+events(code):""}
+   <p class="rcRisk"><b>확인할 점</b>${check}</p>
+   <div class="rcLine">${code==="108490"?btn("mode","4","2027~29 손익·현금흐름 ›",false):""}
+   ${models.split(" ").filter(Boolean).map(id=>btn("jump",id,makers.find(m=>m.id===id).model+" ›",false).replace('data-jump=',`data-company="${name}" data-jump=`)).join("")}</div>
+   </article>`;
+ }
+ function study(){
+  ensureStudy();
+  const list=firms.filter(f=>choose(f,category));
+  const notes=["공급 지역별로 비교합니다. 부품 판매와 완성품 채택은 근거 수준이 다릅니다.","미국 개발사와의 협력·생산 준비 포함. 국가가 특정되지 않은 북미 사례는 전체에서 확인하세요.","중국 판매·채택과 시연 기체 사례를 구분합니다.","엔비디아는 기체 채택, 로보티즈는 양국 판매 근거입니다. 특정 제조사 독점 납품을 뜻하지 않습니다.","부품별 양산 난이도와 대체 가능성을 평가했습니다. 공통 수요가 있어도 제조사마다 설계가 다릅니다.","공급계약·초도 출하·현장 적용 등 상업화 근거가 있는 사례입니다. 대량 반복 주문은 따로 확인하세요.","국내 7개 기업을 추적합니다. 주가와 별도로 기술과 사업 진행 상황을 봅니다.","국내 7개 기업의 전체 사업 공시입니다. 정정·해지와 로봇 외 계약도 포함합니다. 고객 신규 여부는 원문 확인이 필요합니다."];
+  return `<div class="rcLine rsFilter">${filters.map((n,i)=>btn("supply",String(i),n+" "+(i===4?parts.length:firms.filter(f=>choose(f,i)).length),category===i)).join("")}</div>
+   <p class="rsLead">${notes[category]}</p>
+   ${category===4?`<div class="rcCards">${parts.map(([name,level,why,area,ref],i)=>`<article class="rcCompany"><div class="rcLine"><strong>${i+1}. ${name}</strong><span class="rsTags">병목 ${level}</span><small>${area}</small></div><p>${why} ${source(ref)}</p></article>`).join("")}</div>`:
+     `<div class="rcCards">${list.map(supplierCard).join("")}</div>`}
+   <p class="rcNote">병목·대체 난도는 정밀도, 내구성, 양산 제약과 공급사 변경 난이도를 비교한 주관적 평가입니다. 5가 가장 높습니다. ${source("mc")}
+    <br>공급 관계는 조사일 기준입니다. 국내 수급·매출·공시는 네이버 증권, 분기 영업현금흐름은 Stock Analysis 자료입니다. 매출 증가율은 표시 단위에 따라 차이가 납니다. 다바스 매집은 완료 주봉 신호가 있을 때 배지로 표시합니다.</p>`;
+ }
+ function estimates(){
+  ensureStudy();
+  const row=rowFor("108490"), price=row?.price;
+  const cap=price*forecast.shares/1e8;
+  const values=forecast.models[scenario].map(([sales,margin,da,spend],i,a)=>{
+   const op=sales*margin/100, pretax=op+30;
+   const net=pretax-Math.max(pretax,0)*.22;
+   const wc=.2*(sales-(i?a[i-1][0]:forecast.anchor));
+   const cash=net+da-wc;
+   return [sales,margin,op,net,cash,cash-spend,price&&net>0?number(cap/net,1)+"배":net<=0?"적자":"대기",da,wc,spend];
+  });
+  const labels=["매출","영업이익률","영업이익","지배순이익","영업현금흐름","잉여현금흐름","현재가 PER","감가상각","운전자본 증가","설비·무형 투자"];
+  const grid=(start,end)=>`<table class="rsTable"><thead><tr><th>단위 · 억원</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody>${labels.map((label,i)=>i<start||i>=end?"":`<tr ${[3,5].includes(i)?'class="rsStrong"':""}><th>${label}</th>${values.map(row=>`<td>${i===6?row[i]:number(row[i],1)+(i===1?"%":"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<div class="rcLine"><strong>로보티즈</strong>${chart("108490")}<small>가정에 따른 추정 · ${data.asOf}</small></div>
+   <div class="rsVal">${price?`<strong>${number(price)}원</strong> · 시총 ${krw(cap)} <small>${esc(row.date)} 시세 기준</small>`:"시세 대기 · PER 계산 보류"}</div>
+   <div class="rcLine rsFilter">${Object.keys(forecast.models).map(n=>btn("scenario",n,n,n===scenario)).join("")}</div>
+   ${grid(0,7)}
+   <p class="rsLead">3년 누적 잉여현금흐름 <b>${krw(values.reduce((sum,v)=>sum+v[5],0))}</b>${price?` · 현재 시총이 2029년 이익의 50배가 되려면 순이익 <b>${krw(cap/50)}</b> 필요`:""}</p>
+   <details class="rsOrders"><summary>계산 과정과 가정 보기</summary>${grid(7,10)}
+   <p>2026년 매출 570억 가정. 영업이익에 순금융수익 연 30억을 더하고 흑자분에 22% 세율을 적용했습니다. 비지배지분 손익과 신규 희석은 0으로 두고 주식 수 ${number(forecast.shares)}주를 사용합니다.</p>
+   <p>운전자본 증가액은 전년 대비 매출 증가분의 20%로 추정했습니다. 순이익에 감가상각을 더하고 운전자본 증가분을 빼서 영업현금흐름을 구합니다. 여기서 설비와 무형자산 투자를 뺀 값이 잉여현금흐름입니다.</p>
+   <p>50배는 민감도 비교용 가정입니다. 주가만 시세에 따라 변경되며 추정치와 주식 수는 조사일 기준입니다.</p></details>
+   <div class="rcCards"><article class="rcCompany"><strong>2026년 1~9월 연결 실적</strong>
+    <p>매출 406.8억 · 영업손실 124.7억 · 지배순손실 95.2억</p><p>영업현금흐름 −190.3억 · 잉여현금흐름 −254.5억</p>
+    <p>북미 119.3억 (+15.6%) · 중국 26.9억 (+108.8%)</p>
+    ${flow("108490")}${source("r9")}</article>
+    <article class="rcCompany"><strong>흑자 전환에 필요한 조건</strong>
+    <p>2027년 2분기 우즈베키스탄 공장 가동 목표와 고마진 부품 비중, 재고 회전 개선을 확인합니다. 폴렌로보틱스 39.8억은 계약 총액입니다. 전액을 특정 연도에 더하지 않았습니다.</p>
+    <p>미래에셋증권은 2027년 매출 1,108억·영업이익 160억을 전망했습니다. 위 표는 별도 시나리오입니다.</p>
+    ${source("broker")} · ${source("pollen")}${events("108490")}</article></div>`;
+ }
  function paint(){
   root.innerHTML=`<div class="rcNav">${modes.map((n,i)=>btn("mode",String(i),n,i===mode)).join("")}<small>조사 ${data.asOf} · 제조사 ${makers.length}곳 · 이족·이동형 양팔 포함</small></div>`+
-   (mode===2?"":`<div class="rcPanel">${mode===1?picks():map()}</div>`);
+   (mode===2?"":`<div class="rcPanel">${mode===3?study():mode===4?estimates():mode===1?picks():map()}</div>`);
  }
  function navigate(){
   const [view,key,company]=location.hash.slice(1).split("/");
-  mode=view==="companies"?1:view==="prices"?2:0;
+  mode=view==="companies"?1:view==="prices"?2:view==="supply"?3:view==="robotis"?4:0;
+  category=Math.max(keys.indexOf(key),0);
+  scenario=["보수","기준","낙관"][["low","base","high"].indexOf(key)]||"기준";
   unit=makers.find(m=>m.id===key)||makers[0];
   region="전체";part="";supplier=research.find(([n])=>companies[n][1]===company&&(n===unit.name||unit.links.some(l=>l[2]===n)))?.[0]||"";
   paint();
@@ -165,6 +312,8 @@ window.mountRobotChain=function mountRobotChain(host){
   const next=d.part&&part!==d.part?d.part:"";
   supplier=d.company||"";part=next;
   if(d.mode!=null){mode=+d.mode;region="전체";}
+  if(d.supply!=null)category=+d.supply;
+  if(d.scenario)scenario=d.scenario;
   if(d.region){
    region=d.region;
    if(!regionOf(region,unit))unit=makers.find(m=>regionOf(region,m));
@@ -173,10 +322,10 @@ window.mountRobotChain=function mountRobotChain(host){
    unit=makers.find(m=>m.id===(d.maker||d.jump));
    if(d.jump){mode=0;region="전체";}
   }
-  const hash=mode===1?"companies":mode===2?"prices":"chain/"+unit.id+(supplier?"/"+companies[supplier][1]:"");
+  const hash=mode===3?"supply/"+keys[category]:mode===4?"robotis/"+({"보수":"low","기준":"base","낙관":"high"})[scenario]:mode===1?"companies":mode===2?"prices":"chain/"+unit.id+(supplier?"/"+companies[supplier][1]:"");
   history.replaceState(history.state,"","#"+hash);
   paint();
-  const target=Array.from(root.querySelectorAll("button")).find(el=>["part","maker","mode","region"].some(k=>d[k]!=null&&d[k]===el.dataset[k]));
+  const target=Array.from(root.querySelectorAll("button")).find(el=>["part","maker","mode","region","supply","scenario"].some(k=>d[k]!=null&&d[k]===el.dataset[k]));
   if(e.detail===0)(target||root.querySelector(".rcNav button")).focus({preventScroll:true});
   if(d.jump||d.mode!=null)root.scrollIntoView({block:"start"});
   if((d.part||d.jump||d.maker)&&root.clientWidth<=680)root.querySelector(".rcInfo").scrollIntoView({block:"start"});
