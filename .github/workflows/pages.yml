@@ -43,7 +43,7 @@ jobs:
       - run: python semi_odds.py semi/odds.json || echo '{}' > semi/odds.json  # the odds box is left out, the page still goes
       - run: python build.py scalp/watchlist.json scalp/data.json --bars
       - run: |
-          for route in robot chip-ip chip-security holdings; do
+          for route in robot robot-us chip-ip chip-security holdings; do
             python build.py "$route/watchlist.json" "$route/data.json" --theme-page
           done
       - run: python valuation.py valuation.json
@@ -80,7 +80,7 @@ jobs:
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
           mkdir -p _site/semi-etfs
           cp semi-etfs/index.html semi-etfs/table.js semi-etfs/data.json _site/semi-etfs/
-          for route in robot chip-ip chip-security holdings; do
+          for route in robot robot-us chip-ip chip-security holdings; do
             mkdir -p "_site/$route"
             cp "$route/index.html" "$route/data.json" "_site/$route/"
           done
@@ -90,7 +90,7 @@ jobs:
           for route in guide opening bongsoo keunyong seongjin jeong; do
             sed -i 's|src="../shell.js"|src="../shell.js?v=macro-1"|' "_site/$route/index.html"
           done
-          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=cards-3@g; s@stock-risk[.]js"@stock-risk.js?v=cards-3"@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=robot-1@g; s@stock-risk[.]js"@stock-risk.js?v=robot-1"@g' {} +
           python -c "from build import install_assets; install_assets('_site')"
       - uses: actions/upload-pages-artifact@v3
         with:

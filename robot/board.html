@@ -1,0 +1,148 @@
+<style>
+#robotBoard{margin:0 auto 16px;container-type:inline-size;font-variant-numeric:tabular-nums}
+#robotBoard :is(button,a){font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#robotBoard :is(button,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#robotBoard .rbTop,#robotBoard .rbHeading,#robotBoard .rbTabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#robotBoard .rbTop,#robotBoard .rbHeading{justify-content:space-between}
+#robotBoard .rbTop{margin-bottom:10px}
+#robotBoard .rbTabs{gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}
+#robotBoard .rbTabs :is(a,button){background:none;border:none;border-radius:7px;padding:8px 13px;font-weight:650}
+#robotBoard .rbTabs :is([aria-current],[aria-pressed=true]){background:var(--accent-fill,#2257b9);color:white}
+#robotBoard .rbTop>span,#robotBoard small,#robotBoard details{font-size:12px;color:var(--sub)}
+#robotBoard .rbPanel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
+.rbMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.rbMetrics>div+div{border-left:1px solid var(--line);padding-left:16px}
+.rbMetrics b{display:block;font-size:21px;margin-top:3px;line-height:1.28}
+.rbMetrics em{font-size:13px;font-weight:500;color:var(--sub);font-style:normal}
+.rbHeading{padding:13px 0 8px;font-size:15px}
+#robotBoard .rbHeading .rbTabs{font-size:12px}
+#robotBoard .rbHeading button{padding:6px 10px}
+.rbRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+#robotBoard .rbRow{border:1px solid transparent;border-bottom-color:var(--line);padding:9px 6px;display:grid;width:100%;align-items:center;grid-template-columns:minmax(0,1fr) 17% 16% 18%;gap:6px;text-align:right;background:none;font-size:13px;line-height:1.4}
+#robotBoard .rbRow:hover,#robotBoard .rbRow[aria-pressed=true]{background:var(--soft,color-mix(in srgb,var(--accent) 10%,var(--card)));border-radius:9px;border-color:var(--accent)}
+#robotBoard .rbRow>span:first-child{text-align:left;min-width:0}
+#robotBoard .rbRow strong,#robotBoard .rbRow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#robotBoard .rbRow small{margin-top:2px;font-size:11px}
+#robotBoard .rbRow i{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#robotBoard .rbRow i span{display:block;background:var(--s2);height:100%}
+#robotBoard .rbRow .rbMove{position:relative;height:4px;margin-top:4px;background:var(--line)}
+#robotBoard .rbRow .rbMove span{position:absolute;top:0;background:currentColor}
+#robotBoard .rbRow .rbMove:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:var(--sub)}
+#robotBoard .rbRow.rbSide{border:1px dashed var(--line);border-radius:8px}
+#robotBoard .rbRow.rbSide[aria-pressed=true]{border-color:var(--accent)}
+#robotBoard .rbFilter{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+#robotBoard .rbFilter button{border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;padding:8px 12px;border-radius:8px}
+#robotBoard .rbFilter button[aria-pressed=true]{background:var(--soft,color-mix(in srgb,var(--accent) 10%,var(--card)));color:var(--accent);border-color:currentColor}
+body:is([data-theme=robot],[data-theme=robot-us]) #deskTools{scroll-margin-top:72px}
+#robotBoard details{line-height:1.7;margin-top:10px}
+#robotBoard summary{cursor:pointer}
+#robotBoard details a{display:inline-block;text-decoration:underline;margin-right:12px;color:var(--accent)}
+#robotBoard p{margin:6px 0}
+body:is([data-theme=robot],[data-theme=robot-us]) :is(#grp,#shortlist,#sum){display:none}
+@container(max-width:780px){
+ .rbRows{grid-template-columns:1fr}
+ #robotBoard .rbPanel{padding:12px}
+ .rbMetrics{grid-template-columns:1fr 1fr;gap:12px 4px}
+ .rbMetrics>div:nth-child(3){padding-left:0;border:0}
+ .rbMetrics b{font-size:18px}
+ #robotBoard .rbRow{gap:4px;font-size:12px;padding:8px 1px;grid-template-columns:minmax(0,1fr) 17% 14% 19%}
+ #robotBoard .rbRow small{font-size:10.5px}
+ #robotBoard .rbHeading button{padding:7px}
+}
+@container(max-width:337px){
+ #robotBoard .rbRow{grid-template-columns:minmax(0,1fr) 16% 14% 21%;font-size:11px}
+ #robotBoard .rbHeading{font-size:14px}
+ #robotBoard .rbPanel{padding:10px 7px}
+}
+</style>
+<script>
+window.RobotBoard=(()=>{
+  const side="그룹·사업 확장";
+  let period="day",filter="all",host,last=0,timer;
+  const metrics={day:"당일",m1:"1개월",m3:"3개월"};
+  const two=r=>r.ok && r.stage?.stage===2;
+  const above=r=>r.ok && r.high20>0 && r.price>r.high20;
+  const main=r=>r.sector!==side;
+  const rules={all:()=>true,stage:r=>main(r)&&two(r),high:r=>main(r)&&two(r)&&above(r),
+    pull:r=>main(r)&&pull(r)?.state==="in"};
+  function summary(rows){
+    const usable=rows.filter(r=>r.ok);
+    const priced=usable.filter(r=>Number.isFinite(r[period]));
+    const staged=usable.filter(r=>r.stage?.stage>=1 && r.stage.stage<=4);
+    const leader=priced.slice().sort((a,b)=>b[period]-a[period])[0];
+    return {total:rows.length,n:priced.length,up:priced.filter(r=>r[period]>0).length,
+      mid:median(priced.map(r=>r[period])),two:staged.filter(two).length,staged:staged.length,leader};
+  }
+  function mount(){
+    const us=fixedMarket==="US";
+    host=document.createElement("section");host.id="robotBoard";
+    host.setAttribute("aria-label","로봇 분야별 비교");
+    $("deskTools").before(host);
+    host.className="deskHead";
+    if(us) $("theme-priority").hidden=true;
+    $("theme-search").placeholder=us?"미국 로봇 종목명·티커 검색":"국내 로봇 종목명·코드 검색";
+    $("theme-search").setAttribute("aria-label",$("theme-search").placeholder);
+    const links=mine().filter(r=>/^https:\/\//.test(r.source||"")).map(r=>`<a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.code)} ↗</a>`).join("");
+    host.innerHTML=`<div class="rbTop"><div class="rbTabs" aria-label="지역 선택"><a href="../robot/" ${!us?'aria-current="page"':''}>국내 로봇</a><a href="../robot-us/" ${us?'aria-current="page"':''}>미국 로봇</a></div><span id="rbUniverse"></span></div>
+      <div class="rbPanel"><div class="rbMetrics"></div><div class="rbHeading"><strong>분야별 흐름</strong>
+      <div class="rbTabs">${Object.entries(metrics).map(([key,title])=>`<button type="button" data-period="${key}">${title}</button>`).join("")}</div></div>
+      <div class="rbRows"></div>
+      <details><summary>집계 기준과 분야별 대표 종목 읽는 법</summary>
+      <p>상단은 사업 확장 기업을 제외한 감시종목 기준입니다. 등락률은 종목별 수익률의 중앙값이며, 각 분야에서 해당 기간 수익률이 가장 높은 종목을 함께 표시합니다. 소수 종목의 상승이 분야 전체를 대표하지 않을 수 있습니다.</p>
+      <p>상승 수는 해당 기간 수익률이 양수인 종목 수입니다. 2단계는 와인스타인 주봉 기준입니다. 각 항목의 분모에서 자료가 없는 종목은 제외합니다. 20일 고가 상회는 가격 조건만 확인하며 거래량과 시장 조건은 별도입니다. [프로그램 기본값]</p>
+      <p>당일 등락률은 시세에 따라 바뀌며 1개월·3개월과 주봉 단계는 차트 갱신 시점 기준입니다. 기간 선택은 이 비교표에만 적용됩니다. 분야를 누르면 아래 종목 카드가 바뀝니다.</p>
+      ${links?'<p>미국 기업별 사업 자료</p>'+links:""}</details></div><div class="rbFilter"></div>`;
+    host.onclick=e=>{
+      const b=e.target.closest("button"); if(!b)return;
+      if(b.dataset.period){period=b.dataset.period;render();return;}
+      const field=b.dataset.field;
+      grp=field&&grp!==field?field:"all";
+      filter=b.dataset.filter||"all";
+      $("theme-search").value="";box="";priorityOnly=false;
+      $("theme-priority").classList.remove("on");$("theme-priority").setAttribute("aria-pressed","false");
+      init();
+      if(field)$("deskTools").scrollIntoView({block:"start",behavior:"instant"});
+    };
+    document.addEventListener("click",e=>{if(e.target.closest("[data-clear]"))filter="all";},true);
+  }
+  const metric=(name,val,den,color="")=>`<div><small>${name}</small><b class="${color}">${val}${den!=null?`<em> / ${den}</em>`:""}</b></div>`;
+  function render(){
+    last=Date.now();
+    const rows=mine(),core=rows.filter(main),s=summary(core);
+    const selected=host.querySelector(":focus");
+    $("rbUniverse").textContent=`전체 ${rows.length} · 지표 집계 ${core.length} · 사업 확장 ${rows.length-core.length} 별도`;
+    host.querySelectorAll("[data-period]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.period===period));
+    host.querySelector(".rbMetrics").innerHTML=metric(metrics[period]+" 중앙값",pct(s.mid),null,tone(s.mid))+
+      metric(metrics[period]+" 상승",s.up,s.n)+metric("와인스타인 2단계",s.two,s.staged)+
+      metric("20일 고가 상회",core.filter(above).length,core.filter(r=>r.ok&&r.high20>0).length);
+    const fields=Array.from(new Set(rows.map(r=>r.sector))).map(name=>({name,...summary(rows.filter(r=>r.sector===name))}));
+    fields.sort((a,b)=>Number(a.name===side)-Number(b.name===side)||(b.mid??-Infinity)-(a.mid??-Infinity));
+    const scale=Math.max(.01,...fields.map(f=>Math.abs(f.mid||0)));
+    const html=fields.map(f=>{
+      const best=f.leader;
+      const width=50*Math.abs(f.mid||0)/scale;
+      return `<button type="button" class="rbRow ${f.name===side?"rbSide":""}" data-field="${esc(f.name)}" aria-pressed="${grp===f.name}" title="${esc(f.name)} 종목 보기">
+        <span><strong>${esc(f.name)} · ${f.total}</strong><small>${best?esc(best.name)+" "+pct(best[period]):"자료 대기"}</small></span>
+        <span><strong class="${tone(f.mid)}">${pct(f.mid)}</strong><small>중앙값</small><i class="rbMove ${tone(f.mid)}"><span style="left:${f.mid<0?50-width:50}%;width:${width}%"></span></i></span>
+        <span>${f.up}/${f.n}<small>상승</small></span>
+        <span>${f.two}/${f.staged}<small>2단계</small><i><span style="width:${100*f.two/(f.staged||1)}%"></span></i></span></button>`;
+    }).join("");
+    const table=host.querySelector(".rbRows");
+    if(table._last!==html){table.innerHTML=html;table._last=html;}
+    const options={all:"전체",stage:"2단계",high:"2단계 · 고가 상회",pull:"눌림 구간"};
+    const strip=host.querySelector(".rbFilter");
+    const buttons=Object.entries(options).map(([key,name])=>`<button type="button" data-filter="${key}" aria-pressed="${grp==="all"&&filter===key}">${name} ${rows.filter(rules[key]).length}</button>`).join("");
+    if(strip._last!==buttons){strip.innerHTML=buttons;strip._last=buttons;}
+    if(selected&&!selected.isConnected)Array.from(host.querySelectorAll("button")).find(b=>b.dataset.field&&b.dataset.field===selected.dataset.field||b.dataset.filter&&b.dataset.filter===selected.dataset.filter)?.focus({preventScroll:true});
+    if(filter!=="all"&&$("list").children.length)draw();
+  }
+  function sync(){
+    if(!host)mount();
+    clearTimeout(timer);
+    if(Date.now()-last<1000 && host.dataset.active===grp+filter){
+      timer=setTimeout(render,1000-(Date.now()-last));
+    }else{host.dataset.active=grp+filter;render();}
+  }
+  return {sync,matches:r=>rules[filter](r)};
+})();
+</script>

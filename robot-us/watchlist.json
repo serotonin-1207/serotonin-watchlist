@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-23",
+  "title": "미국 로봇 감시 종목",
+  "items": [
+    {
+      "market": "US",
+      "code": "TER",
+      "name": "테라다인",
+      "group": "로봇",
+      "sector": "산업·물류 자동화",
+      "note": "유니버설 로봇의 협동로봇과 MiR의 자율이동로봇. 반도체 테스트 사업도 함께 확인.",
+      "source": "https://www.teradyne.com/robotics/"
+    },
+    {
+      "market": "US",
+      "code": "ROK",
+      "name": "로크웰 오토메이션",
+      "group": "로봇",
+      "sector": "산업·물류 자동화",
+      "note": "공장 자동화 제어와 OTTO 자율이동로봇. 공장 내 물류 자동화 수주가 관찰 대상.",
+      "source": "https://www.rockwellautomation.com/content/dam/rockwell-automation/documents/pdf/company/about-us/ir/2026/fy26-form-10k.pdf#page=61"
+    },
+    {
+      "market": "US",
+      "code": "SYM",
+      "name": "심보틱",
+      "group": "로봇",
+      "sector": "산업·물류 자동화",
+      "note": "물류센터에서 상품을 보관·분류·이송하는 로봇 시스템. 신규 센터 가동과 설치 비용을 확인.",
+      "source": "https://www.symbotic.com/solutions/robots/"
+    },
+    {
+      "market": "US",
+      "code": "SERV",
+      "name": "서브 로보틱스",
+      "group": "로봇",
+      "sector": "산업·물류 자동화",
+      "note": "보도 주행 배송 로봇. 운영 대수와 로봇 한 대당 배송 건수를 함께 확인.",
+      "source": "https://www.serverobotics.com/"
+    },
+    {
+      "market": "US",
+      "code": "CGNX",
+      "name": "코그넥스",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "note": "로봇이 부품의 위치와 방향을 읽는 머신비전. 제조·물류 자동화 수요를 추적.",
+      "source": "https://docs.cognex.com/isvs_2610/web/EN/InSight_Sheet/Content/Topics/HowTo/VGR/VGR-overview.htm?TocPath=How+To+Use+Spreadsheet%7CVision-Guided+Robotics%7C_____1"
+    },
+    {
+      "market": "US",
+      "code": "ZBRA",
+      "name": "지브라 테크놀로지스",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "note": "머신비전과 산업용 이미지 인식. 물류센터의 식별·검사 자동화에 주목.",
+      "source": "https://www.zebra.com/us/en/resource-library/faq/what-is-machine-vision.html"
+    },
+    {
+      "market": "US",
+      "code": "AMBA",
+      "name": "암바렐라",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "note": "로봇 카메라 영상을 기기에서 처리하는 AI 반도체. 양산 채택 여부를 확인.",
+      "source": "https://www.ambarella.com/products/aiot-industrial-robotics/"
+    },
+    {
+      "market": "US",
+      "code": "NOVT",
+      "name": "노반타",
+      "group": "로봇",
+      "sector": "비전·센서·제어",
+      "note": "로봇 관절의 회전과 위치를 측정하는 엔코더. 정밀 모션 제어 부품 수요를 확인.",
+      "source": "https://novanta.com/robotics-automation/products/encoders/"
+    },
+    {
+      "market": "US",
+      "code": "ISRG",
+      "name": "인튜이티브 서지컬",
+      "group": "로봇",
+      "sector": "의료·수술 로봇",
+      "note": "다빈치 수술 로봇. 수술 건수와 기구·소모품 매출 증가를 함께 확인.",
+      "source": "https://www.intuitive.com/en-us/products-and-services/da-vinci/systems"
+    },
+    {
+      "market": "US",
+      "code": "SYK",
+      "name": "스트라이커",
+      "group": "로봇",
+      "sector": "의료·수술 로봇",
+      "note": "관절 수술용 마코 로봇팔. 장비 설치와 인공관절 시술 확대를 확인.",
+      "source": "https://patients.stryker.com/mako-robotic-arm-assisted-technology"
+    },
+    {
+      "market": "US",
+      "code": "NVDA",
+      "name": "엔비디아",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "note": "아이작 로봇 개발·시뮬레이션 플랫폼. 데이터센터 사업의 영향이 커서 별도 관찰.",
+      "source": "https://docs.nvidia.com/isaac-os/overview"
+    },
+    {
+      "market": "US",
+      "code": "TSLA",
+      "name": "테슬라",
+      "group": "로봇",
+      "sector": "그룹·사업 확장",
+      "note": "옵티머스 휴머노이드 개발. 생산 계획과 실제 공장 투입 실적을 구분해 관찰.",
+      "source": "https://www.tesla.com/en_nz/AI"
+    }
+  ]
+}

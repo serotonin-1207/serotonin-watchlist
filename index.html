@@ -1071,6 +1071,7 @@ function draw() {
     const query = foldName($("theme-search").value);
     rows = rows.filter((r) => (!priorityOnly || r.priority) && (foldName(r.name).includes(query) || foldName(r.code).includes(query)));
     if (HOLDINGS_PAGE) rows = rows.filter(HoldingSignals.matches);
+    if (window.RobotBoard) rows = rows.filter(RobotBoard.matches);
     $("theme-count").textContent = `${rows.length} / ${mine().length}종목`;
   }
   const sort = $("sort").value;
@@ -1095,6 +1096,7 @@ function chips(el, items, get, set) {
   el.querySelectorAll("button").forEach((b) => b.onclick = () => { set(b.dataset.v); init(); });
 }
 function whenText() {
+  window.RobotBoard?.sync();
   if (D.title) { $("title").textContent = D.title; if(!window.Desk) document.title = D.title; }
   const parts = [];
   if (D.krText) parts.push(`국내 ${D.krText}`);
@@ -1298,7 +1300,7 @@ async function boot() {
     init();
     if (location.hash.startsWith("#c-")) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView({block:"center"}));
   }
-  if (remote && (!THEME_PAGE || HOLDINGS_PAGE) && D.built_at) {
+  if (remote && (!THEME_PAGE || HOLDINGS_PAGE || window.RobotBoard) && D.built_at) {
     snapshotChecked = Date.now();
     setInterval(refreshSnapshot, 60000);
     document.addEventListener("visibilitychange", refreshSnapshot);
@@ -1319,7 +1321,9 @@ async function refreshSnapshot() {
     if (!res.ok) return;
     const next = await res.json();
     if (!(Date.parse(next.built_at)>Date.parse(D.built_at)) || !next.rows?.length) return;
-    if (HOLDINGS_PAGE) {
+    if (window.RobotBoard) {
+      if (!next.rows.some(r => r.ok && r.market===fixedMarket)) return;
+    } else if (HOLDINGS_PAGE) {
       if (!next.holdings?.overall?.quotes) return;
     } else {
       if (!next.indices?.length || !next.sectors?.KR?.length || !next.sectors?.US?.length) return;

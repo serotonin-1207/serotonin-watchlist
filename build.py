@@ -30,6 +30,7 @@ KST = ZoneInfo("Asia/Seoul")
 US_EASTERN = ZoneInfo("America/New_York")
 THEME_PAGES = {
     "robot": ("로봇", "KR"),
+    "robot-us": ("미국 로봇", "US"),
     "holdings": ("지주사", "KR"),
     "chip-ip": ("반도체 IP", "US"),
     "chip-security": ("보안반도체", "US"),
@@ -866,8 +867,8 @@ def theme_page(template, route):
     page = (before + nav + links + end + body).replace("<body>", f'<body data-market="{market}" data-theme="{route}">', 1).replace(
         "<title>감시 종목</title>", f"<title>{title}</title>", 1
     ).replace('<h1 id="title">감시 종목</h1>', f'<h1 id="title">{title}</h1>', 1)
-    if route == "holdings":
-        feature = (HERE / "holdings/signals.html").read_text(encoding="utf-8")
+    if route in ("robot", "robot-us", "holdings"):
+        feature = (HERE / ("holdings/signals.html" if route=="holdings" else "robot/board.html")).read_text(encoding="utf-8")
         page = page.replace("</head>", feature + "</head>", 1)
     for asset in ("desk.css", "shell.js", "desk.js", "krw.js", "stock-risk.js"):
         for suffix in ('"', "?"):
