@@ -637,7 +637,7 @@ function davarsCard(x, v5=false) {
     referencePivot:v5 ? x.pivot : null,snapshot:true,davarsExtra:evidence});
 }
 const inStrat = (r, s = strat) => !s || (r.tabs || []).includes(s) || (s === CANSLIM && Boolean(r.canslim));
-const mine = () => D.rows.filter((r) => r.market === mk && inStrat(r));
+const mine = () => D.rows.filter((r) => r.market === mk && inStrat(r) && (!HOLDINGS_PAGE || HoldingSignals.includes(r)));
 function focusTag(r) {
   const f = (D.focus || {})[r.market];
   for (const li of (f && f.lists) || []) if (FOCUS_TAG[li.key] && li.items.some((x) => x.code === r.code)) return FOCUS_TAG[li.key];
@@ -1106,6 +1106,8 @@ function sumHtml() {
 function showHoldingsReview() {
   const data = D.holdings, host = $("holdings-review");
   if (!HOLDINGS_PAGE || !data?.overall?.quotes) return;
+  host.hidden=HoldingSignals.in36();
+  if(host.hidden)return;
   const signed = (value, unit = "%") => value == null ? "—" :
     `<span class="${tone(value)}">${pct(value)}${unit === "%p" ? "p" : ""}</span>`;
   const overall = data.overall;

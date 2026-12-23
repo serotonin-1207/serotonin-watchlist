@@ -1,5 +1,13 @@
 <style>
 #holding-signals {margin:12px 0 6px;line-height:1.55}
+#holding-signals .hs-universe{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#holding-signals .hs-universe button{min-height:42px;font-weight:700;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 14px}
+#holding-signals .hs-universe button[aria-pressed=true]{background:var(--accent-fill);color:var(--accent-text);border-color:var(--accent-fill)}
+#holding-signals .hs-intro{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin-bottom:10px}
+.hs-intro summary{cursor:pointer;color:var(--accent);font-weight:600;padding:5px 0}
+.hs-intro .hs-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:5px}
+.hs-sources a{display:flex;align-items:center;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.hs-origin{border-left:3px solid var(--accent);padding-left:8px;margin:6px 0}
 #holding-signals>.hs-note>span {display:inline-block}
 #holding-signals .hs-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
 #holding-signals button {font:inherit;font-size:14px;cursor:pointer;line-height:1.5}
@@ -36,6 +44,8 @@ window.HoldingSignals = (function(){
   const caveat = {"000700":"공개매수·상장폐지 추진 이력 · 별도 확인", "005720":"자사주 신탁 영향 확인 필요", "006120":"특수관계인 매수와 기관 수급은 별도 집계"};
   const phases = ["신호 없음","최초 매집 흔적","거래량 고갈","저점 방어","매집 유력"];
   let filter="all", signals={};
+  let kk=location.hash==="#kkangto36";
+  const includes=r=>kk ? !!r.kk36 : !r.kkOnly;
   const state = r => signals.stocks?.[r.code] || {};
   const flow = r => {
     const f=state(r).flow;
@@ -59,14 +69,16 @@ window.HoldingSignals = (function(){
     repeat: ["반복 매집",r=>chart(r)?.repeat],
     cross: ["정책 + 수급 + 주봉",both],
     confluence: ["동반 순매수 + 주봉",r=>joint(r)&&long(r)],
-    dual: ["주봉 + 반복 매집",r=>long(r)&&chart(r)?.repeat]
+    dual: ["주봉 + 반복 매집",r=>long(r)&&chart(r)?.repeat],
+    stage2: ["와인스타인 2단계",r=>r.stage?.stage===2,"완료 주봉 기준 상승 추세"],
+    triple: ["2단계 + 동반 순매수 + 매집 유력",r=>r.stage?.stage===2&&joint(r)&&long(r)]
   };
   const strength=r=>r.code==="000700" ? 2000 : -(flow(r)?.ratio20??-1000);
   const order=(r,mode=filter)=>mode==="policy" ? (policy[r.code]?.[0]||99) : strength(r);
   const matches=r=>modes[filter][1](r);
   const reset=()=>{filter="all"};
   document.addEventListener("click",e=>{if(e.target.closest("[data-clear]")) reset()},true);
-  function select(key) {
+  function select(key,scroll=true) {
     filter=key;
     priorityOnly=false; grp="all"; box="";
     $("theme-priority").setAttribute("aria-pressed","false");
@@ -74,7 +86,7 @@ window.HoldingSignals = (function(){
     $("theme-search").value="";
     $("sort").value=key==="all"?"day":"jointFlow";
     init();
-    if (innerWidth < 760) $("list").scrollIntoView({block:"start"});
+    if (scroll && innerWidth < 760) $("list").scrollIntoView({block:"start"});
   }
   function render(rows) {
     signals=D.holdings?.analysis || {};
@@ -92,9 +104,24 @@ window.HoldingSignals = (function(){
     const special=group("cross");
     const nf=rows.filter(flow).length,nc=rows.filter(r=>chart(r)?.phase!=null).length;
     const unavailable=rows.filter(r=>!flow(r)||chart(r)?.phase==null);
-    host.innerHTML=`<div class="hs-note"><span>수급 ${esc(signals.session||"기준일 대기")} · ${nf}/${rows.length}종목</span>　<span>주봉 ${esc(signals.week||"기준일 대기")} · ${nc}/${rows.length}종목</span></div>
-      <div class="hs-grid">${["policy","joint","base"].map(primary).join("")}</div>
-      <div class="hs-links">${["all","cross","confluence","repeat","dual"].map(brief).join("")}</div>
+    $("theme-priority").hidden=kk;
+    $("theme-search").placeholder=kk?"깡토 36개 기업 검색":"지주사 이름·종목코드 검색";
+    $("theme-search").setAttribute("aria-label",$("theme-search").placeholder);
+    const sourceOpen=host.querySelector(".hs-intro details")?.open;
+    const panels=`<div class="hs-universe" role="group" aria-label="기업 목록">
+      <button data-universe="main" aria-pressed="${!kk}">지주사 ${D.rows.filter(r=>!r.kkOnly).length}</button>
+      <button data-universe="kk" aria-pressed="${kk}">깡토 승계 관심 ${D.rows.filter(r=>r.kk36).length}</button></div>`;
+    const intro=kk?`<div class="hs-intro"><b>승계 부담 후보</b> · 기존 지주사 ${rows.filter(r=>!r.kkOnly).length}곳 포함
+      <div class="hs-note">깡토가 2027년 안에 승계를 끝내기 어렵다고 분류한 기업입니다. 지주사 외 기업도 포함합니다. 지분 25%는 글쓴이의 가정이며 법 적용이나 수혜가 확정된 것은 아닙니다.</div>
+      <div class="hs-note">PBR·윗세대 지분은 2026년 12월 21일 기준 원문 수치입니다. 현재 시세와 수급, 주봉 판정은 따로 갱신됩니다.</div>
+      <details ${sourceOpen?"open":""}><summary>선정 근거와 스탁이지 종목별 링크</summary>
+      <p class="hs-note"><a href="https://m.blog.naver.com/love392722/224527321487" target="_blank" rel="noopener">깡토 원문 ↗</a> · 저PBR·업종 대비 할인·승계가 남은 113개사 중 원문 분류를 따릅니다. 실제 배당 확대, 자사주 소각과 지분 증여 여부를 확인하세요. 2026년 12월 23일 스탁이지에서 종목명과 코드를 대조했습니다.</p>
+      <div class="hs-sources">${rows.map(r=>`<a href="https://stockeasy.intellio.kr/stock-analysis/stock-info/${esc(r.code)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>`).join("")}</div></details></div>`:"";
+    host.innerHTML=panels+intro+`<div class="hs-note"><span>수급 ${esc(signals.session||"기준일 대기")} · ${nf}/${rows.length}종목</span>　<span>다바스 주봉 ${esc(signals.week||"기준일 대기")} · ${nc}/${rows.length}종목</span></div>
+      ${kk&&unavailable.length?`<div class="hs-note">자료 부족 또는 갱신 대기 · ${names(unavailable)}</div>`:""}
+      <div class="hs-grid">${[kk?"stage2":"policy","joint","base"].map(primary).join("")}</div>
+      <div class="hs-links">${["all",kk?"triple":"cross","confluence","repeat","dual"].map(brief).join("")}</div>
+      ${kk?`<div class="hs-note">동반 순매수는 외국인과 기관이 최근 5일과 20일 모두 순매수한 경우입니다. 다바스는 거래량과 저점 방어로 추정하며, 매수 주체를 확정할 수 없습니다.</div>`:`
       <div><b>정책 + 수급 + 주봉</b>　${names(special,6)||"일치 종목 없음"}</div>
       <div class="hs-note">수혜 후보 중 외국인·기관 각각 20일 순매수, 5일 합산 순매수, 다바스 매집 유력을 모두 충족한 종목입니다.</div>
       <details ${open?"open":""}><summary>수급과 다바스 판정 기준 · 12월 22일 분석 보기</summary>
@@ -107,9 +134,16 @@ window.HoldingSignals = (function(){
         <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000437">SK디스커버리 지분 공시</a> ·
         <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000301">넥센 신탁 공시</a> ·
         <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000001">유수홀딩스 공시</a>
-        </div></details>`;
+        </div></details>`}`;
     host.hidden=false;
     host.onclick=e=>{
+      const tab=e.target.closest("[data-universe]");
+      if(tab){
+        kk=tab.dataset.universe==="kk";
+        history.replaceState(null,"",location.pathname+location.search+(kk?"#kkangto36":""));
+        select("all",false);
+        return;
+      }
       const button=e.target.closest("[data-mode]");
       if (button) select(button.dataset.mode);
     };
@@ -119,18 +153,18 @@ window.HoldingSignals = (function(){
     const f=flow(r), c=chart(r), s=state(r), p=policy[r.code];
     const evidence=c?.phase ? [c.burst.slice(5)+" "+c.multiple+"배", c.dry&&c.dry.slice(5)+" 고갈", c.held&&c.held.slice(5)+" 방어"].filter(Boolean).join(" → ") : "";
     return `<div class="hs-stock">
-      ${p?`<div><strong>정책 후보 ${p[0]}위</strong> · ${p[1]}</div>`:""}
+      ${kk&&r.kk36?`<div class="hs-origin"><b>깡토 · ${esc(r.kk36.industry)}</b><br>원문 PBR ${r.kk36.pbr.toFixed(2)}배 · 윗세대 지분 ${r.kk36.stake.toFixed(1)}%</div>`:p?`<div><strong>정책 후보 ${p[0]}위</strong> · ${p[1]}</div>`:""}
       ${caveat[r.code]?`<div class="hs-note">${caveat[r.code]} (12월 22일)</div>`:""}
       ${f?`<div><b>${f.joint?"5일·20일 동반 순매수":"투자자별 순매수"}</b> <span class="hs-note">${esc(f.date.slice(5))} 기준 · 주</span></div>
         <div class="hs-table"><span>누적</span><span>외국인</span><span>기관</span>${[1,5,20].map(k=>`<span>${k}일</span>${qty(f["f"+k])}${qty(f["i"+k])}`).join("")}</div>
         <div>20일 강도 <b class="${tone(f.ratio20)}">${pct(f.ratio20)}</b> · 합산 순매수 ${esc(f.positive)}/20일</div>
         <div class="hs-note">순매수일　외국인 ${esc(f.foreignDays)}일 · 기관 ${esc(f.institutionDays)}일 · 동시 ${esc(f.paired)}일</div>`:
         `<div class="hs-note">${s.flow?.idle?"20일 거래 없음":"수급 갱신 대기"}${s.flow?" · "+esc(s.flow.date):""}</div>`}
-      <div><b>다바스 ${phases[c?.phase]||"판정 대기"}</b> · 반복 매집 ${!c?"대기":c.repeat==null?"대상 외":c.repeat?"통과":"미충족"}</div>
+      <div><b>다바스 ${phases[c?.phase]||(c?"연속 주봉 부족":"판정 대기")}</b> · 반복 매집 ${!c?"대기":c.repeat==null?"대상 외":c.repeat?"통과":"미충족"}</div>
       ${evidence?`<div class="hs-note">${esc(evidence)}</div>`:""}
       ${c?.rs!=null?`<div class="hs-note">4주 시장 대비 ${pct(c.rs)}p${c.bursts!=null?" · 8주 거래량 급증 "+esc(c.bursts)+"회":""}</div>`:""}
       </div>`;
   }
-  return {render,card,matches,order,reset};
+  return {render,card,matches,order,reset,includes,in36:()=>kk};
 })();
 </script>

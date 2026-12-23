@@ -1,0 +1,290 @@
+{
+  "027410": {
+    "name": "BGF",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.26,
+    "stake": 32.4,
+    "corp": "00219097"
+  },
+  "060980": {
+    "name": "HL홀딩스",
+    "exchange": "KOSPI",
+    "industry": "자동차부품",
+    "pbr": 0.3,
+    "stake": 28.4,
+    "corp": "00299002"
+  },
+  "036530": {
+    "name": "SNT홀딩스",
+    "exchange": "KOSPI",
+    "industry": "자동차부품",
+    "pbr": 0.43,
+    "stake": 50.8,
+    "corp": "00225159"
+  },
+  "066620": {
+    "name": "국보디자인",
+    "exchange": "KOSDAQ",
+    "industry": "건설",
+    "pbr": 0.49,
+    "stake": 38.1,
+    "corp": "00253985"
+  },
+  "072710": {
+    "name": "농심홀딩스",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.32,
+    "stake": 42.9,
+    "corp": "00459871"
+  },
+  "128820": {
+    "name": "대성산업",
+    "exchange": "KOSPI",
+    "industry": "정유/화학",
+    "pbr": 0.3,
+    "stake": 33.3,
+    "corp": "00828789"
+  },
+  "016710": {
+    "name": "대성홀딩스",
+    "exchange": "KOSPI",
+    "industry": "유틸리티",
+    "pbr": 0.25,
+    "stake": 39.9,
+    "corp": "00108940"
+  },
+  "001230": {
+    "name": "동국홀딩스",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.17,
+    "stake": 33.3,
+    "corp": "00114792"
+  },
+  "013570": {
+    "name": "디와이",
+    "exchange": "KOSPI",
+    "industry": "자동차부품",
+    "pbr": 0.28,
+    "stake": 28.4,
+    "corp": "00117179"
+  },
+  "317450": {
+    "name": "명인제약",
+    "exchange": "KOSPI",
+    "industry": "제약",
+    "pbr": 0.78,
+    "stake": 43.6,
+    "corp": "00179489"
+  },
+  "207760": {
+    "name": "미스터블루",
+    "exchange": "KOSDAQ",
+    "industry": "인터넷/플랫폼",
+    "pbr": 0.73,
+    "stake": 49.6,
+    "corp": "01047840"
+  },
+  "199730": {
+    "name": "바이오인프라",
+    "exchange": "KOSDAQ",
+    "industry": "CDMO",
+    "pbr": 0.44,
+    "stake": 42.5,
+    "corp": "01110058"
+  },
+  "064480": {
+    "name": "브리지텍",
+    "exchange": "KOSDAQ",
+    "industry": "SW/AI",
+    "pbr": 0.73,
+    "stake": 34.2,
+    "corp": "00359076"
+  },
+  "006660": {
+    "name": "삼성공조",
+    "exchange": "KOSPI",
+    "industry": "자동차부품",
+    "pbr": 0.3,
+    "stake": 34.7,
+    "corp": "00126201"
+  },
+  "024950": {
+    "name": "삼천리자전거",
+    "exchange": "KOSDAQ",
+    "industry": "여행/레저",
+    "pbr": 0.5,
+    "stake": 27.1,
+    "corp": "00128607"
+  },
+  "007540": {
+    "name": "샘표",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.43,
+    "stake": 48.6,
+    "corp": "00130091"
+  },
+  "007860": {
+    "name": "서연",
+    "exchange": "KOSPI",
+    "industry": "자동차부품",
+    "pbr": 0.19,
+    "stake": 44.4,
+    "corp": "00163114"
+  },
+  "008490": {
+    "name": "서흥",
+    "exchange": "KOSPI",
+    "industry": "CDMO",
+    "pbr": 0.37,
+    "stake": 25.0,
+    "corp": "00131692"
+  },
+  "328380": {
+    "name": "솔트웨어",
+    "exchange": "KOSDAQ",
+    "industry": "SW/AI",
+    "pbr": 0.8,
+    "stake": 32.9,
+    "corp": "01390399"
+  },
+  "126720": {
+    "name": "수산인더스트리",
+    "exchange": "KOSPI",
+    "industry": "원자력",
+    "pbr": 0.5,
+    "stake": 54.4,
+    "corp": "00193328"
+  },
+  "030960": {
+    "name": "양지사",
+    "exchange": "KOSDAQ",
+    "industry": "패션/의류",
+    "pbr": 0.45,
+    "stake": 40.5,
+    "corp": "00139685"
+  },
+  "067570": {
+    "name": "엔브이에이치코리아",
+    "exchange": "KOSDAQ",
+    "industry": "자동차부품",
+    "pbr": 0.32,
+    "stake": 29.8,
+    "corp": "00146436"
+  },
+  "251370": {
+    "name": "와이엠티",
+    "exchange": "KOSDAQ",
+    "industry": "반도체소재",
+    "pbr": 0.58,
+    "stake": 28.7,
+    "corp": "00602172"
+  },
+  "241690": {
+    "name": "유니테크노",
+    "exchange": "KOSDAQ",
+    "industry": "자동차부품",
+    "pbr": 0.48,
+    "stake": 32.2,
+    "corp": "00531865"
+  },
+  "054930": {
+    "name": "유신",
+    "exchange": "KOSDAQ",
+    "industry": "건설",
+    "pbr": 0.38,
+    "stake": 37.2,
+    "corp": "00144650"
+  },
+  "226320": {
+    "name": "잇츠한불",
+    "exchange": "KOSPI",
+    "industry": "화장품",
+    "pbr": 0.65,
+    "stake": 35.2,
+    "corp": "00911955"
+  },
+  "033320": {
+    "name": "제이씨현시스템",
+    "exchange": "KOSDAQ",
+    "industry": "인터넷/플랫폼",
+    "pbr": 0.47,
+    "stake": 31.9,
+    "corp": "00223513"
+  },
+  "418550": {
+    "name": "제이오",
+    "exchange": "KOSDAQ",
+    "industry": "음극재/소재",
+    "pbr": 0.77,
+    "stake": 28.1,
+    "corp": "00411808"
+  },
+  "089790": {
+    "name": "제이티",
+    "exchange": "KOSDAQ",
+    "industry": "반도체장비",
+    "pbr": 0.68,
+    "stake": 26.3,
+    "corp": "00365457"
+  },
+  "001630": {
+    "name": "종근당홀딩스",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.29,
+    "stake": 33.7,
+    "corp": "00149354"
+  },
+  "049430": {
+    "name": "코메론",
+    "exchange": "KOSDAQ",
+    "industry": "산업기계",
+    "pbr": 0.66,
+    "stake": 34.8,
+    "corp": "00152783"
+  },
+  "002020": {
+    "name": "코오롱",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.14,
+    "stake": 48.7,
+    "corp": "00152862"
+  },
+  "005810": {
+    "name": "풍산홀딩스",
+    "exchange": "KOSPI",
+    "industry": "철강/비철",
+    "pbr": 0.42,
+    "stake": 37.6,
+    "corp": "00155531"
+  },
+  "000140": {
+    "name": "하이트진로홀딩스",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.32,
+    "stake": 29.5,
+    "corp": "00148993"
+  },
+  "003480": {
+    "name": "한진중공업홀딩스",
+    "exchange": "KOSPI",
+    "industry": "지주사",
+    "pbr": 0.31,
+    "stake": 46.5,
+    "corp": "00163673"
+  },
+  "092300": {
+    "name": "현우산업",
+    "exchange": "KOSDAQ",
+    "industry": "자동차부품",
+    "pbr": 0.58,
+    "stake": 26.9,
+    "corp": "00367455"
+  }
+}

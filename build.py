@@ -722,6 +722,21 @@ def build(items, now=None):
     return dict(rows=rows, built=now.strftime("%m-%d %H:%M"), built_at=now.isoformat(timespec="seconds"))
 
 
+def holdings_items(items):
+    picks = json.loads((HERE / "holdings/kkangto.json").read_text(encoding="utf-8"))
+    combined = {x["code"]: dict(x) for x in items}
+    if len(picks) != 36 or len(combined) != len(items):
+        raise ValueError("Invalid holdings universe")
+    for code, pick in picks.items():
+        r = combined.setdefault(code, dict(code=code, name=pick["name"], exchange=pick["exchange"],
+                                          sector=pick["industry"], group=pick["industry"], market="KR",
+                                          kkOnly=True, show_high20=True))
+        if r["exchange"] != pick["exchange"] or r["name"].replace(" ","") != pick["name"].replace(" ",""):
+            raise ValueError("Unexpected security: " + code)
+        r["kk36"] = {k: pick[k] for k in ("pbr","stake","industry")}
+    return [dict(x, holding_sector=True) for x in combined.values()]
+
+
 def holdings_summary(rows, universe, indexes=None):
     """Compare common-date prices equally across listed companies."""
     session = max((row["date"] for row in rows if row.get("ok")), default="")
@@ -885,13 +900,14 @@ def main(argv=None):
     if make_theme_page:
         items = [dict(item, show_high20=True) for item in items]
     if route == "holdings":
-        items = [dict(item, holding_sector=True) for item in items]
+        items = holdings_items(items)
     data = build(items)
     if route == "holdings":
         from holding_signals import analyze
         indexes = {}
         histories = {row["code"]: row.pop("_holdingDays", []) for row in data["rows"]}
-        data["holdings"] = holdings_summary(data["rows"], body["holdings"], indexes)
+        original = [r for r in data["rows"] if not r.get("kkOnly")]
+        data["holdings"] = holdings_summary(original, body["holdings"], indexes)
         data["holdings"]["analysis"] = analyze(items, histories, indexes, datetime.now(KST), get)
     if route == "keunyong":
         data["rows"].extend(references)
