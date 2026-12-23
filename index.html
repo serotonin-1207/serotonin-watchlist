@@ -176,6 +176,11 @@
   .cond { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); text-align:center; font-size:11px; color:var(--sub); }
   .cond b { display:block; font-size:17px; line-height:1.25; }
   .cond i { display:block; font-style:normal; font-size:11px; }
+  .stockFlow {margin:8px 0; padding:7px 0; border-block:1px solid var(--line); font-size:12px; color:var(--sub); font-variant-numeric:tabular-nums;}
+  .stockFlow>div {display:flex; gap:3px 8px; justify-content:space-between; flex-wrap:wrap;}
+  .stockFlow>div+div {margin-top:4px;}
+  .stockFlow b {font-size:13px;}
+  .stockFlow .lag {font-weight:700;color:var(--text);}
   .mO { color:var(--s2); } .mT { color:var(--s3); } .mX { color:var(--sub); opacity:.7; }
   .src { font-style:normal; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--sub); white-space:nowrap; }
   /* ⚡ 실시간 판정: 분홍. 종가 조건 충족(초록) 다음으로 앞선다. */
@@ -791,7 +796,7 @@ function card(r) {
   const setup = strat === CANSLIM && r.canslim;
   const detail = setup ? `<div class="theme-note"><b>CAN SLIM 7/7</b> · 컵 ${esc(setup.cup_weeks)}주 · 손잡이 ${esc(setup.handle_weeks)}주 · 깊이 ${esc(setup.depth)}%<br>돌파 기준가 ${Number(setup.pivot).toLocaleString("ko-KR", {maximumFractionDigits: 2})}${r.market === "US" ? "달러" : "원"} · ${esc(setup.date || "")}<br>${Object.entries(setup.checks || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</div>` : "";
   if (!r.ok) return `<a class="card" href="${esc(r.link)}" target="_blank" rel="noopener"><div class="nm">${esc(r.name || r.code)}<span class="cd">${esc(r.code)}</span></div>
-    ${detail}<div class="row2">시세를 읽지 못했습니다</div>${HOLDINGS_PAGE ? HoldingSignals.card(r) : ""}</a>`;
+    ${detail}<div class="row2">시세를 읽지 못했습니다</div>${stockFlowSlot(r)}${HOLDINGS_PAGE ? HoldingSignals.card(r) : ""}</a>`;
   const st = r.stage;
   const badge = st ? `<span class="st st${st.stage}">${r.searchLabel?"와인스타인 ":""}${st.stage}단계 ${esc(st.name)}</span>` : `<span class="st st0">${r.searchLabel?"와인스타인 · 주봉 자료 부족":"단계 없음"}</span>`;
   const stText = st ? `${st.weeks}주째 · 30주선 ${st.live >= 0 ? "위" : "아래"} ${Math.abs(st.live).toFixed(1)}%` : "";
@@ -814,6 +819,7 @@ function card(r) {
     ${window.SectorFade?.slot(r.market,r.code)||""}<div class="risk-slot">${stockRiskHtml(r)}</div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
+    ${stockFlowSlot(r)}
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
     ${HOLDINGS_PAGE ? HoldingSignals.card(r) : ""}
     ${r.davarsExtra || ""}
@@ -2146,11 +2152,39 @@ function flowsHtml(F, mode, at = new Date(), past = null, note = "", quotes = {}
       : `${dotted ? "┈ 점선 = 거래소만 (합산 기록 전)<br>" : ""}${what} (+ 샀음 · − 팔았음) · KRX+넥스트레이드 · 장중 약 70초마다 새 자료 확인`}<a href="#" id="flock">잠그기</a></div>`;
 }
 let shown = null, fmode = "day";  // the opened figures, and which graph is up
+const watchFlows = !HOME_PAGE && !THEME_PAGE && !SECTOR_EMBED;
+function stockFlowSlot(r) {
+  if (!watchFlows || r.market !== "KR" || !/^[0-9A-Z]{6}$/.test(r.code)) return "";
+  return `<div class="stockFlow" data-flow-code="${r.code}">${stockFlowLabel(r.code)}</div>`;
+}
+function stockFlowLabel(code, now=Date.now()) {
+  const k=saved();
+  if (!k?.key || !locked || k.salt!==locked.salt || !shown) {
+    return k?.key && !locked ? "오늘 잠정 수급 · 자료 확인 중" : "🔒 잠정 수급 · 지수·수급에서 비밀번호 입력";
+  }
+  const item=shown.stockFlows?.rows?.[code];
+  const stamp=Date.parse(item?.updated);
+  const kst=t=>new Date(t+9*3600000).toISOString();
+  if (!Number.isFinite(stamp) || stamp>now || kst(stamp).slice(0,10)!==kst(now).slice(0,10))
+    return "오늘 잠정 수급 · 자료 미확인";
+  const lag = now-stamp>600000;
+  const state = lag ? "갱신 지연" : item.foreign<0 && item.institution<0 ? "동반 순매도" :
+    item.foreign>0 && item.institution>0 ? "동반 순매수" : item.foreign<0 ? "외국인 순매도" :
+    item.institution<0 ? "기관 순매도" : "KRX+NXT";
+  const qty = n => Number.isSafeInteger(n) ? `<b class="${lag ? "" : tone(n)}">${n>0?"+":""}${n.toLocaleString("ko-KR")}주</b>` : "미확인";
+  return `<div><span>장중 잠정 · ${kst(stamp).slice(11,19)} KST</span><span class="${lag?"lag":""}">${state}</span></div>
+    <div><span>등록외국인 ${qty(item.foreign)}</span><span>기관 ${qty(item.institution)}</span></div>`;
+}
+function refreshStockFlows() {
+  document.querySelectorAll("[data-flow-code]").forEach(el=>{
+    el.innerHTML=stockFlowLabel(el.dataset.flowCode);
+  });
+}
 let past = null, pastAt = 0, pastNote = "", pastBusy = false, pastRetryAt = 0;  // 지난 연도의 날마다 수급
 function drawFlows() {
   $("flows").innerHTML = flowsHtml(shown, fmode, new Date(), past, pastNote, ixQuote);
   const out = $("flock");
-  if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); past = null; askFlows(); };
+  if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem("flowsKey"); past = shown = null; askFlows(); };
   $("flows").querySelectorAll(".ftabs button, .capstrip").forEach((b) => { b.onclick = () => openFlows(b.dataset.m); });
 }
 function openFlows(mode) { fmode = mode; drawFlows(); loadPast(); }
@@ -2201,13 +2235,19 @@ const flowStamp = (F) => { const f = F?.KOSPI || F?.KOSDAQ; return f ? f.date + 
 async function showFlows(key) {
   try {
     const next = await openLocked(key, locked);
+    if (watchFlows && saved()?.key !== key) return;
     if (flowStamp(next) < flowStamp(shown)) return;  // 늦은 길에서 온 옛 자료
     shown = next;
+    if (watchFlows) { refreshStockFlows(); return; }
     drawFlows();
     loadPast();
-  } catch (e) { askFlows("비밀번호를 다시 넣어 주세요"); }
+  } catch (e) {
+    if (watchFlows) { shown=null; refreshStockFlows(); }
+    else askFlows("비밀번호를 다시 넣어 주세요");
+  }
 }
 async function pollFlows() {
+  if (watchFlows && !saved()?.key) { shown=null; refreshStockFlows(); return; }
   const limited = Date.now() < ghWait;
   if (document.hidden || Date.now() - flowsLast < (limited ? LOCK_SLOW - 5000 : 50000)) return;
   flowsLast = Date.now();
@@ -2222,10 +2262,19 @@ async function pollFlows() {
     locked = await r.json();
     const k = saved();
     if (k && k.salt === locked.salt) await showFlows(k.key);
+    else if (watchFlows) { shown=null; refreshStockFlows(); }
     else if (!$("fform")) askFlows();
   } catch (e) { /* the page keeps what it has */ }
 }
-if (HOME_PAGE) {
+if (watchFlows) {
+  window.addEventListener("storage", e=>{
+    if (e.key!==null && e.key!=="flowsKey") return;
+    shown=null; refreshStockFlows(); flowsLast=0; pollFlows();
+  });
+  window.addEventListener("pageshow", refreshStockFlows);
+  setInterval(()=>{ if (!document.hidden) refreshStockFlows(); }, 30000);
+}
+if (HOME_PAGE || watchFlows) {
   const flowsTick = () => { pollFlows(); setTimeout(flowsTick, flowHours() ? flowsGap : LOCK_IDLE); };
   flowsTick();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pollFlows(); });
