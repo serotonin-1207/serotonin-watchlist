@@ -90,7 +90,7 @@ jobs:
           for route in guide opening bongsoo keunyong seongjin jeong; do
             sed -i 's|src="../shell.js"|src="../shell.js?v=macro-1"|' "_site/$route/index.html"
           done
-          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=jeong-1@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=fade-1@g; s@stock-risk[.]js"@stock-risk.js?v=fade-1"@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -38,7 +38,7 @@ function card(x){
  '<span>'+esc(x.name)+' <small>'+esc(x.sector)+' · '+esc(x.code)+'</small></span>'+
  '<span>'+(x.rank?number(x.score)+'점'+bar(x.score):'순위 제외')+'<small>'+x.stage+'단계 · 4주 '+pct(x.rs,'%p')+'</small></span>'+
  '<span><span class="chips">'+(tags.map(tag).join('')||'추세 관찰')+'</span><small class="'+(x.confirmed?'good':'')+'">'+label(x)+'</small></span>'+
- '<span>'+price(x.last)+'<small>'+(x.pivot?'V5 기준 '+price(x.pivot):'직전 60일 고가 '+price(x.resistance))+'</small></span></summary>'+
+ '<span>'+price(x.last)+'<small>'+(x.pivot?'V5 기준 '+price(x.pivot):'직전 60일 고가 '+price(x.resistance))+'</small></span></summary>'+(window.SectorFade?.slot(m,x.code)||'')+
  '<div class="more"><div class="flex"><b>관찰 근거</b><a href="../find/#'+m+':'+code+'">상세 차트 ↗</a></div>'+
  '<p>'+x.bursts+'주 상승 거래량 급증 · 섹터 매집 '+x.hits+'/'+x.members+'개 · 20일선 이격 '+pct(x.gap)+' · 50일선 '+(x.above50?'위':'이하')+'</p>'+
  '<p class="sub">주봉 기준 '+price(x.price)+' · '+stats+'</p>'+

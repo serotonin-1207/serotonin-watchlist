@@ -528,7 +528,7 @@ function mountLines(m, detector){
   function draw(x){
     const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
     return `<a class="card dnLineCard" href="${url}" target="_blank" rel="noopener">
-      ${dnHeading(x,m)}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${x.status}">${esc(data.labels[x.status])}</strong></div>
+      ${dnHeading(x,m)}${window.SectorFade?.slot(m,x.code)||""}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${x.status}">${esc(data.labels[x.status])}</strong></div>
       <div>${x.overlap?"<b>장기 매집 겹침</b>　":""}${x.sectorBreaks>=2?"섹터 동반 돌파 "+x.sectorBreaks:""}</div>
       <div role="img" aria-label="일별 종가와 수평 저항선">${spark({spark:x.spark,ma:x.ma,referencePivot:x.pivot})}</div>
       <div>저항 <b>${price(x.pivot)}</b> · 선 대비 ${pct(x.gap)} · 거래량 ${x.ratio}배</div>
@@ -572,7 +572,7 @@ function mountDrift(m){
   function draw(x){
     const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
     return `<a class="card dnLineCard" href="${url}" target="_blank" rel="noopener">
-      ${dnHeading(x,m)}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${esc(x.status)}">${esc(data.labels[x.status])}</strong></div>
+      ${dnHeading(x,m)}${window.SectorFade?.slot(m,x.code)||""}<div class="dbLine"><span>${esc(x.group)}</span><strong data-state="${esc(x.status)}">${esc(data.labels[x.status])}</strong></div>
       <div role="img" aria-label="일별 종가와 기존 피봇">${spark({spark:x.spark,ma:x.ma,referencePivot:x.pivot})}</div>
       <div>${md(x.pivotDate)} 피봇 <b>${price(x.pivot)}</b> · 피봇 대비 ${pct(x.gap)}</div>
       <div><b>${x.undercut?"언더컷 있음":"언더컷 없음"}</b> · ${md(x.reinforced)} 반등 확인${x.overlap?" · 장기 매집 겹침":""}</div>
@@ -632,7 +632,7 @@ function davarsCard(x, v5=false) {
     ${row ? accumulationChart(x.chart,true) : ""}`}</div>`;
   if(!row) return `<a class="card" href="${link}" target="_blank" rel="noopener">
     <b>${esc(x.name)} · ${esc(x.code)}</b>${v5?"":accumulationChart(x.chart)}
-    <div class="searchHelp">상세 일봉 자료 대기</div>${evidence}</a>`;
+    ${window.SectorFade?.slot(mk,x.code)||""}<div class="searchHelp">상세 일봉 자료 대기</div>${evidence}</a>`;
   return card({...row,link,group:x.group,canslim:null,kk:null,high20:null,
     referencePivot:v5 ? x.pivot : null,snapshot:true,davarsExtra:evidence});
 }
@@ -811,7 +811,7 @@ function card(r) {
     ${r.snapshot && r.kk?.pivot && r.kk.pause===false ? '<div class="searchHelp">건전한 조정 조건 미충족 · 저항가만 참고</div>' : ""}
     ${r.snapshot && r.n<60 ? `<div class="searchHelp">일봉 ${Number(r.n)}개 · ${r.n<21?"돌파 기준은 21개, ":""}눌림 가격대는 60개부터 표시합니다.</div>` : ""}
     <div class="row2">${badge}<span>${stText}</span></div>
-    <div class="risk-slot">${stockRiskHtml(r)}</div>
+    ${window.SectorFade?.slot(r.market,r.code)||""}<div class="risk-slot">${stockRiskHtml(r)}</div>
     <div class="nums"><div><span>1개월</span><b class="${tone(r.m1)}">${pct(r.m1)}</b></div><div><span>3개월</span><b class="${tone(r.m3)}">${pct(r.m3)}</b></div>
       <div><span>52주 고점</span><b>${pct(r.from_hi)}</b></div><div><span>52주 저점</span><b>${pct(r.from_lo)}</b></div></div>
     ${v ? `<div class="cond">${condInner(v)}</div>` : ""}
@@ -1278,7 +1278,7 @@ async function boot() {
     }
   }
   if (!THEME_PAGE) window.Desk?.prepare?.(D);
-  if (SECTOR_EMBED || HOME_PAGE) window.Desk?.startLife?.();
+  window.Desk?.startLife?.();
   if (SECTOR_EMBED) drawSide();
   else if (HOME_PAGE) {
     window.Desk?.sync();

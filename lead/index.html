@@ -143,7 +143,7 @@ function stockHtml(s) {
   return `<div class="card" id="s-${esc(s.code)}">
   <div class="head"><div><strong>${esc(s.name)}</strong><div class="what">${esc((n && n.what) || s.what)}</div></div><div class="price">${priceHtml(s)}</div></div>
   ${StockValuation.row(market, s.code, s.cap)}
-  ${window.StockRisk?.html(s.risk,market,{stage:s.stage}) || ""}
+  ${window.SectorFade?.slot(market,s.code)||""}${window.StockRisk?.html(s.risk,market,{stage:s.stage}) || ""}
   <div class="tags">${STAGE[s.stage] ? `<span class="tag s${s.stage}">${STAGE[s.stage]}</span>` : ""}<span class="tag">한 달 ${s.month > 0 ? "+" : ""}${s.month}%</span>${s.month >= 100 ? '<span class="tag hot">⚠️ 과열</span>' : ""}</div>
   ${n ? `<div><b>왜?</b> ${esc(n.why)}${link([n.source, n.url])} <span class="sub">(${esc(n.date)} 정리)</span></div>${n.warn ? `<div class="caution">⚠️ ${esc(n.warn)}</div>` : ""}` : ""}
   ${news ? `<ul class="news">${news}</ul>` : n ? "" : '<div class="sub">최근 2주 회사 이름이 나온 뉴스 없음</div>'}

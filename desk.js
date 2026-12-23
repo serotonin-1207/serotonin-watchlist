@@ -205,7 +205,7 @@ window.Desk = (() => {
     const url=(m==="KR"?"https://stock.naver.com/domestic/stock/":"https://finance.yahoo.com/quote/")+encodeURIComponent(x.code)+"/chart/";
     const benchmark=({KOSPI:"코스피",KOSDAQ:"코스닥",US:"나스닥 종합"})[x.board];
     return `<a class="card dbCard" href="${url}" target="_blank" rel="noopener">
-      ${dnHeading(x,m)}
+      ${dnHeading(x,m)}${window.SectorFade?.slot(m,x.code)||""}
       <div class="dbLine"><span>${esc(x.group)}</span><b>${esc(labels[x.phase-1])}</b></div>
       ${basePlot(x,spark)}
       <div class="dbLine"><small>${x.weekly.length}주 종가 · 주간 거래량</small><span class="st st${Number(x.stage)||0}">와인스타인 ${x.stage?x.stage+"단계":"자료 부족"}</span></div>
@@ -306,7 +306,7 @@ window.Desk = (() => {
       if(!g.age)return `<article><header>${title}<small>${g.n}/${g.total}종목</small></header></article>`;
       const candidates=g.leaders.map(z=>`<a target="_top" href="watch/?market=${m}&amp;q=${encodeURIComponent(z.code)}" title="${z.new?"첫 돌파":z.held?"돌파선 유지":"돌파선 이탈"}">${z.new?"＋":""}${esc(z.name)}</a>`).join(" ");
       return `<article><header>${title}<small>${esc(g.start.slice(5))}부터 ${g.age}일째</small></header>
-        <div>오늘 돌파 <b>${g.hits}</b> · 신규 <b>${g.fresh}</b> · 누적 <b>${g.count}/${g.total}</b></div>
+        ${g.fade?`<div class="lifeFade ${g.fade.level===2?"danger":""}">다바스 쇠퇴 경보 · 후발 하락 ${g.watch.down}/${g.watch.peers}</div>`:""}<div>오늘 돌파 <b>${g.hits}</b> · 신규 <b>${g.fresh}</b> · 누적 <b>${g.count}/${g.total}</b></div>
         <small>돌파선 유지 ${g.held}/${g.count} · 5일 상대강도 ${g.rs>0?"+":""}${g.rs}%p</small>
         ${candidates?`<div class="lifeNames">${candidates}</div>`:""}</article>`;
     }).join("");
@@ -322,7 +322,7 @@ window.Desk = (() => {
       <b>확산</b> 첫날보다 돌파 종목이 늘었습니다. ＋는 이번 흐름에서 처음 돌파한 종목입니다. 유지 수는 첫 돌파선을 지킨 종목 수입니다.<br>
       <b>성숙</b> 누적 60% 이상 또는 10거래일 경과 시점부터, <b>과열</b> 누적 80% 이상부터입니다. 과열은 자동 매도 신호가 아닙니다.<br>
       <b>쇠퇴</b> 5일 상대강도가 음수이고 20일선 위 비율 40% 미만 또는 돌파선 유지율 50% 미만인 약세가 이틀 지속된 경우입니다. 두 비율 중 하나가 60% 미만이면 신규 돌파가 10일 없고 상대강도가 음수이거나 20일간 신규가 없어도 해당합니다.<br>
-      5종목 미만이거나 장중 시세 확보율이 85% 미만이면 판정을 보류합니다. 미분류 ${view.unclassified}종목은 시장 비교에만 씁니다. 아래 ETF·감시종목 신호는 각각 표본이 다릅니다.</div>`:""}
+      <b>■ 다바스 주도섹터 쇠퇴 경보</b> 같은 흐름에서 전일까지 2거래일 이상, 돌파 3종목 이상을 관찰합니다. 돌파선 대비 전일 종가 상승률 1위를 뺀 후발주 60% 이상이 하락하고 당일 등락률 중앙값이 시장보다 0.5%p 이상 낮을 때, 대장과 3%p 이상 차이 · 돌파선 이탈 35% 이상 · 20일선 위 60% 미만 중 하나면 주황, 기존 쇠퇴까지 겹치면 빨강입니다. 쇠퇴 진입 다음 날까지 점검합니다. 장중 잠정이며 자동 매도 조건은 아닙니다.<br>5종목 미만이거나 장중 시세 확보율이 85% 미만이면 판정을 보류합니다. 미분류 ${view.unclassified}종목은 시장 비교에만 씁니다. 아래 ETF·감시종목 신호는 각각 표본이 다릅니다.</div>`:""}
     </section>`;
 }
   function startLife(){
@@ -348,7 +348,7 @@ window.Desk = (() => {
             }
           }catch{}
         }));
-      }finally{busy=false;drawSectorViews()}
+      }finally{busy=false;window.SectorFade?.update(lifeData);if(SECTOR_EMBED||HOME_PAGE)drawSectorViews()}
     }
     document.addEventListener("visibilitychange",poll);
     setInterval(poll,60000);

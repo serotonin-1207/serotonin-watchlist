@@ -44,3 +44,63 @@
 
   window.StockRisk = {html};
 })();
+
+// Sector alerts share a feed with the breadth panel, independent of stock exits.
+window.SectorFade = (() => {
+  const maps={KR:new Map(),US:new Map()}, latest={};
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const source=typeof document==="undefined" ? null : document.currentScript?.src;
+  function content(key){
+    const [m,code]=key.split(":");
+    const row=maps[m]?.get(code);
+    if(!row)return "";
+    const {g,stamp}=row, w=g.watch, danger=g.fade.level===2;
+    const status=danger?"쇠퇴 동반":"내부 약화";
+    const detail="대장 "+w.label+" "+w.move+"% · 20일선 위 "+g.above+"/"+g.n+" · 돌파선 이탈 "+w.failed+"/"+w.tested;
+    return '<span class="davFade '+(danger?'danger':'watch')+'" title="'+esc(detail)+'">'+
+      '<strong>다바스 주도섹터 쇠퇴 경보 · '+status+'</strong>'+
+      '<span>'+esc(g.name)+' · 후발 하락 '+esc(w.down)+'/'+esc(w.peers)+' · 시장 대비 '+esc(w.relative)+'%p</span>'+
+      '<small>'+esc(stamp)+' · '+(w.code===code?'대장주':'대장 '+esc(w.label))+' · 섹터 기준</small></span>';
+  }
+  function slot(m,k){
+    const key=m+":"+k;
+    return '<div class="davFadeSlot" data-dav-fade="'+esc(key)+'">'+content(key)+'</div>';
+  }
+  function update(data){
+    for(const m of ["KR","US"]){
+      const v=data[m], prev=latest[m];
+      if(!v?.date || !Array.isArray(v.groups) || !v.total)continue;
+      if(prev && (prev.date>v.date || (prev.date===v.date && (!prev.at || (v.at && Date.parse(prev.at)>=Date.parse(v.at))))))continue;
+      const t=Date.parse(v.at);
+      if(v.at && !Number.isFinite(t))continue;
+      latest[m]=v;maps[m].clear();
+      const stamp=v.at ? new Date(t+32400000).toISOString().slice(5,16).replace("T"," ")+" KST "+
+        (Date.now()-t>600000?"장중 기록":"잠정")+(v.source?.includes("지연")?" · 지연":"") : v.date.slice(5)+" 종가";
+      for(const g of v.groups)if(g.fade?.level && g.watch && Array.isArray(g.fade.members)){
+        for(const code of g.fade.members)maps[m].set(code,{g,stamp});
+      }
+    }
+    document.querySelectorAll("[data-dav-fade]").forEach(el=>{
+      const html=content(el.dataset.davFade);
+      if(el.innerHTML!==html)el.innerHTML=html;
+    });
+  }
+  if(source)document.addEventListener("DOMContentLoaded",()=>{
+    if(window.Desk || location.protocol==="file:")return;
+    const raw="https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/";
+    let busy=false,i=0;
+    async function refresh(){
+      if(document.hidden||busy)return;
+      busy=true;
+      const urls=[raw+"refs/heads/sector-pulse/sector-life.json"];
+      if(i%10===0)urls.push(raw+"search/sector-life.json");
+      if(!i++)urls.push(new URL("sector-life.json",source).href);
+      try{await Promise.all(urls.map(async url=>{
+        try{const r=await fetch(url+"?t="+Math.floor(Date.now()/60000),{signal:AbortSignal.timeout(10000)});
+          if(r.ok)update(await r.json());}catch{}
+      }));}finally{busy=false;}
+    }
+    refresh();setInterval(refresh,60000);document.addEventListener("visibilitychange",refresh);
+  });
+  return {slot,update};
+})();

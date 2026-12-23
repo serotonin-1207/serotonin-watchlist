@@ -14,7 +14,35 @@ def observe(seed, price, volume):
     if not all(isinstance(x,(float,int)) and isfinite(x) and x>0
                for x in (price, prev, five, mean, high, avg, volume)):
         return None
-    return (sector, name, price, high, volume/avg, 100*(price/five-1), price>mean, price>prev)
+    return (sector, name, price, high, volume/avg, 100*(price/five-1), price>mean, price>prev,prev)
+
+
+def weakness(old, pool, market):
+    """Only earlier breakouts define the leader. Today's winners cannot replace it."""
+    seen=old.get("seen",{})
+    live=[k for k in seen if k in pool]
+    if (old.get("age",0)<2 or len(live)<3 or len(live)<COVER*len(seen)
+            or old.get("decay",0)>=2 or any(len(x)<9 for x in pool.values())):
+        return None
+    lead=max(live,key=lambda k:(pool[k][8]/seen[k],k))
+    changes={k:100*(r[2]/r[8]-1) for k,r in pool.items()}
+    peers=[v for k,v in changes.items() if k!=lead]
+    mid=median(peers)
+    return dict(code=lead,label=pool[lead][1],move=round(changes[lead],2),
+                gap=round(changes[lead]-mid,2),mid=round(mid,2),relative=round(mid-market,2),
+                down=sum(x<0 for x in peers),peers=len(peers),above=pool[lead][6],
+                heavy=sum(changes[k]<=-3 and r[4]>=1.5 for k,r in pool.items()),
+                failed=sum(pool[k][2]<seen[k] for k in live),tested=len(live))
+
+
+def fade_level(card):
+    w=card.get("watch")
+    if not w or w["down"] < .60*w["peers"] or w["relative"]>-.5:
+        return 0
+    damaged=w["failed"]>=.35*w["tested"] or card["above"]<.6*card["n"]
+    if not damaged and w["gap"]<3:
+        return 0
+    return 2 if card["phase"]=="쇠퇴" else 1
 
 
 def classify(day, rows, prior, expected=None):
@@ -24,6 +52,8 @@ def classify(day, rows, prior, expected=None):
         if r and r[0] and r[0] != "기타":
             groups[r[0]][code] = r
     center = median(r[5] for r in rows.values() if r) if any(rows.values()) else 0
+    daily=[100*(r[2]/r[8]-1) for r in rows.values() if r and len(r)>8]
+    market=median(daily) if daily else 0
     states, cards = {}, []
     for name in sorted(set(groups) | set(expected or {}) | set(prior)):
         pool = groups[name]
@@ -77,9 +107,15 @@ def classify(day, rows, prior, expected=None):
         states[name]=dict(start=start,age=age,phase=phase,seen=seen,quiet=quiet,bad=bad,
                           initial=old.get("initial",n),decay=old.get("decay",0)+1 if phase=="쇠퇴" else 0)
         leaders = sorted(active,key=lambda k:(k not in new,k not in hits,-pool[k][5],k))[:3]
+        watch=weakness(old,pool,market)
+        if watch:
+            card["watch"]=watch
         card.update(phase=phase,age=age,start=start,count=n,fresh=len(new),held=held,quiet=quiet,
                     leaders=[dict(code=k,name=pool[k][1],new=k in new,held=pool[k][2]>=seen[k])
                              for k in leaders])
+        level=fade_level(card)
+        if level:
+            card["fade"]=dict(level=level,members=sorted(pool))
     cards.sort(key=lambda c:(PHASES.index(c["phase"]) if c["phase"] in PHASES else 5,
                              -c.get("fresh",0)/max(c["total"],1),-c.get("rs",-1000),c["name"]))
     return states,cards

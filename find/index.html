@@ -341,7 +341,7 @@ function render() {
     <div class="card verdict ${v.cls}"><h3>${v.title}</h3><ul>${v.why.map((w) => `<li>${w}</li>`).join("")}</ul></div>
     ${st ? `<div class="card"><div class="stages">${STAGE_NAMES.map((n, i) => `<div class="${st.stage === i + 1 ? "on" : ""}">${i + 1}단계<br>${n}</div>`).join("")}</div>
       <div class="sub" style="margin-top:6px">${st.weeks}주째 ${st.stage}단계 · 지난 금요일 종가까지로 판정 ${who("와인스타인")}</div></div>` : ""}
-    <div class="card">${window.StockRisk?.html(d.risk, d.m, {price, at:NOW?.at, stage:st?.stage}) || ""}</div>
+    <div class="card">${window.SectorFade?.slot(d.m,d.code)||""}${window.StockRisk?.html(d.risk, d.m, {price, at:NOW?.at, stage:st?.stage}) || ""}</div>
     ${prices.length ? `<div class="card"><div class="head"><div>지켜볼 가격</div></div>${prices.map((x) => `<div class="price-line">${x}</div>`).join("")}</div>` : ""}
     ${chart(d, price)}
     <div class="card"><div class="nums">
