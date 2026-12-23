@@ -50,14 +50,23 @@ window.SectorFade = (() => {
   const maps={KR:new Map(),US:new Map()}, latest={};
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const source=typeof document==="undefined" ? null : document.currentScript?.src;
+  let research={};
+  function badges(m,code){
+    const feed=research[m], a=feed?.accumulation?.[code], r=feed?.rising?.[code];
+    if(!a&&!r)return "";
+    let html='<span class="davBadges">';
+    if(a)html+='<span class="davBadge davAccum" title="완료 주봉의 가격·거래량 기준 추정">다바스 매집 · '+esc(a.replace(/^매집 /,""))+'<small>'+esc(feed.week.slice(5))+' 주봉</small></span>';
+    if(r)html+='<span class="davBadge davRising" title="'+esc(r.sector+' · '+r.periods.join('/')+'일 상대강도 상위 20% · '+r.checks.join(' · '))+'">신흥 주도주<small>'+esc(feed.date.slice(5))+' 종가</small></span>';
+    return html+'</span>';
+  }
   function content(key){
     const [m,code]=key.split(":");
-    const row=maps[m]?.get(code);
-    if(!row)return "";
+    const row=maps[m]?.get(code), labels=badges(m,code);
+    if(!row)return labels;
     const {g,stamp}=row, w=g.watch, danger=g.fade.level===2;
     const status=danger?"쇠퇴 동반":"내부 약화";
     const detail="대장 "+w.label+" "+w.move+"% · 20일선 위 "+g.above+"/"+g.n+" · 돌파선 이탈 "+w.failed+"/"+w.tested;
-    return '<span class="davFade '+(danger?'fadeDanger':'fadeWatch')+'" title="'+esc(detail)+'">'+
+    return labels+'<span class="davFade '+(danger?'fadeDanger':'fadeWatch')+'" title="'+esc(detail)+'">'+
       '<strong>다바스 주도섹터 쇠퇴 경보 · '+status+'</strong>'+
       '<span>'+esc(g.name)+' · 후발 하락 '+esc(w.down)+'/'+esc(w.peers)+' · 시장 대비 '+esc(w.relative)+'%p</span>'+
       '<small>'+esc(stamp)+' · '+(w.code===code?'대장주':'대장 '+esc(w.label))+' · 섹터 기준</small></span>';
@@ -80,13 +89,25 @@ window.SectorFade = (() => {
         for(const code of g.fade.members)maps[m].set(code,{g,stamp});
       }
     }
+    repaint();
+  }
+  function repaint(){
     document.querySelectorAll("[data-dav-fade]").forEach(el=>{
       const html=content(el.dataset.davFade);
       if(el.innerHTML!==html)el.innerHTML=html;
     });
   }
   if(source)document.addEventListener("DOMContentLoaded",()=>{
-    if(window.Desk || location.protocol==="file:")return;
+    if(location.protocol==="file:")return;
+    async function loadBadges(){
+      if(document.hidden)return;
+      try{
+        const res=await fetch(new URL("card-signals.json",source),{cache:"no-cache",signal:AbortSignal.timeout(12000)});
+        if(res.ok){research=await res.json();repaint();}
+      }catch{} // Preserve the last available close if the network is down.
+    }
+    loadBadges();setInterval(loadBadges,900000);
+    if(window.Desk)return;
     const raw="https://raw.githubusercontent.com/serotonin-1207/serotonin-watchlist/";
     let busy=false,i=0;
     async function refresh(){

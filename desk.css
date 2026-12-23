@@ -391,9 +391,12 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .watchdesk[data-watch-fund] #list .hold .hs{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .watchdesk .grid{grid-template-columns:repeat(auto-fill,minmax(min(302px,100%),1fr));gap:14px}
 .watchdesk a.card[class]{background:var(--card);border:1px solid var(--line);box-shadow:0 3px 10px #13264306;border-radius:16px;padding:16px;min-width:0}
-.watchdesk a.card[class]:hover{border-color:var(--accent)}
-.watchdesk a.card.buy{border-top:3px solid var(--s2)}
-.watchdesk a.card.rt{border-top:3px solid #db4d95}
+.watchdesk a.card:where(:not(.star,.pnear,.pin,.rt,.buy)):hover{border-color:var(--accent)}
+.watchdesk a.card.star{border:2px solid var(--s3)}
+.watchdesk a.card.pnear{border:3px dashed #3fb6f0}
+.watchdesk a.card.pin{border:3px solid #9b6dff}
+.watchdesk a.card.rt{border:3px solid #e8468c}
+.watchdesk a.card.buy{border:3px solid var(--s2)}
 .watchdesk .top{align-items:flex-start;margin-top:5px;flex-wrap:wrap}
 .watchdesk .top .nm{overflow:visible;white-space:normal;font-size:17px;letter-spacing:-.3px;flex:1;min-width:92px}
 .watchdesk .nm .cd{display:block;font-size:12px;margin:3px 0 0;letter-spacing:0}
@@ -553,7 +556,13 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .davFadeSlot{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .davFade{--flag:#dc8614;display:grid;gap:2px;margin:6px 0;padding:7px 9px;border:1px solid var(--line);border-left:3px solid var(--flag);border-radius:6px;background:color-mix(in srgb,var(--flag) 8%,transparent);color:var(--text);font-size:12px;line-height:1.5;text-align:left}
 .davFade.fadeDanger{--flag:#ef4444}
-.davFade strong{font-size:13px;color:inherit}
+.davBadges{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.davAccum{--flag:#14b89e}
+.davRising{--flag:#768aff}
+.davBadge,.davFade strong{justify-self:start;display:inline-block;padding:3px 7px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.5;color:var(--text);background:color-mix(in srgb,var(--flag) 14%,transparent);border:1px solid color-mix(in srgb,var(--flag) 48%,transparent)}
+.davBadge::before{content:"";display:inline-block;width:.65em;height:.65em;background:var(--flag);margin-right:6px;border-radius:50%}
+.davRising::before{border-radius:1px;transform:rotate(45deg)}
+.davBadge small{margin-left:5px;font-size:11px;font-weight:500}
 .davFade strong::before,.lifeFade::before{content:"";display:inline-block;width:.79em;height:.79em;border-radius:1px;margin-right:6px;background:var(--flag,#dc8614);vertical-align:baseline}
 .davFade small{color:var(--sub);font-size:11px}
 .lifeFade{font-size:12px;font-weight:700}

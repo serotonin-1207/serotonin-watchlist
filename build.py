@@ -9,6 +9,7 @@ today in the session) for Korea, Yahoo's chart for the US. No key, no account.
 from __future__ import annotations
 
 import json
+import shutil
 from math import floor, fsum
 import sys
 import time
@@ -800,6 +801,33 @@ def davars_rows(data):
         if row["market"] == "KR" and row["code"] in EXT_SESSIONS:
             row["ext"] = EXT_SESSIONS[row["code"]]
     return rows
+
+
+def install_assets(folder):
+    """Publish static launcher metadata for each Pages entry, including /watch/ with its base tag."""
+    root = Path(folder)
+    prefix = "/serotonin-watchlist/"
+    shutil.copyfile(HERE / "card-signals.json", root / "card-signals.json")
+    (root / "icons").mkdir(exist_ok=True)
+    icons = []
+    for size, purpose in ((180, "apple"), (192, "any"), (512, "any"), (512, "maskable")):
+        name = ("maskable" if purpose == "maskable" else "arrow") + f"-{size}.png"
+        shutil.copyfile(HERE / "icons" / name, root / "icons" / name)
+        if purpose != "apple":
+            icons.append(dict(src=prefix + "icons/" + name, sizes=f"{size}x{size}",
+                              type="image/png", purpose=purpose))
+    manifest = dict(name="주도주 레이더", short_name="주도주 레이더", lang="ko",
+                    start_url="./", scope=prefix, display="standalone",
+                    theme_color="#102d3c", background_color="#102d3c", icons=icons)
+    for page in root.rglob("index.html"):
+        target = page.with_name("manifest.webmanifest")
+        target.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        head = ('<meta name="apple-mobile-web-app-title" content="주도주 레이더">'
+                f'<link rel="apple-touch-icon" sizes="180x180" href="{prefix}icons/arrow-180.png">'
+                f'<link rel="manifest" href="{prefix}{target.relative_to(root).as_posix()}">')
+        html = page.read_text(encoding="utf-8")
+        if head not in html:
+            page.write_text(html.replace("</head>", head + "</head>", 1), encoding="utf-8")
 
 
 def watch_page(template):
