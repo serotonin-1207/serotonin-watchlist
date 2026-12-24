@@ -1,8 +1,8 @@
 {
- "at": "2026-12-24 07:01",
+ "at": "2026-12-24 17:37",
  "markets": {
   "KR": {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "up": true,
    "timing": "코스피 상승 확인 · 코스닥 상승 확인",
    "indices": [
@@ -16,7 +16,7 @@
      "line": 4586.8,
      "rally_day": 0,
      "dist": 0,
-     "close": 5223.44
+     "close": 5246.43
     },
     {
      "index": "코스닥",
@@ -28,260 +28,240 @@
      "line": 618.74,
      "rally_day": 0,
      "dist": 2,
-     "close": 740.53
+     "close": 737.23
     }
    ],
    "sectors": [
     {
-     "name": "사이버 보안",
-     "count": 19,
-     "excess": 70.8,
+     "name": "자동차부품",
+     "count": 14,
+     "excess": 25.1,
      "stocks": [
       {
-       "code": "053800",
-       "name": "안랩",
-       "what": "소프트웨어",
-       "close": 355000.0,
-       "high": 395000.0,
-       "month": 125,
-       "stage": 2,
-       "news": [
-        {
-         "title": "신한금융, KB증권·안랩 출신에 신설 조직 맡겨",
-         "url": "https://n.news.naver.com/mnews/article/014/0005623963",
-         "source": "파이낸셜뉴스",
-         "date": "12-23"
-        },
-        {
-         "title": "신한금융, 자본시장·정보보호 조직 신설…KB증권-안랩 출신 영입",
-         "url": "https://n.news.naver.com/mnews/article/138/0002253219",
-         "source": "디지털데일리",
-         "date": "12-23"
-        },
-        {
-         "title": "안랩, ‘프로스트 레이더 2026’ 보안 기업 선정",
-         "url": "https://n.news.naver.com/mnews/article/021/0002841838",
-         "source": "문화일보",
-         "date": "12-22"
-        }
-       ]
-      },
-      {
-       "code": "053300",
-       "name": "한국정보인증",
-       "what": "IT서비스",
-       "close": 10560.0,
-       "high": 11920.0,
-       "month": 90,
-       "stage": 2,
-       "news": [
-        {
-         "title": "한국정보인증, 양자내성암호(PQC) 적용한 OTP 인증 서비스 27년 내 출시",
-         "url": "https://n.news.naver.com/mnews/article/029/0003063894",
-         "source": "디지털타임스",
-         "date": "12-10"
-        }
-       ]
-      },
-      {
-       "code": "170790",
-       "name": "파이오링크",
-       "what": "통신장비",
-       "close": 23200.0,
-       "high": 26300.0,
-       "month": 98,
-       "stage": 2,
-       "news": [
-        {
-         "title": "[人사이트] 조영철 파이오링크 대표 “사이버보안, 경영의 언어로 바...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003497239",
-         "source": "전자신문",
-         "date": "12-15"
-        },
-        {
-         "title": "\"내부망 침해 확산 차단\"…파이오링크, 솔루션 '혁신 기술' 지정",
-         "url": "https://n.news.naver.com/mnews/article/003/0014376039",
-         "source": "뉴시스",
-         "date": "12-10"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "IT서비스",
-     "count": 13,
-     "excess": 49.1,
-     "stocks": [
-      {
-       "code": "052460",
-       "name": "아이크래프트",
-       "what": "IT서비스",
-       "close": 10050.0,
-       "high": 10770.0,
-       "month": 70,
+       "code": "004100",
+       "name": "태양금속",
+       "what": "자동차부품",
+       "close": 4305.0,
+       "high": 4425.0,
+       "month": 38,
        "stage": 2,
        "news": []
       },
       {
-       "code": "294570",
-       "name": "쿠콘",
-       "what": "IT서비스",
-       "close": 30900.0,
-       "high": 39850.0,
-       "month": 60,
-       "stage": 1,
-       "news": [
-        {
-         "title": "쿠콘, 내년 역대 최대 실적 넘본다…“매출 820억·영업익 220억 전망”",
-         "url": "https://n.news.naver.com/mnews/article/016/0002738525",
-         "source": "헤럴드경제",
-         "date": "12-17"
-        },
-        {
-         "title": "지역화폐 관련주 일제히 강세…쿠콘 급등 [애프터마켓 리뷰]",
-         "url": "https://n.news.naver.com/mnews/article/374/0000549613",
-         "source": "SBS Biz",
-         "date": "12-16"
-        },
-        {
-         "title": "쿠콘·메타리치·한자산홀딩스, 보험 상담 업무에 금융 마이데이터 접...",
-         "url": "https://n.news.naver.com/mnews/article/030/0003499026",
-         "source": "전자신문",
-         "date": "12-21"
-        }
-       ]
+       "code": "060980",
+       "name": "HL홀딩스",
+       "what": "자동차부품",
+       "close": 40100.0,
+       "high": 52800.0,
+       "month": 27,
+       "stage": 4,
+       "news": []
       },
       {
-       "code": "018260",
-       "name": "삼성에스디에스",
-       "what": "IT서비스",
-       "close": 290000.0,
-       "high": 388500.0,
-       "month": 51,
-       "stage": 2,
+       "code": "007340",
+       "name": "DN오토모티브",
+       "what": "자동차부품",
+       "close": 49900.0,
+       "high": 67500.0,
+       "month": 34,
+       "stage": 4,
        "news": [
         {
-         "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
-         "url": "https://n.news.naver.com/mnews/article/015/0005368789",
-         "source": "한국경제",
-         "date": "12-23"
+         "title": "‘납 중독 논란’ DN오토모티브, 직원 역학조사·치료비 지원 등 노사...",
+         "url": "https://n.news.naver.com/mnews/article/032/0003490649",
+         "source": "경향신문",
+         "date": "12-22"
         }
        ]
       }
      ]
     },
     {
-     "name": "생명과학도구및서비스",
+     "name": "전기장비",
      "count": 9,
-     "excess": 76.4,
+     "excess": 28.0,
      "stocks": [
       {
-       "code": "950200",
-       "name": "소마젠",
-       "what": "생명과학 도구",
-       "close": 4180.0,
-       "high": 4690.0,
-       "month": 74,
+       "code": "006340",
+       "name": "대원전선",
+       "what": "전기장비",
+       "close": 11030.0,
+       "high": 20300.0,
+       "month": 54,
+       "stage": 4,
+       "news": []
+      },
+      {
+       "code": "010120",
+       "name": "LS ELECTRIC",
+       "what": "전기장비",
+       "close": 156100.0,
+       "high": 335000.0,
+       "month": 38,
        "stage": 4,
        "news": [
         {
-         "title": "말보다 성과로 증명했다…GC메디아이·소마젠·이엔셀 ↑[바이오맥짚...",
-         "url": "https://n.news.naver.com/mnews/article/018/0006427372",
-         "source": "이데일리",
-         "date": "12-18"
+         "title": "블룸에너지 타고 … LS일렉, 누적수주 5억弗 돌파",
+         "url": "https://n.news.naver.com/mnews/article/009/0005782473",
+         "source": "매일경제",
+         "date": "12-24"
+        },
+        {
+         "title": "LS일렉트릭, 100분기 연속 흑자·수주잔고 7조원 돌파…영업이익률 12...",
+         "url": "https://n.news.naver.com/mnews/article/088/0001046554",
+         "source": "매일신문",
+         "date": "12-17"
+        },
+        {
+         "title": "LS일렉트릭, 송·배전 패키지로 전력기기 3사 중 ‘이익 개선 1위’ “...",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213948",
+         "source": "조선비즈",
+         "date": "12-24"
         }
        ]
       },
       {
-       "code": "340450",
-       "name": "지씨지놈",
-       "what": "생명과학 도구",
-       "close": 14190.0,
-       "high": 16470.0,
-       "month": 82,
-       "stage": 2,
+       "code": "298040",
+       "name": "효성중공업",
+       "what": "전기장비",
+       "close": 2196000.0,
+       "high": 4742000.0,
+       "month": 36,
+       "stage": 4,
        "news": [
         {
-         "title": "지씨지놈, 유전자 검사로 성장판 확대…日 진출·美 액체생검 주목",
-         "url": "https://n.news.naver.com/mnews/article/014/0005622069",
-         "source": "파이낸셜뉴스",
-         "date": "12-21"
+         "title": "효성중공업, 수주 부진 속 맞는 '단비'…2500억 계열사 일감",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095225",
+         "source": "블로터",
+         "date": "12-22"
         },
         {
-         "title": "지씨지놈, 국내서 키운 암 검사로 日·美 공략 …해외 진출로 성장 확...",
-         "url": "https://n.news.naver.com/mnews/article/011/0004692838",
-         "source": "서울경제",
+         "title": "효성중공업, 부패방지 국제표준 인증 획득",
+         "url": "https://n.news.naver.com/mnews/article/008/0005458877",
+         "source": "머니투데이",
+         "date": "12-22"
+        },
+        {
+         "title": "효성중공업, 美 JV 선수금 2조6000억…구리값 2만원은 변수",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095093",
+         "source": "블로터",
+         "date": "12-19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "복합기업",
+     "count": 9,
+     "excess": 19.7,
+     "stocks": [
+      {
+       "code": "487570",
+       "name": "HS효성",
+       "what": "복합기업",
+       "close": 58200.0,
+       "high": 71300.0,
+       "month": 31,
+       "stage": 1,
+       "news": [
+        {
+         "title": "\"금메달이 인생 최종 목표는 아니다\"…HS효성 탄소섬유로 패럴림픽 향...",
+         "url": "https://n.news.naver.com/mnews/article/277/0005860537",
+         "source": "아시아경제",
+         "date": "12-24"
+        }
+       ]
+      },
+      {
+       "code": "004150",
+       "name": "한솔홀딩스",
+       "what": "복합기업",
+       "close": 3490.0,
+       "high": 4695.0,
+       "month": 21,
+       "stage": 4,
+       "news": [
+        {
+         "title": "BNK證 “한솔홀딩스, 자회사 실적 개선·저PBR 해소 기대…목표가 4500...",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213780",
+         "source": "조선비즈",
+         "date": "12-24"
+        }
+       ]
+      },
+      {
+       "code": "004990",
+       "name": "롯데지주",
+       "what": "복합기업",
+       "close": 27150.0,
+       "high": 39600.0,
+       "month": 28,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[저PBR 기업 승계 셈법]⑦ 롯데지주 승계 계산서, 시행령이 쥐었다",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095291",
+         "source": "블로터",
+         "date": "12-23"
+        },
+        {
+         "title": "롯데지주, 송도 제1공장 준공…바이오로 기업가치 끌어올린다",
+         "url": "https://n.news.naver.com/mnews/article/119/0003167701",
+         "source": "데일리안",
+         "date": "12-17"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "화학",
+     "count": 8,
+     "excess": 20.7,
+     "stocks": [
+      {
+       "code": "027410",
+       "name": "BGF",
+       "what": "화학",
+       "close": 5830.0,
+       "high": 5860.0,
+       "month": 78,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[저PBR 기업 승계 셈법] ① BGF 홍석조 남은 32%의 계산서",
+         "url": "https://n.news.naver.com/mnews/article/293/0000094590",
+         "source": "블로터",
+         "date": "12-10"
+        }
+       ]
+      },
+      {
+       "code": "000070",
+       "name": "삼양홀딩스",
+       "what": "화학",
+       "close": 63000.0,
+       "high": 75500.0,
+       "month": 27,
+       "stage": 1,
+       "news": [
+        {
+         "title": "삼양홀딩스, 배당기준일 '주총 이후'로 변경 [공시]",
+         "url": "https://n.news.naver.com/mnews/article/014/0005619319",
+         "source": "파이낸셜뉴스",
          "date": "12-15"
         }
        ]
       },
       {
-       "code": "038290",
-       "name": "마크로젠",
-       "what": "생명과학 도구",
-       "close": 20100.0,
-       "high": 23400.0,
-       "month": 77,
-       "stage": 1,
-       "news": [
-        {
-         "title": "[ET특징주] 24일부터 '비대면 진료' 정식 시행…마크로젠 등 급등",
-         "url": "https://n.news.naver.com/mnews/article/030/0003499137",
-         "source": "전자신문",
-         "date": "12-21"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "통신장비",
-     "count": 9,
-     "excess": 60.2,
-     "stocks": [
-      {
-       "code": "073490",
-       "name": "LIG아큐버",
-       "what": "통신장비",
-       "close": 53200.0,
-       "high": 62500.0,
-       "month": 54,
-       "stage": 1,
-       "news": [
-        {
-         "title": "LIG아큐버, 5G 특수에 역대 최대 영업익 넘본다",
-         "url": "https://n.news.naver.com/mnews/article/417/0001168477",
-         "source": "시대신문",
-         "date": "12-18"
-        }
-       ]
-      },
-      {
-       "code": "115440",
-       "name": "우리넷",
-       "what": "통신장비",
-       "close": 14320.0,
-       "high": 21350.0,
-       "month": 115,
-       "stage": 1,
-       "news": [
-        {
-         "title": "우리넷, 네트워크 산업 발전 공로로 과기정통부 장관 표창",
-         "url": "https://n.news.naver.com/mnews/article/009/0005780737",
-         "source": "매일경제",
-         "date": "12-21"
-        }
-       ]
-      },
-      {
-       "code": "218410",
-       "name": "RFHIC",
-       "what": "통신장비",
-       "close": 85000.0,
-       "high": 126900.0,
-       "month": 59,
-       "stage": 1,
+       "code": "051630",
+       "name": "진양화학",
+       "what": "화학",
+       "close": 6900.0,
+       "high": 9060.0,
+       "month": 31,
+       "stage": 2,
        "news": []
       }
      ]
@@ -289,48 +269,48 @@
    ]
   },
   "US": {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "up": false,
-   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 5일째",
+   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 6일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "uptrend",
      "label": "상승 확인",
-     "text": "FTD 12-18 뒤 2거래일: 주도주를 볼 때",
+     "text": "FTD 12-18 뒤 3거래일: 주도주를 볼 때",
      "ftd": "2026-12-18",
      "line": 22632.400390625,
      "rally_day": 0,
      "dist": 0,
-     "close": 24745.98046875
+     "close": 25028.9609375
     },
     {
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "반등 시도 5일째",
-     "text": "반등 시도 5일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 6일째",
+     "text": "반등 시도 6일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 6885.91015625,
-     "rally_day": 5,
+     "rally_day": 6,
      "dist": 0,
-     "close": 7318.06982421875
+     "close": 7378.43994140625
     }
    ],
    "sectors": [
     {
      "name": "바이오·헬스케어",
-     "count": 25,
-     "excess": 63.0,
+     "count": 22,
+     "excess": 67.0,
      "stocks": [
       {
        "code": "RLAY",
        "name": "릴레이 테라퓨틱스",
        "what": "바이오 신약",
-       "close": 25.51,
-       "high": 25.67,
-       "month": 48,
+       "close": 25.95,
+       "high": 26.13,
+       "month": 51,
        "stage": 2,
        "news": []
       },
@@ -338,19 +318,19 @@
        "code": "SGHT",
        "name": "사이트 사이언시스",
        "what": "의료 기기",
-       "close": 14.55,
-       "high": 14.71,
-       "month": 34,
+       "close": 14.72,
+       "high": 14.87,
+       "month": 35,
        "stage": 2,
        "news": []
       },
       {
-       "code": "SEPN",
-       "name": "셉테르나",
-       "what": "바이오·제약",
-       "close": 53.64,
-       "high": 54.31,
-       "month": 31,
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
+       "what": "바이오 신약",
+       "close": 18.19,
+       "high": 18.5,
+       "month": 38,
        "stage": 2,
        "news": []
       }
@@ -359,15 +339,15 @@
     {
      "name": "소프트웨어·IT",
      "count": 13,
-     "excess": 49.9,
+     "excess": 55.6,
      "stocks": [
       {
        "code": "CARS",
        "name": "카스닷컴",
        "what": "IT 서비스",
-       "close": 16.93,
+       "close": 17.0,
        "high": 17.12,
-       "month": 36,
+       "month": 37,
        "stage": 2,
        "news": []
       },
@@ -375,19 +355,19 @@
        "code": "IMMR",
        "name": "이머션",
        "what": "Computer peripheral equipment",
-       "close": 9.43,
+       "close": 9.46,
        "high": 9.61,
-       "month": 38,
+       "month": 39,
        "stage": 2,
        "news": []
       },
       {
-       "code": "SHOP",
-       "name": "쇼피파이",
-       "what": "소프트웨어",
-       "close": 176.01,
-       "high": 180.88,
-       "month": 31,
+       "code": "OOMA",
+       "name": "우마",
+       "what": "IT 서비스",
+       "close": 25.7,
+       "high": 26.46,
+       "month": 44,
        "stage": 2,
        "news": []
       }
@@ -395,36 +375,36 @@
     },
     {
      "name": "산업재·기계",
-     "count": 12,
-     "excess": 63.4,
+     "count": 11,
+     "excess": 68.1,
      "stocks": [
-      {
-       "code": "BAH",
-       "name": "부즈 앨런 해밀턴 홀딩",
-       "what": "Professional Services",
-       "close": 107.76,
-       "high": 112.59,
-       "month": 31,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "PI",
-       "name": "임핀지",
-       "what": "산업 기계",
-       "close": 206.89,
-       "high": 217.51,
-       "month": 30,
-       "stage": 2,
-       "news": []
-      },
       {
        "code": "CHPT",
        "name": "차지포인트 홀딩스",
        "what": "산업 기계",
-       "close": 12.77,
-       "high": 13.69,
-       "month": 39,
+       "close": 12.7,
+       "high": 13.45,
+       "month": 38,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "FEIM",
+       "name": "프리컨시 일렉트로닉스",
+       "what": "전기 장비",
+       "close": 100.14,
+       "high": 107.5,
+       "month": 72,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "P",
+       "name": "에버퓨어",
+       "what": "전자 부품",
+       "close": 139.19,
+       "high": 157.57,
+       "month": 38,
        "stage": 2,
        "news": []
       }
@@ -433,7 +413,5 @@
    ]
   }
  },
- "kept": [
-  "미국"
- ]
+ "kept": []
 }

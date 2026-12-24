@@ -29,14 +29,14 @@
         "capex": 4732.0
       }
     ],
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "cached": false,
     "market": {
-      "date": "2026-12-22",
-      "price": 392.16,
+      "date": "2026-12-23",
+      "price": 394.02,
       "stage": 1,
       "week": "2026-12-18",
-      "ma50": 382.07,
+      "ma50": 382.44,
       "shares": 3952757946
     }
   },
@@ -70,24 +70,24 @@
         "capex": 19593.0
       }
     ],
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "cached": false,
     "market": {
-      "date": "2026-12-22",
-      "price": 150.35,
+      "date": "2026-12-23",
+      "price": 154.91,
       "stage": null,
       "week": null,
-      "ma50": 141.55,
+      "ma50": 141.52,
       "shares": 13581063709
     }
   },
   "0048K0": {
     "market": {
-      "date": "2026-12-23",
-      "price": 7515.0,
+      "date": "2026-12-24",
+      "price": 8055.0,
       "stage": 4,
       "week": "2026-12-18",
-      "ma50": 7258.48,
+      "ma50": 7289.54,
       "fee": 0.45,
       "names": [
         "JPMF GUANGDONG CO LTD -A",
@@ -101,16 +101,16 @@
         "Zhejiang Shuanghuan Driveline Co Ltd",
         "UBTech Robotics Corp Ltd"
       ],
-      "volume": 477033
+      "volume": 991954
     }
   },
   "0053L0": {
     "market": {
-      "date": "2026-12-23",
-      "price": 8595.0,
+      "date": "2026-12-24",
+      "price": 9145.0,
       "stage": 4,
       "week": "2026-12-18",
-      "ma50": 8323.04,
+      "ma50": 8353.76,
       "fee": 0.49,
       "names": [
         "SHENZHEN DOBOT CORP LTD-H",
@@ -124,7 +124,7 @@
         "SHENZHEN EVERWIN PRECISION-A",
         "WOLONG ELECTRIC GROUP CO L-A"
       ],
-      "volume": 242499
+      "volume": 745571
     }
   }
 }
