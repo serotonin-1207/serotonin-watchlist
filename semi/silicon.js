@@ -24,6 +24,12 @@ function surface(kind){
   function rnd(){next=(next*16807)%2147483647;return next/2147483647}
   return map(1024,(c,n)=>{
     function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+    if(kind==='polished'){
+      const glint=c.createLinearGradient(70,90,920,920);
+      ['#243452','#4d6788','#b7cde6','#edfbff','#7b97b1','#364d70','#223552','#4e718f','#b1d0e6']
+        .forEach((v,i)=>glint.addColorStop(i/8,v));
+      rect(0,0,n,n,glint);return;
+    }
     const board=kind==='board',gold=kind==='hbm';
     rect(0,0,n,n,board?'#095645':gold?'#643722':'#162941');
     if(board || kind==='bridge'){
@@ -248,19 +254,165 @@ export function mount(canvas,report,onLoss){
     anchor(2,layer,-1.96,0,2);
     const metal=group(body,1,0,.131,0,.34);
     const mask=group(body,0,0,.412,0,.98);
-    // A patterned resist over metal lines left after etching.
-    for(let i=0;i<8;i++){
-      const x=(i-3.5)*.718, offset=i%2?.16:-.16;
-      for(const [p,h,m] of [[metal,.378,cu],[mask,.18,resist]]){
-        plate(p,.394,h,1.64,x,0,1.12,m);
-        plate(p,.394,h,1.64,x+offset,0,-1.12,m);
-        const bar=plate(p,.394,h,.74,x+offset/2,0,0,m);
-        bar.rotation.y=-Math.atan(offset/.64);
-      }
-    }
+    tracks(metal,.378,cu);tracks(mask,.18,resist);
     anchor(0,mask,-1.795,.095,.94);anchor(1,metal,2.53,.02,1.85);
   }
-  const specs=[[.53,.49,6.95],[.56,.42,6.78],[.49,.40,7.84],[.53,.47,7.45]];
+  // The glints on the blank wafers are reflected studio light, not patterned dies.
+  function disk(p,r,h,x,y,z,m){
+    return mesh(p,shape('disc/'+r+'/'+h,()=>new T.CylinderGeometry(r,r,h,112)),m,x,y,z);
+  }
+  function blank(){
+    const crystal=group(body,0,-1.47,0,0,-.15);
+    const raw=material(0x788da2,.83,.42);
+    function slice(parent,x,r,h,m){disk(parent,r,h,x,0,0,m).rotation.z=-Math.PI/2}
+    slice(crystal,0,1.91,3.28,si);
+    const cone=shape('tail',()=>new T.CylinderGeometry(1.91,.67,.66,112));
+    mesh(crystal,cone,ni,-1.97,0,0).rotation.z=-Math.PI/2;
+    slice(crystal,-2.38,.67,.18,black);
+    for(let j=0;j<16;j++)slice(crystal,j*.201-1.60,1.913,.009,raw);
+    anchor(0,crystal,-.87,1.41,1.23);
+    const saw=group(body,1,.21,0,0,.15);
+    for(let i=0;i<5;i++){
+      slice(saw,i*.089,1.909,.076,raw);
+      const wire=disk(saw,.016,4.58,i*.089+.045,0,1.84,au);
+      wire.rotation.x=.12;
+    }
+    anchor(1,saw,.31,1.97,2.08);
+    const cut=group(body,2,.693,0,0,1.12);
+    slice(cut,0,1.91,.09,raw);anchor(2,cut,0,-1.27,1.35);
+    const shiny=group(body,3,.85,0,0,2.92);
+    slice(shiny,0,1.91,.083,ni);slice(shiny,.044,1.894,.009,material(0xe5f5ff,.3,.17,'polished'));
+    plate(shiny,.1,.06,.17,0,-1.89,0,black,.01);
+    anchor(3,shiny,.052,-.52,.4);
+    // Separate slices along the crystal axis rather than vertically.
+    for(const m of movers)m[3]='x';
+  }
+  function oxidation(){
+    const base=group(body,3,0,-.34,0,-.95);
+    disk(base,3.03,.39,0,0,0,si);disk(base,3.035,.028,0,-.127,0,ni);
+    anchor(3,base,2.1,0,2.08);
+    const film=group(body,2,0,-.055,0,-.28);
+    disk(film,3.03,.18,0,0,0,oxide);disk(film,3.031,.016,0,.07,0,ceramic);
+    anchor(2,film,-1.45,.09,2);
+    const gas=group(body,0,0,.43,0,1.4);
+    const atoms=[];
+    for(const [x,z] of grid(4,3,1.03,1.13,0).map(([x,_,z])=>[x,z])){
+      const y=.21*Math.sin(x+z);
+      atoms.push([x-.105,y,z],[x+.098,y+.11,z]);
+    }
+    balls(gas,.147,atoms,material(0xe55b40,.23,.32));anchor(0,gas,-1.55,-.1,1.13);
+    const heater=group(body,1,0,-.67,0,-1.07);
+    disk(heater,3.29,.21,0,0,0,black);
+    for(let j=0;j<3;j++)disk(heater,3.30,.045,0,-.08+j*.082,0,material(0xff7220,.25,.29));
+    anchor(1,heater,3.28,0,-.29);
+  }
+  function photo(){
+    const base=group(body,3,0,-.73,0,-.82);
+    plate(base,5.96,.5,4.02,0,0,0,si);
+    plate(base,5.93,.22,3.99,0,.36,0,oxide);
+    plate(base,5.92,.21,3.98,0,.575,0,cu);
+    anchor(3,base,2.23,.53,2);
+    const patterned=group(body,2,0,.04,0,-.53);
+    const mask=group(body,0,0,1.02,0,1.05);
+    const light=group(body,1,0,.548,0,.24);
+    const blue=material(0x57cfff,.15,.25);
+    for(const m of [mask,patterned])tracks(m,m===mask?.09:.18,m===mask?black:resist);
+    for(const s of [-1,1]){
+      plate(mask,6.14,.16,.13,0,0,2*s,ni);
+      plate(mask,.13,.16,4.03,3*s,0,0,ni);
+    }
+    // DUV positive resist. Thin rays mark exposed strips removed by development.
+    for(let j=-3;j<=3;j++)for(const z of [-1.56,-.88,.72,1.6]){
+      const x=j*.718;
+      const line=plate(light,.027,.78,.027,x,0,z,blue,.006);
+      movers.push([line,1,1.98,'scaleY']);
+    }
+    anchor(0,mask,-1.795,.06,.94);anchor(1,light,2.15,.22,.72);
+    anchor(2,patterned,-1.8,.1,1.82);
+  }
+  function tracks(parent,h,m){
+    for(let i=0;i<8;i++){
+      const x=(i-3.5)*.718, offset=i%2?.16:-.16;
+      plate(parent,.394,h,1.64,x,0,1.12,m);
+      plate(parent,.394,h,1.64,x+offset,0,-1.12,m);
+      const bar=plate(parent,.394,h,.74,x+offset/2,0,0,m);
+      bar.rotation.y=-Math.atan(offset/.64);
+    }
+  }
+  function coating(){
+    const base=group(body,3,0,-.667,0,-.77);
+    plate(base,5.6,.55,3.93,0,0,0,si);
+    const ridge=group(body,2,0,-.031,0,-.77);
+    const film=group(body,1,0,0,0,.1);
+    for(let j=-2;j<=2;j++){
+      const x=j*1.2;
+      plate(ridge,.8,.73,3.93,x,0,0,si);
+      plate(film,.98,.09,3.93,x,.38,0,oxide);
+      for(const sign of [-1,1])plate(film,.09,.73,3.93,x+sign*.445,-.03,0,oxide);
+      if(j!==2)plate(film,.24,.09,3.93,x+.6,-.35,0,oxide);
+    }
+    const gas=group(body,0,0,.77,0,1.04);
+    const coords=grid(9,6,.57,.55,0).map(([x,y,z])=>[x,y+.23*Math.cos(x*5+z*4),z]);
+    balls(gas,.089,coords,au);
+    balls(gas,.071,coords.map(([x,y,z])=>[x+.086,y+.08,z]),ceramic);
+    anchor(0,gas,-1.71,0,.82);anchor(1,film,2.28,.39,.61);
+    anchor(2,ridge,-1.19,.02,1.96);anchor(3,base,1.72,-.03,1.96);
+  }
+  function implant(){
+    const base=group(body,3,0,-.44,0,-.84);
+    plate(base,5.73,.94,3.84,0,0,0,si);
+    const mask=group(body,1,0,.207,0,-.02);
+    const beam=group(body,0,0,.52,0,1.17);
+    const regions=group(body,2,0,-.26,0,-.84);
+    const doping=material(0x179e93,.18,.27);
+    for(const x of [-2.38,0,2.38])plate(mask,.974,.35,3.84,x,0,0,resist);
+    for(const x of [-1.19,1.19]){
+      plate(regions,1.39,.39,.04,x,.095,1.918,doping);
+      plate(regions,1.39,.025,3.84,x,.288,0,doping);
+      const ions=grid(4,6,.31,.596,0).map(([a,y,z])=>[x+a,.23*Math.cos(8*z+5*a),z]);
+      balls(beam,.068,ions,au);
+      pins(beam,.016,.54,au,ions.map(([a,y,z])=>[a,y+.32,z]));
+      balls(regions,.043,grid(7,1,.193,0,0).flatMap(([a])=>[[x+a,.17,1.94],[x+a+.03,.02,1.94]]));
+    }
+    anchor(0,beam,-1.35,.04,.89);anchor(1,mask,2.35,.17,.6);
+    anchor(2,regions,-1.31,.1,1.94);anchor(3,base,1.76,-.37,1.926);
+  }
+  function wiring(){
+    const base=group(body,3,0,-.705,0,-.9);
+    plate(base,5.82,.41,3.87,0,0,0,si);
+    skin(base,5.73,3.82,.206,'gpu');
+    const lower=group(body,2,0,-.396,0,-.54);
+    const vias=group(body,1,0,.009,0,.13);
+    const upper=group(body,0,0,.41,0,.98);
+    for(let j=-3;j<=3;j++)plate(lower,.4,.2,3.82,.8*j,0,0,cu);
+    for(let j=-2;j<=2;j++)plate(upper,5.68,.207,.37,0,0,.74*j,cu);
+    const pts=grid(7,5,.8,.74,0,(i,j)=>(i+j)%3===0||i===5&&j===3);
+    pins(vias,.135,.607,au,pts);
+    for(const [x,y,z] of pts)disk(upper,.123,.012,x,.105,z,au);
+    anchor(0,upper,-1.96,.1,.74);anchor(1,vias,1.6,0,.74);
+    anchor(2,lower,-1.61,.11,1.81);anchor(3,base,1.97,0,1.94);
+  }
+  function single(){
+    const base=group(body,2,0,-.42,0,-.59);
+    plate(base,5.96,.237,4.67,0,0,0,pcb,.055);skin(base,5.9,4.61,.12,'board');
+    const solder=group(body,3,0,-.668,0,-1.25);
+    balls(solder,.135,grid(17,13,.335,.35,0),ni);
+    const die=group(body,1,0,-.038,0,.51);
+    balls(die,.07,grid(15,11,.21,.21,-.188),au);
+    plate(die,3.32,.25,2.52,0,0,0,black);skin(die,3.27,2.48,.126,'gpu');
+    const cap=group(body,0,0,.213,0,1.66);
+    plate(cap,4.62,.229,3.56,0,0,0,ni,.085);
+    for(const s of [-1,1]){
+      plate(cap,4.62,.41,.23,0,-.305,s*1.665,ni);
+      plate(cap,.23,.41,3.12,s*2.195,-.305,0,ni);
+    }
+    anchor(0,cap,-1.08,.12,.57);anchor(1,die,1.17,.12,-.11);
+    anchor(2,base,-1.52,.125,1.95);anchor(3,solder,1.69,0,2.1);
+  }
+
+  const specs=[[.53,.49,6.95],[.56,.42,6.78],[.49,.40,7.84],[.53,.47,7.45],
+    [.57,.29,7.06],[.51,.43,7.03],[.48,.42,7.2],[.50,.45,6.8],[.49,.46,6.46],
+    [.51,.48,6.84],[.51,.45,7.45]];
   function clearBody(){
     if(!body)return;
     body.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
@@ -268,7 +420,7 @@ export function mount(canvas,report,onLoss){
   }
   function select(i){
     clearBody();body=new T.Group();scene.add(body);index=i;markers=[];movers=[];
-    [circuit,probe,memory,pack][i]();
+    [circuit,probe,memory,pack,blank,oxidation,photo,coating,implant,wiring,single][i]();
     reset();
   }
   function reset(){
@@ -283,7 +435,10 @@ export function mount(canvas,report,onLoss){
       const ratio=Math.min(2,devicePixelRatio,1600/width);
       if(canvas.width!==Math.floor(width*ratio)||canvas.height!==Math.floor(height*ratio))
         renderer.setSize(width*ratio,height*ratio,false);
-      for(const [o,y,lift] of movers)o.position.y=y+spread*lift;
+      for(const [o,start,lift,axis='y'] of movers){
+        if(axis==='scaleY')o.scale.y=start+spread*lift;
+        else o.position[axis]=start+spread*lift;
+      }
       const h=specs[index][2]/zoom,w=h*width/height;
       Object.assign(cam,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
       cam.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch)).multiplyScalar(14);

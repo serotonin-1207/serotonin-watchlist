@@ -33,7 +33,7 @@
   const panel = (title,body)=>`<h3>${title}</h3><p>${body}</p>`;
   const pair = (a,b,caption)=>`<button class="csJump" data-pair="${a}|${b}" type="button">${caption||a+" · "+b+" 비교"} ›</button>`;
   const jump = (k,txt)=>`<button class="csJump" data-step="${k}" type="button">${txt} ›</button>`;
-  const labels = ["칩의 원리","제조 과정","산업 사이클","기업 비교","수익 실험"];
+  const labels = ["칩의 원리","설계와 출하","산업 사이클","기업 비교","수익 실험"];
   const byId = id=>document.getElementById(id);
   const badges = (values,attr,active)=>values.map((label,i)=>`<button type="button" data-${attr}="${i}" aria-pressed="${i===active}">${label}</button>`).join("");
   const questions = [
@@ -100,8 +100,8 @@
   ];
   function process(){
     const [,q,how,why,id,a,b,keys]=steps[step];
-    return panel("도면 한 장에서 완제품까지","공정을 누르면 무엇이 바뀌고 누구에게 매출이 생기는지 볼 수 있습니다. 실제 공장에서는 3~5번을 반복하고 단계마다 검사합니다.")+
-      `<div class="csSteps">${badges(steps.map(([x],i)=>(i+1)+" "+x),"process",step)}</div>
+    return panel("도면 한 장에서 완제품까지","공장 밖의 설계부터 출하 직전 검사까지, 각 단계에서 어떤 기업이 매출을 올리는지 살펴보세요.")+
+      `<div class="csSteps">${badges(steps.map(([x])=>x),"process",step)}</div>
       <div class="csBox"><h4>${q}</h4><p>${how}</p><p><b>기업과 연결하기</b> ${why}</p>
       <div class="csLine">${pair(a,b)}${jump(id,"관련 기업 보기")}</div></div>`+refs(keys);
   }

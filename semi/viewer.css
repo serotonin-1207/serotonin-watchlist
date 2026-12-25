@@ -1,9 +1,22 @@
 #siliconLab:empty{display:none}
 #siliconLab{scroll-margin-top:calc(var(--serobar-height,98px) + 6px);margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.slTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-bottom:1px solid var(--line)}
+.slHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 15px 6px}
+.slHead strong{font-size:17px}
+#slStage{font-size:13px;color:var(--accent);font-weight:700}
+.slTabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:5px;border-bottom:1px solid var(--line)}
+#slChoices:empty{display:none}
+#slChoices{display:flex;justify-content:center;gap:6px;padding:7px;border-bottom:1px solid var(--line)}
+#siliconLab #slChoices button{padding:6px 10px;font-size:13px;font-weight:650}
+#siliconLab #slChoices button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+#siliconLab #slNext{margin-left:auto}
+#siliconLab #slPrev[hidden]{display:none}
+#siliconLab .slActions button{font-size:13px;padding:7px}
+@container (max-width:940px){
+ .slTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 #siliconLab .slTabs button{border:0;padding:8px 2px;font-weight:700;font-size:15px;min-height:42px}
 #siliconLab .slTabs button[aria-pressed=true]{background:var(--accent-fill,#2058c0);color:var(--accent-text,#fff)}
-.slTabs span{font-size:12px;margin-right:7px;opacity:.78;font-variant-numeric:tabular-nums}
+.slTabs span{display:block;font-size:11px;opacity:.78;font-variant-numeric:tabular-nums}
 .slBody{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr)}
 .slFigure{background:#081220;display:flex;align-items:center;flex-direction:column;justify-content:center;color:white}
 #slViewport{position:relative;width:100%;aspect-ratio:4/3;isolation:isolate;background:radial-gradient(ellipse at 45% 38%,#294763,#081220 84%);user-select:none;-webkit-user-select:none}
@@ -57,6 +70,11 @@
  .slNotes{gap:10px}
 }
 @container (max-width:550px){
+ .slHead{padding:9px 10px 3px}
+ .slHead strong{font-size:15px}
+ #slStage{font-size:12px}
+ #siliconLab .slTabs button{padding:5px 1px;line-height:1.3}
+ #siliconLab .slTabs button[data-fab="4"]{font-size:11.5px;letter-spacing:-.65px}
  #siliconLab .slTabs button{font-size:13px;letter-spacing:-.5px}
  .slTabs span{display:block;margin:0;font-size:10px}
  #siliconLab .slFigure button{font-size:12px;padding:6px 8px}
@@ -68,6 +86,9 @@
  #siliconLab #slViewport button{min-height:33px}
 }
 @container (max-width:345px){
+ #siliconLab .slTabs button[data-fab="4"]{font-size:10.5px}
+ #slStage{font-size:11px}
+ #siliconLab #slChoices button{padding:5px;font-size:12px}
  #siliconLab .slTabs button{font-size:11.5px}
  #siliconLab .slFigure button{padding:5px}
  #siliconLab .slLinks button{font-size:12px}

@@ -3,9 +3,10 @@
   const lab=document.getElementById('siliconLab');
   if(!lab || !window.ChipCatalog)return;
   const source=window.ChipCatalog.sources;
+  const samsung=(title,slug)=>["삼성 반도체 · "+title,"https://semiconductor.samsung.com/kr/support/tools-resources/fabrication-process/eight-essential-semiconductor-fabrication-processes-part-"+slug+"/"];
   // Each part has a role key from the existing supply map, and a business comparison.
   const lessons=[
-    ["회로 형성","회로 모양은 어떻게 남길까요?",source.fab,[
+    ["식각","무늬 사이의 금속은 어디로 갔을까요?",samsung("식각","5-etching-a-circuit-pattern"),[
       ["감광막","빛으로 새긴 보호막","빛에 반응하는 액체를 바르고 노광과 현상을 거치면 남길 부분만 덮입니다. 모형은 금속을 깎은 뒤 보라색 막을 벗기기 직전입니다.","선의 폭이 조금만 틀어져도 다음 층과 어긋납니다.","31","ASML","동진쎄미켐"],
       ["금속선","전류가 지나는 길","보호막이 덮지 않은 금속을 식각으로 제거해 선을 남긴 예입니다. 회로를 잇는 금속선을 여러 층 만듭니다.","너무 깎으면 선이 끊기고, 덜 깎으면 옆과 붙습니다. 구리 배선은 홈을 먼저 파고 채우기도 합니다.","32","램리서치","하나머티리얼즈"],
       ["절연막","전류가 새지 않게 막는 층","금속선과 그 아래 회로 사이에 전기가 통하지 않는 얇은 막을 만듭니다. 연결이 필요한 곳만 구멍을 냅니다.","표면 전체를 균일하게 덮어야 합니다. 막을 만드는 장비와 원료가 모두 필요합니다.","30","원익IPS","주성엔지니어링"],
@@ -28,20 +29,84 @@
       ["HBM","GPU 옆에 쌓은 고속 메모리","양쪽에 보이는 여섯 묶음이 HBM입니다. 각각 여러 장의 D램을 쌓고 많은 통로를 통해 한꺼번에 데이터를 보냅니다.","메모리를 높이 쌓을수록 열과 접합 불량을 관리하기 어려워집니다.","61","SK하이닉스","한미반도체"],
       ["인터포저","GPU와 HBM을 잇는 배선판","얇은 중간판 위에 연산 칩과 메모리를 나란히 올립니다. 여기서는 실리콘 인터포저의 미세 배선을 따라 신호가 오갑니다.","넓은 판에 촘촘한 연결을 만들면서 휘거나 끊기지 않게 해야 합니다.","62","TSMC","삼성전자"],
       ["패키지 기판","메인보드로 연결되는 바닥판","초록색 기판은 칩을 받치고 전원과 신호를 전달합니다. 아래에 붙은 작은 납땜 볼을 통해 메인보드에 연결됩니다.","기판이 커지고 배선이 많아질수록 평평하게 만들고 검사하는 기술이 중요합니다.","63","삼성전기","대덕전자"]
+    ]],
+    ["웨이퍼 제조","둥근 원판은 어디서 나올까요?",["SUMCO · 실리콘 웨이퍼","https://www.sumcosi.com/english/products/lineup.html"],[
+      ["잉곳","통째로 키운 실리콘 결정","고순도 실리콘을 녹이고 작은 씨앗 결정을 천천히 끌어올려 굵은 원기둥을 만듭니다. 이것이 잉곳입니다.","결정에 생긴 결함은 이후 여러 칩에 영향을 줄 수 있습니다.","11","SK실트론","SUMCO"],
+      ["절단선","얇은 원판으로 자르기","팽팽하게 당긴 가는 와이어로 잉곳을 여러 장으로 자릅니다. 그림에서 금색 선 사이를 보세요.","너무 두껍게 자르면 재료가 낭비되고 두께가 들쭉날쭉하면 고르게 다듬기 어렵습니다.","11","신에츠반도체","SUMCO"],
+      ["절단면","거친 표면 다듬기","갓 자른 실리콘에는 미세한 자국이 남습니다. 가장자리를 둥글게 깎고 양면을 고르게 만듭니다.","모서리가 깨지면 미세한 가루가 다른 칩까지 오염시킬 수 있습니다.","11","SK실트론","글로벌웨이퍼스"],
+      ["웨이퍼","거울처럼 연마한 원판","판을 연마하고 세정한 뒤 결함을 검사합니다. 반짝이는 면 위에 수많은 칩을 한꺼번에 만듭니다.","원판은 보통 웨이퍼 업체가 만들고, 이후 칩 제조 공장으로 보냅니다.","11","SK실트론","신에츠반도체"]
+    ]],
+    ["산화","실리콘 표면을 어떻게 보호할까요?",samsung("산화","2-oxidation-to-protect-the-wafer"),[
+      ["산소","표면과 반응하는 기체","뜨거운 실리콘 표면에 산소를 공급하면 실리콘 일부가 산소와 결합합니다. 수증기를 이용하는 방법도 있습니다.","가스의 순도와 반응 조건에 따라 막의 성질이 달라집니다.","41","린데","원익머트리얼즈"],
+      ["가열부","반응을 돕는 열","산화로 안에서 웨이퍼를 고르게 가열합니다. 모형의 주황색은 열을 주는 역할을 표시합니다.","온도가 고르지 않으면 같은 원판에서도 위치에 따라 막의 두께가 달라집니다.","30","원익IPS","유진테크"],
+      ["산화막","얇은 전기 절연층","실리콘과 산소가 만나 생긴 이산화규소입니다. 전기가 흐르지 않아야 하는 곳을 분리하거나 표면을 보호합니다.","열산화는 실리콘 표면 자체를 바꿉니다. 5번 증착에서는 외부에서 재료를 공급해 막을 쌓습니다.","30","원익IPS","주성엔지니어링"],
+      ["실리콘","반응이 일어나는 바탕","파란 산화막 아래의 실리콘이 실제 소자를 만들 재료입니다. 화면에서는 경계를 보이려고 층을 벌렸습니다.","산화막은 원판과 붙어서 자라므로 실제로는 이렇게 분리되지 않습니다.","11","SK실트론","SUMCO"]
+    ]],
+    ["포토","회로 도면을 어떻게 옮길까요?",samsung("포토","4-photolithography-laying-the-blueprint"),[
+      ["마스크","회로의 원본","회로 모양에 따라 빛을 가리거나 통과시키는 판입니다. 여기서는 빛이 통과하는 방식의 노광을 예로 들었습니다.","원본에 결함이 있으면 같은 위치의 불량이 반복될 수 있습니다.","40","에스앤에스텍","에프에스티"],
+      ["빛","무늬를 전달하는 빛","실제 노광 장비는 광학계로 무늬를 줄여 감광막에 맞춥니다. 하늘색 선은 빛이 닿았던 위치입니다.","기존 회로 위에 새 무늬를 정확히 맞춰야 합니다.","31","ASML","자이스"],
+      ["감광막","현상 뒤 남은 보호막","빛을 받으면 현상액에 녹는 감광막을 예로 들었습니다. 빛을 받지 않은 보라색 무늬만 남습니다.","아래 금속은 아직 한 장입니다. 다음 식각에서 보라색 사이의 금속이 사라집니다.","40","동진쎄미켐","도쿄오카공업"],
+      ["금속막","가공할 재료","원판의 일부를 확대했습니다. 배선 무늬를 보여 주려고 산화막 위에 금속을 미리 입힌 예를 사용했습니다.","포토는 가공할 위치를 정합니다. 아직 아래 재료를 깎지 않았습니다.","31","도쿄일렉트론","ASML"]
+    ]],
+    ["증착","깊은 홈까지 얇게 덮으려면?",samsung("증착과 이온 주입","6-deposition-and-ion-implantation-for-the-electrical-properties"),[
+      ["원료 기체","막을 만드는 재료","막이 될 물질을 기체로 공급합니다. 표면에서 화학 반응을 일으켜 얇은 고체 막을 남깁니다.","이런 원료를 전구체라고 합니다. 막을 만들 때마다 사용합니다.","41","디엔에프","원익머트리얼즈"],
+      ["박막","새로 입힌 층","파란 막은 표면을 따라 쌓인 새 재료입니다. 절연막이나 전기가 통하는 막 등 목적에 따라 재료가 달라집니다.","원자층 증착은 반응물 공급과 제거를 반복해 두께를 정밀하게 조절합니다.","30","주성엔지니어링","원익IPS"],
+      ["홈","막이 닿기 어려운 곳","파란 막을 밀착해 보세요. 홈의 위쪽과 옆면, 바닥을 따라 같은 두께로 덮는 예입니다.","입구부터 막혀 버리면 안쪽에 빈 공간이 생길 수 있습니다.","30","ASM 인터내셔널","주성엔지니어링"],
+      ["바탕층","이미 가공한 표면","홈을 파 둔 단면을 확대했습니다. 실제로는 이런 가공과 막 쌓기를 되풀이합니다.","층이 늘면 같은 웨이퍼도 여러 차례 장비를 통과합니다.","30","테스","유진테크"]
+    ]],
+    ["이온 주입","전류가 흐르는 성질을 어떻게 바꿀까요?",samsung("증착과 이온 주입","6-deposition-and-ion-implantation-for-the-electrical-properties"),[
+      ["이온","전기를 띤 입자","붕소나 인 같은 원소를 이온으로 만들어 가속한 뒤 실리콘 안으로 보냅니다.","입자의 에너지로 주로 깊이를, 넣는 양으로 농도를 조절합니다.","33","액셀리스","어플라이드머티어리얼즈"],
+      ["차단막","골라서 주입하기","보라색 막으로 가린 곳은 이온이 들어가는 것을 막습니다. 열린 곳 아래만 전기적 성질이 달라집니다.","주입 깊이에 맞는 차단막과 정밀한 정렬이 필요합니다.","40","동진쎄미켐","도쿄오카공업"],
+      ["주입 영역","실리콘 속 달라진 부분","단면의 초록색은 이온을 넣은 곳입니다. 이후 열처리로 결정 손상을 줄이고 주입한 원소가 제 역할을 하도록 합니다.","주입량과 열처리 조건이 달라지면 전류가 흐르는 특성도 달라집니다.","33","액셀리스","어플라이드머티어리얼즈"],
+      ["실리콘","스위치를 만드는 재료","기존 실리콘 속에 원소를 소량 넣습니다. 앞의 증착에서 표면에 막을 쌓았던 것과 비교해 보세요.","전기적 성질이 다른 영역을 배치해 트랜지스터 같은 소자를 만듭니다.","11","SK실트론","SUMCO"]
+    ]],
+    ["금속 배선","작은 스위치들을 어떻게 연결할까요?",samsung("금속 배선","7-metal-interconnects-electrical-highways"),[
+      ["윗배선","가로로 가는 전기 길","위아래 층을 서로 다른 방향으로 깔면 좁은 면적에 회로를 많이 연결할 수 있습니다.","배선이 가늘면 저항이 커집니다. 재료와 선의 폭이 속도와 전력 사용량에 영향을 줍니다.","34","어플라이드머티어리얼즈","케이씨텍"],
+      ["비아","층 사이를 잇는 통로","금색 기둥이 있는 곳만 위아래 배선이 통합니다. 실제로는 절연막에 구멍을 뚫고 금속으로 채웁니다.","아무 곳이나 연결되면 합선이 됩니다. 내부를 보이려고 층 사이 절연막은 생략했습니다.","34","케이씨텍","에바라"],
+      ["아랫배선","아래층에서 이어지는 신호","같은 층의 배선끼리는 절연하고 필요한 곳만 비아로 연결합니다. 배선 한 층을 만들 때도 여러 공정을 거칩니다.","다음 층을 쌓기 전에 표면을 평평하게 연마하는 CMP 공정이 중요합니다.","34","케이씨텍","에바라"],
+      ["소자층","신호를 처리하는 곳","배선 아래에는 작은 전기 스위치들이 있습니다. 배선이 이들을 하나의 회로로 묶어 줍니다.","배선을 다 연결한 뒤 시험 신호를 넣어 회로가 제대로 동작하는지 확인합니다.","20","TSMC","삼성전자"]
+    ]],
+    ["패키징","칩 한 조각을 어떻게 제품으로 만들까요?",samsung("패키징","9-packaging-to-protect-the-chips-from-external-elements"),[
+      ["덮개","칩 보호와 방열","검사를 마친 웨이퍼를 자르고 정상 칩을 기판에 연결합니다. 여기서는 금속 덮개로 칩을 보호하고 열을 퍼뜨리는 제품을 예로 듭니다.","제품에 따라 수지로 감싸기도 합니다. 조립 뒤에는 작동과 성능을 다시 검사한 다음 출하합니다.","64","앰코","하나마이크론"],
+      ["다이","잘라낸 칩 한 조각","웨이퍼의 작은 사각형 하나입니다. 이 예에서는 접점이 있는 면을 아래로 뒤집어 기판에 붙였습니다.","자르는 중에 모서리가 깨지거나 접점이 어긋나면 정상 칩도 불량이 됩니다.","60","이오테크닉스","디스코"],
+      ["기판","접점 사이를 넓혀 주는 판","작은 칩의 촘촘한 단자에서 나온 신호를 더 넓은 간격으로 재배치합니다.","층수가 늘고 배선이 가늘어질수록 기판의 휨과 접속 불량을 관리하기 어렵습니다.","63","삼성전기","대덕전자"],
+      ["납땜 볼","보드에 붙는 접점","아래쪽에 둥글게 줄지은 금속 볼을 녹여 전자제품의 회로 기판에 연결합니다.","출하 전에는 검사 소켓으로 접점을 연결해 신호가 잘 오가는지 확인합니다.","71","리노공업","ISC"]
     ]]
   ];
+  // Each group is one of the eight common classroom processes. A group can have alternate views.
+  const route=[
+    ['웨이퍼 제조',[4],'실리콘 결정 → 얇고 평평한 원판'],
+    ['산화',[5],'실리콘 표면 → 보호용 산화막'],
+    ['포토',[6],'회로 도면 → 감광막에 남은 무늬'],
+    ['식각',[0],'금속막 → 무늬대로 깎은 금속선'],
+    ['증착·이온 주입',[7,8],'표면에 막 쌓기 · 내부의 전기 특성 바꾸기'],
+    ['금속 배선',[9],'개별 소자 → 서로 연결된 회로'],
+    ['EDS 검사',[1],'회로가 완성된 웨이퍼 → 정상 칩 위치 기록'],
+    ['패키징',[10,2,3],'절단 → 조립과 보호 → 최종 검사 후 출하']
+  ];
+  const order=route.flatMap(s=>s[1]);
+  const hashes=['#layers','#probe','#hbm','#package','#wafer','#oxidation','#photo','#deposition','#implant','#wiring','#packaging'];
   const fixed=[
     [[[28,43],[63,68],[21,58],[57,77]],[[28,30],[63,63],[21,61],[57,87]]],
     [[[36,41],[55,55],[38,54],[45,73]],[[36,18],[55,47],[38,53],[45,86]]],
     [[[44,34],[54,53],[28,52],[50,66]],[[44,17],[54,46],[28,54],[50,83]]],
-    [[[42,44],[68,48],[28,56],[54,71]],[[42,32],[68,36],[28,58],[54,83]]]
+    [[[42,44],[68,48],[28,56],[54,71]],[[42,32],[68,36],[28,58],[54,83]]],
+    [[[35,33],[41,31],[42,72],[48,59]],[[34,33],[42,31],[52,74],[74,65]]],
+    [[[30,47],[82,67],[26,56],[59,71]],[[30,29],[82,80],[26,59],[59,84]]],
+    [[[29,36],[66,49],[25,53],[61,68]],[[29,23],[66,46],[25,59],[61,79]]],
+    [[[29,39],[69,55],[28,57],[56,76]],[[29,25],[69,54],[28,68],[56,86]]],
+    [[[31,43],[71,56],[26,60],[58,79]],[[31,27],[71,56],[26,71],[58,90]]],
+    [[[27,41],[61,60],[25,59],[58,77]],[[27,29],[61,58],[25,66],[58,89]]],
+    [[[38,46],[61,52],[27,59],[55,74]],[[38,26],[61,46],[27,66],[55,89]]]
   ];
   const $=id=>lab.querySelector('#'+id);
-  let scene=3,part=0,split=1,engine=null,drag=null,points=null;
+  let scene=4,part=0,split=1,engine=null,drag=null,points=null;
   const on=(b,v)=>b.setAttribute('aria-pressed',String(v));
-  lab.innerHTML=`<div class="slTabs" role="group" aria-label="반도체 3D 장면">
-    ${lessons.map(([label],i)=>`<button type="button" data-view="${i}"><span>0${i+1}</span>${label}</button>`).join('')}
-    </div><div class="slBody">
+  lab.innerHTML=`<div class="slHead"><strong>반도체 8대 공정</strong><span id="slStage"></span></div>
+    <div class="slTabs" role="group" aria-label="반도체 8대 공정">
+    ${route.map(([label],i)=>`<button type="button" data-fab="${i}"><span>0${i+1}</span>${label}</button>`).join('')}
+    </div><div id="slChoices" role="group" aria-label="세부 공정과 제품 예시"></div>
+    <div class="slBody">
     <div class="slFigure">
       <div id="slViewport">
         <img id="slPoster" alt="">
@@ -62,11 +127,11 @@
       <div class="slHint"><span id="slHelp">모형을 불러오는 중</span><button type="button" id="slLarge" aria-pressed="false">크게 보기</button></div>
     </div>
     <div class="slNotes">
-      <div class="slKicker">3D 반도체 교실</div>
+      <div class="slKicker" id="slFlow"></div>
       <h2 id="slQuestion"></h2>
       <div id="slRead" aria-live="polite"></div>
       <div class="slActions"><button type="button" id="slPrev">이전</button><button type="button" id="slNext">다음</button></div>
-      <small>원리를 설명하는 3D 모형입니다. 색·두께·개수는 이해를 위해 단순화했습니다.</small>
+      <small>실제 공장에서는 회로 층마다 포토·식각·증착 등을 반복하고 중간에 세정과 검사를 합니다. 모형의 색·두께·개수는 단순화했습니다.</small>
     </div></div>`;
   const labels=[...lab.querySelectorAll('[data-label]')];
   const lines=[...$('slLines').children];
@@ -98,9 +163,11 @@
       <div class="slLinks"><button type="button" data-related="${key}">관련 기업 보기</button>
       <button type="button" data-study="${a}|${b}">${a} · ${b} 비교</button></div>
       <small>공정별 기업 예시 · <a href="${url}" target="_blank" rel="noopener noreferrer">${ref} ↗</a></small>`;
-    if(scene===3&&i===1)$('slNext').textContent='HBM 안쪽 보기 ›';
-    else $('slNext').textContent=scene===3?'회로 형성부터 보기 ›':lessons[scene+1][0]+' ›';
-    $('slPrev').textContent='‹ '+lessons[(scene+3)%4][0];
+    const ix=order.indexOf(scene);
+    $('slNext').textContent=scene===3?(i===1?'HBM 안쪽 보기 ›':'처음부터 보기 ↺'):
+      (scene===10?'심화 · ':'다음 · ')+lessons[order[ix+1]][0]+' ›';
+    $('slPrev').hidden=ix===0;
+    if(ix)$('slPrev').textContent='‹ '+lessons[order[ix-1]][0];
     if(points)draw(points);
   }
   function still(){
@@ -115,9 +182,22 @@
     $('slRange').value=split*100;
     if(engine)engine.split(split);else still();
   }
-  function pick(i){
+  function pick(i,update=false){
     scene=i;
-    lab.querySelectorAll('[data-view]').forEach((b,j)=>on(b,j===i));
+    const step=route.findIndex(r=>r[1].includes(i));
+    const [title,views,flow]=route[step];
+    $('slStage').textContent=(step+1)+' / 8　'+title;
+    $('slFlow').textContent=i===2?'심화 · D램 여러 장 → 고대역폭 메모리':i===3?'심화 · GPU와 HBM → AI 패키지':flow;
+    lab.querySelectorAll('[data-fab]').forEach((b,j)=>on(b,j===step));
+    if($('slChoices').dataset.step!==String(step)){
+      $('slChoices').dataset.step=step;
+      $('slChoices').innerHTML=views.length===1?'':views.map(v=>
+        `<button type="button" data-view="${v}">${v===10?'기본 구조':lessons[v][0]}</button>`).join('');
+    }
+    lab.querySelectorAll('[data-view]').forEach(b=>on(b,+b.dataset.view===i));
+    const action=i===4?['좁게','넓게']:[1,2,3,10].includes(i)?['조립','분해']:['밀착','분리'];
+    $('slJoin').textContent=action[0];$('slOpen').textContent=action[1];
+    if(update&&location.hash!==hashes[i])history.replaceState(history.state,'',hashes[i]);
     points=null;focusPart(0);
     if(engine)engine.select(i);
     spacing(1);
@@ -126,7 +206,7 @@
   function fallback(){
     if(engine)engine.dispose();engine=null;
     lab.classList.remove('slLive');
-    $('slHelp').textContent='조립과 분해 그림에서 부품 이름을 눌러 보세요.';
+    $('slHelp').textContent='두 가지 그림에서 부품 이름을 눌러 보세요.';
     spacing(split);
   }
   function zoom(d){
@@ -141,7 +221,8 @@
   lab.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
-    if(d.view!==undefined)pick(+d.view);
+    if(d.fab!==undefined)pick(route[+d.fab][1][0],true);
+    else if(d.view!==undefined)pick(+d.view,true);
     else if(d.label!==undefined)focusPart(+d.label);
     else if(d.related)selectRole(d.related);
     else if(b.id==='slOpen')spacing(1);
@@ -153,7 +234,8 @@
       b.textContent=big?'원래 크기':'크게 보기';on(b,big);
       lab.scrollIntoView({block:'start'});
     }else if(b.id==='slNext'||b.id==='slPrev'){
-      pick((scene+(b.id==='slPrev'||scene===3&&part===1?3:1))%4);
+      const delta=b.id==='slPrev'||scene===3&&part===1?-1:1;
+      pick(order[(order.indexOf(scene)+delta+order.length)%order.length],true);
       lab.scrollIntoView({block:'start'});
     }
   });
@@ -189,9 +271,8 @@
     e.preventDefault();
   });
   new ResizeObserver(()=>{if(points)draw(points)}).observe(viewport);
-  const hashes=['#layers','#probe','#hbm','#package'];
   const requested=hashes.indexOf(location.hash);
-  pick(requested<0?3:requested);
+  pick(requested<0?4:requested);
   function gotoScene(){
     const next=hashes.indexOf(location.hash);
     if(next<0)return;
@@ -199,7 +280,7 @@
   }
   window.addEventListener('hashchange',gotoScene);
   if(requested>=0)lab.scrollIntoView({block:'start'});
-  import('./silicon.js?v=1').then(({mount})=>{
+  import('./silicon.js?v=2').then(({mount})=>{
     engine=mount(canvas,coords=>{
       if(!lab.classList.contains('slLive')){
         lab.classList.add('slLive');
