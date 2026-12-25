@@ -88,6 +88,7 @@ jobs:
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
           cp semi/chain.js semi/chain.css semi/catalog.js _site/semi/
           cp semi/lesson.css semi/lesson.js semi/accounts.js semi/firms.js _site/semi/
+          cp semi/viewer.css semi/viewer.js semi/silicon.js semi/three-lite.js semi/three-LICENSE.txt semi/chip-[0-3]-[01].webp _site/semi/
           mkdir -p _site/semi-etfs
           cp semi-etfs/index.html semi-etfs/table.js semi-etfs/data.json _site/semi-etfs/
           for route in robot robot-us chip-ip chip-security holdings; do

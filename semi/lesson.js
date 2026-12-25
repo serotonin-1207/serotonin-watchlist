@@ -238,6 +238,10 @@
     }
     chosen=[name,other];chapter=3;show(true);
   }
+  byId("siliconLab")?.addEventListener("click",e=>{
+    const pair=e.target.closest("[data-study]");
+    if(pair)pick(...pair.dataset.study.split("|"));
+  });
   byId("chipAtlas").addEventListener("click",e=>{
     const b=e.target.closest("[data-learn]");
     if(b)pick(b.dataset.learn);
