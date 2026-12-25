@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24 17:37",
+ "at": "2026-12-25 11:31",
  "markets": {
   "KR": {
    "date": "2026-12-24",
@@ -33,236 +33,286 @@
    ],
    "sectors": [
     {
-     "name": "자동차부품",
-     "count": 14,
-     "excess": 25.1,
+     "name": "사이버 보안",
+     "count": 20,
+     "excess": 71.7,
      "stocks": [
       {
-       "code": "004100",
-       "name": "태양금속",
-       "what": "자동차부품",
-       "close": 4305.0,
-       "high": 4425.0,
-       "month": 38,
+       "code": "263860",
+       "name": "지니언스",
+       "what": "소프트웨어",
+       "close": 75000.0,
+       "high": 78400.0,
+       "month": 86,
        "stage": 2,
-       "news": []
-      },
-      {
-       "code": "060980",
-       "name": "HL홀딩스",
-       "what": "자동차부품",
-       "close": 40100.0,
-       "high": 52800.0,
-       "month": 27,
-       "stage": 4,
-       "news": []
-      },
-      {
-       "code": "007340",
-       "name": "DN오토모티브",
-       "what": "자동차부품",
-       "close": 49900.0,
-       "high": 67500.0,
-       "month": 34,
-       "stage": 4,
        "news": [
         {
-         "title": "‘납 중독 논란’ DN오토모티브, 직원 역학조사·치료비 지원 등 노사...",
-         "url": "https://n.news.naver.com/mnews/article/032/0003490649",
-         "source": "경향신문",
-         "date": "12-22"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "전기장비",
-     "count": 9,
-     "excess": 28.0,
-     "stocks": [
-      {
-       "code": "006340",
-       "name": "대원전선",
-       "what": "전기장비",
-       "close": 11030.0,
-       "high": 20300.0,
-       "month": 54,
-       "stage": 4,
-       "news": []
-      },
-      {
-       "code": "010120",
-       "name": "LS ELECTRIC",
-       "what": "전기장비",
-       "close": 156100.0,
-       "high": 335000.0,
-       "month": 38,
-       "stage": 4,
-       "news": [
-        {
-         "title": "블룸에너지 타고 … LS일렉, 누적수주 5억弗 돌파",
-         "url": "https://n.news.naver.com/mnews/article/009/0005782473",
-         "source": "매일경제",
-         "date": "12-24"
-        },
-        {
-         "title": "LS일렉트릭, 100분기 연속 흑자·수주잔고 7조원 돌파…영업이익률 12...",
-         "url": "https://n.news.naver.com/mnews/article/088/0001046554",
-         "source": "매일신문",
-         "date": "12-17"
-        },
-        {
-         "title": "LS일렉트릭, 송·배전 패키지로 전력기기 3사 중 ‘이익 개선 1위’ “...",
-         "url": "https://n.news.naver.com/mnews/article/366/0001213948",
-         "source": "조선비즈",
-         "date": "12-24"
+         "title": "지니언스, 임원 인사...김규석 전무 승진 솔루션사업 총괄",
+         "url": "https://n.news.naver.com/mnews/article/092/0002449530",
+         "source": "지디넷코리아",
+         "date": "12-14"
         }
        ]
       },
       {
-       "code": "298040",
-       "name": "효성중공업",
-       "what": "전기장비",
-       "close": 2196000.0,
-       "high": 4742000.0,
-       "month": 36,
-       "stage": 4,
+       "code": "170790",
+       "name": "파이오링크",
+       "what": "통신장비",
+       "close": 25150.0,
+       "high": 26300.0,
+       "month": 125,
+       "stage": 2,
        "news": [
         {
-         "title": "효성중공업, 수주 부진 속 맞는 '단비'…2500억 계열사 일감",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095225",
-         "source": "블로터",
-         "date": "12-22"
-        },
-        {
-         "title": "효성중공업, 부패방지 국제표준 인증 획득",
-         "url": "https://n.news.naver.com/mnews/article/008/0005458877",
-         "source": "머니투데이",
-         "date": "12-22"
-        },
-        {
-         "title": "효성중공업, 美 JV 선수금 2조6000억…구리값 2만원은 변수",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095093",
-         "source": "블로터",
-         "date": "12-19"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "복합기업",
-     "count": 9,
-     "excess": 19.7,
-     "stocks": [
-      {
-       "code": "487570",
-       "name": "HS효성",
-       "what": "복합기업",
-       "close": 58200.0,
-       "high": 71300.0,
-       "month": 31,
-       "stage": 1,
-       "news": [
-        {
-         "title": "\"금메달이 인생 최종 목표는 아니다\"…HS효성 탄소섬유로 패럴림픽 향...",
-         "url": "https://n.news.naver.com/mnews/article/277/0005860537",
-         "source": "아시아경제",
-         "date": "12-24"
-        }
-       ]
-      },
-      {
-       "code": "004150",
-       "name": "한솔홀딩스",
-       "what": "복합기업",
-       "close": 3490.0,
-       "high": 4695.0,
-       "month": 21,
-       "stage": 4,
-       "news": [
-        {
-         "title": "BNK證 “한솔홀딩스, 자회사 실적 개선·저PBR 해소 기대…목표가 4500...",
-         "url": "https://n.news.naver.com/mnews/article/366/0001213780",
-         "source": "조선비즈",
-         "date": "12-24"
-        }
-       ]
-      },
-      {
-       "code": "004990",
-       "name": "롯데지주",
-       "what": "복합기업",
-       "close": 27150.0,
-       "high": 39600.0,
-       "month": 28,
-       "stage": 1,
-       "news": [
-        {
-         "title": "[저PBR 기업 승계 셈법]⑦ 롯데지주 승계 계산서, 시행령이 쥐었다",
-         "url": "https://n.news.naver.com/mnews/article/293/0000095291",
-         "source": "블로터",
-         "date": "12-23"
-        },
-        {
-         "title": "롯데지주, 송도 제1공장 준공…바이오로 기업가치 끌어올린다",
-         "url": "https://n.news.naver.com/mnews/article/119/0003167701",
-         "source": "데일리안",
-         "date": "12-17"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "화학",
-     "count": 8,
-     "excess": 20.7,
-     "stocks": [
-      {
-       "code": "027410",
-       "name": "BGF",
-       "what": "화학",
-       "close": 5830.0,
-       "high": 5860.0,
-       "month": 78,
-       "stage": 1,
-       "news": [
-        {
-         "title": "[저PBR 기업 승계 셈법] ① BGF 홍석조 남은 32%의 계산서",
-         "url": "https://n.news.naver.com/mnews/article/293/0000094590",
-         "source": "블로터",
-         "date": "12-10"
-        }
-       ]
-      },
-      {
-       "code": "000070",
-       "name": "삼양홀딩스",
-       "what": "화학",
-       "close": 63000.0,
-       "high": 75500.0,
-       "month": 27,
-       "stage": 1,
-       "news": [
-        {
-         "title": "삼양홀딩스, 배당기준일 '주총 이후'로 변경 [공시]",
-         "url": "https://n.news.naver.com/mnews/article/014/0005619319",
-         "source": "파이낸셜뉴스",
+         "title": "[人사이트] 조영철 파이오링크 대표 “사이버보안, 경영의 언어로 바...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003497239",
+         "source": "전자신문",
          "date": "12-15"
         }
        ]
       },
       {
-       "code": "051630",
-       "name": "진양화학",
-       "what": "화학",
-       "close": 6900.0,
-       "high": 9060.0,
-       "month": 31,
+       "code": "136540",
+       "name": "윈스테크넷",
+       "what": "소프트웨어",
+       "close": 27100.0,
+       "high": 29900.0,
+       "month": 118,
        "stage": 2,
        "news": []
+      }
+     ]
+    },
+    {
+     "name": "IT서비스",
+     "count": 15,
+     "excess": 50.8,
+     "stocks": [
+      {
+       "code": "052460",
+       "name": "아이크래프트",
+       "what": "IT서비스",
+       "close": 9330.0,
+       "high": 10770.0,
+       "month": 46,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "181710",
+       "name": "NHN",
+       "what": "IT서비스",
+       "close": 76900.0,
+       "high": 89100.0,
+       "month": 47,
+       "stage": 2,
+       "news": [
+        {
+         "title": "[2026 혁신상품] NHN와플랫 'AI 생활지원사'…스마트폰 하나로 재가 돌...",
+         "url": "https://n.news.naver.com/mnews/article/138/0002252845",
+         "source": "디지털데일리",
+         "date": "12-21"
+        },
+        {
+         "title": "월 결제한도 100만원으로 높였더니… NHN·네오위즈 웹보드게임 결제...",
+         "url": "https://n.news.naver.com/mnews/article/366/0001212405",
+         "source": "조선비즈",
+         "date": "12-17"
+        },
+        {
+         "title": "NHN 日 계열사 해킹 일파만파…고객사 34곳 넘어 재위탁 피해까지",
+         "url": "https://n.news.naver.com/mnews/article/011/0004693524",
+         "source": "서울경제",
+         "date": "12-16"
+        }
+       ]
+      },
+      {
+       "code": "294570",
+       "name": "쿠콘",
+       "what": "IT서비스",
+       "close": 31800.0,
+       "high": 39850.0,
+       "month": 73,
+       "stage": 1,
+       "news": [
+        {
+         "title": "쿠콘, 내년 역대 최대 실적 넘본다…“매출 820억·영업익 220억 전망”",
+         "url": "https://n.news.naver.com/mnews/article/016/0002738525",
+         "source": "헤럴드경제",
+         "date": "12-17"
+        },
+        {
+         "title": "지역화폐 관련주 일제히 강세…쿠콘 급등 [애프터마켓 리뷰]",
+         "url": "https://n.news.naver.com/mnews/article/374/0000549613",
+         "source": "SBS Biz",
+         "date": "12-16"
+        },
+        {
+         "title": "쿠콘·메타리치·한자산홀딩스, 보험 상담 업무에 금융 마이데이터 접...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499026",
+         "source": "전자신문",
+         "date": "12-21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "소프트웨어",
+     "count": 10,
+     "excess": 48.4,
+     "stocks": [
+      {
+       "code": "208350",
+       "name": "지란지교시큐리티",
+       "what": "소프트웨어",
+       "close": 3820.0,
+       "high": 4397.0,
+       "month": 58,
+       "stage": 1,
+       "news": [
+        {
+         "title": "'3분기 누적 흑자전환' 지란지교시큐리티, 배당 카드 꺼냈다",
+         "url": "https://n.news.naver.com/mnews/article/293/0000094990",
+         "source": "블로터",
+         "date": "12-17"
+        },
+        {
+         "title": "지란지교시큐리티, PQC 인증시스템 출시…양자전환 사업 본격화",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499129",
+         "source": "전자신문",
+         "date": "12-21"
+        },
+        {
+         "title": "지란지교시큐리티, 20억원 규모 자사주 소각…영업이익 20% 배당",
+         "url": "https://n.news.naver.com/mnews/article/030/0003497336",
+         "source": "전자신문",
+         "date": "12-15"
+        }
+       ]
+      },
+      {
+       "code": "053580",
+       "name": "웹케시",
+       "what": "소프트웨어",
+       "close": 8660.0,
+       "high": 10680.0,
+       "month": 51,
+       "stage": 4,
+       "news": [
+        {
+         "title": "[2026 하반기 혁신상품 대상]웹케시, 지능형 RDB 커넥터 '오페리아(OPE...",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499322",
+         "source": "전자신문",
+         "date": "12-21"
+        },
+        {
+         "title": "웹케시, 경리나라 AX 체험단 발대식 개최",
+         "url": "https://n.news.naver.com/mnews/article/366/0001213101",
+         "source": "조선비즈",
+         "date": "12-21"
+        },
+        {
+         "title": "웹케시 주가, 14%대↑... 지역화폐 확대 기대감",
+         "url": "https://n.news.naver.com/mnews/article/008/0005455967",
+         "source": "머니투데이",
+         "date": "12-16"
+        }
+       ]
+      },
+      {
+       "code": "030520",
+       "name": "한컴",
+       "what": "소프트웨어",
+       "close": 20850.0,
+       "high": 26750.0,
+       "month": 61,
+       "stage": 1,
+       "news": [
+        {
+         "title": "한컴, 잉여현금 45% 이상 주주환원…2030년 매출 1조 목표",
+         "url": "https://n.news.naver.com/mnews/article/018/0006429465",
+         "source": "이데일리",
+         "date": "12-22"
+        },
+        {
+         "title": "[한컴2030]② 매출 1조원 향한 승부수는 M&A",
+         "url": "https://n.news.naver.com/mnews/article/293/0000095234",
+         "source": "블로터",
+         "date": "12-22"
+        },
+        {
+         "title": "한컴이 만든 AI 직원 '노마디안' 미국서 출시",
+         "url": "https://n.news.naver.com/mnews/article/015/0005368063",
+         "source": "한국경제",
+         "date": "12-21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "생명과학도구및서비스",
+     "count": 9,
+     "excess": 66.0,
+     "stocks": [
+      {
+       "code": "340450",
+       "name": "지씨지놈",
+       "what": "생명과학 도구",
+       "close": 14270.0,
+       "high": 16470.0,
+       "month": 77,
+       "stage": 2,
+       "news": [
+        {
+         "title": "지씨지놈, 유전자 검사로 성장판 확대…日 진출·美 액체생검 주목",
+         "url": "https://n.news.naver.com/mnews/article/014/0005622069",
+         "source": "파이낸셜뉴스",
+         "date": "12-21"
+        },
+        {
+         "title": "지씨지놈, 국내서 키운 암 검사로 日·美 공략 …해외 진출로 성장 확...",
+         "url": "https://n.news.naver.com/mnews/article/011/0004692838",
+         "source": "서울경제",
+         "date": "12-15"
+        }
+       ]
+      },
+      {
+       "code": "950200",
+       "name": "소마젠",
+       "what": "생명과학 도구",
+       "close": 4030.0,
+       "high": 4690.0,
+       "month": 65,
+       "stage": 4,
+       "news": [
+        {
+         "title": "말보다 성과로 증명했다…GC메디아이·소마젠·이엔셀 ↑[바이오맥짚...",
+         "url": "https://n.news.naver.com/mnews/article/018/0006427372",
+         "source": "이데일리",
+         "date": "12-18"
+        }
+       ]
+      },
+      {
+       "code": "038290",
+       "name": "마크로젠",
+       "what": "생명과학 도구",
+       "close": 19460.0,
+       "high": 23400.0,
+       "month": 71,
+       "stage": 1,
+       "news": [
+        {
+         "title": "[ET특징주] 24일부터 '비대면 진료' 정식 시행…마크로젠 등 급등",
+         "url": "https://n.news.naver.com/mnews/article/030/0003499137",
+         "source": "전자신문",
+         "date": "12-21"
+        }
+       ]
       }
      ]
     }
@@ -413,5 +463,7 @@
    ]
   }
  },
- "kept": []
+ "kept": [
+  "미국"
+ ]
 }
