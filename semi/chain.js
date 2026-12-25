@@ -54,6 +54,7 @@
       <div class="ccRow" id="ccCustomers">${["전체","삼성전자","SK하이닉스","엔비디아","TSMC","마이크론","인텔"].map(name=>`<button type="button" data-customer="${name}">${name}</button>`).join("")}</div>
       <p>화살표는 공개된 공급 방향, ↔는 협력 관계입니다. 과거 사례로 현재 계약 규모나 독점 공급을 추정하지 않습니다.</p>
       <div id="ccCases"></div>
+      <p>거래소 원문이 늦게 열리면 <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer">전자공시시스템 ↗</a>에서 회사명과 표시된 제출일로 조회하세요.</p>
     </details>
     <section id="ccMap" aria-label="공정별 기업 찾기">
       <div class="ccHead"><h2>공정별 기업</h2><small>${stages.length}개 분야 · ${groups.length}개 역할 · ${count(groups)}개사</small>
