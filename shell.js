@@ -108,8 +108,9 @@
     ["차기 주도주 발굴","discover/", "M4 20L19 5 M9 5h10v10 M4 5v4 M2 7h4",[]],
     ["매크로","macro/", "M2 12h20 M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M12 2q-9 10 0 20q9-10 0-20",[]],
     ["시장 흐름","", "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",[["반등 확인일(FTD) 기록","app/#ftd"],["공포·변동성","app/#fear"],["비트코인","app/#btc"],["급등 후 회복 기간","cycle/"]]],
-    ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["지주사","holdings/"],["반도체 종목","semi/"],["반도체 ETF","semi-etfs/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["화장품 세부 업종","keunyong/#beauty"]]],
+    ["섹터·테마","","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",[["섹터 등락 순위","#sector"],["상승 추세 종목 비율","#breadth"],["업종별 주도주","lead/"],["지주사","holdings/"],["반도체 종목","semi/#title"],["반도체 ETF","semi-etfs/"],["반도체 IP","chip-ip/"],["보안반도체","chip-security/"],["화장품 세부 업종","keunyong/#beauty"]]],
     ["로봇","robot/", "M12 3v4M5 7h14v13H5zM2 11v5M22 11v5M9 12v1M15 12v1M9 17h6",[]],
+    ["반도체","semi/","M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22",[]],
     ["지주사","holdings/", "M3 21h18M5 21V4h10v17M15 10h4v11M9 8h2M9 12h2M9 16h2",[]],
     ["모의투자","","M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M11 12v2h2v-2",[["모의계좌 현황","app/#accounts"],["모의 매매 기록","app/#fills"]]],
     ["미국 지수 투자","app/#usindex","M3 20h18 M4 15l5-5 4 3 6-8 M15 5h4v4",[]],
@@ -123,13 +124,13 @@
   const guideActive=route==="guide"?' aria-current="page"':"";
   const nav=document.createElement("div");nav.id="serobar";
   nav.innerHTML=`<div class="serobarMain"><a class="logo" href="${base.href}">${brandIcon}주도주 레이더</a><nav aria-label="빠른 이동">${groups.map(([label,path,d,links],i)=>{
-    const current=links.length?route!=="holdings"&&links.some(([,p])=>p===(route==="app"?appPath():route+"/")):
+    const current=links.length?!["holdings","semi"].includes(route)&&links.some(([,p])=>p===(route==="app"?appPath():route+"/")):
       path.includes("#")?route==="app"&&path===appPath():route===path.split("/")[0];
     const a=icon(d)+(path==="discover/"?'<span>차기 주도주<span class="wideLabel"> 발굴</span></span>':
       path==="app/#usindex"?'<span>미국 지수<span class="wideLabel"> 투자</span></span>':
       label==="가치투자 전략"?'<span>가치투자<span class="wideLabel"> 전략</span></span>':label);
     return links.length?`<button type="button" data-menu="${i}" aria-controls="subnav" aria-expanded="false" class="${current?"here":""}">${a}</button>`:`<a href="${url(path)}"${path.includes("#")?` data-app-route="${path}" aria-label="${label}"`:""} class="${current?"here":""}${path==="guide/"?" guideTab":""}"${current?' aria-current="page"':""}>${a}</a>`
-  }).join("")}</nav><a href="${url("robot/")}" class="mobileRobot${route==="robot"?" here":""}"${route==="robot"?' aria-current="page"':""}>로봇</a><a href="${url("holdings/")}" class="mobileHoldings${route==="holdings"?" here":""}"${route==="holdings"?' aria-current="page"':""}>지주사</a><a href="${url("macro/")}" class="mobileMacro${route==="macro"?" here":""}"${route==="macro"?' aria-current="page"':""}>매크로</a><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" type="button" aria-label="화면 색상" aria-haspopup="dialog" aria-controls="schemeDialog" title="화면 색상">${icon("M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H17a4 4 0 0 0 4-4 9 9 0 0 0-9-8.8z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01 M17.5 11h.01", "currentColor", 2)}<span>색상</span></button></div><div id="subnav" role="navigation" hidden></div>`;
+  }).join("")}</nav><a href="${url("robot/")}" class="mobileRobot${route==="robot"?" here":""}"${route==="robot"?' aria-current="page"':""}>로봇</a><a href="${url("semi/")}" class="mobileSemi${route==="semi"?" here":""}"${route==="semi"?' aria-current="page"':""}>반도체</a><a href="${url("holdings/")}" class="mobileHoldings${route==="holdings"?" here":""}"${route==="holdings"?' aria-current="page"':""}>지주사</a><a href="${url("macro/")}" class="mobileMacro${route==="macro"?" here":""}"${route==="macro"?' aria-current="page"':""}>매크로</a><a href="${url("guide/")}" class="mobileGuide${route==="guide"?" here":""}"${guideActive}>${icon(guideIcon)}이용 가이드</a><button id="scheme" type="button" aria-label="화면 색상" aria-haspopup="dialog" aria-controls="schemeDialog" title="화면 색상">${icon("M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H17a4 4 0 0 0 4-4 9 9 0 0 0-9-8.8z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01 M17.5 11h.01", "currentColor", 2)}<span>색상</span></button></div><div id="subnav" role="navigation" hidden></div>`;
   nav.querySelector("#subnav").insertAdjacentHTML("beforebegin",
     '<div class="siteCredit"><span>사이트 제작 이은호</span><a href="mailto:serotonin.1207@gmail.com">serotonin.1207@gmail.com</a></div>');
   document.body.prepend(nav);document.body.classList.add("serosite");
@@ -194,7 +195,7 @@
   }
   const scheme=nav.querySelector("#scheme");
   const refresh=document.querySelector(".reload");
-  if(route==="semi"&&refresh){refresh.textContent="새로고침";scheme.before(refresh)}
+  if(route==="semi"&&refresh){refresh.textContent="새로고침";document.querySelector("#semiTools")?.append(refresh)}
   const dialog=document.createElement("dialog");
   dialog.id="schemeDialog";
   dialog.setAttribute("aria-labelledby","schemeTitle");

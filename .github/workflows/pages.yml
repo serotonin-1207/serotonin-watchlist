@@ -86,6 +86,7 @@ jobs:
           cp app/us-market.* _site/app/
           cp app/lib/lightweight-charts.js app/lib/lightweight-charts.LICENSE.txt _site/app/lib/
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
+          cp semi/chain.js semi/chain.css semi/catalog.js _site/semi/
           mkdir -p _site/semi-etfs
           cp semi-etfs/index.html semi-etfs/table.js semi-etfs/data.json _site/semi-etfs/
           for route in robot robot-us chip-ip chip-security holdings; do
@@ -101,7 +102,7 @@ jobs:
           done
           find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=robot-1@g; s@stock-risk[.]js"@stock-risk.js?v=robot-1"@g' {} +
           python -c "from build import install_assets; install_assets('_site')"
-          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.](js|css)|stock-risk[.]js)([?]v=[A-Za-z0-9.-]+)?"@\1?v=leader-badge-1"@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.](js|css)|stock-risk[.]js)([?]v=[A-Za-z0-9.-]+)?"@\1?v=semi-chain-1"@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

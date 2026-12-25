@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>감시 종목</title>
+<title>반도체 · 주도주 레이더</title>
+<link rel="stylesheet" href="chain.css?v=1">
+<script defer src="catalog.js?v=1"></script>
+<script defer src="chain.js?v=1"></script>
 <meta name="theme-color" content="#8a5a14">
 <link rel="stylesheet" href="../valuation.css">
 <style>
@@ -136,12 +139,19 @@
 <body>
 <header>
   <nav class="pages"><a href="../watch/">📈 감시 종목</a><a href="../app/">📱 모의운용</a><a href="../app/#ftd">📊 FTD</a><a href="../app/#btc">₿ 비트코인</a><a href="../app/#fear">😨 공포·변동성</a><a href="../scalp/">⚡ 스캘핑</a><a href="../lead/">🔥 주도주</a><a href="../find/">🔍 종목 판단</a><a href="../rules/">📋 매매 기준</a><a href="../cycle/">⏳ 상승 주기</a><b>반도체</b><a href="../chip-ip/">반도체 IP</a><a href="../chip-security/">보안반도체</a><a href="../robot/">로봇</a></nav>
-  <h1 id="title">감시 종목</h1>
-  <p><a href="../semi-etfs/">반도체 ETF 수익률과 추세 비교 →</a></p>
+  <section id="chipChain" aria-label="반도체 밸류체인">
+    <div id="semiTools">
+      <h1>반도체 밸류체인</h1>
+      <a href="#title">종목 차트 ↓</a><a href="../semi-etfs/">ETF 비교</a>
+      <a href="../chip-ip/">설계 IP</a><a href="../chip-security/">보안반도체</a>
+    </div>
+    <div id="chipAtlas">공정별 기업 지도를 불러오는 중입니다. <a href="#title">종목 차트 보기</a></div>
+  </section>
+  <h2 id="title">반도체 ETF 구성 종목</h2>
   <div class="sub" id="when"></div>
   <div class="tabs" id="mk"></div>
   <section class="odds" id="odds" hidden></section>
-  <details class="guide" id="guide" open>
+  <details class="guide" id="guide">
     <summary>ℹ️ 보는 법 · 주가의 4단계 (누르면 접힘)</summary>
     <h4>주가의 4단계 (와인스타인)</h4>
     <svg class="cycle" viewBox="0 0 400 168" role="img" aria-label="주가는 1단계 바닥, 2단계 상승, 3단계 천장, 4단계 하락 순서로 돕니다">
@@ -200,7 +210,7 @@ document.getElementById("reload").onclick = (e) => {
 let D = /*DATA*/null, O = null;
 // 보는 법은 접어 두면 다음에도 접힌 채로.
 const guideBox = document.getElementById("guide");
-guideBox.open = localStorage.getItem("guide") !== "closed";
+guideBox.open = localStorage.getItem("guide") === "open";
 guideBox.ontoggle = () => localStorage.setItem("guide", guideBox.open ? "open" : "closed");
 const STAGE_ORDER = { 2: 0, 1: 1, 3: 2, 4: 3 };
 const FOCUS_GROUP = "★ 다음 장에 볼 주도주";

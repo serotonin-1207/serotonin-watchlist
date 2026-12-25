@@ -1,0 +1,99 @@
+#chipChain{container-type:inline-size;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;font-size:14px;margin-bottom:24px}
+#chipChain :is(h1,h2,h3,p){margin:0;color:inherit}
+#chipChain :is(h1,h2){font-size:20px;letter-spacing:-.6px}
+#chipChain :is(button,input,select),#semiTools a{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;padding:6px 10px;min-height:36px;font-size:13px}
+#chipChain :is(button,select,summary){cursor:pointer}
+#chipChain a{color:var(--accent);text-underline-offset:3px}
+#chipChain button:is(:hover,[aria-pressed=true]),#semiTools a:hover,#chipChain a.ccFirm:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+#chipChain #ccProducts [aria-pressed=true],#chipChain #ccStages [aria-pressed=true]{background:var(--accent-fill,#2058c0);color:var(--accent-text,#fff);border-color:transparent}
+#chipChain :is(small,.ccNote,.ccLinks){color:var(--sub);font-size:12px}
+#chipChain #ccStages [aria-pressed=true] small{color:inherit}
+#semiTools,.ccRow,.ccHead,.ccFlow,.ccCaption{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#semiTools{margin-bottom:14px}
+#semiTools h1{margin-right:auto}
+#semiTools a{font-weight:600;text-decoration:none}
+#semiTools .reload{position:static;box-shadow:none;margin:0;z-index:auto}
+#title,#ccMap{scroll-margin-top:calc(var(--serobar-height,98px) + 10px)}
+#title{color:var(--text);font-size:20px;margin:16px 0 6px}
+body:has(#chipChain) #mask{z-index:150}
+.ccHero{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.ccPaths{padding:16px;align-self:center}
+.ccArt{width:100%;align-self:center;position:relative;aspect-ratio:360/263;background:radial-gradient(ellipse at 48% 45%,#204b69,#0c1e32 78%);box-shadow:0 0 0 500px #0c1e32;clip-path:inset(-500px 0)}
+#chipChain .ccArt svg{height:100%;width:100%;margin:0;display:block;background-image:linear-gradient(#95cfe710 1px,transparent 1px),linear-gradient(90deg,#95cfe710 1px,transparent 1px);background-size:22px 22px}
+#chipChain .ccArt button{position:absolute;min-height:32px;padding:4px 7px;color:#e6f4ff;border:1px solid #568099;background:#122e44;line-height:1.3;font-size:clamp(11px,1.32cqi,14px)}
+#chipChain .ccArt button:is(:hover,[aria-pressed=true]){background:#135355;color:#c6fff3;border-color:#51eed4}
+#chipChain .ccArt small{position:absolute;left:4%;bottom:5%;font-size:11px;color:#bae4ff}
+#chipChain #ccProducts button{padding:6px 9px;font-weight:650}
+#chipChain #ccRoute p{margin:10px 0;font-size:14px}
+#chipChain .ccFlow{gap:3px;color:var(--sub)}
+#chipChain .ccFlow button{background:var(--soft);color:var(--accent);padding:4px 6px;font-size:12px;font-weight:650}
+.ccCaption{font-size:13px;margin:14px 0 5px;font-weight:bold}
+.ccCaption small{margin-left:auto;font-weight:400}
+.ccPaths details{border-top:1px solid var(--line);font-size:13px}
+.ccPaths summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:37px;font-weight:600}
+.ccPaths summary::-webkit-details-marker{display:none}
+.ccPaths summary span{background:var(--soft);color:var(--accent);font-size:11px;flex:none;padding:2px 5px;border-radius:4px}
+.ccPaths summary:after{content:"＋";margin-left:auto;color:var(--sub)}
+.ccPaths [open] summary:after{content:"−"}
+#chipChain .ccPaths details p{font-size:13px;margin:0 0 10px;color:var(--sub)}
+#ccMap{margin-top:20px}
+.ccHead{margin:10px 0;gap:6px 10px}
+#chipChain .ccHead input{margin-left:auto;min-width:0;width:225px}
+#chipChain .ccHead input::placeholder{color:var(--sub)}
+#ccStages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#chipChain #ccStages button{padding:7px 2px;font-weight:650}
+#ccStages small{display:block;font-weight:500}
+#ccStatus{margin-right:auto;font-weight:650}
+.ccIntro{background:var(--soft);padding:12px 14px;border-left:3px solid var(--accent);border-radius:6px}
+.ccIntro b{color:var(--accent);margin-right:6px}
+.ccIntro div{margin-top:4px;font-size:13px}
+#ccRows article{margin:16px 0}
+#ccRows h3{font-size:16px}
+#ccRows article p{font-size:13px;color:var(--sub);margin:4px 0 10px}
+.ccGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+#chipChain .ccFirm{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;color:var(--text);position:relative}
+.ccFirm div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-bottom:4px}
+.ccFirm strong{font-size:15px}
+.ccFirm span{display:block;font-size:13px;color:var(--sub)}
+.ccFirm i{position:absolute;right:9px;top:13px;font-size:12px;color:var(--accent);font-style:normal}
+a.ccFirm div{padding-right:36px}
+#chipChain .ccLinks{gap:6px 13px;margin:0 0 16px}
+#chipChain .ccNote{border-bottom:1px solid var(--line);padding-bottom:16px}
+@container (max-width: 790px){
+  .ccHero{grid-template-columns:1fr}
+  .ccArt{max-width:425px;justify-self:center;clip-path:inset(0 -500px)}
+  .ccPaths{padding:12px}
+  #ccStages{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #semiTools h1{width:100%}
+  .ccHead small{flex:1 1 55%}
+  #chipChain .ccHead input{flex:1 1 50%;font-size:16px}
+  #chipChain #ccStages button{font-size:12px}
+}
+@container (max-width: 490px){
+  #semiTools{gap:4px}
+  #chipChain #semiTools :is(a,button),#chipChain #ccProducts button{font-size:12px;padding:5px 6px}
+  #chipChain .ccArt button{padding:3px;min-height:29px}
+  #chipChain .ccArt small{font-size:10px}
+  .ccHead{gap:6px}
+  #ccStages{gap:4px}
+  #chipChain #ccStages button{font-size:11.5px;letter-spacing:-.45px}
+  #chipChain .ccHead :is(select,button){font-size:12px;padding:6px}
+  #chipChain .ccHead input{padding:6px;font-size:16px}
+  .ccGrid{gap:6px}
+  #chipChain .ccFirm{padding:9px 11px}
+  #ccRows article p{font-size:14px}
+  #chipChain .ccNote{font-size:12px}
+}
+
+.ccEvidence{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.ccEvidence summary{font-weight:650}
+#ccCustomers{margin:10px 0}
+#chipChain .ccEvidence p{font-size:13px;color:var(--sub);margin:5px 0}
+#ccCases>div{padding:10px 0 4px;border-top:1px solid var(--line)}
+@container (max-width:490px){
+  #ccProducts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #chipChain #ccProducts button{padding-inline:2px}
+  #chipChain .ccArt button:last-of-type{left:auto!important;right:1%}
+  #semiTools h1{width:auto;flex:1 1 65%;order:-2}
+  #semiTools .reload{order:-1}
+}

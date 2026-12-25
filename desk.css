@@ -55,7 +55,7 @@ html[data-sero=dark][data-sero-palette]{
 #serobar nav{display:flex;gap:3px;color:#c7d4e9;background:var(--nav-bg,#101e37);align-items:center;position:static;width:auto;margin:0;padding:0;border:0}
 #serobar nav a,#serobar nav button{padding-inline:8px}
 #serobar .here,#serobar button:hover,#serobar a:hover,#serobar button[aria-expanded=true]{color:#fff;background:var(--nav-hover,#284468)}
-#serobar .mobileGuide,#serobar .mobileMacro,#serobar .mobileHoldings,#serobar .mobileRobot{display:none}
+#serobar .mobileGuide,#serobar .mobileMacro,#serobar .mobileHoldings,#serobar .mobileSemi,#serobar .mobileRobot{display:none}
 #serobar #scheme{margin-left:auto;flex:none;padding-inline:8px;min-width:40px}
 #serobar .siteCredit{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:6px;padding:0 12px;color:#c7d4e9;border-top:1px solid var(--nav-line,#304464);font-size:12px;font-weight:500}
 #serobar .siteCredit a{min-height:32px;padding-inline:3px;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
@@ -430,14 +430,14 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   .watchdesk #deskTools,.watchdesk .deskHead{padding-inline:12px}
   .watchdesk #deskTools{top:48px}
   #serobar .serobarMain{height:48px;padding:0 12px;gap:6px}
-  #serobar nav .guideTab,#serobar nav a[href$="/robot/"],#serobar nav a[href$="/macro/"],#serobar nav a[href$="/holdings/"]{display:none}
-  #serobar .mobileRobot,#serobar .mobileHoldings,#serobar .mobileMacro{display:inline-flex;font-size:12px;padding:0 5px}
+  #serobar nav .guideTab,#serobar nav a[href$="/semi/"],#serobar nav a[href$="/robot/"],#serobar nav a[href$="/macro/"],#serobar nav a[href$="/holdings/"]{display:none}
+  #serobar .mobileSemi,#serobar .mobileRobot,#serobar .mobileHoldings,#serobar .mobileMacro{display:inline-flex;font-size:12px;padding:0 5px}
   #serobar .mobileRobot{margin-left:auto}
   #serobar .mobileGuide{display:inline-flex;margin-left:0;padding:0 7px;font-size:12px;gap:4px}
   #serobar .mobileGuide svg{width:16px;height:16px}
   #serobar #scheme{margin-left:0}
   #serobar .logo{font-size:18px}
-  #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;width:100%;border-top:1px solid var(--nav-line,#304464)}
+  #serobar nav{position:fixed;inset:auto 0 0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:105;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;width:100%;border-top:1px solid var(--nav-line,#304464)}
   #serobar nav a,#serobar nav button{font-size:10.5px;flex-direction:column;gap:5px;padding:5px 1px;min-height:50px;width:100%;border-radius:9px;white-space:normal;text-align:center;line-height:1.15}
   #subnav{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom));padding:4px;border:1px solid var(--nav-line,#304464);border-radius:12px;box-shadow:0 12px 32px #030c2133;z-index:111}
   .serosite{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
@@ -510,7 +510,7 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #serobar #scheme{min-width:30px;padding-inline:4px}
   #serobar .logo{font-size:14px;gap:3px;padding-inline:1px}
   #serobar .logo svg{width:21px}
-  #serobar .mobileRobot,#serobar .mobileHoldings,#serobar .mobileMacro,#serobar .mobileGuide{padding-inline:2px;font-size:11px}
+  #serobar .mobileSemi,#serobar .mobileRobot,#serobar .mobileHoldings,#serobar .mobileMacro,#serobar .mobileGuide{padding-inline:2px;font-size:11px}
 }
 @media(max-width:380px){
   #compare .bt-row{grid-template-columns:1.2fr .88fr 1fr 1fr}
@@ -577,3 +577,28 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
 .davFade small{color:var(--sub);font-size:11px}
 .lifeFade{font-size:12px;font-weight:700}
 .lifeFade.danger{--flag:#ef4444}
+
+@media(max-width:550px){
+  #serobar .mobileGuide svg,#serobar #scheme span{display:none}
+  #serobar .serobarMain{gap:1px;padding-inline:4px}
+  #serobar .logo{font-size:14px;gap:3px}
+  #serobar .logo svg{width:20px}
+  #serobar :is(.mobileSemi,.mobileRobot,.mobileHoldings,.mobileGuide,.mobileMacro){padding-inline:3px;font-size:11px}
+  #serobar #scheme{min-width:28px;padding-inline:3px}
+}
+@media(max-width:365px){
+  #serobar .serobarMain{display:grid;grid-template-columns:repeat(5,1fr);height:auto;padding:0 6px}
+  #serobar .logo{grid-column:1/5}
+  #serobar .mobileRobot{margin:0}
+  #serobar #scheme{justify-self:end}
+  #serobar .logo{flex:1 0 72%;justify-content:start;min-height:32px}
+  #serobar #scheme{order:1;min-height:32px}
+  #serobar :is(.mobileSemi,.mobileRobot,.mobileHoldings,.mobileGuide,.mobileMacro){order:2;flex:1;min-height:34px;font-size:12px}
+}
+@media(min-width:921px) and (max-width:1800px){#serobar nav svg{display:none}}
+@media(min-width:921px) and (max-width:1140px){
+  #serobar .serobarMain{gap:4px;padding-inline:6px}
+  #serobar .logo{font-size:16px}
+  #serobar nav{gap:0}
+  #serobar nav a,#serobar nav button{font-size:11px;padding-inline:2px}
+}
