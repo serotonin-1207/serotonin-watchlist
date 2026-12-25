@@ -418,10 +418,174 @@ export function mount(canvas,report,onLoss){
     body.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     scene.remove(body);
   }
-  function select(i){
+  // Process playback uses the same model as the exploded view. Recompute every
+  // transform from normalized time so scrubbing in either direction is reversible.
+  let motion=null;
+  function prepareMotion(i){
+    const parts=id=>body.children.filter(o=>o.userData.part===id);
+    const [a,b,c,d]=[0,1,2,3].map(id=>parts(id)[0]);
+    const red=material(0xff374f,.1,.37);
+    const mint=material(0x29f1ba,.2,.33);
+    const interval=(t,l,r)=>Math.min(1,Math.max(0,(t-l)/(r-l)));
+    const ease=(t,l,r)=>{const v=interval(t,l,r);return v*v*(3-2*v)};
+    const grow=(obj,s)=>{obj.visible=s>0;obj.scale.y=Math.max(.0001,s)};
+    const mark=(o,bad,ok)=>{o.material=bad?red:ok};
+    if(i===4){
+      // Wires move across the cylinder. The end slice separates before polishing.
+      const wires=b.children.filter((_,k)=>k%2);
+      const face=d.children[1],polish=face.material;
+      const chip=plate(d,.028,.36,.36,.052,.25,1.61,red,.008);
+      chip.rotation.x=.35;
+      return (t,bad)=>{
+        const cut=ease(t,.06,.43),move=ease(t,.43,.82);
+        for(const wire of wires){
+          wire.rotation.x=0;wire.position.z=2.08-4.16*cut;
+          wire.visible=t<.51;
+        }
+        c.position.x=.693+move*.88;
+        d.position.x=.85+move*2.77;
+        face.material=t<.8?c.children[0].material:polish;
+        chip.visible=bad;
+      };
+    }
+    if(i===5){
+      const patch=disk(c,.48,.02,-.78,.106,1,red);
+      return (t,bad)=>{
+        const s=ease(t,.19,.9);
+        a.position.y=1.9-1.48*ease(t,.02,.75);
+        a.scale.y=1-.93*ease(t,.59,.83);a.visible=t<.84;
+        grow(c,s);c.position.y=-.145+.09*s;
+        patch.visible=bad;
+      };
+    }
+    if(i===6){
+      const coating=plate(body,5.92,.182,3.98,0,.04,0,resist,.008);
+      return (t,bad)=>{
+        const developed=ease(t,.58,.89);
+        grow(coating,1-developed);coating.position.y=-.051+.091*(1-developed);
+        a.position.y=2.04;
+        a.visible=t<.61;
+        b.visible=t>.22&&t<.58;b.position.y=1.055;
+        for(const ray of b.children)ray.scale.y=2.34;
+        c.position.x=bad?.26:0;
+        for(const bar of c.children)mark(bar,bad,resist);
+      };
+    }
+    if(i===0){
+      const copper=plate(body,5.92,.378,3.98,0,.131,0,cu,.008);
+      const bridge=plate(body,.35,.34,.65,0,.111,1.59,red,.01);
+      return (t,bad)=>{
+        const left=1-ease(t,.1,.69);
+        grow(copper,left);copper.position.y=-.058+.189*left;
+        const mask=1-ease(t,.71,.94);
+        grow(a,mask);a.position.y=.32+.09*mask;
+        bridge.visible=bad;
+      };
+    }
+    if(i===7){
+      // Coat the top, sidewalls and bottom relative to their own contact planes.
+      const surfaces=b.children.map(o=>[o,o.position.clone()]);
+      return (t,bad)=>{
+        const f=ease(t,.12,.94);
+        a.position.y=1.83-1.29*ease(t,0,.8);a.visible=t<.85;
+        a.scale.y=1-.99*ease(t,.58,.86);
+        surfaces.forEach(([o,v])=>{
+          const wall=v.y<0&&v.y>-.1;
+          const axis=wall?'x':'y';
+          const sign=wall?Math.sign(v.x-1.2*Math.round(v.x/1.2)):1;
+          const defect=bad&&v.y<-.1;
+          const ratio=defect?.15:f;
+          o.scale[axis]=Math.max(.001,ratio);o.visible=ratio>0;
+          o.position[axis]=v[axis]-.045*sign*(1-ratio);
+          mark(o,defect,oxide);
+        });
+      };
+    }
+    if(i===8){
+      return (t,bad)=>{
+        const f=ease(t,.25,.87);
+        a.position.y=1.97-1.96*ease(t,.06,.68);a.visible=t<.69;
+        b.visible=t<.97;grow(b,1-ease(t,.79,.97));
+        b.position.y=.032+.175*b.scale.y;
+        const s=f*(bad?.24:1);
+        grow(c,s);c.position.y=.028-.288*s;
+        for(const o of c.children)if(!o.isInstancedMesh)mark(o,bad,material(0x179e93,.18,.27));
+      };
+    }
+    if(i===9){
+      // Show the exposed metal path with its surrounding dielectric omitted.
+      const gap=disk(body,.185,.21,1.6,-.191,.74,red);
+      const via=b.children[0];
+      const missing=grid(7,5,.8,.74,0,(x,z)=>(x+z)%3===0||x===5&&z===3)
+        .findIndex(([x,,z])=>x===1.6&&z===.74);
+      const pose=new T.Matrix4();via.getMatrixAt(missing,pose);
+      return (t,bad)=>{
+        const h=ease(t,.24,.63);
+        grow(b,h);b.position.y=-.296+.304*h;
+        const width=ease(t,.62,.94);
+        a.visible=width>0;a.scale.x=Math.max(.0001,width);a.position.x=-2.84*(1-width);
+        gap.visible=bad;
+        via.setMatrixAt(missing,bad?new T.Matrix4().makeScale(0,0,0):pose);
+        via.instanceMatrix.needsUpdate=true;
+      };
+    }
+    if(i===1){
+      const results=group(body,3,0,-.63,0);
+      const checks=grid(10,10,.44,.44,0,(x,z)=>(x-4.5)**2+(z-4.5)**2<23);
+      for(const [x,,z] of checks)plate(results,.35,.02,.35,x,0,z,mint,.005);
+      return (t,bad)=>{
+        const lift=1-ease(t,.08,.42)+ease(t,.62,.92);
+        a.position.y=.29+1.58*lift;b.position.y=.052+1.58*lift;
+        c.position.y=-.158+1.58*lift;
+        const n=checks.length*interval(t,.44,.78);
+        results.children.forEach((o,j)=>{
+          o.visible=j<n;
+          mark(o,bad&&[17,34,41,47,56].includes(j),mint);
+        });
+      };
+    }
+    if(i===2){
+      const layers=parts(0);
+      return (t,bad)=>{
+        for(const [j,o] of layers.entries()){
+          const drop=ease(t,.04+.21*j,.33+.21*j);
+          o.position.y=-.227+j*.407+(1-drop)*(.47+.43*j);
+          o.position.x=bad&&j===3?.42:0;
+          mark(o.children[0],bad&&j===3,si);
+        }
+      };
+    }
+    if(i===3){
+      const stacks=parts(1);
+      return (t,bad)=>{
+        const link=.96*(1-ease(t,.53,.92));
+        d.position.y=-.45;
+        c.position.y=-.124+link;
+        a.position.y=.217+link+.81*(1-ease(t,.04,.49));
+        for(const [j,stack] of stacks.entries()){
+          stack.position.y=.091+link+.81*(1-ease(t,.04,.49))+(bad&&j===5?.36:0);
+          mark(stack.children[0],bad&&j===5,black);
+        }
+      };
+    }
+    // Single flip-chip package. Model the die attach before fitting the lid.
+    const fault=plate(c,.32,.065,3.1,1.59,.155,0,red);
+    return (t,bad)=>{
+      const attach=ease(t,.09,.48),seal=ease(t,.55,.94);
+      a.position.y=.214+1.83*(1-seal);
+      b.position.y=-.043+1.05*(1-attach);
+      b.rotation.z=bad?.13:0;
+      if(bad)b.position.y+=.21;
+      a.visible=!bad&&t>=.52;
+      fault.visible=bad;
+    };
+  }
+  function select(i,playback=false){
     clearBody();body=new T.Group();scene.add(body);index=i;markers=[];movers=[];
     [circuit,probe,memory,pack,blank,oxidation,photo,coating,implant,wiring,single][i]();
+    motion=playback?prepareMotion(i):null;
     reset();
+    if(motion)motion(0,false);
   }
   function reset(){
     [angle,pitch]=specs[index];zoom=1;spread=1;draw();
@@ -435,7 +599,7 @@ export function mount(canvas,report,onLoss){
       const ratio=Math.min(2,devicePixelRatio,1600/width);
       if(canvas.width!==Math.floor(width*ratio)||canvas.height!==Math.floor(height*ratio))
         renderer.setSize(width*ratio,height*ratio,false);
-      for(const [o,start,lift,axis='y'] of movers){
+      if(!motion)for(const [o,start,lift,axis='y'] of movers){
         if(axis==='scaleY')o.scale.y=start+spread*lift;
         else o.position[axis]=start+spread*lift;
       }
@@ -460,6 +624,7 @@ export function mount(canvas,report,onLoss){
   const observer=new ResizeObserver(draw);observer.observe(canvas);
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {select,reset,hit,split(v){spread=v;draw()},
+    progress(v,bad=false){if(motion){motion(v,bad);draw()}},
     turn(dx,dy){angle-=dx;pitch=Math.min(1.38,Math.max(.09,pitch+dy));draw()},
     zoomBy(d){zoom=Math.max(.78,Math.min(1.75,zoom+d));draw();return zoom},
     dispose(){observer.disconnect();cancelAnimationFrame(raf);clearBody();

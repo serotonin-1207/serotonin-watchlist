@@ -102,7 +102,35 @@
   const $=id=>lab.querySelector('#'+id);
   let scene=4,part=0,split=1,engine=null,drag=null,points=null;
   const on=(b,v)=>b.setAttribute('aria-pressed',String(v));
-  lab.innerHTML=`<div class="slHead"><strong>반도체 8대 공정</strong><span id="slStage"></span></div>
+  // Three checkpoints and a separate, illustrative failure at the last checkpoint.
+  const runs={
+    4:[["절단 준비","한 덩어리의 실리콘 앞에 가는 절단선을 놓습니다."],["절단","여러 가닥의 와이어로 원판을 얇게 잘라 냅니다."],["연마","절단면을 다듬어 반사되는 면을 만듭니다. 오른쪽 원판을 보세요."],
+      "가장자리 손상","가장자리가 깨지면 이동 중에 파편이 생겨 다른 칩까지 오염될 수 있습니다.","회로를 만들기 전 무엇을 확인할까요?","정상 칩 위치 기록","원판 가장자리와 표면 검사",1,"균열과 표면 결함을 먼저 확인합니다. 전기 검사는 회로를 만든 뒤에 합니다.",3],
+    5:[["가열","실리콘 표면에 산소를 공급합니다. 주황색은 열을 나타냅니다."],["반응","표면의 실리콘 일부가 산소와 결합합니다."],["산화막","새로 자란 파란 산화막이 표면을 덮습니다."],
+      "국소 결함","빨간 부분은 절연막 결함을 가정한 위치입니다. 이곳에서 누설 전류가 생길 수 있습니다.","공정 상태를 비교할 때 먼저 볼 것은?","위치별 막 두께와 누설 전류","패키지 납땜 볼의 개수",0,"같은 웨이퍼 안에서도 막이 얼마나 균일한지 확인해야 합니다.",2],
+    6:[["감광막","금속막 위에 빛에 반응하는 보라색 막을 바른 상태입니다."],["노광","마스크가 빛을 가려 아래 감광막에 무늬를 옮깁니다."],["현상","빛을 받은 곳이 녹아 금속이 드러납니다. 금속은 아직 한 장입니다."],
+      "무늬 어긋남","감광막 무늬가 오른쪽으로 밀렸습니다. 이대로 깎으면 아래층과 맞지 않을 수 있습니다.","식각 전에 무엇을 확인할까요?","칩의 최종 동작 속도","기존 층과의 정렬 오차",1,"무늬 위치를 먼저 확인합니다. 위치가 틀어지면 다음 식각에도 그 오차가 전달됩니다.",1],
+    0:[["보호막","포토 공정에서 남긴 보라색 막 사이로 금속이 보입니다."],["식각","노출된 금속이 깎이면서 보호막 아래의 선이 드러납니다."],["박리","보호막까지 벗겨 내면 서로 분리된 금속선이 남습니다."],
+      "금속 잔류","빨간 조각이 두 금속선을 연결해 의도하지 않은 길이 생겼습니다.","이 상태에서는 어떤 불량이 생길까요?","옆 배선과 합선","배선이 끊기는 단선",0,"금속이 남아 두 선이 이어지면 합선입니다. 반대로 너무 깎여 길이 끊기면 단선입니다.",1],
+    7:[["홈 준비","홈의 위쪽, 옆면, 바닥에 모두 막을 입힙니다."],["표면 반응","원료 기체가 표면에서 반응해 얇은 막을 만듭니다."],["균일한 막","파란 막이 홈의 모양을 따라 바닥까지 이어집니다."],
+      "바닥 막이 얇음","홈 입구와 바닥의 두께가 다릅니다. 절연막이면 바닥에서 누설 위험이 커집니다.","입구에서 측정한 두께만으로 충분할까요?","입구 두께만 확인","단면에서 바닥과 옆면도 확인",1,"깊고 좁은 홈일수록 여러 위치의 두께를 비교해야 합니다.",1],
+    8:[["차단막","보라색 막 사이로 열린 부분만 이온이 들어갈 수 있습니다."],["주입","전기를 띤 입자가 실리콘 안으로 들어갑니다."],["주입 영역","초록색 부분이 달라진 영역입니다. 이후 열처리로 주입한 원소를 활성화합니다."],
+      "주입 깊이 부족","표면에 가까운 얕은 영역에만 이온이 들어갔다고 가정했습니다.","주입 깊이와 직접 관련이 큰 조건은?","이온의 에너지","웨이퍼 지름",0,"같은 재료와 이온 종류에서 입자의 에너지는 주입 깊이에 영향을 줍니다.",0],
+    9:[["아랫배선","세로 방향 배선을 먼저 봅니다. 주변 절연막은 생략했습니다."],["비아 형성","절연막을 관통하는 구멍을 금속으로 채워 위아래를 잇습니다."],["윗배선","가로 배선이 완성됩니다. 금색 기둥이 있는 교차점에서만 전기가 통합니다."],
+      "비아가 끊김","빨간 부분의 금속이 위층까지 이어지지 않아 신호가 끊깁니다. 옆으로 돌려 보세요.","선이 서로 교차하면 항상 연결될까요?","교차하면 항상 연결","층 사이 통로가 있어야 연결",1,"서로 다른 층은 절연막으로 분리됩니다. 원하는 위치에 비아를 만들어야 합니다.",1],
+    1:[["정렬","프로브카드의 접촉 핀을 칩의 접점에 맞춥니다."],["접촉 검사","핀이 닿으면 시험 신호를 보내고 돌아오는 반응을 측정합니다."],["판정 지도","검사부가 물러나면 예시 결과를 덧그립니다. 민트색은 통과 위치입니다."],
+      "전기 검사 미통과","빨간 칸은 검사를 통과하지 못한 위치입니다. 실제 웨이퍼 색이 변하는 것은 아닙니다.","비싼 조립 전에 검사하는 이유는?","불량 칩에 드는 조립 비용 절약","이미 발생한 모든 결함 복구",0,"미통과 칩은 재검사나 수리 가능성을 확인합니다. 모두 복구할 수 있는 것은 아닙니다.",2],
+    10:[["부품 정렬","웨이퍼를 잘라 골라낸 칩을 기판의 접점 위에 맞춥니다."],["접합","칩 아래 작은 금속 돌기가 기판 접점과 연결됩니다."],["덮개 부착","열을 퍼뜨리는 덮개를 얹은 예입니다. 출하 전에는 다시 검사합니다."],
+      "칩 기울어짐","덮개를 걷어 낸 모습입니다. 칩이 기울면 한쪽 접점이 기판에서 뜰 수 있습니다.","웨이퍼 검사에 합격했다면 바로 출하해도 될까요?","바로 출하 가능","조립 후 다시 검사",1,"칩은 정상이었더라도 조립 과정에서 접속 불량이 생길 수 있습니다.",1],
+    2:[["층 정렬","얇은 D램 네 장과 베이스 다이의 접점을 맞춥니다."],["순차 적층","아래층부터 접점을 맞추며 쌓습니다. 가열과 접합 재료는 생략했습니다."],["수직 연결","각 층의 관통 전극과 층 사이 범프가 연결돼 신호를 주고받습니다."],
+      "맨 위 칩의 위치 오차","맨 위 D램이 오른쪽으로 밀려 접점이 어긋났습니다.","적층 전에 정상 칩을 고르는 이유는?","한 층의 결함이 전체에 영향을 줄 수 있음","층마다 메모리 용량을 줄이기 위해",0,"쌓을수록 한 층의 결함으로 잃을 수 있는 부품비와 조립비가 커집니다.",2],
+    3:[["배치","가운데 GPU와 양쪽 HBM을 중간 배선판 위에 맞춥니다."],["칩 연결","GPU와 HBM을 인터포저에 붙입니다. 두 칩 사이에 짧고 넓은 데이터 통로가 생깁니다."],["기판 연결","연결된 칩 묶음을 기판에 올립니다. 아래쪽 납땜 볼은 외부 보드와 연결됩니다."],
+      "HBM 접합 불량","오른쪽 앞의 HBM 아래에 간격이 생겼습니다. 실제보다 크게 벌려 보여 줍니다.","GPU와 HBM 사이의 신호는 어디를 지나갈까요?","금속 덮개","인터포저 배선",1,"이 패키지에서는 미세한 배선이 있는 인터포저가 두 칩을 잇습니다.",2]
+  };
+  lab.innerHTML=`
+    <div class="slHead"><strong>반도체 8대 공정</strong><span id="slStage"></span>
+      <button type="button" id="slMode" aria-pressed="false">▶ 공정 재생</button>
+    </div>
     <div class="slTabs" role="group" aria-label="반도체 8대 공정">
     ${route.map(([label],i)=>`<button type="button" data-fab="${i}"><span>0${i+1}</span>${label}</button>`).join('')}
     </div><div id="slChoices" role="group" aria-label="세부 공정과 제품 예시"></div>
@@ -110,11 +138,30 @@
     <div class="slFigure">
       <div id="slViewport">
         <img id="slPoster" alt="">
+        <div id="slFilm" role="img"></div>
         <canvas id="slCanvas" tabindex="0" aria-label="반도체 3D 모형. 방향키로 회전하고 더하기와 빼기로 크기를 조절합니다."></canvas>
         <svg id="slLines" viewBox="0 0 400 300" aria-hidden="true">
           ${[0,1,2,3].map(()=>'<g><path/><circle r="3.3"/></g>').join('')}
         </svg>
         ${[0,1,2,3].map(i=>`<button type="button" data-label="${i}"></button>`).join('')}
+      </div>
+      <div id="slMovie">
+        <div class="slScrub">
+          <button type="button" id="slPlay">▶ 재생</button>
+          <input type="range" min="0" max="1000" value="0" id="slTime" aria-label="가공 진행 위치">
+          <button type="button" id="slSpeed">1배속</button>
+        </div>
+        <div id="slStops" role="group" aria-label="공정 전후와 불량 비교">
+          <button type="button" data-frame="0">가공 전</button>
+          <button type="button" data-frame="1">진행 중</button>
+          <button type="button" data-frame="2">완료</button>
+          <button type="button" data-frame="3">불량 예시</button>
+        </div>
+        <div id="slCaption" aria-live="polite"></div>
+        <div class="slTour"><label><input type="checkbox" id="slAuto"> 다음 공정도 재생</label>
+          <button type="button" id="slRewind">장면 처음</button>
+          <button type="button" id="slExit">구조 보기</button>
+        </div>
       </div>
       <div id="slTools">
         <button type="button" id="slJoin">조립</button>
@@ -130,13 +177,100 @@
       <div class="slKicker" id="slFlow"></div>
       <h2 id="slQuestion"></h2>
       <div id="slRead" aria-live="polite"></div>
+      <div id="slStudy"></div>
       <div class="slActions"><button type="button" id="slPrev">이전</button><button type="button" id="slNext">다음</button></div>
       <small>실제 공장에서는 회로 층마다 포토·식각·증착 등을 반복하고 중간에 세정과 검사를 합니다. 모형의 색·두께·개수는 단순화했습니다.</small>
     </div></div>`;
   const labels=[...lab.querySelectorAll('[data-label]')];
   const lines=[...$('slLines').children];
   const viewport=$('slViewport'),canvas=$('slCanvas'),poster=$('slPoster');
+  const runsUI=$('slMovie'),time=$('slTime'),play=$('slPlay'),auto=$('slAuto');
+  let inRun=false,progress=0,failure=false,raf=0,previous=null,speed=1,cue=-1,hold=0;
+  function controls(){
+    play.textContent=raf?'Ⅱ 멈춤':progress===1||failure?'↻ 다시':'▶ 재생';
+    play.setAttribute('aria-label',raf?'일시정지':progress===1||failure?'다시 재생':'재생');
+  }
+  function pause(){
+    cancelAnimationFrame(raf);raf=0;previous=null;hold=0;controls();
+  }
+  function showFrame(t,bad=false){
+    progress=t;failure=bad;
+    const k=bad?3:t<.26?0:t<.8?1:2;
+    if(engine)engine.progress(t,bad);
+    time.value=t*1000;
+    if(cue!==k){
+      cue=k;
+      const run=runs[scene];
+      const [title,detail]=bad?[run[3],run[4]]:run[k];
+      $('slCaption').innerHTML=`<strong>${title}</strong> ${detail}`;
+      $('slFilm').style.backgroundPosition=(k%2?'100%':'0%')+' '+(k>1?'100%':'0%');
+      $('slFilm').setAttribute('aria-label',title+' · '+detail);
+      runsUI.classList.toggle('slFault',bad);
+      runsUI.querySelectorAll('[data-frame]').forEach((b,j)=>on(b,j===k));
+    }
+    if(!raf)controls();
+  }
+  function tick(stamp){
+    const dt=previous===null?0:Math.min(160,stamp-previous);
+    previous=stamp;
+    if(progress<1)showFrame(Math.min(1,progress+dt*speed/9000));
+    else if(!auto.checked||scene===order.at(-1))return pause();
+    else if((hold+=dt)>=1450){
+      pick(order[order.indexOf(scene)+1],true);
+      return start();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(!inRun||raf)return;
+    if(progress>=1||failure)showFrame(0);
+    previous=null;hold=0;raf=requestAnimationFrame(tick);controls();
+  }
+  function lessonRun(){
+    const r=runs[scene];
+    const [,,,,key,a,b]=lessons[scene][3][r[10]];
+    const [sourceName,url]=lessons[scene][2];
+    $('slStudy').innerHTML=`<div class="slTask"><strong>불량을 찾아보세요</strong>
+      <p>‘완료’와 ‘불량 예시’를 번갈아 누르세요. 빨간색은 살펴볼 위치입니다. 재생 시간과 색상은 설명을 위한 예시입니다.</p></div>
+      <fieldset><legend>${r[5]}</legend><div class="slAnswers">
+       ${[0,1].map(j=>`<button type="button" data-reply="${j}">${r[6+j]}</button>`).join('')}
+      </div><div id="slWhy" role="status"></div></fieldset>
+      <div class="slLinks"><button type="button" data-related="${key}">관련 기업 보기</button>
+      <button type="button" data-study="${a}|${b}">${a} · ${b} 비교</button></div>
+      <small>원리 설명용 예시 · <a href="${url}" target="_blank" rel="noopener noreferrer">${sourceName} ↗</a></small>`;
+    if(!engine)$('slFilm').style.backgroundImage='url("fab-'+scene+'.webp")';
+    cue=-1;showFrame(0);
+  }
+  function reply(j){
+    const r=runs[scene],right=j===r[8];
+    $('slStudy').querySelectorAll('[data-reply]').forEach((b,i)=>{
+      on(b,i===j);b.classList.toggle('correct',i===j&&right);
+    });
+    $('slWhy').textContent=(right?'맞습니다. ':'다시 살펴보세요. ')+r[9];
+  }
+  function toggleRun(active){
+    pause();inRun=active;
+    lab.classList.toggle('slRunning',active);
+    $('slMode').textContent=active?'구조 보기':'▶ 공정 재생';
+    on($('slMode'),active);
+    updateHelp();
+    pick(scene);
+    if(active&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+    lab.scrollIntoView({block:'start'});
+  }
+  function updateHelp(){
+    $('slHelp').textContent=inRun?'좌우로 돌려 보세요. 부품은 구조 보기에서 선택합니다.':
+      engine?'좌우로 돌리거나 부품을 눌러 보세요.':'두 가지 그림에서 부품 이름을 눌러 보세요.';
+    canvas.setAttribute('aria-label',inRun?'공정 재생 모형. 방향키로 돌리거나 더하기와 빼기로 확대·축소합니다.':'반도체 3D 모형. 방향키로 회전하고 더하기와 빼기로 크기를 조절합니다.');
+  }
+  time.addEventListener('input',()=>{pause();showFrame(+time.value/1000)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+  if('IntersectionObserver' in window)new IntersectionObserver(([v])=>{
+    if(!v.isIntersecting)pause();
+  }).observe(viewport);
   function draw(pointsNow){
+    if(inRun)return;
     points=pointsNow;
     const w=viewport.clientWidth,h=viewport.clientHeight;
     if(!w||!h)return;
@@ -164,7 +298,7 @@
       <button type="button" data-study="${a}|${b}">${a} · ${b} 비교</button></div>
       <small>공정별 기업 예시 · <a href="${url}" target="_blank" rel="noopener noreferrer">${ref} ↗</a></small>`;
     const ix=order.indexOf(scene);
-    $('slNext').textContent=scene===3?(i===1?'HBM 안쪽 보기 ›':'처음부터 보기 ↺'):
+    $('slNext').textContent=scene===3?(i===1&&!inRun?'HBM 안쪽 보기 ›':'처음부터 보기 ↺'):
       (scene===10?'심화 · ':'다음 · ')+lessons[order[ix+1]][0]+' ›';
     $('slPrev').hidden=ix===0;
     if(ix)$('slPrev').textContent='‹ '+lessons[order[ix-1]][0];
@@ -183,6 +317,7 @@
     if(engine)engine.split(split);else still();
   }
   function pick(i,update=false){
+    pause();
     scene=i;
     const step=route.findIndex(r=>r[1].includes(i));
     const [title,views,flow]=route[step];
@@ -199,15 +334,19 @@
     $('slJoin').textContent=action[0];$('slOpen').textContent=action[1];
     if(update&&location.hash!==hashes[i])history.replaceState(history.state,'',hashes[i]);
     points=null;focusPart(0);
-    if(engine)engine.select(i);
-    spacing(1);
+    if(engine)engine.select(i,inRun);
+    if(inRun)lessonRun();
+    else {spacing(1);$('slStudy').replaceChildren()}
     $('slMore').disabled=$('slLess').disabled=false;
   }
   function fallback(){
     if(engine)engine.dispose();engine=null;
     lab.classList.remove('slLive');
-    $('slHelp').textContent='두 가지 그림에서 부품 이름을 눌러 보세요.';
-    spacing(split);
+    pause();updateHelp();
+    if(inRun){
+      $('slFilm').style.backgroundImage='url("fab-'+scene+'.webp")';
+      showFrame(progress,failure);
+    }else spacing(split);
   }
   function zoom(d){
     const amount=engine.zoomBy(d);
@@ -221,7 +360,16 @@
   lab.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
-    if(d.fab!==undefined)pick(route[+d.fab][1][0],true);
+    if(b.id==='slMode'||b.id==='slExit')toggleRun(!inRun);
+    else if(b.id==='slPlay'){if(raf)pause();else start()}
+    else if(b.id==='slSpeed'){
+      speed=speed===1?2:speed===2?.5:1;
+      b.textContent=speed+'배속';
+    }
+    else if(b.id==='slRewind'){pause();showFrame(0)}
+    else if(d.frame!==undefined){pause();showFrame(Math.min(1,+d.frame/2),d.frame==='3')}
+    else if(d.reply!==undefined){pause();reply(+d.reply)}
+    else if(d.fab!==undefined)pick(route[+d.fab][1][0],true);
     else if(d.view!==undefined)pick(+d.view,true);
     else if(d.label!==undefined)focusPart(+d.label);
     else if(d.related)selectRole(d.related);
@@ -234,7 +382,7 @@
       b.textContent=big?'원래 크기':'크게 보기';on(b,big);
       lab.scrollIntoView({block:'start'});
     }else if(b.id==='slNext'||b.id==='slPrev'){
-      const delta=b.id==='slPrev'||scene===3&&part===1?-1:1;
+      const delta=b.id==='slPrev'||!inRun&&scene===3&&part===1?-1:1;
       pick(order[(order.indexOf(scene)+delta+order.length)%order.length],true);
       lab.scrollIntoView({block:'start'});
     }
@@ -253,7 +401,7 @@
   });
   canvas.addEventListener('pointerup',e=>{
     if(!drag||!engine||!e.isPrimary)return;
-    if(!drag.moved){
+    if(!drag.moved&&!inRun){
       const rect=canvas.getBoundingClientRect();
       const id=engine.hit((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
       if(id!=null)focusPart(id);
@@ -280,14 +428,15 @@
   }
   window.addEventListener('hashchange',gotoScene);
   if(requested>=0)lab.scrollIntoView({block:'start'});
-  import('./silicon.js?v=2').then(({mount})=>{
+  import('./silicon.js?v=3').then(({mount})=>{
     engine=mount(canvas,coords=>{
       if(!lab.classList.contains('slLive')){
         lab.classList.add('slLive');
-        $('slHelp').textContent='좌우로 돌리거나 부품을 눌러 보세요.';
+        updateHelp();
       }
       draw(coords);
     },fallback);
-    engine.select(scene);engine.split(split);
+    engine.select(scene,inRun);
+    if(inRun)showFrame(progress,failure);else engine.split(split);
   }).catch(fallback);
 })();
