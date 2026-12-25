@@ -87,8 +87,9 @@
     const m=listing(code);
     const tag=m==="other"?code:m+" · "+code;
     const html=`<div><strong>${name}</strong><small>${tag}</small></div><span>${role}</span>`;
-    return m==="other"?`<div class="ccFirm">${html}</div>`:
+    const item=m==="other"?`<div class="ccFirm">${html}</div>`:
       `<a class="ccFirm" data-market="${m}" data-code="${code}" href="../find/#${m}:${code}" aria-label="${name} ${role} 종목 차트 보기">${html}<i>차트 ›</i></a>`;
+    return `<div class="ccStudyCard">${item}<button type="button" data-learn="${name}" aria-label="${name} 기업 분석">기업 분석 ›</button></div>`;
   }
   const search=get("ccSearch"),market=get("ccMarket");
   function render(){

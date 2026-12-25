@@ -1,0 +1,93 @@
+#chipAtlas,#chipSchool,#ccRows article{scroll-margin-top:calc(var(--serobar-height,98px) + 10px)}
+.ccStudyCard [data-learn],#chipSchool:empty{display:none}
+.chipLessonsReady #chipChain .ccStudyCard{display:flex;flex-direction:column}
+.chipLessonsReady #chipChain .ccStudyCard .ccFirm{flex:1;border-radius:10px 10px 0 0}
+.chipLessonsReady #chipChain [data-learn]{display:block;border-radius:0 0 10px 10px;border-top:0;color:var(--accent);font-weight:650}
+#chipSchool{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;line-height:1.65;--pad:clamp(12px,2cqi,24px)}
+.csTabs,.csSteps,.csScenes,.csCols,.csProfiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.csTabs{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;border-bottom:1px solid var(--line);gap:4px}
+#chipSchool .csTabs button{padding:8px 2px;min-height:42px;border:0;font-weight:700;color:var(--sub);font-size:15px}
+#chipSchool :is(.csTabs,.csSteps) button[aria-pressed=true]{background:var(--accent-fill,#2058c0);color:var(--accent-text,#fff)}
+#chipSchool .csTabs button:first-child{border-top-left-radius:11px}
+.csLesson{padding:16px var(--pad)}
+#chipSchool .csLesson h3{font-size:21px;letter-spacing:-.6px;line-height:1.35;margin-bottom:6px}
+#chipSchool h4{font-size:16px;margin:0 0 5px}
+#chipSchool .csLesson h3+p,.csRefs,#chipSchool .csLesson>small{color:var(--sub)}
+#chipSchool .csLesson>small{display:block;margin-top:6px}
+.csScenes{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.csScenes>div,.csCols>div,.csProfile{border:1px solid var(--line);padding:14px;border-radius:10px}
+#chipSchool .csScenes svg{display:block;width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:0 0 10px}
+#chipSchool .csScenes small{font-weight:650;color:var(--accent)}
+.csScenes strong{display:block;font-size:17px}
+#chipSchool .csScenes p{font-size:13px;margin-top:3px;color:var(--sub)}
+.csBox{background:var(--soft);border-radius:10px;padding:13px 16px;margin-top:14px}
+.csBox b,.csBox strong,#chipSchool .csJump,#csNext,.csSliders output,#csResult strong{color:var(--accent)}
+#chipSchool .csBox p+p,#chipSchool details p{margin-top:6px}
+.csLine,.csRefs,.csFoot{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.csLine,.csRefs,.csSteps,.csCols,.csProfiles{margin-top:12px}
+.csRefs{font-size:12px;gap:4px 14px}
+.csRefs a{font-weight:550}
+.csFoot{border-top:1px solid var(--line);padding:9px var(--pad);gap:5px 18px}
+.csFoot details[open]{flex-basis:100%}
+#chipSchool summary{font-weight:650;padding:5px 0}
+#chipSchool details[open] summary{color:var(--accent)}
+#chipSchool .csLesson>details{margin-top:12px}
+#chipSchool #csNext{margin-left:auto;font-weight:650}
+#chipSchool dl{display:grid;grid-template-columns:minmax(64px,18%) 1fr;margin:10px 0;gap:7px 12px}
+#chipSchool dt{font-weight:650;color:var(--accent)}
+#chipSchool dd{margin:0}
+.csSteps{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#chipSchool .csSteps button{padding-inline:2px}
+.csCols{margin-bottom:12px}
+.csProfile{display:flex;flex-direction:column;min-width:0}
+.csProfile>.csLine:first-child{margin:0 0 7px}
+#chipSchool .csProfile select{flex:1;min-width:0;width:100px;font-size:16px;font-weight:700;background:var(--soft)}
+#chipSchool .csProfile>p{margin-top:7px}
+#chipSchool .csProfile dl{font-size:13px}
+.csProfile .csData,.csProfile .csMissing{margin-top:auto!important;border-top:1px solid var(--line);padding-top:10px}
+.csData small{display:block}
+#chipSchool .csData table{font-size:13px;width:100%;text-align:right;border-spacing:0;margin:8px 0;font-variant-numeric:tabular-nums}
+#chipSchool .csData :is(td,th){text-align:right;padding:5px 2px;line-height:1.6;background:none;border-bottom:1px solid var(--line);position:static}
+#chipSchool .csData th:first-child{text-align:left}
+.csData strong{font-size:13px}
+#chipSchool .csRead{background:var(--soft);border-radius:7px;padding:8px 10px;margin-top:8px;font-size:13px}
+#csResult b{text-align:right}
+@container (max-width:640px){
+ #chipChain #semiTools a{padding:6px 2px;font-size:13px;letter-spacing:-.45px;flex:1 1 30%;text-align:center}
+ #chipChain #semiTools h1{width:auto;flex:1 1 65%;order:-2}
+ #chipChain #semiTools .reload{order:-1}
+ #semiTools{column-gap:4px}
+}
+.csSliders label{display:block;font-weight:650}
+.csSliders output{float:right}
+#chipSchool .csSliders input{display:block;width:100%;margin:0 0 6px;padding:0;accent-color:var(--accent);cursor:pointer}
+#csResult{background:var(--soft)}
+.csMeter{display:flex;height:15px;border-radius:4px;overflow:hidden;background:var(--line)}
+.csMeter i:first-child{background:var(--accent)}
+.csMeter i+i{background:#d98d42}
+#csResult div+small{display:block;margin:5px 0 15px}
+#csResult div:not(.csMeter){display:flex;justify-content:space-between;align-items:center;gap:7px;padding:6px 0;border-top:1px solid var(--line)}
+#csResult strong{font-size:20px}
+@container (max-width:800px){
+ .csSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .csProfiles{grid-template-columns:1fr}
+ .csScenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:560px){
+ .csCols{grid-template-columns:1fr}
+ .csTabs{gap:2px;padding:4px}
+ #chipSchool .csTabs button{font-size:clamp(12px,3.45cqi,14px);letter-spacing:-.5px;line-height:1.35}
+ #chipSchool .csLesson h3{font-size:18px}
+ .csScenes,.csCols{gap:7px}
+ .csBox,.csScenes>div,.csProfile,.csCols>div{padding:10px}
+ .csFoot{gap:6px 12px;font-size:13px}
+ #chipSchool .csSteps button{font-size:12px}
+ #chipSchool .csData table{font-size:clamp(11px,3.6cqi,14px);letter-spacing:-.5px}
+ #chipSchool .csScenes svg{width:26px;height:26px;margin-bottom:4px}
+ #csNext{flex:1 1 100%}
+}
+@container (max-width:350px){
+ .csSteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #chipSchool .csTabs button{word-break:keep-all;padding:4px 6px}
+ .csProfile{padding:7px}
+}
