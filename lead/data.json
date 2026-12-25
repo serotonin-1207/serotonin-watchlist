@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 11:31",
+ "at": "2026-12-25 16:45",
  "markets": {
   "KR": {
    "date": "2026-12-24",
@@ -199,7 +199,7 @@
        "close": 8660.0,
        "high": 10680.0,
        "month": 51,
-       "stage": 4,
+       "stage": 1,
        "news": [
         {
          "title": "[2026 하반기 혁신상품 대상]웹케시, 지능형 RDB 커넥터 '오페리아(OPE...",
@@ -319,85 +319,48 @@
    ]
   },
   "US": {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "up": false,
-   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 6일째",
+   "timing": "나스닥 종합 상승 확인 · S&P 500 반등 시도 7일째",
    "indices": [
     {
      "index": "나스닥 종합",
      "key": "NASDAQ",
      "state": "uptrend",
      "label": "상승 확인",
-     "text": "FTD 12-18 뒤 3거래일: 주도주를 볼 때",
+     "text": "FTD 12-18 뒤 4거래일: 주도주를 볼 때",
      "ftd": "2026-12-18",
      "line": 22632.400390625,
      "rally_day": 0,
      "dist": 0,
-     "close": 25028.9609375
+     "close": 25187.150390625
     },
     {
      "index": "S&P 500",
      "key": "SPX",
      "state": "correction",
-     "label": "반등 시도 6일째",
-     "text": "반등 시도 6일째: FTD가 나오면 아래 대장주가 먼저 후보",
+     "label": "반등 시도 7일째",
+     "text": "반등 시도 7일째: FTD가 나오면 아래 대장주가 먼저 후보",
      "ftd": null,
      "line": 6885.91015625,
-     "rally_day": 6,
+     "rally_day": 7,
      "dist": 0,
-     "close": 7378.43994140625
+     "close": 7430.93017578125
     }
    ],
    "sectors": [
     {
-     "name": "바이오·헬스케어",
-     "count": 22,
-     "excess": 67.0,
-     "stocks": [
-      {
-       "code": "RLAY",
-       "name": "릴레이 테라퓨틱스",
-       "what": "바이오 신약",
-       "close": 25.95,
-       "high": 26.13,
-       "month": 51,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "SGHT",
-       "name": "사이트 사이언시스",
-       "what": "의료 기기",
-       "close": 14.72,
-       "high": 14.87,
-       "month": 35,
-       "stage": 2,
-       "news": []
-      },
-      {
-       "code": "FENC",
-       "name": "페넥 파머수티컬스",
-       "what": "바이오 신약",
-       "close": 18.19,
-       "high": 18.5,
-       "month": 38,
-       "stage": 2,
-       "news": []
-      }
-     ]
-    },
-    {
      "name": "소프트웨어·IT",
-     "count": 13,
-     "excess": 55.6,
+     "count": 16,
+     "excess": 43.9,
      "stocks": [
       {
        "code": "CARS",
        "name": "카스닷컴",
        "what": "IT 서비스",
-       "close": 17.0,
+       "close": 17.01,
        "high": 17.12,
-       "month": 37,
+       "month": 34,
        "stage": 2,
        "news": []
       },
@@ -405,19 +368,56 @@
        "code": "IMMR",
        "name": "이머션",
        "what": "Computer peripheral equipment",
-       "close": 9.46,
+       "close": 9.38,
        "high": 9.61,
-       "month": 39,
+       "month": 43,
        "stage": 2,
        "news": []
       },
       {
-       "code": "OOMA",
-       "name": "우마",
-       "what": "IT 서비스",
-       "close": 25.7,
-       "high": 26.46,
-       "month": 44,
+       "code": "SHOP",
+       "name": "쇼피파이",
+       "what": "소프트웨어",
+       "close": 179.99,
+       "high": 184.5,
+       "month": 35,
+       "stage": 2,
+       "news": []
+      }
+     ]
+    },
+    {
+     "name": "바이오·헬스케어",
+     "count": 14,
+     "excess": 74.6,
+     "stocks": [
+      {
+       "code": "SGHT",
+       "name": "사이트 사이언시스",
+       "what": "의료 기기",
+       "close": 14.62,
+       "high": 14.89,
+       "month": 33,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "RLAY",
+       "name": "릴레이 테라퓨틱스",
+       "what": "바이오 신약",
+       "close": 25.74,
+       "high": 26.25,
+       "month": 41,
+       "stage": 2,
+       "news": []
+      },
+      {
+       "code": "FENC",
+       "name": "페넥 파머수티컬스",
+       "what": "바이오 신약",
+       "close": 18.25,
+       "high": 18.77,
+       "month": 35,
        "stage": 2,
        "news": []
       }
@@ -425,16 +425,16 @@
     },
     {
      "name": "산업재·기계",
-     "count": 11,
-     "excess": 68.1,
+     "count": 14,
+     "excess": 65.1,
      "stocks": [
       {
        "code": "CHPT",
        "name": "차지포인트 홀딩스",
        "what": "산업 기계",
-       "close": 12.7,
-       "high": 13.45,
-       "month": 38,
+       "close": 12.75,
+       "high": 13.7,
+       "month": 45,
        "stage": 2,
        "news": []
       },
@@ -442,9 +442,9 @@
        "code": "FEIM",
        "name": "프리컨시 일렉트로닉스",
        "what": "전기 장비",
-       "close": 100.14,
+       "close": 96.79,
        "high": 107.5,
-       "month": 72,
+       "month": 77,
        "stage": 2,
        "news": []
       },
@@ -452,9 +452,9 @@
        "code": "P",
        "name": "에버퓨어",
        "what": "전자 부품",
-       "close": 139.19,
+       "close": 140.69,
        "high": 157.57,
-       "month": 38,
+       "month": 49,
        "stage": 2,
        "news": []
       }
@@ -463,7 +463,5 @@
    ]
   }
  },
- "kept": [
-  "미국"
- ]
+ "kept": []
 }
