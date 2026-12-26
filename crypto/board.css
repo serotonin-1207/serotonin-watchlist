@@ -56,7 +56,6 @@
 
 #coin #conversion{margin-top:3px}
 #coin .dollar{display:inline-block;white-space:nowrap;margin-right:2px}
-#coin #assets .dollar{display:block;margin-top:1px}
 #coin #entries button .dollar{display:inline-block}
 #coin .reasons{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:14px}
 #coin .reasons>b{color:var(--s3)}
@@ -70,7 +69,7 @@
 #coin .move{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 #coin .rise{color:var(--up)}
 #coin .fall{color:var(--down)}
-#coin #assets button{align-content:start;grid-template-rows:auto auto auto auto 1fr auto;font-variant-numeric:tabular-nums}
+#coin #assets button{align-content:start;grid-template-rows:auto auto auto 1fr;font-variant-numeric:tabular-nums}
 #coin #assets .daily,#coin #assets .venue,#coin #assets .premium{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 5px;justify-content:space-between}
 #coin #assets .daily{justify-content:flex-start}
 #coin #assets .daily .move{font-size:15px}
@@ -79,8 +78,14 @@
 #coin .equiv{text-align:right}
 #coin .premium{border-top:1px dashed var(--line);padding-top:5px;margin-top:3px;color:var(--accent)}
 #coin .pending{color:var(--sub)}
-#coin #marketGuide{margin:3px 0 12px;padding:8px 13px}
+#coin #marketGuide{padding:8px 13px}
 #coin #marketTime{margin-top:4px}
+#coin #assets .spot{display:grid;gap:2px;align-content:center;min-height:52px}
+#coin #assets .spot strong{font-size:clamp(17px,1.6vw,22px);letter-spacing:-.3px}
+#coin .closing{display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap;margin-top:9px;font-size:14px}
+#coin .closing>span{font-size:13px;color:var(--sub);white-space:nowrap}
+#coin #marketGuide{margin:7px 0 4px}
+#coin #conversion{font-size:12px}
 @media(max-width:1050px){
  #coin #assets .venue{display:grid;grid-template-columns:auto auto}
  #coin #assets .venue>span:nth-child(2){margin:0}
@@ -91,4 +96,4 @@
  #coin #assets .venue>span:nth-child(2){margin-right:auto}
 }
 
-@media(max-width:369px){#coin #assets .daily .move{font-size:12px}#coin #assets .daily small{font-size:11px}}
+@media(max-width:369px){#coin #assets .spot strong{font-size:15px}#coin #assets .daily .move{font-size:12px}#coin #assets .daily small{font-size:11px}}

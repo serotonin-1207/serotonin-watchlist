@@ -23,19 +23,24 @@ async function previousClose(k,start){
   return value;
 }
 
-export async function quotes(){
+export async function quotes(onLocal){
   const start=lastClosed();
-  const korean=json(upbit).catch(()=>null);
+  const korean=json(upbit).catch(()=>null).then(rows=>{
+    const locals=Object.fromEntries(keys.map(k=>{
+      const r=Array.isArray(rows)&&rows.find(q=>q.market==='KRW-'+k);
+      return [k,{price:r?.trade_price,time:r?.trade_timestamp,prev:r?.prev_closing_price}];
+    }));
+    onLocal?.(locals,start);
+    return locals;
+  });
   const american=await Promise.all(keys.map(async k=>{
     const r=await json(exchange+k+'-USD/ticker').catch(()=>null);
     return {price:Number(r?.price),time:Date.parse(r?.time)};
   }));
-  const rows=await korean;
+  const locals=await korean;
   const closes=await Promise.all(keys.map(k=>previousClose(k,start).catch(()=>null)));
   return Object.fromEntries(keys.map((k,i)=>{
-    const local=Array.isArray(rows)&&rows.find(r=>r.market==='KRW-'+k);
-    return [k,{start,kr:{price:local?.trade_price,time:local?.trade_timestamp,prev:local?.prev_closing_price},
-      us:{...american[i],prev:closes[i]}}];
+    return [k,{start,kr:locals[k],us:{...american[i],prev:closes[i]}}];
   }));
 }
 

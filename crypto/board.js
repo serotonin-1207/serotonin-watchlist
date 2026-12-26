@@ -1,4 +1,4 @@
-import {quotes,comparison} from './markets.js?v=1';
+import {quotes,comparison} from './markets.js?v=2';
 import {exchange,valid} from './rates.js?v=1';
 import {analyze,refresh,symbols,lastTime,lastClosed,DAY,dateOf} from './ftd.js?v=1';
 const $=id=>document.getElementById(id), list=Object.keys(symbols);
@@ -56,15 +56,23 @@ function change(value){
 const krPrice=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:Math.abs(n)<100?2:0})+'원';
 const usPrice=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n<10?6:2});
 let latest=null,fetching=false,lastRequest=-Infinity,checked=0;
+function localPrice(k,kr){
+  const spot=$('spot'+k);
+  if(!spot)return;
+  spot.innerHTML=kr
+    ? '<strong>'+krPrice(kr.price)+'</strong><span class="daily"><small>전일 대비</small>'+change(kr.change)+'</span>'
+    : '<small class="pending">국내 현재가 확인 대기</small>';
+}
 function renderMarkets(){
   if(!latest)return;
   const now=Date.now();
   const time=new Date(checked+9*3600000).toISOString().slice(11,19);
-  $('marketTime').textContent='하단 한·미 현재가 · 전일 대비 · '+time+' KST 조회 · 1분마다 확인';
+  $('marketTime').textContent='업비트 현재가 · '+time+' KST 조회 · 1분마다 확인';
   for(const k of list){
     const el=$('market'+k);
     if(!el)continue;
     const {kr,us,converted,gap,premium,reason}=comparison(latest[k],fx,now);
+    localPrice(k,kr);
     const line=(name,q,fmt)=>'<span class="venue"><small>'+name+'</small><span>'+
       (q?fmt(q.price):'—')+'</span>'+change(q?.change)+'</span>';
     let verdict=reason;
@@ -73,7 +81,7 @@ function renderMarkets(){
       verdict=n===0?'한·미 비슷함':'한국 '+(n>0?'비쌈':'저렴')+' '+pct(n);
       verdict+='<small>차이 '+(gap>0?'+':gap<0?'−':'')+krPrice(Math.abs(gap))+'</small>';
     }
-    el.innerHTML=line('한국',kr,krPrice)+line('미국',us,usPrice)
+    el.innerHTML=line('미국',us,usPrice)
       +'<small class="equiv">'+(reason?'미국 환산가 —':'미국 환산 '+krPrice(converted))+'</small>'
       +'<span class="premium'+(reason?' pending':'')+'">'+verdict+'</span>';
   }
@@ -83,7 +91,13 @@ async function refreshMarkets(force=false){
   if(fetching||document.hidden||Date.now()-lastRequest<(force?11000:55000))return;
   fetching=true;lastRequest=Date.now();
   try{
-    latest=await quotes();
+    latest=await quotes((locals,start)=>{
+      // Do not pair the new local trades with the previous US quotes.
+      if(latest)return;
+      latest=Object.fromEntries(list.map(k=>[k,{start,kr:locals[k],us:{}}]));
+      checked=Date.now();
+      renderMarkets();
+    });
     checked=Date.now();
     renderMarkets();
   }finally{fetching=false}
@@ -91,13 +105,13 @@ async function refreshMarkets(force=false){
 function overview(){
   const target=dateOf(lastClosed()),fresh=list.every(k=>models[k].bars.at(-1).date===target);
   $('asof').className='caption'+(fresh?'':' correction');
-  $('asof').textContent=fresh?target+' 마감 · 한국시간 다음 날 09시 확정':
+  $('asof').textContent=fresh?'FTD 기준 · 바이낸스 '+target+' 마감 · 한국시간 다음 날 09시 확정':
     '최신 마감 자료가 없는 자산이 있습니다. 각 자산의 기준일을 확인하세요.';
   ratesNote();
   $('assets').innerHTML=list.map(k=>{
     const f=models[k],b=f.bars.at(-1);
-    return `<button data-coin="${k}"><b>${symbols[k]}<small>${k}</small></b><strong>${both(b.c)}</strong>
-      <span class="daily"><small>종가 전일 대비</small>${change(100*(b.c/f.bars.at(-2).c-1))}</span>
+    return `<button data-coin="${k}"><b>${symbols[k]}<small>${k}</small></b>
+      <span class="spot" id="spot${k}"><small>국내 현재가 조회 중…</small></span>
       <span class="${tone(f)}">● ${flag(f)}${f.active?' · '+f.bars[f.active.i].date.slice(5):''}</span>
       ${fresh?'':'<small>'+b.date+' 기준</small>'}
       <span class="market" id="market${k}"><small>한·미 시세 확인 중…</small></span></button>`;
@@ -128,6 +142,8 @@ function render(){
   }else stats.push(['반등 시작 조건','전일보다 상승 마감 또는 핑크 데이']);
   $('signal').innerHTML=`<div class="heading"><h2>${symbols[key]}　<span class="${tone(f)}">${a?'FTD 완성':'FTD 미완성'}</span></h2>
     <span class="caption">${a?'확정 후 '+(n-a.i-1)+'일 경과':flag(f)} · ${last.date} 기준</span></div>
+    <div class="closing"><small>바이낸스 확정 종가 · ${last.date.slice(5)}</small>
+      <b>${both(last.c)}</b> <span>전일 대비 ${change(100*(last.c/bars.at(-2).c-1))}</span></div>
     <div class="stats">${stats.map(([label,value])=>`<div><small>${label}</small><b>${value}</b></div>`).join('')}</div>${why(f)}`;
   historyRows();graph();
 }

@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가상자산 FTD · 주도주 레이더</title>
 <link rel="stylesheet" href="../desk.css">
-<link rel="stylesheet" href="board.css?v=3">
+<link rel="stylesheet" href="board.css?v=4">
 <script defer src="../shell.js"></script>
-<script type="module" src="board.js?v=3"></script>
+<script type="module" src="board.js?v=4"></script>
 </head>
 <body>
 <main id="coin">
   <div class="heading"><h1>가상자산 FTD</h1><button id="reload" type="button">새로고침</button></div>
-  <div class="caption" id="asof" role="status">마감 일봉을 불러오는 중…</div>
-  <div id="conversion" class="caption"></div>
-  <div id="marketTime" class="caption">한·미 현재가 및 전일 대비 조회 중…</div>
+  <div id="marketTime" class="caption" role="status">업비트 현재가와 전일 대비 등락률 조회 중…</div>
   <div id="assets" role="group" aria-label="가상자산 선택"></div>
-  <details id="marketGuide"><summary>마감가와 한·미 현재가 읽는 법</summary>
-    <p>카드 위쪽은 바이낸스 확정 종가와 직전 종가 대비 등락률입니다. FTD는 이 일봉으로만 판단합니다.</p>
-    <p>아래쪽은 <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC">업비트 원화</a>와 <a href="https://exchange.coinbase.com/trade/BTC-USD">코인베이스 달러</a>의 최근 체결가입니다. 각 등락률은 한국시간 오전 9시에 마감한 해당 거래소의 전일 종가와 비교합니다. 전일 종가가 없으면 —로 표시합니다.</p>
+  <div class="caption" id="asof" role="status">FTD 마감 일봉을 불러오는 중…</div>
+  <details id="marketGuide"><summary>현재가와 FTD 종가 읽는 법</summary>
+    <p>카드 상단은 국내 현재가입니다. FTD는 아래 판정 영역에 표시된 바이낸스 마감 일봉으로만 판단합니다.</p>
+    <p>현재가는 <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC">업비트 원화</a>와 <a href="https://exchange.coinbase.com/trade/BTC-USD">코인베이스 달러</a>의 최근 체결가입니다. 각 등락률은 한국시간 오전 9시에 마감한 해당 거래소의 전일 종가와 비교합니다. 전일 종가가 없으면 —로 표시합니다.</p>
     <p>한국 가격에서 미국 가격의 원화 환산액을 뺀 차이를 미국 환산액으로 나눈 비율입니다. 양수면 한국이 비싸고 음수면 한국이 저렴합니다. 표시한 기준환율을 사용하므로 실시간 환율과 다를 수 있고 거래·송금 비용은 포함하지 않습니다.</p>
     <p>최근 5분 내 체결가만 표시합니다. 체결 시차가 2분을 넘거나 환율 자료가 오래됐으면 비교를 보류합니다.</p>
   </details>
+  <div id="conversion" class="caption"></div>
   <div id="detail" hidden>
     <section id="signal" aria-live="polite"></section>
     <details class="guide"><summary>FTD 판정 기준</summary>
@@ -42,7 +42,7 @@
       <div id="entries"></div><button id="more">기록 더 보기</button>
     </section>
   </div>
-  <footer><a href="https://www.binance.com/en/markets/overview" target="_blank" rel="noopener">바이낸스 현물 ↗</a>　바이낸스 USDT 일봉으로 판정합니다. FTD 종가와 과거 기록의 원화 및 달러 표시는 위 환율을 적용한 참고값으로 국내 거래소 시세와 다를 수 있습니다. 거래량은 각 코인 수량입니다.
+  <footer><a href="https://www.binance.com/en/markets/overview" target="_blank" rel="noopener">바이낸스 현물 ↗</a>　바이낸스 USDT 일봉으로 판정합니다. FTD 종가와 과거 기록의 원화 및 달러 표시는 위 환율로 환산한 참고값으로 국내 거래소 시세와 다를 수 있습니다. 거래량은 각 코인 수량입니다.
     <br>환율 출처　<a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> · <a href="https://www.coinbase.com/converter/usdt/usd" target="_blank" rel="noopener">Coinbase</a></footer>
 </main>
 </body>
