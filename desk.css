@@ -602,3 +602,21 @@ html[data-sero-palette] body.serosite:not([data-m=us]) .mk [data-to=kr]{backgrou
   #serobar nav{gap:0}
   #serobar nav a,#serobar nav button{font-size:11px;padding-inline:2px}
 }
+
+#serobar .mobileCrypto{display:none}
+@media(max-width:920px){
+ #serobar nav a[href$="/crypto/"]{display:none}
+ #serobar .mobileCrypto{display:inline-flex;font-size:12px;padding:0 5px}
+}
+@media(max-width:630px){
+ #serobar .serobarMain{display:grid;grid-template-columns:.8fr 1fr .95fr .95fr 1.18fr 1.34fr;height:auto;gap:0;padding:0 5px}
+ #serobar .logo{grid-column:1/6;justify-self:start;min-height:34px;font-size:16px}
+ #serobar #scheme{order:1;min-height:34px;justify-self:end}
+ #serobar :is(.mobileRobot,.mobileSemi,.mobileHoldings,.mobileMacro,.mobileCrypto,.mobileGuide){order:2;font-size:12px;padding:0;min-height:36px;margin:0;letter-spacing:-.35px}
+ #serobar .mobileGuide svg{display:none}
+}
+@media(min-width:921px) and (max-width:1010px){
+ #serobar nav a,#serobar nav button{padding-inline:2px;letter-spacing:-.4px}
+}
+
+@media(max-width:359px){#serobar :is(.mobileRobot,.mobileSemi,.mobileHoldings,.mobileMacro,.mobileCrypto,.mobileGuide){font-size:11px}}

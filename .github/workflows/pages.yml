@@ -84,6 +84,9 @@ jobs:
           cp scalp/index.html scalp/signals.js scalp/backtest.json scalp/minutes.json scalp/data.json _site/scalp/
           cp app/index.html app/data.json app/charts.json _site/app/
           cp app/us-market.* _site/app/
+          mkdir -p _site/crypto
+          node crypto/snapshot.mjs || cp crypto/seed.json crypto/data.json
+          cp crypto/{index.html,board.css,board.js,ftd.js,data.json} _site/crypto/
           cp app/lib/lightweight-charts.js app/lib/lightweight-charts.LICENSE.txt _site/app/lib/
           cp semi/index.html semi/data.json semi/chart.json semi/minutes.json semi/odds.json _site/semi/
           cp semi/chain.js semi/chain.css semi/catalog.js _site/semi/
@@ -105,7 +108,7 @@ jobs:
           done
           find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.]js|desk[.]css)[?]v=[A-Za-z0-9.-]+@\1?v=robot-1@g; s@stock-risk[.]js"@stock-risk.js?v=robot-1"@g' {} +
           python -c "from build import install_assets; install_assets('_site')"
-          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.](js|css)|stock-risk[.]js)([?]v=[A-Za-z0-9.-]+)?"@\1?v=semi-chain-1"@g' {} +
+          find _site -name index.html -exec sed -i -E 's@(shell[.]js|desk[.](js|css)|stock-risk[.]js)([?]v=[A-Za-z0-9.-]+)?"@\1?v=crypto-ftd-1"@g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

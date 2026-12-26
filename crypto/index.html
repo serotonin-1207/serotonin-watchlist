@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가상자산 FTD · 주도주 레이더</title>
+<link rel="stylesheet" href="../desk.css">
+<link rel="stylesheet" href="board.css?v=1">
+<script defer src="../shell.js"></script>
+<script type="module" src="board.js?v=1"></script>
+</head>
+<body>
+<main id="coin">
+  <div class="heading"><h1>가상자산 FTD</h1><button id="reload" type="button">새로고침</button></div>
+  <div class="caption" id="asof" role="status">마감 일봉을 불러오는 중…</div>
+  <div id="assets" role="group" aria-label="가상자산 선택"></div>
+  <div id="detail" hidden>
+    <section id="signal" aria-live="polite"></section>
+    <details class="guide"><summary>FTD 판정 기준</summary>
+      <p><b>반등 1일째</b>　조정 중 전일보다 높게 끝난 첫날입니다. 보합·하락해도 고가와 저가가 다르고 종가가 그 중간값 이상이면 핑크 데이로 인정합니다. 거래량 조건은 없습니다.</p>
+      <p><b>FTD 완성</b>　주말을 포함한 반등 4일째부터 전일보다 5% 이상 상승 마감하고 거래량이 증가하면 확정합니다. 평일 거래량은 직전 평일과, 주말은 전날과 비교합니다.</p>
+      <p><b>무효</b>　반등 첫날 저점을 장중 한 번이라도 밑돌면 다시 셉니다. FTD 이후에는 최근 25일 유효 분산일이 6회 쌓여도 무효입니다. 분산일은 거래량이 늘고 1% 이상 내린 날이며 해당 종가보다 10% 이상 상승 마감하면 집계에서 빠집니다.</p>
+      <p>프로그램의 비트코인 기준을 네 자산에 동일하게 적용했습니다. 알트코인별로 검증된 매수 기준은 아닙니다. 날짜는 바이낸스 UTC 일봉 기준이며 다음 날 한국시간 오전 9시에 마감합니다.</p>
+    </details>
+    <section class="plot">
+      <div class="heading"><h2 id="chartTitle">FTD 차트</h2><div id="ranges" role="group" aria-label="차트 기간"><button data-days="90">3개월</button><button data-days="180">6개월</button><button data-days="365">1년</button></div></div>
+      <div class="key"><span class="day1">● 반등 시작</span><span class="ftd">▲ FTD 완성</span><span class="correction">◆ 무효</span><span>▥ 거래량</span></div>
+      <div id="graph"></div>
+      <div class="heading"><span class="caption" id="readout"></span><button id="latest" hidden>최근으로</button></div>
+    </section>
+    <section class="history">
+      <div class="heading"><h2>FTD 기록</h2><div id="filters" role="group" aria-label="기록 종류"><button data-filter="cycles">완성 이력</button><button data-filter="events">전체 과정</button></div></div>
+      <div class="caption" id="coverage"></div>
+      <div id="entries"></div><button id="more">기록 더 보기</button>
+    </section>
+  </div>
+  <footer><a href="https://www.binance.com/en/markets/overview" target="_blank" rel="noopener">바이낸스 현물 ↗</a>　가격은 USDT, 거래량은 각 코인 수량입니다.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+#coin{max-width:1260px;margin:auto;padding:22px clamp(12px,2.3vw,36px);line-height:1.5;font-size:15px;word-break:keep-all}
+#coin *{box-sizing:border-box}
+#coin [hidden]{display:none!important}
+#coin :is(button,summary){font:inherit;cursor:pointer}
+#coin button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:9px;min-height:38px;padding:6px 13px;font-size:14px;font-weight:650}
+#coin button:hover,#coin button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+#coin :is(h1,h2,p){margin:0}
+#coin h1{font-size:24px;letter-spacing:-.8px}
+#coin h2{font-size:18px;letter-spacing:-.4px}
+#coin .heading,#coin .key{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+#coin .heading div{display:flex;gap:5px}
+#coin .caption,#coin footer,#coin small,#coin .key{font-size:13px;color:var(--sub);font-weight:450}
+#coin footer{margin:16px 0}
+#coin a{color:var(--accent)}
+#coin #assets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+#coin #assets button{display:grid;gap:4px;text-align:left;padding:12px 15px;border-radius:12px;min-width:0;background:var(--card)}
+#coin #assets button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+#coin #assets b{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:17px;line-height:1.45}
+#coin #assets strong{font-size:18px;color:var(--text)}
+#coin #assets span{font-size:13px}
+#coin section,#coin details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+#coin .ftd{color:var(--s2)}
+#coin .day1{color:var(--s3)}
+#coin .correction,#coin .fail,#coin .dist{color:var(--s4)}
+#coin .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+#coin .stats b{display:block;margin-top:2px;font-size:16px}
+#coin details{padding:11px 17px;font-size:14px;color:var(--sub)}
+#coin details p{margin-top:10px}
+#coin summary{font-weight:650;color:var(--text)}
+#coin .key{justify-content:flex-start;margin:10px 0;gap:4px 13px}
+#coin #graph svg{display:block;width:100%;height:272px;touch-action:pan-y;cursor:crosshair}
+#coin #readout{min-height:22px}
+#coin #coverage{margin:8px 0 12px}
+#coin #entries button{width:100%;border:none;border-radius:0;border-top:1px solid var(--line);padding:11px 5px;font-weight:500;display:grid;grid-template-columns:105px 1fr 1.4fr 1.4fr;gap:5px;text-align:left;line-height:1.5;align-items:center}
+#coin #entries button span:last-child{text-align:right}
+#coin #entries button small{display:block}
+#coin #more{width:100%;margin-top:10px}
+@media(max-width:760px){
+ #coin{padding-top:12px;font-size:14px}
+ #coin h1{font-size:21px}
+ #coin h2{font-size:16px}
+ #coin button{font-size:13px;padding:6px 9px}
+ #coin #assets{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+ #coin #assets button{padding:9px 11px;gap:2px}
+ #coin #assets b,#coin #assets strong{font-size:15px}
+ #coin section,#coin details{padding:12px}
+ #coin .caption,#coin small,#coin #assets span,#coin .key{font-size:12px}
+ #coin .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #coin .stats b{font-size:14px}
+ #coin #entries button{grid-template-columns:1fr 1fr;font-size:13px;padding:10px 2px}
+ #coin #entries button :nth-child(even){text-align:right}
+ #coin #graph svg{height:218px}
+ #coin .key{gap:4px 8px}
+}
+#coin .plot{scroll-margin-top:calc(var(--serobar-height,105px) + 8px)}
