@@ -1,3 +1,4 @@
+import {quotes,comparison} from './markets.js?v=1';
 import {exchange,valid} from './rates.js?v=1';
 import {analyze,refresh,symbols,lastTime,lastClosed,DAY,dateOf} from './ftd.js?v=1';
 const $=id=>document.getElementById(id), list=Object.keys(symbols);
@@ -47,6 +48,46 @@ let raw,models={},key=selected(),filter='cycles',limit=8,days=180,focus=null,bus
 function mark(id,attr,v){
   $(id).querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[attr]===String(v))));
 }
+function change(value){
+  if(!Number.isFinite(value))return '<small>—</small>';
+  const n=Number(value.toFixed(2));
+  return '<span class="move '+(n>0?'rise':n<0?'fall':'')+'">'+pct(n)+'</span>';
+}
+const krPrice=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:Math.abs(n)<100?2:0})+'원';
+const usPrice=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n<10?6:2});
+let latest=null,fetching=false,lastRequest=-Infinity,checked=0;
+function renderMarkets(){
+  if(!latest)return;
+  const now=Date.now();
+  const time=new Date(checked+9*3600000).toISOString().slice(11,19);
+  $('marketTime').textContent='하단 한·미 현재가 · 전일 대비 · '+time+' KST 조회 · 1분마다 확인';
+  for(const k of list){
+    const el=$('market'+k);
+    if(!el)continue;
+    const {kr,us,converted,gap,premium,reason}=comparison(latest[k],fx,now);
+    const line=(name,q,fmt)=>'<span class="venue"><small>'+name+'</small><span>'+
+      (q?fmt(q.price):'—')+'</span>'+change(q?.change)+'</span>';
+    let verdict=reason;
+    if(!reason){
+      const n=Number(premium.toFixed(2));
+      verdict=n===0?'한·미 비슷함':'한국 '+(n>0?'비쌈':'저렴')+' '+pct(n);
+      verdict+='<small>차이 '+(gap>0?'+':gap<0?'−':'')+krPrice(Math.abs(gap))+'</small>';
+    }
+    el.innerHTML=line('한국',kr,krPrice)+line('미국',us,usPrice)
+      +'<small class="equiv">'+(reason?'미국 환산가 —':'미국 환산 '+krPrice(converted))+'</small>'
+      +'<span class="premium'+(reason?' pending':'')+'">'+verdict+'</span>';
+  }
+}
+async function refreshMarkets(force=false){
+  // Upbit allows one browser-origin request per 10 seconds. Share it across all four assets.
+  if(fetching||document.hidden||Date.now()-lastRequest<(force?11000:55000))return;
+  fetching=true;lastRequest=Date.now();
+  try{
+    latest=await quotes();
+    checked=Date.now();
+    renderMarkets();
+  }finally{fetching=false}
+}
 function overview(){
   const target=dateOf(lastClosed()),fresh=list.every(k=>models[k].bars.at(-1).date===target);
   $('asof').className='caption'+(fresh?'':' correction');
@@ -56,9 +97,12 @@ function overview(){
   $('assets').innerHTML=list.map(k=>{
     const f=models[k],b=f.bars.at(-1);
     return `<button data-coin="${k}"><b>${symbols[k]}<small>${k}</small></b><strong>${both(b.c)}</strong>
+      <span class="daily"><small>종가 전일 대비</small>${change(100*(b.c/f.bars.at(-2).c-1))}</span>
       <span class="${tone(f)}">● ${flag(f)}${f.active?' · '+f.bars[f.active.i].date.slice(5):''}</span>
-      ${fresh?'':'<small>'+b.date+' 기준</small>'}</button>`;
+      ${fresh?'':'<small>'+b.date+' 기준</small>'}
+      <span class="market" id="market${k}"><small>한·미 시세 확인 중…</small></span></button>`;
   }).join('');
+  renderMarkets();
   $('detail').hidden=false;
   render();
 }
@@ -136,7 +180,7 @@ function graph(){
   function read(j){
     const b=seg[j];$('cross').setAttribute('transform','translate('+x(j)+' 0)');
     $('cross').lastElementChild.setAttribute('cy',y(b.c));
-    $('readout').textContent=b.date+' · 종가 '+plain(b.c)+' · 거래량 '+qty(b.v)+' '+key;
+    $('readout').textContent=b.date+' · 종가 '+plain(b.c)+(start+j>0?' · 전일 대비 '+pct(100*(b.c/bars[start+j-1].c-1)):'')+' · 거래량 '+qty(b.v)+' '+key;
   }
   el.onpointerdown=el.onpointermove=e=>read(Math.min(seg.length-1,Math.max(0,Math.round((e.clientX-el.getBoundingClientRect().left-left)/(right-left)*(seg.length-1)))));
   read(focus===null?seg.length-1:focus-start);
@@ -150,7 +194,7 @@ $('coin').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const d=b.dataset;
   if(d.coin){location.hash=d.coin;return}
-  if(b.id==='reload'){load(true);return}
+  if(b.id==='reload'){refreshMarkets(true);load(true);return}
   if(!models[key])return;
   if(d.filter){filter=d.filter;limit=8;historyRows()}
   if(d.days){days=Number(d.days);graph()}
@@ -173,7 +217,9 @@ async function load(force=false){
       overview();
     }
     const target=lastClosed();
-    const rates=(force||!fx||Date.now()-Date.parse(fx.time)>3600000)
+    const refreshFx=force||!fx||Date.now()-Date.parse(fx.time)>3600000||Date.now()-lastFxCheck>=3600000;
+    if(refreshFx)lastFxCheck=Date.now();
+    const rates=refreshFx
       ? exchange().then(next=>{fx=next;return true}).catch(()=>false) : Promise.resolve(true);
     const done=await Promise.allSettled(list.map(async k=>{
       const next=await refresh(k,raw[k],target,force);
@@ -187,7 +233,14 @@ async function load(force=false){
   }catch{$('asof').textContent='FTD 자료를 불러오지 못했습니다. 새로고침을 눌러 주세요.'}
   finally{busy=false;$('reload').disabled=false;$('reload').textContent='새로고침'}
 }
-function check(){if(!document.hidden&&raw&&list.some(k=>lastTime(raw[k])<lastClosed()))load()}
+let lastFxCheck=Date.now();
+function check(){
+  if(document.hidden)return;
+  renderMarkets();refreshMarkets();
+  if(!raw||busy)return;
+  if(list.some(k=>lastTime(raw[k])<lastClosed())||Date.now()-lastFxCheck>=3600000)load();
+}
 document.addEventListener('visibilitychange',check);
-setInterval(check,300000);
+setInterval(check,60000);
+refreshMarkets();
 load();
