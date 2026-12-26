@@ -1,3 +1,4 @@
+import {machine} from './machines.js?v=1';
 // Geometry in teaching units. Vertical gaps, contact counts and thicknesses are exaggerated.
 // three-lite.js: ES module subset of three r180 and RoundedBoxGeometry, see three-LICENSE.txt.
 import * as T from './three-lite.js';
@@ -580,15 +581,20 @@ export function mount(canvas,report,onLoss){
       fault.visible=bad;
     };
   }
-  function select(i,playback=false){
+  let rig=false;
+  function select(i,playback=false,equipment=false){
     clearBody();body=new T.Group();scene.add(body);index=i;markers=[];movers=[];
+    rig=equipment;
+    if(rig)motion=machine(i,{body,group,plate,disk,anchor,material,skin,ni,black,cu,au,si,ceramic,pcb});
+    else {
     [circuit,probe,memory,pack,blank,oxidation,photo,coating,implant,wiring,single][i]();
     motion=playback?prepareMotion(i):null;
+    }
     reset();
     if(motion)motion(0,false);
   }
   function reset(){
-    [angle,pitch]=specs[index];zoom=1;spread=1;draw();
+    [angle,pitch]=rig?[.39,index===9?.62:.37]:specs[index];zoom=1;spread=1;draw();
   }
   function draw(){
     if(raf)return;
@@ -603,7 +609,7 @@ export function mount(canvas,report,onLoss){
         if(axis==='scaleY')o.scale.y=start+spread*lift;
         else o.position[axis]=start+spread*lift;
       }
-      const h=specs[index][2]/zoom,w=h*width/height;
+      const h=(rig?7.45:specs[index][2])/zoom,w=h*width/height;
       Object.assign(cam,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
       cam.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch)).multiplyScalar(14);
       cam.lookAt(0,0,0);cam.updateProjectionMatrix();
@@ -617,7 +623,7 @@ export function mount(canvas,report,onLoss){
   function hit(x,y){
     const ray=new T.Raycaster(); ray.setFromCamera({x:2*x-1,y:1-2*y},cam);
     const hits=ray.intersectObject(body,true);
-    let o=hits[0]?.object;
+    let o=hits.find(h=>{for(let p=h.object;p;p=p.parent)if(!p.visible)return false;return true})?.object;
     while(o&&o.userData.part===undefined)o=o.parent;
     return o?.userData.part;
   }

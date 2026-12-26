@@ -98,7 +98,8 @@
 #siliconLab #slMode{margin-left:auto;min-height:36px;border:none;font-weight:750;padding:7px 14px;background:var(--accent-fill,#2058c0);color:var(--accent-text,#fff);font-size:14px}
 #siliconLab #slMode[aria-pressed=true]{background:var(--soft);color:var(--accent)}
 #slStudy,#slMovie,#slFilm{display:none}
-#siliconLab.slRunning #slViewport :is(#slLines,#slPoster,[data-label]),
+#siliconLab.slRunning #slViewport :is(#slLines,#slPoster),
+#siliconLab.slRunning:not(.slEquipment) #slViewport [data-label],
 #siliconLab.slRunning :is(#slRead,#slJoin,#slOpen,#slRange){display:none}
 #siliconLab.slRunning :is(#slStudy,#slMovie){display:block}
 #siliconLab.slRunning:not(.slLive) #slFilm{display:block;position:absolute;inset:0;background-size:200% 200%;background-repeat:no-repeat}
@@ -145,4 +146,22 @@
  #siliconLab .slHead{flex-wrap:wrap}
  #siliconLab #slStage{display:none}
  #siliconLab .slTour button{font-size:11px}
+}
+
+#siliconLab .slHead{flex-wrap:wrap}
+#siliconLab #slMachine{margin-left:auto;padding:7px 12px;font-size:14px;min-height:36px;font-weight:750;border:1px solid var(--accent);color:var(--accent);background:var(--soft)}
+#siliconLab #slMode{margin-left:0}
+#siliconLab.slEquipment.slRunning #slViewport button[data-label],#siliconLab.slEquipment.slLive #slViewport #slLines{display:block}
+#siliconLab.slEquipment [data-frame="3"]{display:none}
+#siliconLab.slEquipment #slLines g:not(.on){display:none}
+#siliconLab .slRigNote{font-size:15px;line-height:1.6;background:var(--soft);border-radius:10px;padding:10px 12px;min-height:5em}
+#siliconLab .slRigNote b{color:var(--accent);margin-right:5px}
+#siliconLab .slRigList{display:grid;margin-top:10px}
+#siliconLab .slRigList a{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:6px;padding:10px 3px;border-bottom:1px solid var(--line);font-size:14px;text-decoration:none;min-height:42px}
+#siliconLab .slRigList a:hover span{text-decoration:underline}
+#siliconLab .slRigList b{font-size:13px;color:var(--muted)}
+@container (max-width:560px){
+ #siliconLab .slHead{display:grid;grid-template-columns:1fr 1fr}
+ #siliconLab #slStage{display:block;text-align:right}
+ #siliconLab #slMachine,#siliconLab #slMode{font-size:13px;width:100%;min-height:40px}
 }

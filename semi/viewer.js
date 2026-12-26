@@ -127,8 +127,73 @@
     3:[["배치","가운데 GPU와 양쪽 HBM을 중간 배선판 위에 맞춥니다."],["칩 연결","GPU와 HBM을 인터포저에 붙입니다. 두 칩 사이에 짧고 넓은 데이터 통로가 생깁니다."],["기판 연결","연결된 칩 묶음을 기판에 올립니다. 아래쪽 납땜 볼은 외부 보드와 연결됩니다."],
       "HBM 접합 불량","오른쪽 앞의 HBM 아래에 간격이 생겼습니다. 실제보다 크게 벌려 보여 줍니다.","GPU와 HBM 사이의 신호는 어디를 지나갈까요?","금속 덮개","인터포저 배선",1,"이 패키지에서는 미세한 배선이 있는 인터포저가 두 칩을 잇습니다.",2]
   };
+  // Equipment, process parts and local peers represent separate roles, not a bill of materials.
+  const rigs={
+    4:['멀티와이어 쏘','11','SK실트론|SUMCO',
+      ['이송축|실리콘 덩어리를 줄에 일정한 속도로 내립니다.','잉곳|원통의 축과 직각으로 자르면 얇은 원판이 됩니다.','가이드 롤러|홈이 와이어의 간격을 정합니다. 간격이 흔들리면 두께 차이가 납니다.','절단 와이어|연마 입자가 붙은 가는 줄이 실리콘을 깎습니다.'],
+      [['정렬','롤러에 여러 줄을 나란히 걸고 잉곳을 고정합니다.'],['동시 절단','와이어를 달리면서 잉곳을 내려 여러 장을 한꺼번에 자릅니다.'],['절단 완료','슬라이스를 분리한 뒤 표면을 갈고 닦아야 웨이퍼가 됩니다.']],
+      ['고마쓰 NTC · 와이어 쏘','https://ntc.komatsu/en/product/wiresaw'],['이화다이아몬드 · 다이아몬드 와이어','https://www.ehwadia.co.kr/portfolio-items/diamond-wire/'],'SK실트론 · SUMCO가 만드는 웨이퍼의 절단 단계입니다.'],
+    5:['수직 열산화로','42','원익QnC|코미코',
+      ['히터|석영관 바깥에서 여러 높이의 온도를 맞춥니다.','가스관|산소나 수증기를 흘려 표면의 실리콘과 반응시킵니다.','석영 보트|고온에서 여러 장을 일정한 간격으로 받칩니다.','승강축|웨이퍼 묶음을 가열 구역으로 올렸다가 식혀 내립니다.'],
+      [['장입','원판 여러 장을 보트에 꽂아 반응관으로 올립니다.'],['열산화','열과 산소로 표면에 산화막을 성장시킵니다. 주황색은 히터입니다.'],['인출','산소 공급을 멈추고 보트를 내립니다. 청록색은 막이 생긴 면입니다.']],
+      ['고쿠사이 일렉트릭 · 열처리','https://www.kokusai-electric.com/en/products'],['헤레우스 코나믹 · 석영관','https://www.heraeus-conamic.com/media/Media/Documents/Products_and_Solutions/SEMI/EN/Quartz_Tubes_EN.pdf'],'원익QnC는 반도체용 석영 부품, 코미코는 부품 세정·코팅 분야입니다.'],
+    6:['DUV 노광 스캐너','31','ASML|자이스',
+      ['레티클|빛을 통과시킬 회로 무늬를 담은 유리판입니다.','투영 렌즈|마스크 무늬를 작게 줄여 감광막에 초점을 맞춥니다.','웨이퍼 스테이지|초점을 유지하면서 마스크와 반대 방향으로 움직입니다.','노광 슬릿|좁은 띠를 따라 빛을 비춥니다. 실제 심자외선은 눈에 보이지 않습니다.'],
+      [['정렬','감광막을 바른 웨이퍼와 마스크의 위치를 맞춥니다.'],['스캔','마스크가 4만큼 움직이면 웨이퍼는 반대로 1만큼 움직이는 축소 투영 예시입니다.'],['잠상','금색은 빛에 반응한 영역입니다. 이후 현상해야 실제 패턴이 남습니다.']],
+      ['ASML · DUV 스캐너','https://www.asml.com/en/en/products/duv-lithography-systems/twinscan-nxt2000i'],['자이스 · DUV 광학계','https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/duv-lithography.html'],'국내 에스앤에스텍은 마스크 원재료, 동진쎄미켐은 감광재를 만듭니다.'],
+    0:['플라즈마 식각기','32','램리서치|하나머티리얼즈',
+      ['가스 공급부|반응성 가스를 주입합니다. 고주파 전력이 가스를 플라즈마 상태로 만듭니다.','상부 전극|반응 공간에 가스를 분산합니다. 전극의 마모는 균일도에 영향을 줍니다.','웨이퍼 척|원판을 고정하고 열을 빼냅니다. 가장자리에는 전기장을 조절하는 링이 있습니다.','식각면|보호막으로 가린 금색 부분을 남기고 노출된 부분을 깎습니다.'],
+      [['준비','패턴이 있는 웨이퍼를 진공 챔버에 고정합니다.'],['식각','보라색 영역에서 나온 이온과 활성종이 노출된 부분을 제거합니다.'],['종료','목표 깊이까지 깎고 기체 부산물을 빼냅니다.']],
+      ['도쿄일렉트론 · Tactras','https://www.tel.com/product/tactras.html'],['하나머티리얼즈 · 전극과 링','https://hanamts.com/wp-content/uploads/2023/08/esg_report_ko.pdf#page=10'],'티씨케이는 식각에 쓰는 탄화규소 링을 만듭니다.'],
+    7:['원자층 증착기 · ALD','30','주성엔지니어링|원익IPS',
+      ['펄스 밸브|서로 다른 원료를 짧게 끊어서 한 종류씩 공급합니다.','가스 분배판|가스가 웨이퍼 위로 고르게 퍼지도록 합니다.','가열 척|화학 반응에 적합한 온도를 유지합니다.','성장막|표면 반응이 포화되면 다음 물질을 투입합니다. 반복 횟수로 두께를 조절합니다.'],
+      [['첫 원료','파란 입자가 표면에 흡착합니다.'],['퍼지와 반응','남은 기체를 씻어낸 뒤 주황색 원료를 넣어 표면에서만 반응시킵니다.'],['재퍼지','부산물을 빼면 한 주기가 끝납니다. 막 두께는 확대했습니다.']],
+      ['ASM · Pulsar ALD','https://www.asm.com/our-technology-products/ald/xp4-pulsar'],['스웨즈락 · ALD 밸브','https://products.swagelok.com/en/all-products/valves/atomic-layer-deposition-ald-valves/c/261'],'국내 증착 장비사는 주성엔지니어링과 원익IPS입니다.'],
+    8:['이온 주입기','33','액셀리스|어플라이드머티어리얼즈',
+      ['이온원|원료에서 전하를 띤 입자를 만듭니다.','분석 자석|입자의 질량과 전하에 따라 경로가 달라져 필요한 이온만 골라낼 수 있습니다.','슬릿과 가속부|선택한 빔을 통과시키고 에너지를 조절해 주입 깊이를 맞춥니다.','스캔 척|웨이퍼를 움직여 주입량을 고르게 맞춥니다.'],
+      [['이온 생성','이온을 뽑아 빔으로 보냅니다.'],['선별과 주입','자석과 슬릿을 거친 빔이 움직이는 웨이퍼에 들어갑니다.'],['주입 완료','이후 열처리로 손상된 결정을 회복하고 도핑 원소를 활성화합니다.']],
+      ['액셀리스 · Purion','https://www.axcelis.com/products/purion-ion-implantation-equipment/'],['쿠어스텍 · 세라믹 부품','https://www.coorstek.com/en/industries/semiconductor/ion-implant/'],'국내 HPSP는 별도 고압 수소 열처리 분야입니다. 도핑 활성화 장비와 구분하세요.'],
+    9:['구리 배선용 CMP 연마기','34','케이씨텍|에바라',
+      ['캐리어 헤드|웨이퍼를 뒤집어 패드에 누릅니다. 압력이 불균일하면 구리선까지 패입니다.','슬러리 노즐|화학액과 연마 입자를 패드에 공급합니다.','회전 패드|약해진 구리 표면을 문질러 평탄하게 만듭니다.','컨디셔너|다이아몬드 공구로 패드의 표면 거칠기를 일정하게 유지합니다.'],
+      [['장착','홈에 구리를 채운 뒤 여분의 금속을 깎는 단계입니다.'],['연마','헤드와 패드가 서로 다른 속도로 회전합니다. 하늘색은 슬러리입니다.'],['분리','헤드를 들어 표면을 세정하고 배선 사이에 구리가 남았는지 검사합니다.']],
+      ['케이씨텍 · CMP 장비','https://www.kctech.com/page/history.php'],['SK엔펄스 · 연마 패드 개발 사례','https://www.skc.kr/kor/Conmmunication/newsroom/newsDetail.do?seq=1488'],'케이씨텍과 일본 에바라는 CMP 장비를 만듭니다.'],
+    1:['EDS 웨이퍼 프로버','51','폼팩터|티에스이',
+      ['테스트 헤드|칩에 신호를 보내고 응답을 검사기로 전달합니다.','프로브카드|미세한 금속 핀이 칩의 패드에 닿아 전기를 연결합니다.','이동 척|핀과 떨어진 다음에만 옆 칩으로 이동합니다.','승강축|높이와 접촉력을 맞춰 패드가 손상되지 않게 합니다.'],
+      [['접촉','웨이퍼를 들어 핀에 닿게 합니다.'],['검사 반복','측정 후 내리고 한 칩씩 이동합니다. 청록색은 검사한 위치입니다.'],['기록','검사 결과를 좌표별로 기록해 조립에 쓸 칩을 고릅니다.']],
+      ['도쿄정밀 · 프로버','https://www.accretech.com/en/product/semicon/semi/probe_semi/fp2000.html'],['테크노프로브 · 프로브카드','https://www.technoprobe.com/technologies-and-products/what-is-a-probe-card'],'티에스이와 폼팩터는 프로브카드, 와이씨는 메모리 검사 장비 분야입니다.'],
+    10:['블레이드 다이싱 쏘','60','디스코|이오테크닉스',
+      ['이송축|절단선에 맞춰 칼날의 높이와 이동 경로를 제어합니다.','회전 블레이드|얇은 다이아몬드 날이 칩 사이의 길을 자릅니다.','고정 척|절단 후에도 칩이 움직이지 않게 테이프로 붙인 웨이퍼를 받칩니다.','다이|회로가 손상되지 않도록 칩 사이 빈 공간만 자릅니다.'],
+      [['위치 맞춤','남은 한 줄을 자르는 예입니다.'],['절단','고속으로 회전하는 날이 이동합니다. 물은 열과 파편을 씻어냅니다.'],['회수','날을 들어 올립니다. 잘린 칩은 테이프에 붙어 있습니다.']],
+      ['디스코 · DAD3350','https://www.disco.co.jp/jp/products/dicer/dad3350.html'],['이화다이아몬드 · 다이싱 날','https://www.ehwadia.co.kr/portfolio-items/dicing-blades-2/'],'이오테크닉스의 레이저 가공은 칼날을 쓰는 방식과 다릅니다.'],
+    2:['HBM 열압착 본더','61','한미반도체|SK하이닉스',
+      ['정렬축|상하 칩의 미세 접점이 포개지도록 위치를 맞춥니다.','가열 헤드|열과 압력을 전달해 접점을 붙입니다. 기울어지면 한쪽만 붙을 수 있습니다.','스테이지|먼저 쌓은 D램을 수평으로 받칩니다.','상부 D램|칩 사이의 미세 돌기가 전기 통로를 잇습니다.'],
+      [['정렬','진공으로 집은 D램을 기존 칩 위에 맞춥니다.'],['열압착','헤드를 내려 열과 압력을 가합니다. 접점이 이어지는 예입니다.'],['해제','열압착이 끝나면 흡착을 풀고 헤드만 들어 올립니다.']],
+      ['ASMPT · 열압착 본더','https://semi.asmpt.com/en/news-center/press-releases/thermocompression-bonding-with-active-oxide-removal/'],['엑스아이씨 · 펄스 히터','https://www.xictech.co.kr/bbs/board.php?bo_table=b1'],'한미반도체는 TC 본더, SK하이닉스는 HBM 제조사입니다. 제조사별 접합 방식은 다릅니다.'],
+    3:['플립칩 본더','63','삼성전기|대덕전자',
+      ['이송축|집은 칩을 기판 위의 목표 위치로 옮깁니다.','흡착 툴|칩 뒷면을 잡고 수평을 유지합니다.','패키지 기판|미세 접점을 외부 회로로 넓게 연결합니다. 중간 배선층은 생략했습니다.','뒤집은 칩|금색 돌기가 아래를 향해 배선판 접점과 맞닿습니다.'],
+      [['위치 확인','접점이 아래로 향한 칩을 양옆 메모리 사이에 맞춥니다.'],['실장','칩을 내리고 패드와 돌기가 맞는지 확인합니다.'],['분리','흡착을 풀어 칩을 남깁니다. 후속 접합과 수지 충전은 생략했습니다.']],
+      ['Besi · 다이 실장 장비','https://www.besi.com/products-technology/product-details/product/datacon-2200-evo/'],['엑스아이씨 · 접합 툴','https://www.xictech.co.kr/eng/'],'삼성전기·대덕전자는 패키지 기판, 하나마이크론은 조립과 검사 분야입니다.']
+  };
+  function readRig(){
+    const [name,key,pair,parts,,maker,component,peers]=rigs[scene];
+    $('slQuestion').textContent=name;
+    $('slStage').textContent=(route.findIndex(r=>r[1].includes(scene))+1)+' / 8 · '+name;
+    labels.forEach((tag,j)=>{
+      tag.textContent=parts[j].split('|')[0];on(tag,j===part);
+      lines[j].classList.toggle('on',j===part);
+    });
+    const [title,info]=parts[part].split('|');
+    $('slStudy').innerHTML=`<div class="slRigNote" aria-live="polite"><b>${title}</b> ${info}</div>
+      <div class="slRigList">${[maker,component].map(([firm,url],j)=>
+        `<a href="${url}" target="_blank" rel="noopener noreferrer"><b>${j?'부품·소재':'장비'}</b><span>${firm} ↗</span></a>`).join('')}</div>
+      <p>${peers}</p>
+      <div class="slLinks"><button type="button" data-related="${key}">기업 지도 보기</button>
+      <button type="button" data-study="${pair}">${pair.replace('|',' · ')} 비교</button></div>
+      <small>작동 원리를 보여주는 단면 모형입니다. 기업은 분야별 예시이며 특정 장비의 납품 관계를 뜻하지 않습니다.</small>`;
+  }
   lab.innerHTML=`
     <div class="slHead"><strong>반도체 8대 공정</strong><span id="slStage"></span>
+      <button type="button" id="slMachine" aria-pressed="false">3D 장비 작동</button>
       <button type="button" id="slMode" aria-pressed="false">▶ 공정 재생</button>
     </div>
     <div class="slTabs" role="group" aria-label="반도체 8대 공정">
@@ -185,7 +250,7 @@
   const lines=[...$('slLines').children];
   const viewport=$('slViewport'),canvas=$('slCanvas'),poster=$('slPoster');
   const runsUI=$('slMovie'),time=$('slTime'),play=$('slPlay'),auto=$('slAuto');
-  let inRun=false,progress=0,failure=false,raf=0,previous=null,speed=1,cue=-1,hold=0;
+  let equipment=new URLSearchParams(location.search).get("view")==="machine",inRun=false,progress=0,failure=false,raf=0,previous=null,speed=1,cue=-1,hold=0;
   function controls(){
     play.textContent=raf?'Ⅱ 멈춤':progress===1||failure?'↻ 다시':'▶ 재생';
     play.setAttribute('aria-label',raf?'일시정지':progress===1||failure?'다시 재생':'재생');
@@ -200,7 +265,7 @@
     time.value=t*1000;
     if(cue!==k){
       cue=k;
-      const run=runs[scene];
+      const run=equipment?rigs[scene][4]:runs[scene];
       const [title,detail]=bad?[run[3],run[4]]:run[k];
       $('slCaption').innerHTML=`<strong>${title}</strong> ${detail}`;
       $('slFilm').style.backgroundPosition=(k%2?'100%':'0%')+' '+(k>1?'100%':'0%');
@@ -227,6 +292,10 @@
     previous=null;hold=0;raf=requestAnimationFrame(tick);controls();
   }
   function lessonRun(){
+    if(equipment){
+      if(!engine)$('slFilm').style.backgroundImage='url("mach-'+scene+'.webp")';
+      cue=-1;showFrame(0);return;
+    }
     const r=runs[scene];
     const [,,,,key,a,b]=lessons[scene][3][r[10]];
     const [sourceName,url]=lessons[scene][2];
@@ -248,18 +317,25 @@
     });
     $('slWhy').textContent=(right?'맞습니다. ':'다시 살펴보세요. ')+r[9];
   }
-  function toggleRun(active){
+  function toggleRun(active,device=false){
+    equipment=device;
+    const url=new URL(location.href);
+    if(device)url.searchParams.set('view','machine');else url.searchParams.delete('view');
+    history.replaceState(history.state,'',url);
     pause();inRun=active;
     lab.classList.toggle('slRunning',active);
-    $('slMode').textContent=active?'구조 보기':'▶ 공정 재생';
-    on($('slMode'),active);
+    lab.classList.toggle('slEquipment',device);
+    on($('slMachine'),device);
+    $('slMachine').textContent=device?'장비 닫기':'3D 장비 작동';
+    $('slMode').textContent=active&&!device?'구조 보기':'▶ 공정 재생';
+    on($('slMode'),active&&!device);
     updateHelp();
     pick(scene);
     if(active&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)start();
     lab.scrollIntoView({block:'start'});
   }
   function updateHelp(){
-    $('slHelp').textContent=inRun?'좌우로 돌려 보세요. 부품은 구조 보기에서 선택합니다.':
+    $('slHelp').textContent=equipment?'장비를 돌리거나 부품 이름을 눌러 보세요.':inRun?'좌우로 돌려 보세요. 부품은 구조 보기에서 선택합니다.':
       engine?'좌우로 돌리거나 부품을 눌러 보세요.':'두 가지 그림에서 부품 이름을 눌러 보세요.';
     canvas.setAttribute('aria-label',inRun?'공정 재생 모형. 방향키로 돌리거나 더하기와 빼기로 확대·축소합니다.':'반도체 3D 모형. 방향키로 회전하고 더하기와 빼기로 크기를 조절합니다.');
   }
@@ -270,7 +346,7 @@
     if(!v.isIntersecting)pause();
   }).observe(viewport);
   function draw(pointsNow){
-    if(inRun)return;
+    if(inRun&&!equipment)return;
     points=pointsNow;
     const w=viewport.clientWidth,h=viewport.clientHeight;
     if(!w||!h)return;
@@ -302,6 +378,7 @@
       (scene===10?'심화 · ':'다음 · ')+lessons[order[ix+1]][0]+' ›';
     $('slPrev').hidden=ix===0;
     if(ix)$('slPrev').textContent='‹ '+lessons[order[ix-1]][0];
+    if(equipment)readRig();
     if(points)draw(points);
   }
   function still(){
@@ -334,7 +411,7 @@
     $('slJoin').textContent=action[0];$('slOpen').textContent=action[1];
     if(update&&location.hash!==hashes[i])history.replaceState(history.state,'',hashes[i]);
     points=null;focusPart(0);
-    if(engine)engine.select(i,inRun);
+    if(engine)engine.select(i,inRun,equipment);
     if(inRun)lessonRun();
     else {spacing(1);$('slStudy').replaceChildren()}
     $('slMore').disabled=$('slLess').disabled=false;
@@ -344,7 +421,7 @@
     lab.classList.remove('slLive');
     pause();updateHelp();
     if(inRun){
-      $('slFilm').style.backgroundImage='url("fab-'+scene+'.webp")';
+      $('slFilm').style.backgroundImage='url("'+(equipment?'mach-':'fab-')+scene+'.webp")';
       showFrame(progress,failure);
     }else spacing(split);
   }
@@ -360,7 +437,9 @@
   lab.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
-    if(b.id==='slMode'||b.id==='slExit')toggleRun(!inRun);
+    if(b.id==='slMachine')toggleRun(!equipment,!equipment);
+    else if(b.id==='slMode')toggleRun(!inRun||equipment);
+    else if(b.id==='slExit')toggleRun(false);
     else if(b.id==='slPlay'){if(raf)pause();else start()}
     else if(b.id==='slSpeed'){
       speed=speed===1?2:speed===2?.5:1;
@@ -401,7 +480,7 @@
   });
   canvas.addEventListener('pointerup',e=>{
     if(!drag||!engine||!e.isPrimary)return;
-    if(!drag.moved&&!inRun){
+    if(!drag.moved&&(!inRun||equipment)){
       const rect=canvas.getBoundingClientRect();
       const id=engine.hit((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
       if(id!=null)focusPart(id);
@@ -420,7 +499,8 @@
   });
   new ResizeObserver(()=>{if(points)draw(points)}).observe(viewport);
   const requested=hashes.indexOf(location.hash);
-  pick(requested<0?4:requested);
+  scene=requested<0?4:requested;
+  if(equipment)toggleRun(true,true);else pick(scene);
   function gotoScene(){
     const next=hashes.indexOf(location.hash);
     if(next<0)return;
@@ -428,7 +508,7 @@
   }
   window.addEventListener('hashchange',gotoScene);
   if(requested>=0)lab.scrollIntoView({block:'start'});
-  import('./silicon.js?v=3').then(({mount})=>{
+  import('./silicon.js?v=4').then(({mount})=>{
     engine=mount(canvas,coords=>{
       if(!lab.classList.contains('slLive')){
         lab.classList.add('slLive');
@@ -436,7 +516,7 @@
       }
       draw(coords);
     },fallback);
-    engine.select(scene,inRun);
+    engine.select(scene,inRun,equipment);
     if(inRun)showFrame(progress,failure);else engine.split(split);
   }).catch(fallback);
 })();
