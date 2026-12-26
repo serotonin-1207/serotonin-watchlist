@@ -1,6 +1,43 @@
+import {exchange,valid} from './rates.js?v=1';
 import {analyze,refresh,symbols,lastTime,lastClosed,DAY,dateOf} from './ftd.js?v=1';
 const $=id=>document.getElementById(id), list=Object.keys(symbols);
 const price=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n<10?6:2});
+let fx=null;
+const won=n=>(n*fx.usd*fx.krw).toLocaleString('ko-KR',{maximumFractionDigits:n*fx.usd*fx.krw<100?2:0})+'원';
+const dollar=n=>'$'+price(n*fx.usd);
+const both=n=>fx?won(n)+' <small class="dollar">'+dollar(n)+'</small>':price(n)+' USDT';
+const plain=n=>fx?won(n)+' · '+dollar(n):price(n)+' USDT';
+function ratesNote(){
+  $('conversion').textContent=fx?'1달러 = '+price(fx.krw)+'원 ('+fx.date+') · 1 USDT = $'+fx.usd.toFixed(5)
+    +' ('+new Date(Date.parse(fx.time)+9*3600000).toISOString().slice(0,16).replace('T',' ')+' 한국시간)':
+    '환율 자료를 받지 못해 USDT로 표시합니다.';
+}
+function why(f){
+  const {rally:r,bars}=f;
+  if(f.active||!r)return '';
+  const sample=[];
+  for(let i=r.i+1;i<bars.length;i++){
+    const bar=bars[i],gain=100*(bar.c/bars[i-1].c-1);
+    let j=i-1;
+    if(new Date(bar.date).getUTCDay()===1)j-=2;
+    const ratio=bars[j]?.v>0?bar.v/bars[j].v:0;
+    sample.push({i,day:i-r.i+1,gain,ratio,stamp:bar.date.slice(5)});
+  }
+  const early=sample.find(d=>d.day<4&&d.gain>=5&&d.ratio>1);
+  const ready=sample.filter(d=>d.day>=4);
+  const best=ready.reduce((prev,d)=>!prev||d.gain>prev.gain?d:prev,null);
+  const recent=sample.at(-1);
+  const verdict=d=>d.day<4?'4일째 전':d.gain<5&&d.ratio<=1?'상승률·거래량 미달':d.gain<5?'상승률 미달':'거래량 미달';
+  const show=d=>d.stamp+' · '+d.day+'일째　'+pct(d.gain)+' · '+d.ratio.toFixed(3)+'배';
+  const notes=[];
+  if(early)notes.push(show(early)+'였지만 4일째 전이라 제외됐습니다.');
+  if(!best)notes.push('반등 4일째부터 확정할 수 있습니다.');
+  else if(best.gain<5)notes.push('4일째 이후 가장 많이 오른 날은 '+best.stamp+'입니다. '+pct(best.gain)+'로 5%에 '+(5-best.gain).toFixed(2)+'%p 부족했습니다. 거래량은 '+best.ratio.toFixed(3)+'배였습니다.');
+  else notes.push('4일째 이후 5% 이상 오른 '+ready.filter(d=>d.gain>=5).length+'일은 모두 거래량이 늘지 않았습니다.');
+  return `<div class="reasons"><b>FTD 미완성 사유</b><p>${notes.join(' ')}</p>
+   ${recent?'<small>최근 마감　'+show(recent)+' · '+verdict(recent)+'</small>':''}
+   ${sample.length?'<details><summary>이번 반등 일별 판정</summary>'+sample.slice().reverse().map(d=>'<div><span>'+show(d)+'</span><b>'+verdict(d)+'</b></div>').join('')+'</details>':''}</div>`;
+}
 const qty=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
 const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
 const selected=()=>list.includes(location.hash.slice(1).toUpperCase())?location.hash.slice(1).toUpperCase():'BTC';
@@ -13,11 +50,12 @@ function mark(id,attr,v){
 function overview(){
   const target=dateOf(lastClosed()),fresh=list.every(k=>models[k].bars.at(-1).date===target);
   $('asof').className='caption'+(fresh?'':' correction');
-  $('asof').textContent=fresh?target+' 마감 · 한국시간 다음 날 09시 확정 · USDT':
+  $('asof').textContent=fresh?target+' 마감 · 한국시간 다음 날 09시 확정':
     '최신 마감 자료가 없는 자산이 있습니다. 각 자산의 기준일을 확인하세요.';
+  ratesNote();
   $('assets').innerHTML=list.map(k=>{
     const f=models[k],b=f.bars.at(-1);
-    return `<button data-coin="${k}"><b>${symbols[k]}<small>${k}</small></b><strong>${price(b.c)}</strong>
+    return `<button data-coin="${k}"><b>${symbols[k]}<small>${k}</small></b><strong>${both(b.c)}</strong>
       <span class="${tone(f)}">● ${flag(f)}${f.active?' · '+f.bars[f.active.i].date.slice(5):''}</span>
       ${fresh?'':'<small>'+b.date+' 기준</small>'}</button>`;
   }).join('');
@@ -29,9 +67,9 @@ function render(){
   mark('assets','coin',key);
   const f=models[key],{bars,rally:r,active:a,dist}=f,last=bars.at(-1),n=bars.length;
   const stats=[];
-  if(r)stats.push(['반등 1일째',bars[r.i].date+(r.pink?' · 핑크 데이':'')],['1일째 저점 · 종가 대비',price(r.low)+' ('+pct((r.low/last.c-1)*100)+')']);
+  if(r)stats.push(['반등 1일째',bars[r.i].date+(r.pink?' · 핑크 데이':'')],['1일째 저점 · 종가 대비',both(r.low)+' ('+pct((r.low/last.c-1)*100)+')']);
   if(a)stats.push(['FTD 확정일',bars[a.i].date+' · 반등 '+(a.i-r.i+1)+'일째'],
-    ['FTD 종가 · 상승률',price(bars[a.i].c)+' · '+pct(a.gain)],
+    ['FTD 종가 · 상승률',both(bars[a.i].c)+' · '+pct(a.gain)],
     ['확정일 거래량',qty(bars[a.i].v)+' '+key+' · '+a.ratio.toFixed(2)+'배'],
     ['유효 분산일',dist.length+'회 / 6회']);
   else if(r){
@@ -40,13 +78,13 @@ function render(){
       let j=n-1;
       if(new Date(last.date).getUTCDay()===0)j-=2; // Monday compares with Friday.
       const scale=last.c<10?1e6:100;
-      stats.push(['다음 일봉 종가 조건',price(Math.ceil(last.c*1.05*scale-1e-7)/scale)+' 이상 (+5%)'],
+      stats.push(['다음 일봉 종가 조건',both(Math.ceil(last.c*1.05*scale-1e-7)/scale)+' 이상 (+5%)'],
         ['거래량 조건 · '+bars[j].date.slice(5)+' 대비',bars[j].v.toLocaleString('en-US',{maximumFractionDigits:8})+' '+key+' 초과']);
     }
   }else stats.push(['반등 시작 조건','전일보다 상승 마감 또는 핑크 데이']);
   $('signal').innerHTML=`<div class="heading"><h2>${symbols[key]}　<span class="${tone(f)}">${a?'FTD 완성':'FTD 미완성'}</span></h2>
     <span class="caption">${a?'확정 후 '+(n-a.i-1)+'일 경과':flag(f)} · ${last.date} 기준</span></div>
-    <div class="stats">${stats.map(([label,value])=>`<div><small>${label}</small><b>${value}</b></div>`).join('')}</div>`;
+    <div class="stats">${stats.map(([label,value])=>`<div><small>${label}</small><b>${value}</b></div>`).join('')}</div>${why(f)}`;
   historyRows();graph();
 }
 function historyRows(){
@@ -61,9 +99,9 @@ function historyRows(){
       note='반등 '+(e.i-r.i+1)+'일째 · '+pct(e.gain);
       extra=e.ratio.toFixed(2)+'배<small>'+(e.end===null?'현재 유효':bars[e.end].date+' 무효 · '+e.reason)+'</small>';
     }else if(e.type==='dist'){note=pct(e.gain)+' · '+e.ratio.toFixed(2)+'배';extra='당시 '+e.count+'회'}
-    else if(e.type==='day1'){note=r.pink?'핑크 데이':'상승 마감';extra='저점 '+price(b.l)}
+    else if(e.type==='day1'){note=r.pink?'핑크 데이':'상승 마감';extra='저점 '+both(b.l)}
     else{note=e.reason||'1일째 저점 이탈';extra='시작 '+bars[r.i].date}
-    return `<button data-i="${e.i}" aria-pressed="${e.i===focus}"><b>${b.date}</b><span class="${e.type}">${types[e.type]}<small>종가 ${price(b.c)}</small></span><span>${note}</span><span>${extra}</span></button>`;
+    return `<button data-i="${e.i}" aria-pressed="${e.i===focus}"><b>${b.date}</b><span class="${e.type}">${types[e.type]}<small>종가 ${both(b.c)}</small></span><span>${note}</span><span>${extra}</span></button>`;
   }).join('')||'<p>해당 기록이 없습니다.</p>';
   $('more').hidden=data.length<=limit;
 }
@@ -73,7 +111,7 @@ function graph(){
   $('latest').hidden=focus===null;
   const {bars,events}=models[key],el=$('graph'),w=el.clientWidth;
   if(!w)return;
-  const h=innerWidth<=760?218:272,left=4,right=w-(w<400?68:82),floor=h-72;
+  const h=innerWidth<=760?218:272,left=4,right=w-(w<400?85:98),floor=h-72;
   const start=Math.max(0,Math.min(bars.length-days,focus===null?bars.length-days:focus-Math.floor(days*.68)));
   const seg=bars.slice(start,start+days),hi=Math.max(...seg.map(b=>b.c)),lo=Math.min(...seg.map(b=>b.c)),volume=Math.max(1,...seg.map(b=>b.v));
   const x=j=>left+j*(right-left)/(seg.length-1),y=c=>floor-((c-lo)/(hi-lo||1))*(floor-25);
@@ -81,7 +119,7 @@ function graph(){
   let content='';
   for(let j=0;j<4;j++){
     const value=lo+(hi-lo)*j/3,cy=y(value);
-    content+=`<path d="M4 ${cy}H${right}" stroke="var(--line)" stroke-dasharray="4 3"/>`+text(w-1,cy+4,price(value),'end');
+    content+=`<path d="M4 ${cy}H${right}" stroke="var(--line)" stroke-dasharray="4 3"/>`+text(w-1,cy+4,fx?won(value):price(value),'end');
   }
   content+=text(2,h-3,seg[0].date)+text(right,h-3,seg.at(-1).date,'end');
   const dots=new Map(events.filter(e=>e.type==='ftd').map(e=>[e.i,e]));
@@ -93,12 +131,12 @@ function graph(){
     const shape=e.type==='day1'?'<circle r="3.6" fill="var(--s3)"/>':e.type==='ftd'?'<path d="M0 -13l-6 10h12z" fill="var(--s2)"/>':'<path d="M0 2l5 5 -5 5 -5 -5z" fill="var(--s4)"/>';
     content+=`<g transform="translate(${x(j)} ${y(seg[j].c)})">${shape}</g>`;
   }
-  $('chartTitle').textContent=key+' · FTD 차트';
+  $('chartTitle').textContent=key+' · FTD 차트'+(fx?' (원)':' (USDT)');
   el.innerHTML=`<svg role="img" aria-label="${symbols[key]} 종가와 거래량, 반등 시작과 FTD 이력" viewBox="0 0 ${w} ${h}">${content}<g id="cross"><path d="M0 10V${h-20}" stroke="var(--sub)" stroke-dasharray="2 3"/><circle r="4" fill="var(--accent)"/></g></svg>`;
   function read(j){
     const b=seg[j];$('cross').setAttribute('transform','translate('+x(j)+' 0)');
     $('cross').lastElementChild.setAttribute('cy',y(b.c));
-    $('readout').textContent=b.date+' · 종가 '+price(b.c)+' · 거래량 '+qty(b.v)+' '+key;
+    $('readout').textContent=b.date+' · 종가 '+plain(b.c)+' · 거래량 '+qty(b.v)+' '+key;
   }
   el.onpointerdown=el.onpointermove=e=>read(Math.min(seg.length-1,Math.max(0,Math.round((e.clientX-el.getBoundingClientRect().left-left)/(right-left)*(seg.length-1)))));
   read(focus===null?seg.length-1:focus-start);
@@ -130,15 +168,20 @@ async function load(force=false){
       const response=await fetch('data.json',{cache:'no-cache'});
       if(!response.ok)throw Error();
       raw=await response.json();
+      if(valid(raw.fx))fx=raw.fx;
       for(const k of list)models[k]=analyze(raw[k]);
       overview();
     }
     const target=lastClosed();
+    const rates=(force||!fx||Date.now()-Date.parse(fx.time)>3600000)
+      ? exchange().then(next=>{fx=next;return true}).catch(()=>false) : Promise.resolve(true);
     const done=await Promise.allSettled(list.map(async k=>{
       const next=await refresh(k,raw[k],target,force);
       if(next!==raw[k]){raw[k]=next;models[k]=analyze(next)}
     }));
+    const priceUpdated=await rates;
     overview();
+    if(!priceUpdated&&fx)$('conversion').textContent+=' · 갱신 실패, 저장 환율 사용';
     const failed=list.filter((_,j)=>done[j].status==='rejected');
     if(failed.length)$('asof').textContent+=' · '+failed.join(', ')+' 조회 실패, 저장 일봉 표시';
   }catch{$('asof').textContent='FTD 자료를 불러오지 못했습니다. 새로고침을 눌러 주세요.'}

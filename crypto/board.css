@@ -53,3 +53,16 @@
  #coin .key{gap:4px 8px}
 }
 #coin .plot{scroll-margin-top:calc(var(--serobar-height,105px) + 8px)}
+
+#coin #conversion{margin-top:3px}
+#coin .dollar{display:inline-block;white-space:nowrap;margin-right:2px}
+#coin #assets .dollar{display:block;margin-top:1px}
+#coin #entries button .dollar{display:inline-block}
+#coin .reasons{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:14px}
+#coin .reasons>b{color:var(--s3)}
+#coin .reasons p{margin:5px 0}
+#coin .reasons details{margin:8px 0 0;padding:6px 10px;border-radius:8px}
+#coin .reasons details div{display:flex;gap:2px 10px;justify-content:space-between;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+#coin .reasons summary{padding:5px 0}
+#coin .reasons details b{color:var(--text);font-weight:500}
+@media(max-width:760px){#coin .reasons,#coin .reasons details{font-size:13px}}
