@@ -33,6 +33,16 @@ jobs:
           path: reports
           persist-credentials: true
           ssh-key: ${{ secrets.REPORT_WRITE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: search
+          path: reference
+          persist-credentials: false
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+          sparse-checkout: |
+            life-seed.json
+          sparse-checkout-cone-mode: false
       - name: Refresh market publication
         working-directory: engine
         env:
@@ -40,5 +50,6 @@ jobs:
         run: |
           set -eo pipefail
           (
+          cp ../reference/life-seed.json life-seed.json
           python3 publisher/cloud.py search
           ) > "$RUNNER_TEMP/publication.log" 2>&1

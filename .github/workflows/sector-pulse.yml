@@ -38,6 +38,8 @@ jobs:
         working-directory: engine
         env:
           GH_TOKEN: ${{ github.token }}
+          RADAR_EARLY_BOT: ${{ secrets.RADAR_EARLY_BOT }}
+          RADAR_EARLY_USER: ${{ secrets.RADAR_EARLY_USER }}
         run: |
           set -eo pipefail
           (
