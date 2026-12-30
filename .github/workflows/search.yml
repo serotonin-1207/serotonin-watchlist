@@ -48,6 +48,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RADAR_CLOUD: ${{ secrets.RADAR_CLOUD }}
+          ORACLE_SEED_WRITE: ${{ secrets.ORACLE_SEED_WRITE }}
         run: |
           set -eo pipefail
           (

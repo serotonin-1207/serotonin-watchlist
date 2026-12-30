@@ -47,6 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RADAR_CLOUD: ${{ secrets.RADAR_CLOUD }}
+          ORACLE_SEED_WRITE: ${{ secrets.ORACLE_SEED_WRITE }}
+          ORACLE_PULSE_READ: ${{ secrets.ORACLE_PULSE_READ }}
           RADAR_EARLY_BOT: ${{ secrets.RADAR_EARLY_BOT }}
           RADAR_EARLY_USER: ${{ secrets.RADAR_EARLY_USER }}
         run: |
