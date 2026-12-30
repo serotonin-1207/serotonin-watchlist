@@ -47,6 +47,7 @@ jobs:
         working-directory: engine
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          RADAR_CLOUD: ${{ secrets.RADAR_CLOUD }}
         run: |
           set -eo pipefail
           (
