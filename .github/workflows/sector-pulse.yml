@@ -34,6 +34,13 @@ jobs:
           sparse-checkout: |
             life-seed.json
           sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: early-ledger
+          path: receipts
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
       - name: Refresh market publication
         working-directory: engine
         env:

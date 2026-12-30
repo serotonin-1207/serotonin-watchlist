@@ -1,0 +1,34 @@
+name: Private alert verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sector-pulse
+  cancel-in-progress: false
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: early-ledger
+          path: receipts
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - name: Confirm delivery and duplicate guard
+        working-directory: engine
+        env:
+          RADAR_EARLY_BOT: ${{ secrets.RADAR_EARLY_BOT }}
+          RADAR_EARLY_USER: ${{ secrets.RADAR_EARLY_USER }}
+        run: python3 publisher/early_smoke.py
