@@ -1,0 +1,40 @@
+name: live
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 23 * * 0-4"
+    - cron: "*/15 0-6 * * 1-5"
+    - cron: "*/15 8-23 * * 1-5"
+    - cron: "*/15 0 * * 2-6"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - name: Refresh market publication
+        working-directory: engine
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          (
+          python3 live.py
+          ) > "$RUNNER_TEMP/publication.log" 2>&1

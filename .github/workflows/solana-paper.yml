@@ -1,0 +1,45 @@
+name: Solana paper dashboard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "2-59/5 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: solana-paper
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: solana-paper
+          path: reports
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: solana-paper
+          path: result
+          persist-credentials: true
+      - name: Refresh market publication
+        working-directory: engine
+        run: |
+          set -eo pipefail
+          (
+          git -C ../reports config user.name radar
+          git -C ../reports config user.email radar@users.noreply.github.com
+          python3 publisher/cloud.py paper
+          ) > "$RUNNER_TEMP/publication.log" 2>&1

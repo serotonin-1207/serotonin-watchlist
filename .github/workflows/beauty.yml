@@ -1,0 +1,37 @@
+name: beauty
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 21 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: beauty-observations
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: main
+          path: reports
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - name: Refresh market publication
+        working-directory: engine
+        run: |
+          set -eo pipefail
+          (
+          python3 publisher/cloud.py beauty
+          ) > "$RUNNER_TEMP/publication.log" 2>&1

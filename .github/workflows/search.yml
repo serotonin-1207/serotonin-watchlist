@@ -1,0 +1,44 @@
+name: search
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 7 * * 1-5"
+    - cron: "40 21 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: main
+          path: reports
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - name: Refresh market publication
+        working-directory: engine
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          (
+          python3 publisher/cloud.py search
+          ) > "$RUNNER_TEMP/publication.log" 2>&1
