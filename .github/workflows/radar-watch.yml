@@ -1,0 +1,35 @@
+name: Radar supervisor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "51 23 * * 0-4"
+    - cron: "7,22,37,52 0-6,13-20 * * 1-5"
+    - cron: "13 8,22 * * 1-5"
+  workflow_run:
+    workflows: [live, pages, Solana paper dashboard]
+    branches: [main]
+    types: [requested]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: radar-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'workflow_dispatch'))
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - name: Check market collectors
+        working-directory: engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 publisher/pulse_watch.py

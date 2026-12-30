@@ -2,9 +2,10 @@ name: Sector pulse
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 23 * * 0-4"
-    - cron: "17 0,2,4,6 * * 1-5"
-    - cron: "17 13,14,16,18,20 * * 1-5"
+    - cron: "44,54 23 * * 0-4"
+    - cron: "11 0,2,4,6 * * 1-5"
+    - cron: "14,24 13,14 * * 1-5"
+    - cron: "11 15,17,19,20 * * 1-5"
 permissions:
   contents: write
   actions: write
@@ -45,9 +46,9 @@ jobs:
         working-directory: engine
         env:
           GH_TOKEN: ${{ github.token }}
+          RADAR_CLOUD: ${{ secrets.RADAR_CLOUD }}
           RADAR_EARLY_BOT: ${{ secrets.RADAR_EARLY_BOT }}
           RADAR_EARLY_USER: ${{ secrets.RADAR_EARLY_USER }}
-          RADAR_CLOUD: ${{ secrets.RADAR_CLOUD }}
         run: |
           set -eo pipefail
           (
