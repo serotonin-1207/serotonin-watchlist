@@ -1,0 +1,71 @@
+name: pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 0-6 * * 1-5"
+    - cron: "45 7 * * 1-5"
+    - cron: "*/30 14-21 * * 1-5"
+    - cron: "*/30 9-13 * * 1-5"
+    - cron: "*/30 22-23 * * 1-5"
+    - cron: "*/30 0-1 * * 2-6"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: main
+          path: reports
+          persist-credentials: true
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: search
+          path: reference
+          persist-credentials: false
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+          sparse-checkout: |
+            life-seed.json
+          sparse-checkout-cone-mode: false
+      - name: Refresh market publication
+        working-directory: engine
+        run: |
+          set -eo pipefail
+          (
+          cp ../reference/life-seed.json life-seed.json
+          if test -s ../reports/keunyong/history.json; then cp ../reports/keunyong/history.json keunyong/history.json; fi
+          bash publisher/site.sh
+          ) > "$RUNNER_TEMP/publication.log" 2>&1
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: visitor
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
