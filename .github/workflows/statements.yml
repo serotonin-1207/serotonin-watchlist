@@ -1,0 +1,44 @@
+name: Refresh statement summaries
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statement-summaries
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-core
+          ref: main
+          path: engine
+          persist-credentials: false
+          ssh-key: ${{ secrets.BUILD_READ }}
+          sparse-checkout: |
+            publisher
+      - uses: actions/checkout@v4
+        with:
+          repository: serotonin-1207/serotonin-radar-owner
+          ref: main
+          path: reports
+          ssh-key: ${{ secrets.REPORT_WRITE }}
+      - name: Refresh company data
+        run: |
+          set -euo pipefail
+          python3 engine/publisher/gyo_refresh.py US reports/financials
+          cd reports
+          git add -- financials/gyo-US.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=radar -c user.email=radar@users.noreply.github.com commit -qm "Refresh earnings and cash flows"
+          git pull --rebase origin main
+          git push origin HEAD:main
