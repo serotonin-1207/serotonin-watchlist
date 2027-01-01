@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 3 * * 6'
+    - cron: '37 9 * * *'
 
 permissions:
   contents: read
@@ -14,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 40
     if: github.repository_owner == 'serotonin-1207' && github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
@@ -32,12 +33,20 @@ jobs:
           ref: main
           path: reports
           ssh-key: ${{ secrets.REPORT_WRITE }}
-      - name: Refresh company data
+      - name: Refresh domestic filings
+        if: github.event.schedule != '17 3 * * 6'
+        env:
+          DART_KEY: ${{ secrets.GYO_DART_KEY }}
+        run: python3 engine/publisher/gyo_refresh.py KR reports/financials
+      - name: Refresh US filings
+        if: always() && !cancelled() && github.event.schedule != '37 9 * * *'
+        run: python3 engine/publisher/gyo_refresh.py US reports/financials
+      - name: Store completed snapshots
+        if: always() && !cancelled()
         run: |
           set -euo pipefail
-          python3 engine/publisher/gyo_refresh.py US reports/financials
           cd reports
-          git add -- financials/gyo-US.json
+          git add -- financials/gyo-*.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name radar
           git config user.email radar@users.noreply.github.com
