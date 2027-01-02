@@ -47,6 +47,8 @@ jobs:
           ssh-key: ${{ secrets.REPORT_WRITE }}
           sparse-checkout: |
             life-seed.json
+            /index.json
+            /s/
           sparse-checkout-cone-mode: false
       - name: Refresh market publication
         working-directory: engine
